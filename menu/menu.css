@@ -14,9 +14,9 @@ body { margin: 0; background: var(--sea); color: var(--text); font: 16px/1.5 Geo
 .eg-menu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; }
 .eg-menu-top h2 { flex: 1; }
 .eg-menu-top h2, .eg-menu-get h2 { margin: 0; font-size: 1.6rem; }
-#egMenuDone { opacity: .8; font-weight: bold; }
-.eg-menu-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 640px) { .eg-menu-list { grid-template-columns: 1fr 1fr; } }
+.eg-menu-done { opacity: .8; font-weight: bold; }
+.eg-menu-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .eg-menu-list { grid-template-columns: 1fr; } }     /* (two columns, except on the narrowest phones) */
 .eg-menu-list li.wide { grid-column: 1 / -1; }
 /* each package: a button like the game's mode buttons */
 .eg-menu-item { width: 100%; height: 100%; display: flex; align-items: center; gap: 12px; text-align: start; font: inherit;
@@ -28,6 +28,9 @@ body { margin: 0; background: var(--sea); color: var(--text); font: 16px/1.5 Geo
 .eg-menu-item.next:hover, .eg-menu-item.next:focus-visible { background: var(--accent); }
 .eg-menu-mark { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: flex; align-items: center;
                 justify-content: center; font-weight: bold; font-size: 1.1rem; border: 2px solid currentColor; }
+/* a set of maps still to come (Oceania): not a button, and greyed */
+.eg-menu-soon { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 4rem; padding: 10px 12px;
+                border: 2px dashed var(--line); border-radius: 6px; opacity: .6; }
 .eg-menu-item.done .eg-menu-mark { background: var(--good); border-color: var(--line); color: #fff; }
 .eg-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 .eg-menu-name { font-weight: bold; font-size: 1.15rem; }

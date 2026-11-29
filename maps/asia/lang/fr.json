@@ -95,10 +95,11 @@
     "Georgia": {
       "name": "Géorgie",
       "capital": "Tbilissi",
-      "info": "La Géorgie est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc elle est généralement comptée en Asie ; un peu se trouve au nord. Elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe."
+      "info": "La Géorgie est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc elle est généralement comptée en Asie ; un peu se trouve au nord. Elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe. Sur les cartes des pays de l'ONU, l'Abkhazie et l'Ossétie du Sud font partie de la Géorgie ; sur les cartes de tous les pays et territoires, ce sont des lieux à part."
     },
     "India": {
-      "name": "Inde"
+      "name": "Inde",
+      "info": "Les îles Andaman-et-Nicobar sont un lieu à part sur les cartes de tous les pays et territoires."
     },
     "Indonesia": {
       "name": "Indonésie",
@@ -114,7 +115,8 @@
     },
     "Israel": {
       "name": "Israël",
-      "info": "Israël considère Jérusalem comme sa capitale, et son gouvernement et son parlement y siègent ; son statut est contesté, et la plupart des pays ont leur ambassade à Tel Aviv."
+      "info": "Israël considère tout Jérusalem comme sa capitale ; son gouvernement et son parlement siègent à Jérusalem-Ouest. Israël occupe Jérusalem-Est depuis 1967, et son annexion n'est pas reconnue internationalement ; la plupart des pays ont leur ambassade à Tel Aviv. Le plateau du Golan, qu'Israël contrôle et que la Syrie revendique, est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Jérusalem-Ouest"
     },
     "Japan": {
       "name": "Japon",
@@ -167,7 +169,7 @@
     "Northern Cyprus": {
       "name": "Chypre du Nord",
       "capital": "Nicosie-Nord",
-      "info": "L'île de Chypre est en Asie, au sud de la Turquie, mais elle est généralement comptée aussi en Europe."
+      "info": "Le nord de l'île de Chypre, qui s'est déclaré indépendant en 1983. Seule la Turquie le reconnaît, et Chypre le revendique. L'île de Chypre est en Asie, au sud de la Turquie, mais elle est généralement comptée aussi en Europe."
     },
     "Okinawa Islands": {
       "name": "Îles d'Okinawa"
@@ -176,7 +178,8 @@
       "capital": "Mascate"
     },
     "Palestine": {
-      "info": "La Palestine proclame Jérusalem-Est comme sa capitale ; le gouvernement de l'Autorité palestinienne travaille à Ramallah."
+      "info": "La Palestine proclame Jérusalem-Est comme sa capitale ; le gouvernement de l'Autorité palestinienne travaille à Ramallah.",
+      "capital": "Ramallah"
     },
     "Philippines": {
       "capital": "Manille"
@@ -211,10 +214,12 @@
     },
     "Syria": {
       "name": "Syrie",
-      "capital": "Damas"
+      "capital": "Damas",
+      "info": "Le plateau du Golan, qu'Israël contrôle depuis 1967 et que la Syrie revendique, est en gris sur les cartes des pays de l'ONU et un lieu à part sur les cartes de tous les pays et territoires."
     },
     "Taiwan": {
-      "name": "Taïwan"
+      "name": "Taïwan",
+      "info": "Gouverné par la République de Chine depuis 1949. La République populaire de Chine le revendique."
     },
     "Tajikistan": {
       "name": "Tadjikistan",
@@ -250,6 +255,14 @@
     },
     "Yemen": {
       "name": "Yémen"
+    },
+    "Golan Heights": {
+      "name": "Plateau du Golan",
+      "info": "Un plateau au sud-ouest de la Syrie. Israël l'a conquis en 1967 et y applique sa propre loi depuis 1981 ; la Syrie le revendique, et la plupart des pays le considèrent comme un territoire syrien occupé par Israël. Sur les cartes des pays de l'ONU, il est en gris."
+    },
+    "Andaman and Nicobar Islands": {
+      "name": "Îles Andaman-et-Nicobar",
+      "info": "Des îles du golfe du Bengale, entre la Birmanie et l'Indonésie : un territoire de l'Union indienne."
     }
   }
 }

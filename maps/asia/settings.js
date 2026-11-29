@@ -47,6 +47,7 @@
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
 
+  merge: { 'Abkhazia': 'Georgia', 'South Ossetia': 'Georgia', 'Transnistria': 'Moldova' },
   variants: {
     asia_north_central: {
       name: 'North and Central Asia',
@@ -115,14 +116,14 @@
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, -13.5, 150, 62],
       in_game: [
-        'Abkhazia', 'Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia',
-        'China', 'Christmas Island', 'Cocos (Keeling) Islands', 'Cyprus', 'Egypt', 'Georgia', 'Hong Kong', 'India',
-        'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan', 'Kazakhstan', 'Kuwait', 'Kyrgyzstan', 'Laos',
-        'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar', 'Nakhchivan', 'Nepal', 'North Korea',
-        'Northern Cyprus',
-        'Okinawa Islands', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin',
-        'Saudi Arabia', 'Singapore', 'South Korea', 'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan',
-        'Thailand', 'Timor-Leste', 'Turkmenistan', 'Türkiye', 'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen'
+        'Abkhazia', 'Afghanistan', 'Andaman and Nicobar Islands', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh',
+        'Bhutan', 'Brunei', 'Cambodia', 'China', 'Christmas Island', 'Cocos (Keeling) Islands', 'Cyprus', 'Egypt',
+        'Georgia', 'Golan Heights', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan',
+        'Kazakhstan', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia',
+        'Myanmar', 'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Okinawa Islands', 'Oman', 'Pakistan',
+        'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin', 'Saudi Arabia', 'Singapore', 'South Korea',
+        'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan', 'Thailand', 'Timor-Leste', 'Turkmenistan',
+        'Türkiye', 'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen'
       ]
     }
   },
@@ -131,6 +132,7 @@
     'Abkhazia': {
       capital: { name: 'Sukhumi', lat: 43.02, lon: 41.02, info: '' },
       info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/abkhazia.svg'
     },
     'Afghanistan': {
@@ -198,7 +200,7 @@
     },
     'Georgia': {
       capital: { name: 'Tbilisi', lat: 41.727, lon: 44.7888, info: '' },
-      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too.',
+      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.',
       flag: 'maps/world/flags/ge.svg'
     },
     'Hong Kong': {
@@ -207,7 +209,7 @@
     },
     'India': {
       capital: { name: 'New Delhi', lat: 28.6, lon: 77.2, info: '' },
-      info: '',
+      info: 'The Andaman and Nicobar Islands are a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/in.svg'
     },
     'Indonesia': {
@@ -226,8 +228,8 @@
       flag: 'maps/world/flags/iq.svg'
     },
     'Israel': {
-      capital: { name: 'Tel Aviv', lat: 32.0819, lon: 34.7681, info: '' },
-      info: 'Israel considers Jerusalem its capital, and its government and parliament sit there; its status is disputed, and most countries keep their embassies in Tel Aviv.',
+      capital: { name: 'West Jerusalem', lat: 31.7767, lon: 35.2059, info: '', nudge: [31.5, 34.9] },
+      info: 'Israel considers all of Jerusalem its capital; its government and parliament sit in West Jerusalem. Israel has occupied East Jerusalem since 1967, and its annexation of it is not recognised internationally; most countries keep their embassies in Tel Aviv. The Golan Heights, which Israel holds and Syria claims, are a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/il.svg'
     },
     'Japan': {
@@ -305,7 +307,8 @@
     },
     'Northern Cyprus': {
       capital: { name: 'North Nicosia', lat: 35.1856, lon: 33.3823, info: '', nudge: [35.3, 33.55] },
-      info: 'The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.',
+      info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.',
+      claimed_by: ['Cyprus'],
       flag: 'maps/world/flags/northern-cyprus.svg'
     },
     'Okinawa Islands': {
@@ -323,7 +326,7 @@
       flag: 'maps/world/flags/pk.svg'
     },
     'Palestine': {
-      capital: { name: 'Ramallah', lat: 31.9038, lon: 35.2034, info: '' },
+      capital: { name: 'Ramallah', lat: 31.9038, lon: 35.2034, info: '', nudge: [32.1, 35.25] },
       info: 'Palestine declares East Jerusalem its capital; the Palestinian Authority\'s government works in Ramallah.',
       flag: 'maps/world/flags/ps.svg'
     },
@@ -364,6 +367,7 @@
     'South Ossetia': {
       capital: { name: 'Tskhinvali', lat: 42.2325, lon: 43.975, info: '' },
       info: 'In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/south-ossetia.svg'
     },
     'Sri Lanka': {
@@ -373,12 +377,13 @@
     },
     'Syria': {
       capital: { name: 'Damascus', lat: 33.502, lon: 36.2981, info: '' },
-      info: '',
+      info: 'The Golan Heights, which Israel has held since 1967 and Syria claims, are grey on the maps of UN countries and a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/sy.svg'
     },
     'Taiwan': {
       capital: { name: 'Taipei', lat: 25.0358, lon: 121.5683, info: '' },
-      info: '',
+      info: 'Governed by the Republic of China since 1949. The People\'s Republic of China claims it.',
+      claimed_by: ['China'],
       flag: 'maps/world/flags/tw.svg'
     },
     'Tajikistan': {
@@ -425,6 +430,15 @@
       capital: { name: 'Sanaa', lat: 15.3567, lon: 44.2046, info: '' },
       info: '',
       flag: 'maps/world/flags/ye.svg'
+    },
+    'Golan Heights': {
+      info: 'A plateau in the south-west of Syria. Israel captured it in 1967 and applied its own law there in 1981; Syria claims it, and most countries consider it Syrian territory under Israeli occupation. On the maps of UN countries it is grey.',
+      claimed_by: ['Israel', 'Syria'],
+      flag: ''
+    },
+    'Andaman and Nicobar Islands': {
+      info: 'Islands in the Bay of Bengal, between Myanmar and Indonesia: a union territory of India.',
+      flag: ''
     }
   }
 });

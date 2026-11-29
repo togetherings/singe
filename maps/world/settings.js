@@ -34,14 +34,23 @@
    country's info names its other capitals. Change any of them here. Territories have no capital unless another state recognises them as sovereign
    (one exception, the owner's choice: Transnistria, recognised only by Abkhazia and South Ossetia, has Tiraspol).
    Capitals are real latitude/longitude. Anything left empty ('') is not shown.
-   Combined places: Saint Martin + Sint Maarten and Sint Eustatius + Saba are ONE region and ONE circle on the
-   map (they are next to each other), but each keeps its own entry here (capital, info, flag) and its own question
-   in every game mode: either can be answered by clicking the shared circle. Their capitals are added by hand.
-   Doha / Manama and Apia are moved so their circles are apart from their neighbours' (the circles of their regions
-   are moved the same way, see NUDGE_MARKER in world.py).
+   Saint Martin and Sint Maarten (the two halves of one island) and Saba and Sint Eustatius are places of their own,
+   with their circles moved apart while the map is zoomed out (NUDGE_MARKER in tools/world.py), like Hong Kong and Macau.
+   Doha / Manama, Apia, West Jerusalem / Ramallah are moved so their circles are apart from their neighbours' (the
+   circles of their regions are moved the same way, see NUDGE_MARKER in world.py).
    Two more exceptions: Brazzaville and Kinshasa (4 km apart) are each moved 0.3 degrees away from the other so that
-   their circles can be full size; and Vatican City has no capital (it is only a region). A capital with
-   with: 'Vatican City' (Rome) is the same circle as that region in Practice mode.
+   their circles can be full size; and Vatican City's capital (Vatican City) has twin: 'Italy': in Capitals mode it
+   has no circle of its own and shares Rome's, which then stands for both (either is the right answer), since
+   Vatican City lies inside Rome. In Practice mode (hide_in_practice) Rome's circle is, with with: 'Vatican City',
+   the same circle as that region instead.
+   Israel's capital is West Jerusalem (the owner's choice): Israel's government sits there, and its annexation of East
+   Jerusalem is not recognised internationally.
+   claimed_by: the countries that claim a disputed place (Crimea: Russia and Ukraine; Abkhazia: Georgia). When one of
+   them is asked for and the place is clicked, it is not counted as a mistake: the player is told who claims it.
+   merge: in UN scope Abkhazia and South Ossetia are part of Georgia and Transnistria part of Moldova, as Somaliland
+   is part of Somalia; Crimea and the Golan Heights stay grey.
+   Tierra del Fuego is two parts in the shapes file (Argentina's and Chile's, "join": 'Tierra del Fuego'): on the
+   maps of all countries and territories they are ONE place, listed here by that name.
    ========================================================================== */
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
   id: 'world',
@@ -49,7 +58,7 @@
   blurb: 'Find the countries of the world',
   credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com). Borders follow Natural Earth\'s de facto lines. Small countries are marked with circles, and the Caribbean and the Pacific Islands are shown enlarged in the boxes below the map.',
   orientation: 'horizontal',
-  merge: { 'Somaliland': 'Somalia' },
+  merge: { 'Somaliland': 'Somalia', 'Abkhazia': 'Georgia', 'South Ossetia': 'Georgia', 'Transnistria': 'Moldova' },
   scope: 'all',
   infinite_scroll: true,
   page_width: 2000,
@@ -108,7 +117,7 @@
     },
     'Argentina': {
       capital: { name: 'Buenos Aires', lat: -34.6107, lon: -58.4325, info: '' },
-      info: '',
+      info: 'Its part of Tierra del Fuego is, together with Chile\'s, a separate place on the maps of all countries and territories. Argentina claims the Falkland Islands, which it calls the Islas Malvinas.',
       flag: 'maps/world/flags/ar.svg'
     },
     'Armenia': {
@@ -250,7 +259,7 @@
     },
     'Chile': {
       capital: { name: 'Santiago', lat: -33.4402, lon: -70.6505, info: '' },
-      info: 'Easter Island (Rapa Nui) is a separate place on the maps of all countries and territories.',
+      info: 'Easter Island (Rapa Nui) and its part of Tierra del Fuego (together with Argentina\'s) are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/cl.svg'
     },
     'China': {
@@ -284,12 +293,12 @@
     },
     'Colombia': {
       capital: { name: 'Bogotá', lat: 4.5984, lon: -74.0853, info: '' },
-      info: '',
+      info: 'San Andrés and Providencia, islands off Nicaragua, are a separate place on the maps of all countries and territories, and on the North America maps.',
       flag: 'maps/world/flags/co.svg'
     },
     'Comoros': {
       capital: { name: 'Moroni', lat: -11.7042, lon: 43.2402, info: '' },
-      info: '',
+      info: 'The Comoros claim Mayotte, which is French.',
       flag: 'maps/world/flags/km.svg'
     },
     'Cabo Verde': {
@@ -317,7 +326,8 @@
     },
     'Northern Cyprus': {
       capital: { name: 'North Nicosia', lat: 35.1856, lon: 33.3823, info: '', nudge: [35.3, 33.55] },
-      info: '',
+      info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it.',
+      claimed_by: ['Cyprus'],
       flag: 'maps/world/flags/northern-cyprus.svg'
     },
     'Cyprus': {
@@ -401,7 +411,8 @@
       flag: 'maps/world/flags/fj.svg'
     },
     'Falkland Islands': {
-      info: '',
+      info: 'A British overseas territory in the South Atlantic. Argentina claims the islands, which it calls the Islas Malvinas; the two countries fought a war over them in 1982.',
+      claimed_by: ['United Kingdom', 'Argentina'],
       flag: 'maps/world/flags/fk.svg'
     },
     'France': {
@@ -430,7 +441,7 @@
     },
     'Georgia': {
       capital: { name: 'Tbilisi', lat: 41.727, lon: 44.7888, info: '' },
-      info: '',
+      info: 'On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.',
       flag: 'maps/world/flags/ge.svg'
     },
     'Guernsey': {
@@ -443,7 +454,8 @@
       flag: 'maps/world/flags/gh.svg'
     },
     'Gibraltar': {
-      info: '',
+      info: 'A British overseas territory at the southern tip of Spain. Spain claims it.',
+      claimed_by: ['United Kingdom', 'Spain'],
       flag: 'maps/world/flags/gi.svg'
     },
     'Guinea': {
@@ -529,7 +541,7 @@
     },
     'India': {
       capital: { name: 'New Delhi', lat: 28.6, lon: 77.2, info: '' },
-      info: '',
+      info: 'The Andaman and Nicobar Islands are a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/in.svg'
     },
     'Ireland': {
@@ -553,8 +565,8 @@
       flag: 'maps/world/flags/is.svg'
     },
     'Israel': {
-      capital: { name: 'Tel Aviv', lat: 32.0819, lon: 34.7681, info: '' },
-      info: 'Israel considers Jerusalem its capital, and its government and parliament sit there; its status is disputed, and most countries keep their embassies in Tel Aviv.',
+      capital: { name: 'West Jerusalem', lat: 31.7767, lon: 35.2059, info: '', nudge: [31.5, 34.9] },
+      info: 'Israel considers all of Jerusalem its capital; its government and parliament sit in West Jerusalem. Israel has occupied East Jerusalem since 1967, and its annexation of it is not recognised internationally; most countries keep their embassies in Tel Aviv. The Golan Heights, which Israel holds and Syria claims, are a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/il.svg'
     },
     'Italy': {
@@ -618,7 +630,8 @@
     },
     'Kosovo': {
       capital: { name: 'Pristina', lat: 42.6667, lon: 21.166, info: '' },
-      info: '',
+      info: 'It declared independence from Serbia in 2008. Many countries recognise it; Serbia does not, and claims it.',
+      claimed_by: ['Serbia'],
       flag: 'maps/world/flags/xk.svg'
     },
     'Kuwait': {
@@ -686,7 +699,7 @@
       flag: 'maps/world/flags/mo.svg'
     },
     'Saint Martin': {
-      info: 'The northern part of the island of Saint Martin, a French overseas collectivity. The island is shared with Sint Maarten (the Netherlands), so on this map the two are ONE region and ONE circle. In the games, click that circle to answer for either of them.',
+      info: 'The northern part of the island of Saint Martin, a French overseas collectivity. The island is shared with Sint Maarten, in the south, which is part of the Kingdom of the Netherlands.',
       flag: ''
     },
     'Morocco': {
@@ -701,7 +714,7 @@
     },
     'Moldova': {
       capital: { name: 'Chișinău', lat: 47.005, lon: 28.8577, info: '' },
-      info: 'Formerly called Moldavia (until 1991).',
+      info: 'Formerly called Moldavia (until 1991). On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
       flag: 'maps/world/flags/md.svg'
     },
     'Madagascar': {
@@ -908,7 +921,7 @@
       flag: 'maps/world/flags/py.svg'
     },
     'Palestine': {
-      capital: { name: 'Ramallah', lat: 31.9038, lon: 35.2034, info: '' },
+      capital: { name: 'Ramallah', lat: 31.9038, lon: 35.2034, info: '', nudge: [32.1, 35.25] },
       info: 'Palestine declares East Jerusalem its capital; the Palestinian Authority\'s government works in Ramallah.',
       flag: 'maps/world/flags/ps.svg'
     },
@@ -939,6 +952,7 @@
     'Western Sahara': {
       capital: { name: 'Tifariti', lat: 26.1581, lon: -10.5669, info: '' },
       info: 'A disputed territory. Morocco controls most of it. The Sahrawi Arab Democratic Republic, a member of the African Union, claims all of it and controls a strip in the east. On the maps of UN countries it is grey. The Sahrawi Republic claims Laayoune (El Aaiún), which Morocco controls, as its capital; its temporary capital is Tifariti (Bir Lehlou until 2008).',
+      claimed_by: ['Morocco'],
       flag: 'maps/world/flags/eh.svg'
     },
     'Saudi Arabia': {
@@ -1037,7 +1051,7 @@
     },
     'Syria': {
       capital: { name: 'Damascus', lat: 33.502, lon: 36.2981, info: '' },
-      info: '',
+      info: 'The Golan Heights, which Israel has held since 1967 and Syria claims, are grey on the maps of UN countries and a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/sy.svg'
     },
     'Turks and Caicos Islands': {
@@ -1101,7 +1115,8 @@
     },
     'Taiwan': {
       capital: { name: 'Taipei', lat: 25.0358, lon: 121.5683, info: '' },
-      info: '',
+      info: 'Governed by the Republic of China since 1949. The People\'s Republic of China claims it.',
+      claimed_by: ['China'],
       flag: 'maps/world/flags/tw.svg'
     },
     'Tanzania': {
@@ -1135,7 +1150,8 @@
       flag: 'maps/world/flags/uz.svg'
     },
     'Vatican City': {
-      info: '',
+      capital: { name: 'Vatican City', lat: 41.9029, lon: 12.4534, info: '', twin: 'Italy', hide_in_practice: true },
+      info: 'A city-state inside Rome, the smallest country in the world. Its capital is Vatican City itself: in the Capitals game it shares Rome\'s circle, which stands for both capitals.',
       flag: 'maps/world/flags/va.svg'
     },
     'Saint Vincent and the Grenadines': {
@@ -1212,7 +1228,8 @@
       flag: 'maps/world/flags/re.svg'
     },
     'Mayotte': {
-      info: '',
+      info: 'An overseas department and region of France. It is one of the Comoro Islands, and the Comoros claim it.',
+      claimed_by: ['France', 'Comoros'],
       flag: 'maps/world/flags/yt.svg'
     },
     'Svalbard': {
@@ -1224,7 +1241,7 @@
       flag: 'maps/world/flags/bq.svg'
     },
     'Sint Eustatius': {
-      info: 'A Dutch special municipality in the Caribbean, right next to Saba. The two islands are close together and are administered the same way by the Netherlands, so on this map they are ONE region and ONE circle. In the games, click that circle to answer for either of them.',
+      info: 'A Dutch special municipality in the Caribbean, south-east of Saba and next to Saint Kitts.',
       flag: 'maps/world/flags/bq-se.svg'
     },
     'Christmas Island': {
@@ -1241,10 +1258,12 @@
     },
     'Ceuta': {
       info: 'An autonomous city of Spain on the north coast of Africa. Morocco claims it.',
+      claimed_by: ['Spain', 'Morocco'],
       flag: 'maps/world/flags/es-ce.svg'
     },
     'Melilla': {
       info: 'An autonomous city of Spain on the north coast of Africa. Morocco claims it.',
+      claimed_by: ['Spain', 'Morocco'],
       flag: 'maps/world/flags/es-ml.svg'
     },
     'Canary Islands': {
@@ -1262,25 +1281,30 @@
     'Somaliland': {
       capital: { name: 'Hargeisa', lat: 9.5600, lon: 44.0650, info: '' },
       info: 'Declared itself independent of Somalia in 1991. Israel recognised it in December 2025, the first country to do so; most countries count it as part of Somalia.',
+      claimed_by: ['Somalia'],
       flag: 'maps/world/flags/somaliland.svg'
     },
     'Crimea': {
       info: 'A peninsula on the Black Sea, part of Ukraine; Russia has occupied it since 2014 and claims it. Its flag is used under both claims.',
+      claimed_by: ['Russia', 'Ukraine'],
       flag: 'maps/world/flags/ua-43.svg'
     },
     'Transnistria': {
       capital: { name: 'Tiraspol', lat: 46.8531, lon: 29.6400, info: '' },
       info: 'A strip of land along the Dniester river, part of Moldova. It broke away in 1990-1992 and has governed itself since, with Russian troops based there. No UN member recognises it; most countries count it as part of Moldova.',
+      claimed_by: ['Moldova'],
       flag: 'maps/world/flags/transnistria.svg'
     },
     'Abkhazia': {
       capital: { name: 'Sukhumi', lat: 43.0200, lon: 41.0200, info: '' },
       info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/abkhazia.svg'
     },
     'South Ossetia': {
       capital: { name: 'Tskhinvali', lat: 42.2325, lon: 43.9750, info: '' },
       info: 'In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/south-ossetia.svg'
     },
     'Kaliningrad': {
@@ -1356,12 +1380,29 @@
       flag: 'maps/world/flags/sh.svg'
     },
     'Sint Maarten': {
-      info: 'The southern part of the island of Saint Martin, a country within the Kingdom of the Netherlands. The island is shared with Saint Martin (France), so on this map the two are ONE region and ONE circle. In the games, click that circle to answer for either of them.',
+      info: 'The southern part of the island of Saint Martin, a country within the Kingdom of the Netherlands. The island is shared with Saint Martin, in the north, which is French.',
       flag: 'maps/world/flags/sx.svg'
     },
     'Saba': {
-      info: 'A Dutch special municipality in the Caribbean, right next to Sint Eustatius. The two islands are close together and are administered the same way by the Netherlands, so on this map they are ONE region and ONE circle. In the games, click that circle to answer for either of them.',
+      info: 'A Dutch special municipality in the Caribbean, north-west of Sint Eustatius.',
       flag: 'maps/world/flags/bq-sa.svg'
+    },
+    'Golan Heights': {
+      info: 'A plateau in the south-west of Syria. Israel captured it in 1967 and applied its own law there in 1981; Syria claims it, and most countries consider it Syrian territory under Israeli occupation. On the maps of UN countries it is grey.',
+      claimed_by: ['Israel', 'Syria'],
+      flag: ''
+    },
+    'San Andrés and Providencia': {
+      info: 'Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia.',
+      flag: 'maps/world/flags/co-sap.svg'
+    },
+    'Andaman and Nicobar Islands': {
+      info: 'Islands in the Bay of Bengal, between Myanmar and Indonesia: a union territory of India.',
+      flag: ''
+    },
+    'Tierra del Fuego': {
+      info: 'An archipelago at the southern tip of South America, south of the Strait of Magellan, shared by Argentina and Chile. Argentina\'s part is its province of Tierra del Fuego (the flag is that province\'s); Chile\'s part is in its Magallanes region. It has no capital of its own: the biggest towns are Ushuaia in Argentina and Porvenir in Chile.',
+      flag: 'maps/world/flags/ar-v.svg'
     }
   }
 });

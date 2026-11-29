@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.singe",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "languages": [
     "en",
     "fr"
@@ -138,7 +138,40 @@
         "british_isles_capitals": "board.british_isles_capitals",
         "british_isles_flags": "board.british_isles_flags",
         "france": "board.france",
-        "france_capitals": "board.france_capitals"
+        "france_capitals": "board.france_capitals",
+        "north_america_north": "board.north_america_north",
+        "north_america_north_capitals": "board.north_america_north_capitals",
+        "north_america_north_flags": "board.north_america_north_flags",
+        "north_america_central": "board.north_america_central",
+        "north_america_central_capitals": "board.north_america_central_capitals",
+        "north_america_central_flags": "board.north_america_central_flags",
+        "north_america_greater_antilles": "board.north_america_greater_antilles",
+        "north_america_greater_antilles_capitals": "board.north_america_greater_antilles_capitals",
+        "north_america_greater_antilles_flags": "board.north_america_greater_antilles_flags",
+        "north_america_lesser_antilles": "board.north_america_lesser_antilles",
+        "north_america_lesser_antilles_capitals": "board.north_america_lesser_antilles_capitals",
+        "north_america_lesser_antilles_flags": "board.north_america_lesser_antilles_flags",
+        "north_america": "board.north_america",
+        "north_america_capitals": "board.north_america_capitals",
+        "north_america_flags": "board.north_america_flags",
+        "north_america_all": "board.north_america_all",
+        "north_america_all_capitals": "board.north_america_all_capitals",
+        "north_america_all_flags": "board.north_america_all_flags",
+        "south_america_coastal": "board.south_america_coastal",
+        "south_america_coastal_capitals": "board.south_america_coastal_capitals",
+        "south_america_coastal_flags": "board.south_america_coastal_flags",
+        "south_america_amazonia": "board.south_america_amazonia",
+        "south_america_amazonia_capitals": "board.south_america_amazonia_capitals",
+        "south_america_amazonia_flags": "board.south_america_amazonia_flags",
+        "south_america_southern_cone": "board.south_america_southern_cone",
+        "south_america_southern_cone_capitals": "board.south_america_southern_cone_capitals",
+        "south_america_southern_cone_flags": "board.south_america_southern_cone_flags",
+        "south_america": "board.south_america",
+        "south_america_capitals": "board.south_america_capitals",
+        "south_america_flags": "board.south_america_flags",
+        "south_america_all": "board.south_america_all",
+        "south_america_all_capitals": "board.south_america_all_capitals",
+        "south_america_all_flags": "board.south_america_all_flags"
       },
       "total": {
         "label": "all_maps",
@@ -154,277 +187,6 @@
     "maps/*"
   ],
   "packages": [
-    {
-      "id": "countries",
-      "title": "package.countries",
-      "description": "package.countries_about",
-      "files": [
-        "maps/sierra_leone/*",
-        "maps/us/*",
-        "maps/british_isles/*",
-        "maps/france/*",
-        "maps/world/flags/gb-eng.svg",
-        "maps/world/flags/gb-sct.svg",
-        "maps/world/flags/gb-wls.svg",
-        "maps/world/flags/gb-nir.svg",
-        "maps/world/flags/ie.svg",
-        "maps/world/flags/im.svg",
-        "maps/world/flags/je.svg",
-        "maps/world/flags/gg.svg",
-        "maps/world/flags/gb-con.svg",
-        "maps/world/flags/gb-iow.svg",
-        "maps/world/flags/gb-els.svg",
-        "maps/world/flags/gb-ork.svg",
-        "maps/world/flags/gb-zet.svg",
-        "maps/world/flags/pr.svg",
-        "maps/world/flags/gu.svg",
-        "maps/world/flags/as.svg",
-        "maps/world/flags/mp.svg",
-        "maps/world/flags/vi.svg"
-      ],
-      "config": {
-        "maps": [
-          "sierra_leone",
-          "us",
-          "british_isles",
-          "france"
-        ]
-      }
-    },
-    {
-      "id": "africa",
-      "title": "package.africa",
-      "description": "package.africa_about",
-      "files": [
-        "maps/africa/*",
-        "maps/world/shapes.js",
-        "maps/world/flags/ao.svg",
-        "maps/world/flags/bf.svg",
-        "maps/world/flags/bi.svg",
-        "maps/world/flags/bj.svg",
-        "maps/world/flags/bw.svg",
-        "maps/world/flags/cd.svg",
-        "maps/world/flags/cf.svg",
-        "maps/world/flags/cg.svg",
-        "maps/world/flags/ci.svg",
-        "maps/world/flags/cm.svg",
-        "maps/world/flags/cv.svg",
-        "maps/world/flags/dj.svg",
-        "maps/world/flags/dz.svg",
-        "maps/world/flags/eg.svg",
-        "maps/world/flags/eh.svg",
-        "maps/world/flags/er.svg",
-        "maps/world/flags/es-ce.svg",
-        "maps/world/flags/es-cn.svg",
-        "maps/world/flags/es-ml.svg",
-        "maps/world/flags/et.svg",
-        "maps/world/flags/ga.svg",
-        "maps/world/flags/gh.svg",
-        "maps/world/flags/gm.svg",
-        "maps/world/flags/gn.svg",
-        "maps/world/flags/gq.svg",
-        "maps/world/flags/gw.svg",
-        "maps/world/flags/ke.svg",
-        "maps/world/flags/km.svg",
-        "maps/world/flags/lr.svg",
-        "maps/world/flags/ls.svg",
-        "maps/world/flags/ly.svg",
-        "maps/world/flags/ma.svg",
-        "maps/world/flags/mg.svg",
-        "maps/world/flags/ml.svg",
-        "maps/world/flags/mr.svg",
-        "maps/world/flags/mu.svg",
-        "maps/world/flags/mw.svg",
-        "maps/world/flags/mz.svg",
-        "maps/world/flags/na.svg",
-        "maps/world/flags/ne.svg",
-        "maps/world/flags/ng.svg",
-        "maps/world/flags/pt-30.svg",
-        "maps/world/flags/re.svg",
-        "maps/world/flags/rw.svg",
-        "maps/world/flags/sc.svg",
-        "maps/world/flags/sd.svg",
-        "maps/world/flags/sh-ta.svg",
-        "maps/world/flags/sh.svg",
-        "maps/world/flags/sl.svg",
-        "maps/world/flags/sn.svg",
-        "maps/world/flags/so.svg",
-        "maps/world/flags/somaliland.svg",
-        "maps/world/flags/ss.svg",
-        "maps/world/flags/st.svg",
-        "maps/world/flags/sz.svg",
-        "maps/world/flags/td.svg",
-        "maps/world/flags/tg.svg",
-        "maps/world/flags/tn.svg",
-        "maps/world/flags/tz.svg",
-        "maps/world/flags/ug.svg",
-        "maps/world/flags/yt.svg",
-        "maps/world/flags/za.svg",
-        "maps/world/flags/zm.svg",
-        "maps/world/flags/zw.svg"
-      ],
-      "config": {
-        "maps": [
-          {
-            "id": "africa_north",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa_west",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa_central",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa_east",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa_southern",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "africa_all",
-            "file": "africa",
-            "shapes": "world",
-            "scope": "all"
-          }
-        ]
-      }
-    },
-    {
-      "id": "asia",
-      "title": "package.asia",
-      "description": "package.asia_about",
-      "files": [
-        "maps/asia/*",
-        "maps/world/shapes.js",
-        "maps/world/flags/abkhazia.svg",
-        "maps/world/flags/ae.svg",
-        "maps/world/flags/af.svg",
-        "maps/world/flags/am.svg",
-        "maps/world/flags/az.svg",
-        "maps/world/flags/bd.svg",
-        "maps/world/flags/bh.svg",
-        "maps/world/flags/bn.svg",
-        "maps/world/flags/bt.svg",
-        "maps/world/flags/cc.svg",
-        "maps/world/flags/cn.svg",
-        "maps/world/flags/cx.svg",
-        "maps/world/flags/cy.svg",
-        "maps/world/flags/eg.svg",
-        "maps/world/flags/ge.svg",
-        "maps/world/flags/hk.svg",
-        "maps/world/flags/id.svg",
-        "maps/world/flags/il.svg",
-        "maps/world/flags/in.svg",
-        "maps/world/flags/iq.svg",
-        "maps/world/flags/ir.svg",
-        "maps/world/flags/jo.svg",
-        "maps/world/flags/jp-47.svg",
-        "maps/world/flags/jp.svg",
-        "maps/world/flags/kg.svg",
-        "maps/world/flags/kh.svg",
-        "maps/world/flags/kp.svg",
-        "maps/world/flags/kr.svg",
-        "maps/world/flags/kw.svg",
-        "maps/world/flags/kz.svg",
-        "maps/world/flags/la.svg",
-        "maps/world/flags/lb.svg",
-        "maps/world/flags/lk.svg",
-        "maps/world/flags/mm.svg",
-        "maps/world/flags/mn.svg",
-        "maps/world/flags/mo.svg",
-        "maps/world/flags/mv.svg",
-        "maps/world/flags/my.svg",
-        "maps/world/flags/northern-cyprus.svg",
-        "maps/world/flags/np.svg",
-        "maps/world/flags/om.svg",
-        "maps/world/flags/ph.svg",
-        "maps/world/flags/pk.svg",
-        "maps/world/flags/ps.svg",
-        "maps/world/flags/qa.svg",
-        "maps/world/flags/ru-sak.svg",
-        "maps/world/flags/ru.svg",
-        "maps/world/flags/sa.svg",
-        "maps/world/flags/sg.svg",
-        "maps/world/flags/south-ossetia.svg",
-        "maps/world/flags/sy.svg",
-        "maps/world/flags/th.svg",
-        "maps/world/flags/tj.svg",
-        "maps/world/flags/tl.svg",
-        "maps/world/flags/tm.svg",
-        "maps/world/flags/tr.svg",
-        "maps/world/flags/tw.svg",
-        "maps/world/flags/uz.svg",
-        "maps/world/flags/vn.svg",
-        "maps/world/flags/ye.svg"
-      ],
-      "config": {
-        "maps": [
-          {
-            "id": "asia_north_central",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia_east",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia_southeast",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia_south",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia_west",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "un"
-          },
-          {
-            "id": "asia_all",
-            "file": "asia",
-            "shapes": "world",
-            "scope": "all"
-          }
-        ]
-      }
-    },
     {
       "id": "europe",
       "title": "package.europe",
@@ -558,6 +320,397 @@
       }
     },
     {
+      "id": "asia",
+      "title": "package.asia",
+      "description": "package.asia_about",
+      "files": [
+        "maps/asia/*",
+        "maps/world/shapes.js",
+        "maps/world/flags/abkhazia.svg",
+        "maps/world/flags/ae.svg",
+        "maps/world/flags/af.svg",
+        "maps/world/flags/am.svg",
+        "maps/world/flags/az.svg",
+        "maps/world/flags/bd.svg",
+        "maps/world/flags/bh.svg",
+        "maps/world/flags/bn.svg",
+        "maps/world/flags/bt.svg",
+        "maps/world/flags/cc.svg",
+        "maps/world/flags/cn.svg",
+        "maps/world/flags/cx.svg",
+        "maps/world/flags/cy.svg",
+        "maps/world/flags/eg.svg",
+        "maps/world/flags/ge.svg",
+        "maps/world/flags/hk.svg",
+        "maps/world/flags/id.svg",
+        "maps/world/flags/il.svg",
+        "maps/world/flags/in.svg",
+        "maps/world/flags/iq.svg",
+        "maps/world/flags/ir.svg",
+        "maps/world/flags/jo.svg",
+        "maps/world/flags/jp-47.svg",
+        "maps/world/flags/jp.svg",
+        "maps/world/flags/kg.svg",
+        "maps/world/flags/kh.svg",
+        "maps/world/flags/kp.svg",
+        "maps/world/flags/kr.svg",
+        "maps/world/flags/kw.svg",
+        "maps/world/flags/kz.svg",
+        "maps/world/flags/la.svg",
+        "maps/world/flags/lb.svg",
+        "maps/world/flags/lk.svg",
+        "maps/world/flags/mm.svg",
+        "maps/world/flags/mn.svg",
+        "maps/world/flags/mo.svg",
+        "maps/world/flags/mv.svg",
+        "maps/world/flags/my.svg",
+        "maps/world/flags/northern-cyprus.svg",
+        "maps/world/flags/np.svg",
+        "maps/world/flags/om.svg",
+        "maps/world/flags/ph.svg",
+        "maps/world/flags/pk.svg",
+        "maps/world/flags/ps.svg",
+        "maps/world/flags/qa.svg",
+        "maps/world/flags/ru-sak.svg",
+        "maps/world/flags/ru.svg",
+        "maps/world/flags/sa.svg",
+        "maps/world/flags/sg.svg",
+        "maps/world/flags/south-ossetia.svg",
+        "maps/world/flags/sy.svg",
+        "maps/world/flags/th.svg",
+        "maps/world/flags/tj.svg",
+        "maps/world/flags/tl.svg",
+        "maps/world/flags/tm.svg",
+        "maps/world/flags/tr.svg",
+        "maps/world/flags/tw.svg",
+        "maps/world/flags/uz.svg",
+        "maps/world/flags/vn.svg",
+        "maps/world/flags/ye.svg"
+      ],
+      "config": {
+        "maps": [
+          {
+            "id": "asia_north_central",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia_east",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia_southeast",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia_south",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia_west",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "asia_all",
+            "file": "asia",
+            "shapes": "world",
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "africa",
+      "title": "package.africa",
+      "description": "package.africa_about",
+      "files": [
+        "maps/africa/*",
+        "maps/world/shapes.js",
+        "maps/world/flags/ao.svg",
+        "maps/world/flags/bf.svg",
+        "maps/world/flags/bi.svg",
+        "maps/world/flags/bj.svg",
+        "maps/world/flags/bw.svg",
+        "maps/world/flags/cd.svg",
+        "maps/world/flags/cf.svg",
+        "maps/world/flags/cg.svg",
+        "maps/world/flags/ci.svg",
+        "maps/world/flags/cm.svg",
+        "maps/world/flags/cv.svg",
+        "maps/world/flags/dj.svg",
+        "maps/world/flags/dz.svg",
+        "maps/world/flags/eg.svg",
+        "maps/world/flags/eh.svg",
+        "maps/world/flags/er.svg",
+        "maps/world/flags/es-ce.svg",
+        "maps/world/flags/es-cn.svg",
+        "maps/world/flags/es-ml.svg",
+        "maps/world/flags/et.svg",
+        "maps/world/flags/ga.svg",
+        "maps/world/flags/gh.svg",
+        "maps/world/flags/gm.svg",
+        "maps/world/flags/gn.svg",
+        "maps/world/flags/gq.svg",
+        "maps/world/flags/gw.svg",
+        "maps/world/flags/ke.svg",
+        "maps/world/flags/km.svg",
+        "maps/world/flags/lr.svg",
+        "maps/world/flags/ls.svg",
+        "maps/world/flags/ly.svg",
+        "maps/world/flags/ma.svg",
+        "maps/world/flags/mg.svg",
+        "maps/world/flags/ml.svg",
+        "maps/world/flags/mr.svg",
+        "maps/world/flags/mu.svg",
+        "maps/world/flags/mw.svg",
+        "maps/world/flags/mz.svg",
+        "maps/world/flags/na.svg",
+        "maps/world/flags/ne.svg",
+        "maps/world/flags/ng.svg",
+        "maps/world/flags/pt-30.svg",
+        "maps/world/flags/re.svg",
+        "maps/world/flags/rw.svg",
+        "maps/world/flags/sc.svg",
+        "maps/world/flags/sd.svg",
+        "maps/world/flags/sh-ta.svg",
+        "maps/world/flags/sh.svg",
+        "maps/world/flags/sl.svg",
+        "maps/world/flags/sn.svg",
+        "maps/world/flags/so.svg",
+        "maps/world/flags/somaliland.svg",
+        "maps/world/flags/ss.svg",
+        "maps/world/flags/st.svg",
+        "maps/world/flags/sz.svg",
+        "maps/world/flags/td.svg",
+        "maps/world/flags/tg.svg",
+        "maps/world/flags/tn.svg",
+        "maps/world/flags/tz.svg",
+        "maps/world/flags/ug.svg",
+        "maps/world/flags/yt.svg",
+        "maps/world/flags/za.svg",
+        "maps/world/flags/zm.svg",
+        "maps/world/flags/zw.svg"
+      ],
+      "config": {
+        "maps": [
+          {
+            "id": "africa_north",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa_west",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa_central",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa_east",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa_southern",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "africa_all",
+            "file": "africa",
+            "shapes": "world",
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "north-america",
+      "title": "package.north_america",
+      "description": "package.north_america_about",
+      "files": [
+        "maps/north_america/*",
+        "maps/world/shapes.js",
+        "maps/us/flags/alaska.svg",
+        "maps/world/flags/ag.svg",
+        "maps/world/flags/ai.svg",
+        "maps/world/flags/aw.svg",
+        "maps/world/flags/bb.svg",
+        "maps/world/flags/bl.svg",
+        "maps/world/flags/bm.svg",
+        "maps/world/flags/bq-sa.svg",
+        "maps/world/flags/bq-se.svg",
+        "maps/world/flags/bq.svg",
+        "maps/world/flags/bs.svg",
+        "maps/world/flags/bz.svg",
+        "maps/world/flags/ca-nl.svg",
+        "maps/world/flags/ca.svg",
+        "maps/world/flags/co-sap.svg",
+        "maps/world/flags/cr.svg",
+        "maps/world/flags/cu.svg",
+        "maps/world/flags/cw.svg",
+        "maps/world/flags/dm.svg",
+        "maps/world/flags/do.svg",
+        "maps/world/flags/gd.svg",
+        "maps/world/flags/gl.svg",
+        "maps/world/flags/gp.svg",
+        "maps/world/flags/gt.svg",
+        "maps/world/flags/hn.svg",
+        "maps/world/flags/ht.svg",
+        "maps/world/flags/jm.svg",
+        "maps/world/flags/kn.svg",
+        "maps/world/flags/ky.svg",
+        "maps/world/flags/lc.svg",
+        "maps/world/flags/mq.svg",
+        "maps/world/flags/ms.svg",
+        "maps/world/flags/mx.svg",
+        "maps/world/flags/ni.svg",
+        "maps/world/flags/pa.svg",
+        "maps/world/flags/pm.svg",
+        "maps/world/flags/pr.svg",
+        "maps/world/flags/sv.svg",
+        "maps/world/flags/sx.svg",
+        "maps/world/flags/tc.svg",
+        "maps/world/flags/tt.svg",
+        "maps/world/flags/us.svg",
+        "maps/world/flags/vc.svg",
+        "maps/world/flags/vg.svg",
+        "maps/world/flags/vi.svg"
+      ],
+      "config": {
+        "maps": [
+          {
+            "id": "north_america_north",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "north_america_central",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "north_america_greater_antilles",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "north_america_lesser_antilles",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "north_america",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "north_america_all",
+            "file": "north_america",
+            "shapes": "world",
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "south-america",
+      "title": "package.south_america",
+      "description": "package.south_america_about",
+      "files": [
+        "maps/south_america/*",
+        "maps/world/shapes.js",
+        "maps/world/flags/ar-v.svg",
+        "maps/world/flags/ar.svg",
+        "maps/world/flags/aw.svg",
+        "maps/world/flags/bo.svg",
+        "maps/world/flags/bq.svg",
+        "maps/world/flags/br.svg",
+        "maps/world/flags/cl.svg",
+        "maps/world/flags/co-sap.svg",
+        "maps/world/flags/co.svg",
+        "maps/world/flags/cw.svg",
+        "maps/world/flags/ec.svg",
+        "maps/world/flags/fk.svg",
+        "maps/world/flags/gf.svg",
+        "maps/world/flags/gy.svg",
+        "maps/world/flags/pe.svg",
+        "maps/world/flags/py.svg",
+        "maps/world/flags/sr.svg",
+        "maps/world/flags/tt.svg",
+        "maps/world/flags/uy.svg",
+        "maps/world/flags/ve.svg"
+      ],
+      "config": {
+        "maps": [
+          {
+            "id": "south_america_coastal",
+            "file": "south_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "south_america_amazonia",
+            "file": "south_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "south_america_southern_cone",
+            "file": "south_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "south_america",
+            "file": "south_america",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "south_america_all",
+            "file": "south_america",
+            "shapes": "world",
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
       "id": "world",
       "title": "package.world",
       "description": "package.world_about",
@@ -578,7 +731,93 @@
             "file": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "wide": true
+        }
+      }
+    },
+    {
+      "id": "sierra-leone",
+      "title": "package.sierra_leone",
+      "description": "package.sierra_leone_about",
+      "files": [
+        "maps/sierra_leone/*"
+      ],
+      "config": {
+        "maps": [
+          "sierra_leone"
+        ],
+        "menu": {
+          "group": "countries"
+        }
+      }
+    },
+    {
+      "id": "us",
+      "title": "package.us",
+      "description": "package.us_about",
+      "files": [
+        "maps/us/*",
+        "maps/world/flags/as.svg",
+        "maps/world/flags/gu.svg",
+        "maps/world/flags/mp.svg",
+        "maps/world/flags/pr.svg",
+        "maps/world/flags/vi.svg"
+      ],
+      "config": {
+        "maps": [
+          "us"
+        ],
+        "menu": {
+          "group": "countries"
+        }
+      }
+    },
+    {
+      "id": "british-isles",
+      "title": "package.british_isles",
+      "description": "package.british_isles_about",
+      "files": [
+        "maps/british_isles/*",
+        "maps/world/flags/gb-con.svg",
+        "maps/world/flags/gb-els.svg",
+        "maps/world/flags/gb-eng.svg",
+        "maps/world/flags/gb-iow.svg",
+        "maps/world/flags/gb-nir.svg",
+        "maps/world/flags/gb-ork.svg",
+        "maps/world/flags/gb-sct.svg",
+        "maps/world/flags/gb-wls.svg",
+        "maps/world/flags/gb-zet.svg",
+        "maps/world/flags/gb.svg",
+        "maps/world/flags/gg.svg",
+        "maps/world/flags/ie.svg",
+        "maps/world/flags/im.svg",
+        "maps/world/flags/je.svg"
+      ],
+      "config": {
+        "maps": [
+          "british_isles"
+        ],
+        "menu": {
+          "group": "countries"
+        }
+      }
+    },
+    {
+      "id": "france",
+      "title": "package.france",
+      "description": "package.france_about",
+      "files": [
+        "maps/france/*"
+      ],
+      "config": {
+        "maps": [
+          "france"
+        ],
+        "menu": {
+          "group": "countries"
+        }
       }
     }
   ],

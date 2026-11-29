@@ -15,7 +15,10 @@
                    UN countries only, 'all' for every country and territory). Each has its name, blurb, orientation
                    and "in_game": the regions asked about, by their names in the shapes file. The regions are the
                    African Union's; North Africa leaves out Western Sahara (the Sahrawi Arab Democratic Republic),
-                   which is not a UN member. (translations: maps/africa/lang/<code>.json)
+                   which is not a UN member. Parts of countries that are not on these maps are in the game on the
+                   maps of UN countries too (the Canary Islands, Madeira, Ceuta, Melilla, Réunion, Mayotte): there
+                   they are named with their country, "Canary Islands (Spain)", and have no capital or flag (see
+                   worldScope in js/game.js). (translations: maps/africa/lang/<code>.json)
    Region settings: every region of any of the seven maps, with its capital, info and flag. The capitals are the World
    map's (maps/world/settings.js), except Nigeria (Abuja, not Lagos), and the territories have theirs too (not Ceuta and
    Melilla: each is a city, so it has no capital of its own, like Vatican City on the World map). Where a
@@ -45,10 +48,10 @@
   variants: {
     africa_north: {
       name: 'North Africa',
-      blurb: 'Find the 6 countries of North Africa',
+      blurb: 'Find the 6 countries of North Africa, and 4 places that belong to Spain and Portugal',
       orientation: 'horizontal',
       in_game: [
-        'Algeria', 'Egypt', 'Libya', 'Mauritania', 'Morocco', 'Tunisia'
+        'Algeria', 'Canary Islands', 'Ceuta', 'Egypt', 'Libya', 'Madeira', 'Mauritania', 'Melilla', 'Morocco', 'Tunisia'
       ]
     },
     africa_west: {
@@ -71,11 +74,11 @@
     },
     africa_east: {
       name: 'East Africa',
-      blurb: 'Find the 14 countries of East Africa',
+      blurb: 'Find the 14 countries of East Africa, and 2 places that belong to France',
       orientation: 'vertical',
       in_game: [
-        'Comoros', 'Djibouti', 'Eritrea', 'Ethiopia', 'Kenya', 'Madagascar', 'Mauritius', 'Rwanda', 'Seychelles',
-        'Somalia', 'South Sudan', 'Sudan', 'Tanzania', 'Uganda'
+        'Comoros', 'Djibouti', 'Eritrea', 'Ethiopia', 'Kenya', 'Madagascar', 'Mauritius', 'Mayotte', 'Rwanda',
+        'Réunion', 'Seychelles', 'Somalia', 'South Sudan', 'Sudan', 'Tanzania', 'Uganda'
       ]
     },
     africa_southern: {
@@ -89,16 +92,17 @@
     },
     africa: {
       name: 'Africa: UN countries',
-      blurb: 'Find the 54 countries of Africa',
+      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal and France',
       orientation: 'vertical',
       in_game: [
         'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon',
-        'Central African Republic', 'Chad', 'Comoros', 'Côte d\'Ivoire', 'Democratic Republic of the Congo',
-        'Djibouti', 'Egypt', 'Equatorial Guinea', 'Eritrea', 'Eswatini', 'Ethiopia', 'Gabon', 'Ghana', 'Guinea',
-        'Guinea-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Libya', 'Madagascar', 'Malawi', 'Mali', 'Mauritania',
-        'Mauritius', 'Morocco', 'Mozambique', 'Namibia', 'Niger', 'Nigeria', 'Republic of the Congo', 'Rwanda',
-        'São Tomé and Príncipe', 'Senegal', 'Seychelles', 'Sierra Leone', 'Somalia', 'South Africa', 'South Sudan',
-        'Sudan', 'Tanzania', 'The Gambia', 'Togo', 'Tunisia', 'Uganda', 'Zambia', 'Zimbabwe'
+        'Canary Islands', 'Central African Republic', 'Ceuta', 'Chad', 'Comoros', 'Côte d\'Ivoire',
+        'Democratic Republic of the Congo', 'Djibouti', 'Egypt', 'Equatorial Guinea', 'Eritrea', 'Eswatini',
+        'Ethiopia', 'Gabon', 'Ghana', 'Guinea', 'Guinea-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Libya',
+        'Madagascar', 'Madeira', 'Malawi', 'Mali', 'Mauritania', 'Mauritius', 'Mayotte', 'Melilla', 'Morocco',
+        'Mozambique', 'Namibia', 'Niger', 'Nigeria', 'Republic of the Congo', 'Rwanda', 'Réunion', 'Senegal',
+        'Seychelles', 'Sierra Leone', 'Somalia', 'South Africa', 'South Sudan', 'Sudan', 'São Tomé and Príncipe',
+        'Tanzania', 'The Gambia', 'Togo', 'Tunisia', 'Uganda', 'Zambia', 'Zimbabwe'
       ]
     },
     africa_all: {
@@ -177,11 +181,12 @@
     },
     'Ceuta': {
       info: 'An autonomous city of Spain on the north coast of Africa. Morocco claims it.',
+      claimed_by: ['Spain', 'Morocco'],
       flag: 'maps/world/flags/es-ce.svg'
     },
     'Comoros': {
       capital: { name: 'Moroni', lat: -11.7042, lon: 43.2402, info: '' },
-      info: '',
+      info: 'The Comoros claim Mayotte, which is French.',
       flag: 'maps/world/flags/km.svg'
     },
     'Côte d\'Ivoire': {
@@ -296,11 +301,13 @@
     },
     'Melilla': {
       info: 'An autonomous city of Spain on the north coast of Africa. Morocco claims it.',
+      claimed_by: ['Spain', 'Morocco'],
       flag: 'maps/world/flags/es-ml.svg'
     },
     'Mayotte': {
       capital: { name: 'Mamoudzou', lat: -12.7806, lon: 45.2278, info: '' },
-      info: 'An overseas department and region of France.',
+      info: 'An overseas department and region of France. It is one of the Comoro Islands, and the Comoros claim it.',
+      claimed_by: ['France', 'Comoros'],
       flag: 'maps/world/flags/yt.svg'
     },
     'Morocco': {
@@ -376,6 +383,7 @@
     'Somaliland': {
       capital: { name: 'Hargeisa', lat: 9.56, lon: 44.065, info: '' },
       info: 'Declared itself independent of Somalia in 1991 and governs itself. Israel recognised it in December 2025, the first country to do so; most countries count it as part of Somalia. On the maps of UN countries it is part of Somalia.',
+      claimed_by: ['Somalia'],
       flag: 'maps/world/flags/somaliland.svg'
     },
     'South Africa': {
@@ -426,6 +434,7 @@
     'Western Sahara': {
       capital: { name: 'Tifariti', lat: 26.1581, lon: -10.5669, info: '' },
       info: 'A disputed territory. Morocco controls most of it. The Sahrawi Arab Democratic Republic, a member of the African Union, claims all of it and controls a strip in the east. On the maps of UN countries it is grey. The Sahrawi Republic claims Laayoune (El Aaiún), which Morocco controls, as its capital; its temporary capital is Tifariti (Bir Lehlou until 2008).',
+      claimed_by: ['Morocco'],
       flag: 'maps/world/flags/eh.svg'
     },
     'Zambia': {

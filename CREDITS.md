@@ -8,6 +8,7 @@
 - **France map:** Natural Earth 5.1.2 (public domain): Admin 1 – States, Provinces, France's departments merged into its regions, with its neighbours' provinces.
 - **Flags of Northern Cyprus, Crimea, Kaliningrad, Newfoundland and Labrador, Okinawa, Rapa Nui, Sakhalin, Sardinia, Sicily, Corsica, Tasmania, the Azores, the Balearic Islands, Saba and Sint Eustatius** (`maps/world/flags/`): from Wikipedia (Wikimedia Commons), public domain.
 - **Flags of Transnistria, Abkhazia and South Ossetia** (`maps/world/flags/transnistria.svg`, `abkhazia.svg`, `south-ossetia.svg`): from Wikipedia (Wikimedia Commons), public domain.
+- **Flags of San Andrés and Providencia and of the province of Tierra del Fuego** (`maps/world/flags/co-sap.svg`, `ar-v.svg`): from Wikipedia (Wikimedia Commons), supplied by the owner; check each file's licence on Wikimedia Commons before redistributing.
 - **US state and territory flags** (`maps/us/flags/`): from Wikipedia (Wikimedia Commons), public domain.
 - **British Isles menu card** (`maps/british_isles/flag.svg`): the UK's and Ireland's flags (from `maps/world/flags/`) split diagonally.
 - Flags have had their metadata removed (`tools/clean_svg.py`); Tristan da Cunha's is optimised (see `data/flag_sources/README.md`).

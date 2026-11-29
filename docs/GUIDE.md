@@ -25,7 +25,7 @@ Three kinds of material, each in its own place: words in `lang/`, content (the m
 The kit builds `edugame.js`, `kolibri-game.json` and the rest into each zip, so don't add those here. `tools/`, `docs/`, `data/`, `tests/` and the notes are left out of the zips (`exclude` in `edugame.json`).
 
 ## Options
-The kit puts a header at the top of the page: the game's title (the package's, like "Studies In Geography: Countries"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Kolibri Games games page, which shows the title already, the header has only the button.
+The kit puts a header at the top of the page: the game's title (the package's, like "Studies In Geography: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Kolibri Games games page, which shows the title already, the header has only the button.
 
 The appearance is kept on the device. The language is kept in the learner's save, so it follows them in Kolibri. A learner who hasn't chosen gets Kolibri's language (on the Kolibri Games games page), then the browser's, then English. `"options": {"theme": "light"}` in `edugame.json` sets the appearance a new user starts with.
 
@@ -33,7 +33,7 @@ The appearance is kept on the device. The language is kept in the learner's save
 
 **Pointing** (hover and keyboard): an unanswered place turns `--land-hover` (white in light, grey in dark), an answered one gets `--shade` (15%) lighter, and it gets an outline drawn above everything (`drawPointers` in `js/game.js`: copies of the shape's outline at the end of its group; a ring 5 pixels round a circle), a band of `--point` edged with `--line`. The hint and the wrong-part flash get a thick dashed outline.
 ## The site's menu
-`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled): the first page of the website and of the all-maps offline copy, listing the three packages. Its colours, font, frame and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
+`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled and changed): the first page of the website and of the all-maps offline copy. It has two cards, each with its own "x of y done": the continents and the World (Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns: `"menu": {"wide": true}`), and Countries (the packages with `"menu": {"group": "countries"}` in their config). Oceania is greyed, "Coming soon", until it has maps (`SOON` in `menu/menu.js`: remove it then). The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
 
 ## The game bar and zoom buttons
 Line 1: Back (left; the ⌨ button for the list of keys is the kit's, beside Options in the header), Skip back / Skip (middle), Time and Found, or Practice's totals (right). Line 2: what to find, alone in the middle (just the name, no "Find:"; the flag in Flags mode, whose question is only for screen readers). Line 3: the feedback. The zoom buttons are a stack, ⌂ (the whole map) over + over −, at the top right of the map.
@@ -87,17 +87,17 @@ Saved per board in SCORM `suspend_data` by EduGame Kit's helper: `{"_v":1,"sierr
 **0.3.0 change.** A round now counts (is kept, and sets SCORM "passed") when its accuracy reaches that mode's goal; a goal of 0 means every round counts. Before 0.3.0, "passed" needed every goal in every map to be met. A round below the goal still adds to "times played" but does not replace the best result.
 
 ## Packages and the kit
-`packages` in `edugame.json` lists the zips: each has an `id`, a `title` and `description` (words in `lang/`, like `package.countries`), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed twice, once for UN countries (`world`) and once for everything (`world_all`). `package_files: ["maps/*"]` keeps each map only in the packages that list it.
+`packages` in `edugame.json` lists the zips: each has an `id` (lower-case letters, digits and -: `north-america`), a `title` and `description` (words in `lang/`, like `package.north_america`), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed twice, once for UN countries (`world`) and once for everything (`world_all`). `package_files: ["maps/*"]` keeps each map only in the packages that list it.
 
-On the website, the kit's menu page (`menu.html`, with `menu/menu.js` and `menu/menu.css`; `pages.menu` in `edugame.json`) lists the packages as sets of maps, in `packages`' order, with their `title` and `description`. A package can change how it shows there with `config.menu` (`{"wide": true}`, `{"count": false}`, `{"mark": "★"}`: the kit's docs/platforms/GITHUB_PAGES.md, "A site with a menu"). Its words are the kit's, with SINGE's own `kit.menu`, `kit.menu_heading` and `kit.get_download` in `lang/`. The menu page is never in a zip.
+On the website, the kit's menu page (`menu.html`, with `menu/menu.js` and `menu/menu.css`; `pages.menu` in `edugame.json`) lists the packages as sets of maps, in `packages`' order, with their `title` and `description`. A package can change how it shows there with `config.menu` (`{"wide": true}`, `{"count": false}`, `{"mark": "★"}`: the kit's docs/platforms/GITHUB_PAGES.md, "A site with a menu"; and SINGE's own `{"group": "countries"}`). Its words are the kit's, with SINGE's own `kit.menu`, `kit.menu_heading` and `kit.get_download` in `lang/`. The menu page is never in a zip.
 
 ```bash
-edugame build . -o dist                  # dist/singe-countries-<version>.zip, dist/singe-world-<version>.zip
+edugame build . -o dist                  # dist/singe-europe-<version>.zip ... dist/singe-france-<version>.zip
 edugame build . --package world --lang fr
 edugame build . --each-language          # one zip per package and language
 ```
 
-All packages share the game id `org.togetherings.singe`, so scoreboards combine them. The Continents package will be added once it has maps, starting with Africa.
+All packages share the game id `org.togetherings.singe`, so scoreboards combine them. Each country map (Sierra Leone, the United States, the British Isles, France) is a package of its own, so a channel can have just one.
 
 ## Skipping
 The right-arrow button skips the current prompt; skipped prompts come back only after all the others
@@ -145,14 +145,15 @@ Greece, Cyprus, Türkiye), Southeast Europe (the rest of the Balkans) and Easter
 Ukraine, Moldova, Romania, Georgia, Azerbaijan, Armenia). The regional maps have UN countries only (and Vatican City);
 "Europe: all" adds the World "all" map's places in Europe except those on the Africa maps (the Canary Islands,
 Madeira, Ceuta, Melilla).
-- The whole-Europe maps show 25 deg W to 59 deg E and 34 deg N to 71.5 deg N (`view`); Russia and Kazakhstan are cut
+- The whole-Europe maps show 24.8 deg W to 59 deg E and 34 deg N to 71.5 deg N (`view`); Russia and Kazakhstan are cut
   off at 59 deg E. The regional maps with places far from their country's mainland in UN scope (Norway, Portugal,
   Spain, France, Russia) have a `view` too.
 - **`cutouts`**: boxes over the sea that show a place far off the map again, as copies of its shape that play like the
-  real one (same region number): Svalbard (between Norway and Iceland) and the Azores (west of Portugal, at about their
-  latitude), on the whole-Europe maps, Northern Europe (Svalbard) and Southern Europe (the Azores). `{ id, regions,
-  area, at, scale, title }` (see the settings file); a tiny place's circle moves into its box. In UN scope the box
-  shows the islands as Norway or Portugal.
+  real one (same region number): Svalbard (at the top of the map, off Norway) and the Azores (at the west edge, at
+  about their latitude), on the whole-Europe maps, Northern Europe (Svalbard) and Southern Europe (the Azores). `{ id,
+  regions, area, at, scale }` (see the settings file); a tiny place's circle, and a capital's, moves into its box. In
+  UN scope the box shows the islands as Norway or Portugal. Boxes have no titles: the name would give the answer away.
+  The whole-Europe maps start at 24.8 deg W, just east of the real Azores.
 - Notes say which places are in two continents (as on the Asia maps), and each country with places that are separate
   on the "all" maps names them (on the World, Asia and Europe maps too).
 
@@ -172,6 +173,43 @@ Asian side of the Wallace Line).
   Europe), Georgia, Azerbaijan and Armenia (in Asia by the Caucasus's main ridge, often counted in Europe), Cyprus and
   Northern Cyprus, Egypt (Sinai is in Asia) and Indonesia (Western New Guinea is in Oceania). They can be on the
   other continents' maps too.
+
+## North America and South America maps
+Eleven more windows on the World map (`maps/north_america/`, `maps/south_america/`, each with `lang/fr.json`). The
+regions are SINGE's own (the owner's choice): North America (Canada, the United States, Mexico), Central America (the
+seven countries), Caribbean: Greater Antilles and Lucayan Archipelago (Cuba, Jamaica, Haiti, the Dominican Republic, the
+Bahamas) and Caribbean: Lesser Antilles (eight countries); Coastal Caribbean (Colombia, Venezuela, Guyana, Suriname,
+Trinidad and Tobago), Amazonia (Peru, Ecuador, Brazil, Bolivia) and Southern Cone (Paraguay, Uruguay, Argentina, Chile).
+Hawaii and Easter Island are left out (they are in Oceania).
+- **Stand-ins:** a part of a country that isn't on the map (its country is grey or off the map) is in the game on the
+  maps of UN countries when `in_game` lists it: `worldScope` keeps it apart from its country, names it with its
+  country ("Guadeloupe (France)", the word `label.stand_in`) and gives it no capital or flag. Guadeloupe, Martinique,
+  Saba, Sint Eustatius, Bonaire and San Andrés and Providencia on North America, French Guiana and Bonaire on South
+  America, and the Canary Islands, Madeira, Ceuta, Melilla, Réunion and Mayotte on the Africa maps. Self-governing
+  territories (Puerto Rico, Aruba, the Cayman Islands...) are grey on the UN maps, as before.
+- **Both continents:** Trinidad and Tobago, Bonaire, Aruba and Curaçao are on both sets of maps, and San Andrés and
+  Providencia on both "all" maps; their notes say so.
+- The whole-North-America maps show 158 deg W to 10 deg W and 6 deg N to 70 deg N (`view`): the far north and the
+  western Aleutians are cut off. The Lesser Antilles are in a box 5.85 times bigger in the Atlantic, near the map's
+  south-east corner, with Venezuela's coast in grey around them. The Lesser Antilles map has `nudge_zoom_levels: 0`:
+  its islands are big enough there, so the circles round Saint Martin are not moved apart.
+- The Galápagos are in a box off Ecuador, at about their real latitude (Amazonia and the whole-continent maps).
+- **Tierra del Fuego** is one place on the "all" maps, made of two parts in the shapes file (Argentina's and Chile's,
+  with `join`): `worldScope` puts their shapes together, keeping the border, and its `part_of` is both countries.
+
+## Disputed places
+- **`claimed_by`** (a region's settings): the countries that claim a disputed place. When one of them is asked for and
+  the place is clicked, it flashes like a far-away part and isn't counted as a mistake; the message says who claims it
+  (`feedback.claimed_one`, `feedback.claimed_two`). Crimea, the Falklands, the Golan Heights, Gibraltar, Mayotte, Ceuta
+  and Melilla have two claimants; Western Sahara, Kosovo, Taiwan, Northern Cyprus, Somaliland, Abkhazia, South Ossetia
+  and Transnistria one (the country that claims the place).
+- **The Golan Heights** is cut out of Israel along Natural Earth's disputed-areas line (`AREA_CUT` in `tools/world.py`,
+  with shapely: the line doesn't run as one stretch inside Israel, so `BREAKAWAY_CUT` can't take it). Grey on the UN
+  maps, like Crimea; the Shebaa Farms, north of it, stay with Israel.
+- **`merge`** puts Abkhazia and South Ossetia into Georgia and Transnistria into Moldova on the maps of UN countries
+  (World, Europe, Asia), as Somaliland into Somalia. Crimea and the Golan Heights stay grey.
+- Israel's capital is West Jerusalem (the owner's choice): its government sits there, and its annexation of East
+  Jerusalem isn't recognised internationally.
 
 ## World map (and later continent maps)
 `maps/world.js` is generated from Natural Earth data (public domain: ne_10m_admin_0_countries) by `tools/world.py`;
@@ -194,7 +232,7 @@ populated places, and is hand-edited from then on. Antarctica is left out.
 - **Full Screen** button: the code is still there but the button is off (Kolibri has its own full page mode). Set `fullscreen_button: true` in config.js to show it again (in a small header at the top of the page).
 - **Size**: the map is sized to the window height. On a window at least `fit_all_min_height` tall (a 1080p screen) the map AND the boxes fit together; on a shorter one (a 768p laptop) just the map fits and the page scrolls to the boxes. `page_width` is the widest it may get.
 - **Layout**: on the world map the game bar is laid over the top of the map. The boxes have their titles inside them and no spare padding.
-- **Shared circle**: a capital with `with: 'Vatican City'` in the settings (Rome) is the same circle as that region in Practice mode. Vatican City has no capital (Regions only). Brazzaville/Kinshasa and Nicosia/North Nicosia are moved a little apart (see `NUDGE` in `tools/world_settings.py`).
+- **Shared circle**: a capital with `with: 'Vatican City'` in the settings (Rome) is the same circle as that region in Practice mode. **Twin capitals**: Vatican City's capital has `twin: 'Italy'`: in Capitals mode it has no circle of its own and shares Rome's, which answers either (`capHost` and `capMembers` in `js/game.js`); `hide_in_practice` keeps it off the map in Practice mode, where its note explains it. Saint Martin and Sint Maarten, Saba and Sint Eustatius are separate places, with their circles moved apart while zoomed out (`NUDGE_MARKER` in `tools/world.py`). Brazzaville/Kinshasa and Nicosia/North Nicosia are moved a little apart (see `NUDGE` in `tools/world_settings.py`).
 - **Outlines**: shapes can have an outline path `s` (see `tools/world.py`) so that the seam between the two copies of the world (Russia, Fiji) and merged leased areas draw no stray lines. A region is highlighted in every place it is drawn.
 
 ### Planning for continent and sub-continental maps

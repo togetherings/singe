@@ -103,7 +103,7 @@
       return EG.loadLanguage('maps/' + m.file + '/lang', { language: L }).then(function (text) {
         MAPTEXT[m.file + '|' + L] = text;
         if (text && text.regions) Object.keys(text.regions).forEach(function (n) {
-          if (!m.regions.some(function (r) { return r.name === n; })) {
+          if (!(m.known || {})[n] && !m.regions.some(function (r) { return r.name === n; })) {   // (any region of the shapes file: a part merged in this scope too)
             console.warn('SINGE: maps/' + m.file + '/lang/' + L + '.json mentions "' + n + '", which is not a region of that map.');
           }
         });
@@ -117,11 +117,19 @@
     return (v && v[field]) || (m && m[field]) || map[field];
   }
   // Region-level text (field: 'name', 'capital', 'info' or 'capital_info').
+  // A stand-in (a part of a country that is not on the map, on a map of UN countries) is named with its country:
+  // "Guadeloupe (France)".
   function regionStr(map, r, field) {
     var m = mapTextFor(map), x = m && m.regions && m.regions[r.name];
+    if (field === 'name' && r.standIn) return tr('label.stand_in', { place: (x && x.name) || r.name, country: placeName(map, r.standIn) });
     if (x && x[field]) return x[field];
     return field === 'name' ? r.name : field === 'capital' ? (r.capital && r.capital.name) :
            field === 'info' ? r.info : (r.capital && r.capital.info);
+  }
+  // The name of a place by its English name (in the map's language), whether or not it is in the game.
+  function placeName(map, name) {
+    var m = mapTextFor(map), x = m && m.regions && m.regions[name];
+    return (x && x.name) || name;
   }
 
   /* =====================================================================
@@ -133,17 +141,38 @@
   // file is never changed). In 'un' scope a part (Alaska...) is merged into its country and everything that is
   // not a UN member / observer is drawn grey ("off"); in 'all' scope parts stay separate and "containers"
   // (countries whose every piece was split off, which have no marker position) are dropped.
-  // merge: { part: country } puts more parts into a country in 'un' scope (the Africa maps: Somaliland into Somalia).
-  function worldScope(src, scope, merge) {
-    var by = {}, out = [];
+  // merge: { part: country } puts more parts into a country in 'un' scope (Somaliland into Somalia, Abkhazia into Georgia).
+  // keep: parts that stay places of their own in 'un' scope, named with their country (the "stand-ins" of a window whose
+  // in_game lists them, like Guadeloupe on the North America maps, where France is not).
+  // JOIN: in 'all' scope, parts of two countries with the same "join" (tools/world.py) are one place: Tierra del Fuego.
+  // Their shapes are drawn together, with the border between them; part_of is then the list of both countries.
+  function worldScope(src, scope, merge, keep) {
+    var by = {}, out = [], joined = {};
     merge = merge || {};
+    keep = keep || {};
     src.forEach(function (r) {
-      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, twin: r.twin, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn };
+      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn };
       Object.keys(r.ins || {}).forEach(function (k) { o.ins[k] = [r.ins[k]]; });
       by[r.name] = o;
     });
     src.forEach(function (r) {
       var o = by[r.name], into = r.part_of || (scope === 'un' && merge[r.name]), p = into && by[into];
+      if (scope === 'un' && r.part_of && keep[r.name]) {   // a stand-in: a place of its own, named with its country
+        o.standIn = r.part_of; o.un = true; out.push(o); return;
+      }
+      if (scope === 'all' && r.join) {                   // one place with another country's part
+        var j = joined[r.join];
+        if (!j) {
+          j = joined[r.join] = { name: r.join, kind: 'part', d: '', s: '', mk: o.mk, sz: o.sz, small: o.small, cont: o.cont, sub: o.sub, ins: {}, part_of: [] };
+          out.push(j);
+        }
+        if (j.s || o.s) j.s = (j.s || j.d) + (o.s || o.d);
+        j.d += o.d;
+        j.part_of.push(r.part_of);
+        if (o.sz > j.sz) { j.sz = o.sz; j.small = o.small; j.mk = o.mk; }
+        Object.keys(o.ins).forEach(function (k) { j.ins[k] = (j.ins[k] || []).concat(o.ins[k]); });
+        return;
+      }
       if (scope === 'un' && p) {                          // merge into the country
         if (!r.part_of && merge[r.name]) p.s = joinOutline((p.s || p.d) + (o.s || o.d));   // one country: no border between them
         else if (p.s || o.s) p.s = (p.s || p.d) + (o.s || o.d);  // outlines (see tools/world.py) follow the shapes
@@ -230,7 +259,9 @@
       // World-type maps (shape.wrap) list every country AND territory; "scope" decides which are in the game
       // ('un': UN members + Vatican + Palestine, parts merged into their country; 'all': everything, parts separate).
       var scope = shape.wrap ? (s.scope === 'all' ? 'all' : 'un') : undefined;
-      var list = shape.wrap ? worldScope(shape.regions, scope, s.merge) : shape.regions;
+      var keep = {};
+      (s.in_game || []).forEach(function (n) { keep[n] = true; });
+      var list = shape.wrap ? worldScope(shape.regions, scope, s.merge, keep) : shape.regions;
       // A WINDOW on a world map (the Africa maps): only the regions named in "in_game" are asked about; the others
       // are drawn grey, like the countries outside the UN in 'un' scope. The view fits the regions in the game.
       var inGame = null;
@@ -243,7 +274,7 @@
         });
       }
       var insets = s.insets === false ? [] : mergeInsets(shape.insets, s.insets);
-      shape.regions.forEach(function (r) { known[r.name] = true; });
+      shape.regions.forEach(function (r) { known[r.name] = true; if (r.join) known[r.join] = true; });
       // include_territories: false hides every region the shapes file calls a "territory"
       // (and boxes drawn for them). "district" regions (Washington D.C.) stay drawn but are not asked about.
       var noTerritories = s.include_territories === false;
@@ -251,18 +282,20 @@
         kindOf[r.name] = r.kind;
         if (noTerritories && r.kind === 'territory') return;
         var inactive = (noTerritories && r.kind === 'district') || !!r.off || !!r.decor;
-        var rs = inactive ? {} : (byName[r.name] || {}), c = rs.capital, capital = null;
+        var rs = inactive ? {} : (byName[r.name] || {}), c = r.standIn ? null : rs.capital, capital = null;   // (a stand-in: no capital, no flag)
         if (c && c.name) {
           if (typeof c.lat === 'number' && typeof c.lon === 'number') {
             capital = { name: c.name, lonlat: [c.lon, c.lat], info: c.info, hideInPractice: c.hide_in_practice, withRegion: c.with,
-                      nudge: c.nudge };       // nudge: [lat, lon] where the circle sits while the map is zoomed out (see nudge_zoom_levels)
+                      nudge: c.nudge,         // nudge: [lat, lon] where the circle sits while the map is zoomed out (see nudge_zoom_levels)
+                      twin: c.twin };         // twin: the region whose capital circle this capital shares in Capitals mode (Vatican City: Italy)
           } else {
             console.warn('SINGE: capital "' + c.name + '" of ' + r.name + ' needs numeric lat and lon.');
           }
         }
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
-                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, twin: r.twin, part_of: r.part_of, mkn: r.mkn,
-                       province: rs.province, info: rs.info, flag: rs.flag, capital: capital });
+                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn,
+                       standIn: r.standIn, province: rs.province, info: rs.info, flag: r.standIn ? '' : rs.flag, capital: capital,
+                       claimedBy: rs.claimed_by });
       });
       // CUT-OUT BOXES ("cutouts", windows only): a place shown in a box moved over the sea (Svalbard, the Azores) has its
       // circle (marker) moved into the box too, and is that much bigger or smaller there.
@@ -276,18 +309,26 @@
             r.mkn = null;
             r.sz = r.sz * t.s;
           });
+          regions.forEach(function (r) {                // capitals in the box's area move into the box too
+            var cp = r.capital;
+            if (!cp || c.regions.indexOf(r.name) < 0) return;
+            var x = t.X(cp.lonlat[0]), y = t.Y(cp.lonlat[1]);
+            if (x < t.x0 || x > t.x1 || y < t.y0 || y > t.y1) return;
+            cp.cut = [t.ax + (x - t.x0) * t.s, t.ay + (y - t.y0) * t.s];
+          });
         });
       }
-      // COMBINED PLACES: a "twin" (Sint Maarten) has no shape of its own: it shares the shape, circles and capital circle
-      // of its "host" (Saint Martin) but is still a separate entry in every game mode. host = number of the region that
-      // has the shape; members = numbers of everything that shares it (on the host).
+      // TWIN CAPITALS: in Capitals mode a capital with "twin" (Vatican City) has no circle of its own: it shares the
+      // circle of its twin region's capital (Rome), which then stands for both, and either can be the answer. capHost =
+      // number of the region whose circle it is; capMembers = numbers of every capital that circle stands for (on the host).
       var at = {};
       regions.forEach(function (r, i) { at[r.name] = i; });
       regions.forEach(function (r, i) {
-        if (r.twin === undefined || at[r.twin] === undefined) return;
-        r.host = at[r.twin];
-        var h = regions[r.host];
-        (h.members = h.members || [r.host]).push(i);
+        var t = r.capital && r.capital.twin;
+        if (!t || at[t] === undefined || !regions[at[t]].capital) return;
+        r.capHost = at[t];
+        var h = regions[r.capHost];
+        (h.capMembers = h.capMembers || [r.capHost]).push(i);
       });
       Object.keys(byName).forEach(function (n) {      // catch typos in region names
         if (!known[n]) console.warn('SINGE: settings for "' + entry.file + '" mention "' + n + '", which is not a region in the map shapes.');
@@ -303,7 +344,7 @@
                   cutouts: shape.wrap ? s.cutouts : null,
                   insets: insets, scope: scope, max_map_height: s.max_map_height,
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
-                  circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels });
+                  circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known });
     });
     Object.keys(settings).forEach(function (id) {
       if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('SINGE: settings for "' + id + '" have no matching map shapes file.');
@@ -621,9 +662,10 @@
     var out = [], byName = {};
     map.regions.forEach(function (r, i) { byName[r.name] = i; });
     map.regions.forEach(function (r, i) {
-      if (r.host !== undefined) return;                                 // a twin shares its host's circle (see buildMaps)
-      // the capitals this circle stands for: one, or (combined places) one per place, with the circle in the middle
-      var caps = (r.members || [i]).map(function (j) { return map.regions[j].capital; }).filter(function (c) {
+      var twins = g.mode === 'capitals';
+      if (twins && r.capHost !== undefined) return;                     // a twin capital shares its twin's circle (see buildMaps)
+      // the capitals this circle stands for: one, or (twin capitals) both, with the circle in the middle
+      var caps = ((twins && r.capMembers) || [i]).map(function (j) { return map.regions[j].capital; }).filter(function (c) {
         return c && !(g.mode === 'practice' && c.hideInPractice);       // e.g. Washington D.C. is only a region in Practice
       });
       if (!caps.length) return;
@@ -635,6 +677,7 @@
         lln[0] += n[0] / caps.length; lln[1] += n[1] / caps.length;
       });
       var w = g.mode === 'practice' && r.capital ? byName[r.capital.withRegion] : undefined;   // Practice: also stands for this region
+      if (!ins && caps.length === 1 && caps[0].cut) { out.push({ i: i, xy: caps[0].cut, xy0: caps[0].cut, w: w }); return; }   // (in a cut-out box)
       if (!ins) { out.push({ i: i, xy: toXY(map, r, lln[0], lln[1]), xy0: toXY(map, r, ll[0], ll[1]), w: w }); return; }
       if (r.ins && r.ins[ins.id] && inInset(ins, ll[0], ll[1])) {              // (the boxes never zoom: always the moved place)
         var q = insetXY(ins, lln[0], lln[1]);
@@ -647,7 +690,7 @@
   function markerList(map, ins) {
     var out = [];
     map.regions.forEach(function (r, i) {
-      if (r.inactive || r.host !== undefined || g.sharedWith[i]) return;   // (a twin has no marker: its host's; Practice: a region that shares its circle with a capital has none)
+      if (r.inactive || g.sharedWith[i]) return;          // (Practice: a region that shares its circle with a capital has none)
       if (!ins) {
         var n = r.mkn || r.mk;                            // (mkn: where the circle sits while zoomed out, if it was moved)
         if (r.mk && r.sz < BIG_SZ) out.push({ i: i, x: n[0], y: n[1], x0: r.mk[0], y0: r.mk[1], sz: r.sz });
@@ -838,14 +881,15 @@
   }
   // CUT-OUT BOXES on a window ("cutouts" in the settings): a place far off the map's edge (Svalbard, the Azores) is
   // shown again in a box over the sea: { id, regions: [names whose shapes are copied in], area: [west, south, east,
-  // north] (what the box shows), at: [lon, lat] (where its top left corner goes), scale, title }. The copies are
-  // ordinary regions (same data-i): clicking, colours and highlights work on them as on the real place. The title goes
-  // just above the box (title_size: its size in map units, 26 by default).
+  // north] (what the box shows), at: [lon, lat] (where its top left corner goes), scale }. The copies are ordinary
+  // regions (same data-i): clicking, colours and highlights work on them as on the real place. A box has no title (the
+  // place's name would give the answer away). Grey land listed in "regions" is copied too, so the islands have their
+  // neighbours around them (Venezuela's coast in the Lesser Antilles box).
   function cutTransform(c, shape) {
     var k = shape.scale || 20, top = millerY(shape.projection.lat_top), xs = shape.projection.x_scale || 1;
     function X(lon) { return (lon + 180) * k * xs; }
     function Y(lat) { return (top - millerY(lat)) * k; }
-    return { x0: X(c.area[0]), x1: X(c.area[2]), y0: Y(c.area[3]), y1: Y(c.area[1]), ax: X(c.at[0]), ay: Y(c.at[1]), s: c.scale || 1 };
+    return { x0: X(c.area[0]), x1: X(c.area[2]), y0: Y(c.area[3]), y1: Y(c.area[1]), ax: X(c.at[0]), ay: Y(c.at[1]), s: c.scale || 1, X: X, Y: Y };
   }
   function addCutouts(map, tile) {
     (map.cutouts || []).forEach(function (c) {
@@ -867,10 +911,6 @@
       }
       moved.appendChild(inner);
       box.appendChild(moved);
-      var title = svgEl('text', { 'class': 'cuttitle', x: t.ax, y: t.ay - 6, 'font-size': c.title_size || 26 });   // (just above the box)
-      var m = mapTextFor(map);
-      title.textContent = (m && m.cutouts && m.cutouts[c.id]) || c.title || '';
-      box.appendChild(title);
       tile.appendChild(box);
     });
   }
@@ -1097,14 +1137,13 @@
 
   // Every on-screen copy of something: a region may be drawn on both tiles of a world map and in a box
   // under it, so state (found, hint, hover...) is always applied to all copies.
-  // COMBINED PLACES (Saint Martin + Sint Maarten, Sint Eustatius + Saba): they are drawn as one shape with one circle,
-  // numbered as the HOST. hostOf(i) = the number its shapes carry; membersOf(h) = every entry that shape stands for.
-  // g.done[i] = true once entry i was answered (g.grade[i]: 0 first try, 1 retry, 2 hint), so a shared shape only
-  // changes colour when ALL its entries are answered.
-  function hostOf(i) { var r = g.map.regions[i]; return r.host !== undefined ? r.host : i; }
-  function membersOf(h) { return g.map.regions[h].members || [h]; }
+  // TWIN CAPITALS (Rome and Vatican City, Capitals mode): one circle, numbered as the HOST. hostOf(i) = the number the
+  // circle carries; membersOf(h) = every entry it stands for. g.done[i] = true once entry i was answered (g.grade[i]: 0
+  // first try, 1 retry, 2 hint), so a shared circle only changes colour when ALL its entries are answered.
+  function hostOf(i) { var r = g.map.regions[i]; return g.mode === 'capitals' && r.capHost !== undefined ? r.capHost : i; }
+  function membersOf(h) { return (g.mode === 'capitals' && g.map.regions[h].capMembers) || [h]; }
   function groupDone(h) { return membersOf(h).every(function (j) { return g.done[j]; }); }
-  function regionEls(i) { return g.root.querySelectorAll('.region[data-i="' + hostOf(i) + '"]'); }
+  function regionEls(i) { return g.root.querySelectorAll('.region[data-i="' + i + '"]'); }
   // The shapes the player clicks for region number i in the current mode (a capital circle, or the region and its marker).
   function shapeEls(i) {
     var h = hostOf(i);
@@ -1167,8 +1206,8 @@
     EduGame.say($('prompt').textContent);               // (in Flags mode the question is only for screen readers)
   }
 
-  // Text for the hover label of an element, or null if it has none right now. A shape shared by combined places
-  // shows the names of those that are answered (all of them in Practice mode), like "Saint Martin / Sint Maarten".
+  // Text for the hover label of an element, or null if it has none right now. A circle shared by twin capitals
+  // shows the names of those that are answered, like "Rome / Vatican City".
   function labelFor(t) {
     if (!t || !t.getAttribute) return null;
     var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), practice = g.mode === 'practice', parts = [];
@@ -1198,7 +1237,7 @@
 
   // What does the information panel show for the thing that was clicked (practice mode)?
   // Returns null when the map has no information for it - then only the name label shows.
-  // Combined places (one shape, several entries) show all their entries in one panel.
+
   function infoFor(t) {
     if (!t || !t.getAttribute) return null;
     var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), mem, names = [], texts = [];
@@ -1251,8 +1290,8 @@
       if (item) { openInfo(item); return; }
     }
     var label = labelFor(t), own = t.getAttribute && t.getAttribute(g.mode === 'capitals' ? 'data-c' : 'data-i');
-    // tap on touch screens: show the name of what is already answered (a shape shared by combined places that is
-    // only half answered still takes a click: it is the other place that is asked for)
+    // tap on touch screens: show the name of what is already answered (a circle shared by twin capitals that is
+    // only half answered still takes a click: it is the other capital that is asked for)
     if (label && (g.mode === 'practice' || own === null || groupDone(+own))) { showTip(label, e.clientX, e.clientY, 1800); return; }
     if (g.mode === 'practice' || g.finished) return;
 
@@ -1261,20 +1300,32 @@
     var v = t.getAttribute && t.getAttribute(attr);
     if (v === null || v === undefined) return;
     var picked = +v, shape = shapeEls(picked);   // the visible shapes (a halo, marker or hit circle counts as its region)
-    if (groupDone(picked)) return;               // (a shape shared by combined places is only finished when all of them are)
+    if (groupDone(picked)) return;               // (a circle shared by twin capitals is only finished when both are)
 
     // A far-away part of the country that is asked for (Alaska for the United States, Corsica for France...) is not the
     // answer, but it is not a mistake either: it flashes yellow, is not counted, and the player is told what to click.
+    // A DISPUTED place (claimed_by in the settings: Crimea for Russia or Ukraine, the Falklands for the United Kingdom or
+    // Argentina, Abkhazia for Georgia...) is not a mistake either when one of the countries that claim it is asked for:
+    // it flashes the same way and the player is told who claims it.
     var pickedR = g.map.regions[picked], askedR = g.map.regions[g.target];
-    if (g.mode !== 'capitals' && pickedR.part_of && pickedR.part_of === askedR.name) {
+    function notWrong(text) {
       addCls(shape, 'notmain'); drawPointers();
       setTimeout(function () { remCls(shape, 'notmain'); drawPointers(); }, 700);
-      setFeedback(tr('feedback.not_main', { name: regionStr(g.map, askedR, 'name') }));
+      setFeedback(text);
+    }
+    if (g.mode !== 'capitals' && [].concat(pickedR.part_of || []).indexOf(askedR.name) >= 0) {
+      notWrong(tr('feedback.not_main', { name: regionStr(g.map, askedR, 'name') }));
+      return;
+    }
+    if (g.mode !== 'capitals' && picked !== g.target && (pickedR.claimedBy || []).indexOf(askedR.name) >= 0) {
+      var by = pickedR.claimedBy.map(function (n) { return placeName(g.map, n); });
+      notWrong(tr(by.length > 1 ? 'feedback.claimed_two' : 'feedback.claimed_one',
+                  { place: regionStr(g.map, pickedR, 'name'), a: by[0], b: by[1] }));
       return;
     }
 
     g.clicks++;
-    if (membersOf(picked).indexOf(g.target) >= 0) {      // (any of the places a shared shape stands for is a right answer)
+    if (membersOf(picked).indexOf(g.target) >= 0) {      // (either of the capitals a shared circle stands for is a right answer)
       // ---- correct ----
       var wasHinted = g.tries >= MAX_TRIES, usedRetry = g.tries > 0;
       var target = shapeEls(g.target);
