@@ -28,24 +28,43 @@ from tests.kolibri_play import PLAY_ROUND
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKAGES = {
-    "countries": (["Sierra Leone", "United States", "British Isles", "France"], ["Sierra Leone", "États-Unis"]),
-    "africa": (["North Africa", "West Africa", "Central Africa", "East Africa", "Southern Africa", "Africa: UN countries",
-                "Africa: all countries and territories"], ["Afrique du Nord", "Afrique de l'Ouest"]),
-    "asia": (["North and Central Asia", "East Asia", "Southeast Asia", "South Asia", "West Asia", "Asia: UN countries",
-              "Asia: all countries and territories"], ["Asie du Nord et centrale", "Asie de l'Est"]),
     "europe": (["Northern Europe", "Western Europe", "Central Europe", "Southern Europe", "Southeast Europe", "Eastern Europe",
                 "Europe: UN countries", "Europe: all countries and territories"], ["Europe du Nord", "Europe de l'Ouest"]),
+    "asia": (["North and Central Asia", "East Asia", "Southeast Asia", "South Asia", "West Asia", "Asia: UN countries",
+              "Asia: all countries and territories"], ["Asie du Nord et centrale", "Asie de l'Est"]),
+    "africa": (["North Africa", "West Africa", "Central Africa", "East Africa", "Southern Africa", "Africa: UN countries",
+                "Africa: all countries and territories"], ["Afrique du Nord", "Afrique de l'Ouest"]),
+    "north-america": (["North America", "Central America", "Caribbean: Greater Antilles and Lucayan Archipelago",
+                       "Caribbean: Lesser Antilles", "North America: UN countries", "North America: all countries and territories"],
+                      ["Amérique du Nord", "Amérique centrale"]),
+    "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
+                       "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
     "world": (["World: UN countries", "World: all countries, territories and islands"], None),
+    "sierra-leone": (["Sierra Leone"], ["Sierra Leone", "Sierra Leone"]),
+    "us": (["United States"], ["États-Unis", "États-Unis"]),
+    "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
+    "france": (["France"], ["France", "France"]),
 }
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
-               (50, [-25, 34, 59, 71.5], ["svalbard", "azores"]), (74, [-25, 34, 59, 71.5], ["svalbard", "azores"])]
-# The Africa maps (windows on the World map): how many places each asks about.
-AFRICA_TOTALS = [6, 15, 9, 14, 10, 54, 64]
+               (50, [-24.8, 34, 59, 71.5], ["svalbard", "azores"]), (74, [-24.8, 34, 59, 71.5], ["svalbard", "azores"])]
+# The Africa maps (windows on the World map): how many places each asks about (with the Canary Islands, Madeira,
+# Ceuta, Melilla, Réunion and Mayotte on the UN maps, named with their country).
+AFRICA_TOTALS = [10, 15, 9, 16, 10, 60, 64]
+# The North America and South America maps: how many places each asks about, the box set by hand, the cut-out boxes,
+# and places of other countries asked about on the UN maps (named with their country).
+NA_MAPS = [(3, [-158, 14, -50, 70], [], []), (8, [-93.5, 6.5, -77, 18.6], [], ["San Andrés and Providencia"]),
+           (5, [-85.5, 17, -65.1, 27.5], [], []),
+           (13, [-70.5, 9.8, -59.2, 18.9], [], ["Guadeloupe", "Martinique", "Saba", "Sint Eustatius", "Bonaire"]),
+           (29, [-158, 6, -10, 70], ["lesser_antilles"], ["Guadeloupe", "San Andrés and Providencia"]),
+           (47, [-158, 6, -10, 70], ["lesser_antilles"], [])]
+SA_MAPS = [(7, [-80, -4.5, -51, 13.5], [], ["French Guiana", "Bonaire"]), (4, [-86, -34.5, -34, 5.8], ["galapagos"], []),
+           (4, [-81.5, -56.5, -52.5, -17], [], []), (15, [-86, -56.5, -34, 13.5], ["galapagos"], ["French Guiana"]),
+           (21, [-86, -56.5, -34, 13.5], ["galapagos"], [])]
 # The Asia maps: how many places each asks about, and the box set by hand ("view": west, south, east, north) if any.
 ASIA_MAPS = [(9, [26, 30, 92, 62]), (5, None), (11, None), (8, None), (17, None), (50, [26, -13.5, 150, 62]),
-             (61, [26, -13.5, 150, 62])]
+             (63, [26, -13.5, 150, 62])]
 
 
 def check(browser, package, shots):
@@ -84,6 +103,11 @@ def check(browser, package, shots):
             check_asia(game)
         if package == "europe":
             check_europe(game)
+            check_twin_capitals(game)
+        if package in ("north-america", "south-america"):
+            check_americas(game, NA_MAPS if package == "north-america" else SA_MAPS)
+        if package == "south-america":
+            check_claimed(game)
         page.close()
     finally:
         server.shutdown()
@@ -135,6 +159,73 @@ def check_europe(game):
         game.locator("#menu .mapCard").first.wait_for()
 
 
+def view_of(game):
+    return [float(x) for x in game.locator("#mapBox svg").first.get_attribute("viewBox").split()]
+
+
+def check_americas(game, maps):
+    """Each North or South America map asks about the right number of places and shows its box and cut-out boxes;
+    on the UN maps a part of a country that is not on the map is asked about, named with its country ("Guadeloupe
+    (France)"). The North America "all" map has the two halves of Saint Martin and Saba and Sint Eustatius apart, and
+    the South America "all" map has Tierra del Fuego as one place, made of Argentina's and Chile's parts."""
+    for i, (total, view, cuts, stand_ins) in enumerate(maps):
+        game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(0).click()       # Practice: every name shows
+        game.locator("#mapBox svg").first.wait_for()
+        box = view_of(game)
+        assert abs(box[0] - (view[0] + 180) * 20.0) < 1 and abs(box[2] - (view[2] - view[0]) * 20.0) < 1, (i, box)
+        assert game.locator("#totReg").inner_text() == str(total), (i, game.locator("#totReg").inner_text())
+        assert game.locator("#mapBox .cutout").count() == len(cuts), i
+        for name in stand_ins:
+            el = game.locator('#mapBox .tile > .region[data-name="%s"]' % name)
+            assert el.count() == 1 and "inactive" not in el.get_attribute("class"), (i, name)
+        if i == len(maps) - 1 and len(maps) == 6:
+            for name in ("Saint Martin", "Sint Maarten", "Saba", "Sint Eustatius"):
+                assert game.locator('#mapBox .tile > .region[data-name="%s"]:not(.inactive)' % name).count() == 1, name
+        if i == len(maps) - 1 and len(maps) == 5:
+            assert game.locator('#mapBox .tile > .region[data-name="Tierra del Fuego"]:not(.inactive)').count() == 1
+            assert game.locator('#mapBox .region[data-name^="Tierra del Fuego ("]').count() == 0
+        game.locator("#backBtn").click()
+        game.locator("#menu .mapCard").first.wait_for()
+
+
+def skip_to(game, name, tries=80):
+    """Skip prompts until the one asking for name comes up."""
+    for _ in range(tries):
+        if game.locator("#prompt").inner_text().strip() == name:
+            return
+        game.locator("#skipNext").click()
+    raise AssertionError("%s was never asked for" % name)
+
+
+def check_claimed(game):
+    """A disputed place clicked for one of the countries that claim it is not a mistake: the Falklands for Argentina."""
+    game.locator("#menu .mapCard").nth(4).locator(".modeBtn").nth(1).click()           # South America "all", Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    skip_to(game, "Argentine")                                                       # (the game is in French by now)
+    game.locator('#mapBox .tile > .region[data-name="Falkland Islands"]').first.dispatch_event("click")
+    text = game.locator("#feedback").inner_text()
+    assert "revendiqué par deux pays" in text and "Argentine" in text, text
+    assert game.locator("#found").inner_text() == "0"
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
+def check_twin_capitals(game):
+    """Capitals mode: Vatican City and Rome share one circle (Vatican City has none of its own), and it answers both."""
+    game.locator("#menu .mapCard").nth(3).locator(".modeBtn").nth(2).click()           # Southern Europe, Capitals
+    game.locator("#prompt:not(:empty)").wait_for()
+    italy = game.locator('#mapBox .tile > .region[data-name="Italy"]').first.get_attribute("data-i")
+    total = int(game.locator("#total").inner_text())
+    assert game.locator("#mapBox .tile > .cap").count() == total - 1          # (Vatican City has no circle of its own)
+    for name in ("Cité du Vatican", "Rome"):                                         # (the game is in French by now)
+        skip_to(game, name)
+        found = int(game.locator("#found").inner_text())
+        game.locator('#mapBox .cap[data-c="%s"] .hit' % italy).first.dispatch_event("click")
+        game.locator("#found:has-text('%d')" % (found + 1)).wait_for()
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
 def check_africa(game):
     """Each Africa map asks about the right number of places, and Somaliland is part of Somalia except on the last."""
     for i, total in enumerate(AFRICA_TOTALS):
@@ -146,6 +237,9 @@ def check_africa(game):
             assert somaliland.count() == 1 and "inactive" not in somaliland.get_attribute("class")
         else:
             assert somaliland.count() == 0                                # merged into Somalia
+        if i in (0, 5):                                                   # Spain's islands, named with their country
+            canaries = game.locator('#mapBox .region[data-name="Canary Islands"]')
+            assert canaries.count() == 1 and "inactive" not in canaries.get_attribute("class"), i
         north = i == 0 and game.locator('.region[data-name="Western Sahara"]').get_attribute("class")
         assert not north or "off" in north                               # grey on North Africa
         game.locator("#backBtn").click()
@@ -155,7 +249,7 @@ def check_africa(game):
 def check_tries_and_label(browser, errors):
     """Wrong tries stay with their prompt through Skip and Back (and so does the hint), and a name label shown at
     the edge of a phone's screen stays on the screen."""
-    server = cli.make_preview_server(ROOT, 0, package="countries")
+    server = cli.make_preview_server(ROOT, 0, package="sierra-leone")
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:%d/" % server.server_address[1]
     try:
@@ -207,7 +301,7 @@ def check_keyboard(browser, errors, shots):
     """The map has the keyboard: Tab and the arrows move a highlight, Enter answers, . and , skip and go back,
     + - Page Up Page Down Home zoom, ? lists the keys, Escape closes a panel and then goes back to the menu.
     The place pointed at gets an outline drawn on top of the map."""
-    server = cli.make_preview_server(ROOT, 0, package="countries")
+    server = cli.make_preview_server(ROOT, 0, package="sierra-leone")
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:%d/" % server.server_address[1]
     try:
@@ -282,8 +376,8 @@ def check_keyboard(browser, errors, shots):
         assert here.endswith(":regions"), here
         page.keyboard.press("ArrowRight")
         assert focused() == here.split(":")[0] + ":capitals", focused()
-        page.keyboard.press("ArrowDown")
-        assert not focused().startswith(here.split(":")[0] + ":"), focused()
+        page.keyboard.press("ArrowLeft")                                           # (Sierra Leone is the set's only map)
+        assert focused() == here, focused()
         page.keyboard.press("Home")
         assert focused().endswith(":practice"), focused()
         rows = testing.check_keys_list(page, where=frame, keys=("?",))             # on the menu: its keys, then the map's
@@ -312,10 +406,18 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("Studies In Geography: Countries") and "Next" in names[0], names
-        assert names[1:] == ["Studies In Geography: Africa", "Studies In Geography: Asia", "Studies In Geography: Europe", "Studies In Geography: World"], names
-        assert page.locator(".eg-menu-top h2").inner_text() == "Sets of maps"
-        assert page.locator("#egMenuDone").inner_text() == "0 of 5 done"
+        assert names[0].startswith("Studies In Geography: Europe") and "Next" in names[0], names
+        assert names[1:] == ["Studies In Geography: Asia", "Studies In Geography: Africa", "Oceania",
+                             "Studies In Geography: North America", "Studies In Geography: South America", "Studies In Geography: World",
+                             "Studies In Geography: Sierra Leone", "Studies In Geography: United States",
+                             "Studies In Geography: British Isles", "Studies In Geography: France"], names
+        assert page.locator(".eg-menu-soon").count() == 1                 # Oceania: still to come, not a button
+        assert page.locator(".eg-menu-top h2").first.inner_text() == "Sets of maps"
+        assert page.locator("#egMenuCountries h2").inner_text() == "Countries"
+        assert page.locator("#egMenuDone").inner_text() == "0 of 6 done"
+        assert page.locator("#egMenuDoneCountries").inner_text() == "0 of 4 done"
+        world = page.locator("#egMenuList li.wide")                       # the World takes both columns
+        assert world.count() == 1 and "World" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
         assert "singe-all-maps-" in page.locator(".eg-menu-get").inner_text()
         assert page.locator(".eg-menu-link").count() == 0                # no link to the menu on the menu
@@ -327,7 +429,7 @@ def check_site(browser, shots):
         assert ("1–9", "Open the set of maps with that number") in rows, rows
         assert "next" in page.evaluate("document.activeElement.className")   # the keyboard went back
 
-        page.locator(".eg-menu-item").first.click()                       # Countries: SINGE's own map menu
+        page.locator("#egMenuListCountries .eg-menu-item").first.click()  # Sierra Leone: SINGE's own map menu
         page.locator("#menu .mapCard").first.wait_for()
         assert page.locator(".eg-menu-link").inner_text().endswith("Sets of maps")
         page.locator("#menu .mapCard").first.locator(".modeBtn").nth(2).click()   # Capitals: every round counts
@@ -337,15 +439,17 @@ def check_site(browser, shots):
         page.wait_for_timeout(500)                                        # the save is written
 
         page.locator(".eg-menu-link").click()                             # back to the sets of maps
-        page.locator("#egMenuDone:has-text('1 of 5 done')").wait_for()
-        assert "done" in page.locator(".eg-menu-item").first.get_attribute("class")
-        assert "next" in page.locator(".eg-menu-item").nth(1).get_attribute("class")
+        page.locator("#egMenuDoneCountries:has-text('1 of 4 done')").wait_for()
+        assert page.locator("#egMenuDone").inner_text() == "0 of 6 done"
+        assert "done" in page.locator("#egMenuListCountries .eg-menu-item").first.get_attribute("class")
+        assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu-done.png"), full_page=True)
 
         page.goto(base + "fr/")                                           # the same save, in French
-        page.locator("#egMenuDone:has-text('1 sur 5 terminées')").wait_for()
-        assert page.locator(".eg-menu-top h2").inner_text() == "Séries de cartes"
+        page.locator("#egMenuDoneCountries:has-text('1 sur 4 terminées')").wait_for()
+        assert page.locator(".eg-menu-top h2").first.inner_text() == "Séries de cartes"
+        assert page.locator("#egMenuCountries h2").inner_text() == "Pays"
         page.close()
     finally:
         server.shutdown()

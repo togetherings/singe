@@ -10,7 +10,7 @@ A map game where you click the correct location of countries, capitals and flags
 ## Live preview
 **[▶ Play SINGE in your browser: togetherings.github.io/singe](https://togetherings.github.io/singe/)**
 
-The site is built from the current `main` branch by EduGame Kit (`edugame pages`). It opens on a menu of the sets of maps (the kit's menu page: `menu.html` and `menu/`), in English or French, and each set has its own address (`/en/countries/`, `/fr/world/`). A set gets a tick on the menu once a round in it counts. Scores there are saved in your own browser only, shared by every page of the site. Updates to `main` appear within a few minutes.
+The site is built from the current `main` branch by EduGame Kit (`edugame pages`). It opens on a menu of the sets of maps (the kit's menu page: `menu.html` and `menu/`), in English or French, and each set has its own address (`/en/france/`, `/fr/world/`). A set gets a tick on the menu once a round in it counts. Scores there are saved in your own browser only, shared by every page of the site. Updates to `main` appear within a few minutes.
 
 *(Maintainers: under Settings → Pages, set Source to "GitHub Actions"; the `GitHub Pages` workflow publishes the site.)*
 
@@ -22,11 +22,16 @@ SINGE comes in separate zipped packages of maps. Download them from the [Release
 
 | Package | Maps |
 |---|---|
-| `singe-countries-<version>.zip` | Sierra Leone, United States, British Isles, France |
-| `singe-world-<version>.zip` | World (UN countries) and World (all countries, territories and islands) |
-| `singe-africa-<version>.zip` | North, West, Central, East and Southern Africa, Africa (UN countries) and Africa (all countries and territories) |
-| `singe-asia-<version>.zip` | North and Central, East, Southeast, South and West Asia, Asia (UN countries) and Asia (all countries and territories) |
 | `singe-europe-<version>.zip` | Northern, Western, Central, Southern, Southeast and Eastern Europe, Europe (UN countries) and Europe (all countries and territories) |
+| `singe-asia-<version>.zip` | North and Central, East, Southeast, South and West Asia, Asia (UN countries) and Asia (all countries and territories) |
+| `singe-africa-<version>.zip` | North, West, Central, East and Southern Africa, Africa (UN countries) and Africa (all countries and territories) |
+| `singe-north-america-<version>.zip` | North America, Central America, Caribbean: Greater Antilles and Lucayan Archipelago, Caribbean: Lesser Antilles, North America (UN countries) and North America (all countries and territories) |
+| `singe-south-america-<version>.zip` | Coastal Caribbean, Amazonia, Southern Cone, South America (UN countries) and South America (all countries and territories) |
+| `singe-world-<version>.zip` | World (UN countries) and World (all countries, territories and islands) |
+| `singe-sierra-leone-<version>.zip` | Sierra Leone |
+| `singe-us-<version>.zip` | United States |
+| `singe-british-isles-<version>.zip` | British Isles |
+| `singe-france-<version>.zip` | France |
 
 All packages are the same game (same id), so a learner's scores from every package appear together on the scoreboards. Each zip has every language (English and French); learners choose theirs with the Options button, and get Kolibri's language until they do. To make your own package, add it to `packages` in `edugame.json` and run `edugame build . -o dist` (see [docs/GUIDE.md](docs/GUIDE.md)).
 

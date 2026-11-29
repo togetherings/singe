@@ -5,7 +5,7 @@
   "variants": {
     "africa_north": {
       "name": "Afrique du Nord",
-      "blurb": "Trouvez les 6 pays d'Afrique du Nord"
+      "blurb": "Trouvez les 6 pays d'Afrique du Nord, et 4 lieux qui appartiennent à l'Espagne et au Portugal"
     },
     "africa_west": {
       "name": "Afrique de l'Ouest",
@@ -17,7 +17,7 @@
     },
     "africa_east": {
       "name": "Afrique de l'Est",
-      "blurb": "Trouvez les 14 pays d'Afrique de l'Est"
+      "blurb": "Trouvez les 14 pays d'Afrique de l'Est, et 2 lieux qui appartiennent à la France"
     },
     "africa_southern": {
       "name": "Afrique australe",
@@ -25,7 +25,7 @@
     },
     "africa": {
       "name": "Afrique : pays de l'ONU",
-      "blurb": "Trouvez les 54 pays d'Afrique"
+      "blurb": "Trouvez les 54 pays d'Afrique, et 6 lieux qui appartiennent à l'Espagne, au Portugal et à la France"
     },
     "africa_all": {
       "name": "Afrique : tous les pays et territoires",
@@ -65,7 +65,8 @@
       "capital": "N'Djaména"
     },
     "Comoros": {
-      "name": "Comores"
+      "name": "Comores",
+      "info": "Les Comores revendiquent Mayotte, qui est française."
     },
     "Democratic Republic of the Congo": {
       "name": "République démocratique du Congo",
@@ -108,7 +109,7 @@
       "capital": "Port-Louis"
     },
     "Mayotte": {
-      "info": "Un département et région d'outre-mer de la France."
+      "info": "Un département et région d'outre-mer de la France. C'est l'une des îles des Comores, et les Comores la revendiquent."
     },
     "Melilla": {
       "info": "Une ville autonome de l'Espagne sur la côte nord de l'Afrique. Le Maroc la revendique."
@@ -215,6 +216,15 @@
     },
     "Djibouti": {
       "info": "Anciennement la Côte française des Somalis, puis le Territoire français des Afars et des Issas (jusqu'en 1977)."
+    },
+    "Spain": {
+      "name": "Espagne"
+    },
+    "Portugal": {
+      "name": "Portugal"
+    },
+    "France": {
+      "name": "France"
     }
   }
 }

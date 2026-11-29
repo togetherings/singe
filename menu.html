@@ -17,10 +17,18 @@
   <section class="eg-menu-card">
     <div class="eg-menu-top">
       <h2 data-t="kit.menu_heading"></h2>
-      <span id="egMenuDone"></span>
+      <span id="egMenuDone" class="eg-menu-done"></span>
     </div>
     <ul id="egMenuList" class="eg-menu-list"></ul>
     <p id="egMenuMore" hidden></p>
+  </section>
+  <!-- The maps of single countries: their own heading and count (menu/menu.js: a package's "menu": { "group": "countries" }) -->
+  <section class="eg-menu-card" id="egMenuCountries" hidden>
+    <div class="eg-menu-top">
+      <h2 data-t="menu.countries_heading"></h2>
+      <span id="egMenuDoneCountries" class="eg-menu-done"></span>
+    </div>
+    <ul id="egMenuListCountries" class="eg-menu-list"></ul>
   </section>
   <!-- "Use it in your school": the kit fills this in (with the links from "edugame pages --repo") -->
   <section class="eg-menu-card eg-menu-get" data-eg="get"></section>

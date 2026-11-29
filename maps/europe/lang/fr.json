@@ -39,10 +39,6 @@
       "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. La Russie et le Kazakhstan sont coupés à 59° E. Le Svalbard et les Açores sont montrés dans des cadres."
     }
   },
-  "cutouts": {
-    "svalbard": "Svalbard (Norvège)",
-    "azores": "Açores (Portugal)"
-  },
   "regions": {
     "Abkhazia": {
       "name": "Abkhazie",
@@ -135,7 +131,7 @@
     "Georgia": {
       "name": "Géorgie",
       "capital": "Tbilissi",
-      "info": "La Géorgie est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc elle est généralement comptée en Asie ; un peu se trouve au nord. Elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe."
+      "info": "La Géorgie est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc elle est généralement comptée en Asie ; un peu se trouve au nord. Elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe. Sur les cartes des pays de l'ONU, l'Abkhazie et l'Ossétie du Sud font partie de la Géorgie ; sur les cartes de tous les pays et territoires, ce sont des lieux à part."
     },
     "Germany": {
       "name": "Allemagne"
@@ -187,7 +183,7 @@
     "Moldova": {
       "name": "Moldavie",
       "capital": "Chisinau",
-      "info": "Aussi appelée Moldova."
+      "info": "Aussi appelée Moldova. Sur les cartes des pays de l'ONU, la Transnistrie fait partie de la Moldavie ; sur les cartes de tous les pays et territoires, c'est un lieu à part."
     },
     "Montenegro": {
       "name": "Monténégro",
@@ -208,7 +204,7 @@
     "Northern Cyprus": {
       "name": "Chypre du Nord",
       "capital": "Nicosie-Nord",
-      "info": "L'île de Chypre est en Asie, au sud de la Turquie, mais elle est généralement comptée aussi en Europe."
+      "info": "Le nord de l'île de Chypre, qui s'est déclaré indépendant en 1983. Seule la Turquie le reconnaît, et Chypre le revendique. L'île de Chypre est en Asie, au sud de la Turquie, mais elle est généralement comptée aussi en Europe."
     },
     "Norway": {
       "name": "Norvège",
@@ -291,10 +287,18 @@
       "info": "Anguilla, les Bermudes, les îles Vierges britanniques, les îles Caïmans, les îles Malouines, Gibraltar, Guernesey, les Hébrides, l'île de Man, Jersey, Montserrat, les Orcades, les îles Pitcairn, Sainte-Hélène, les Shetland, Tristan da Cunha et les îles Turques-et-Caïques sont des lieux à part sur les cartes de tous les pays et territoires."
     },
     "Vatican City": {
-      "name": "Cité du Vatican"
+      "name": "Cité du Vatican",
+      "capital": "Cité du Vatican",
+      "info": "Une cité-État à l'intérieur de Rome, le plus petit pays du monde. Sa capitale est la Cité du Vatican elle-même : dans le jeu des capitales, elle partage le cercle de Rome, qui vaut pour les deux capitales."
     },
     "Åland Islands": {
       "name": "Îles Åland"
+    },
+    "Gibraltar": {
+      "info": "Un territoire britannique d'outre-mer à la pointe sud de l'Espagne. L'Espagne le revendique."
+    },
+    "Kosovo": {
+      "info": "Il a déclaré son indépendance de la Serbie en 2008. De nombreux pays le reconnaissent ; la Serbie ne le reconnaît pas et le revendique."
     }
   }
 }

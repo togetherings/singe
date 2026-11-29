@@ -9,12 +9,13 @@
                    far north (Novaya Zemlya, Franz Josef Land) is left out. The regional maps with places far off
                    their country's mainland (Norway's Svalbard, Portugal's Azores, Spain's Canary Islands, France's
                    overseas regions, all part of their country in UN scope) have a view too.
-     cutouts       boxes over the sea that show a place far off the map's edge again: Svalbard (between Norway and
-                   Iceland) and the Azores (west of Portugal, at about their real latitude), on the two whole-Europe
-                   maps and on Northern and Southern Europe. { id, regions: [names whose shapes are copied in],
-                   area: [west, south, east, north] (what the box shows), at: [lon, lat] (its top left corner),
-                   scale, title }. In UN scope the box shows Norway's or Portugal's islands, as Norway or Portugal;
-                   on the "all" map, Svalbard and the Azores. (Titles: maps/europe/lang/<code>.json "cutouts".)
+     cutouts       boxes over the sea that show a place far off the map's edge again: Svalbard (at the top of the
+                   map, off Norway's coast) and the Azores (at the map's west edge, at about their real latitude),
+                   on the two whole-Europe maps and on Northern and Southern Europe. { id, regions: [names whose
+                   shapes are copied in], area: [west, south, east, north] (what the box shows), at: [lon, lat] (its
+                   top left corner), scale }. In UN scope the box shows Norway's or Portugal's islands, as Norway or
+                   Portugal; on the "all" map, Svalbard and the Azores. The boxes have no titles (they would give the
+                   answer away). The two whole-Europe maps start at 24.8 deg W, just east of the real Azores.
      variants      the eight maps of the Europe package (edugame.json lists each, with "scope": 'un' or 'all'). The
                    regional maps have UN countries only (and Vatican City), as on the Africa and Asia maps. The
                    regions are SINGE's own (the owner's choice, 2026-11-28):
@@ -58,6 +59,7 @@
   skip: true,
   nudge_zoom_levels: 2,
   modes: { practice: true, regions: true, capitals: true, flags: true },
+  merge: { 'Abkhazia': 'Georgia', 'South Ossetia': 'Georgia', 'Transnistria': 'Moldova' },
   variants: {
     europe_north: {
       name: 'Northern Europe',
@@ -65,7 +67,7 @@
       orientation: 'horizontal',
       view: [-25, 53.5, 32.5, 71.5],
       cutouts: [
-        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-12, 69], scale: 0.5, title: 'Svalbard (Norway)' }
+        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-1, 71.5], scale: 0.5 }
       ],
       in_game: [
         'Denmark', 'Estonia', 'Finland', 'Iceland', 'Latvia', 'Lithuania', 'Norway', 'Sweden'
@@ -94,7 +96,7 @@
       orientation: 'horizontal',
       view: [-20.5, 34, 45, 47.5],
       cutouts: [
-        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-20, 42], scale: 1.25, title: 'Azores (Portugal)' }
+        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-20, 42], scale: 1.25 }
       ],
       in_game: [
         'Andorra', 'Cyprus', 'Greece', 'Italy', 'Malta', 'Monaco', 'Portugal', 'San Marino', 'Spain', 'Türkiye',
@@ -125,10 +127,10 @@
       blurb: 'Find the 50 countries of Europe (49 UN members and Vatican City)',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles. Russia and Kazakhstan are cut off at 59° E. Svalbard and the Azores are shown in boxes.',
-      view: [-25, 34, 59, 71.5],
+      view: [-24.8, 34, 59, 71.5],
       cutouts: [
-        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-12, 69], scale: 0.5, title: 'Svalbard (Norway)' },
-        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-23.5, 42], scale: 1.5, title: 'Azores (Portugal)' }
+        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-1, 71.5], scale: 0.5 },
+        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-24.8, 42], scale: 1.5 }
       ],
       in_game: [
         'Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Belarus', 'Belgium', 'Bosnia and Herzegovina',
@@ -144,10 +146,10 @@
       blurb: 'Find every country and territory of Europe',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles. Russia and Kazakhstan are cut off at 59° E. Svalbard and the Azores are shown in boxes.',
-      view: [-25, 34, 59, 71.5],
+      view: [-24.8, 34, 59, 71.5],
       cutouts: [
-        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-12, 69], scale: 0.5, title: 'Svalbard (Norway)' },
-        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-23.5, 42], scale: 1.5, title: 'Azores (Portugal)' }
+        { id: 'svalbard', regions: ['Svalbard', 'Norway'], area: [9.5, 74.2, 34, 81], at: [-1, 71.5], scale: 0.5 },
+        { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-24.8, 42], scale: 1.5 }
       ],
       in_game: [
         'Abkhazia', 'Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Azores', 'Balearic Islands',
@@ -168,6 +170,7 @@
     'Abkhazia': {
       capital: { name: 'Sukhumi', lat: 43.02, lon: 41.02, info: '' },
       info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/abkhazia.svg'
     },
     'Albania': {
@@ -233,6 +236,7 @@
     },
     'Crimea': {
       info: 'A peninsula on the Black Sea, part of Ukraine; Russia has occupied it since 2014 and claims it. Its flag is used under both claims.',
+      claimed_by: ['Russia', 'Ukraine'],
       flag: 'maps/world/flags/ua-43.svg'
     },
     'Croatia': {
@@ -276,7 +280,7 @@
     },
     'Georgia': {
       capital: { name: 'Tbilisi', lat: 41.727, lon: 44.7888, info: '' },
-      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too.',
+      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.',
       flag: 'maps/world/flags/ge.svg'
     },
     'Germany': {
@@ -285,7 +289,8 @@
       flag: 'maps/world/flags/de.svg'
     },
     'Gibraltar': {
-      info: '',
+      info: 'A British overseas territory at the southern tip of Spain. Spain claims it.',
+      claimed_by: ['United Kingdom', 'Spain'],
       flag: 'maps/world/flags/gi.svg'
     },
     'Greece': {
@@ -340,7 +345,8 @@
     },
     'Kosovo': {
       capital: { name: 'Pristina', lat: 42.6667, lon: 21.166, info: '' },
-      info: '',
+      info: 'It declared independence from Serbia in 2008. Many countries recognise it; Serbia does not, and claims it.',
+      claimed_by: ['Serbia'],
       flag: 'maps/world/flags/xk.svg'
     },
     'Latvia': {
@@ -370,7 +376,7 @@
     },
     'Moldova': {
       capital: { name: 'Chișinău', lat: 47.005, lon: 28.8577, info: '' },
-      info: 'Formerly called Moldavia (until 1991).',
+      info: 'Formerly called Moldavia (until 1991). On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
       flag: 'maps/world/flags/md.svg'
     },
     'Monaco': {
@@ -399,7 +405,8 @@
     },
     'Northern Cyprus': {
       capital: { name: 'North Nicosia', lat: 35.1856, lon: 33.3823, info: '', nudge: [35.3, 33.55] },
-      info: 'The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.',
+      info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.',
+      claimed_by: ['Cyprus'],
       flag: 'maps/world/flags/northern-cyprus.svg'
     },
     'Norway': {
@@ -466,6 +473,7 @@
     'South Ossetia': {
       capital: { name: 'Tskhinvali', lat: 42.2325, lon: 43.975, info: '' },
       info: 'In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
+      claimed_by: ['Georgia'],
       flag: 'maps/world/flags/south-ossetia.svg'
     },
     'Spain': {
@@ -490,6 +498,7 @@
     'Transnistria': {
       capital: { name: 'Tiraspol', lat: 46.8531, lon: 29.64, info: '' },
       info: 'A strip of land along the Dniester river, part of Moldova. It broke away in 1990-1992 and has governed itself since, with Russian troops based there. No UN member recognises it; most countries count it as part of Moldova.',
+      claimed_by: ['Moldova'],
       flag: 'maps/world/flags/transnistria.svg'
     },
     'Türkiye': {
@@ -508,7 +517,8 @@
       flag: 'maps/world/flags/gb.svg'
     },
     'Vatican City': {
-      info: '',
+      capital: { name: 'Vatican City', lat: 41.9029, lon: 12.4534, info: '', twin: 'Italy', hide_in_practice: true },
+      info: 'A city-state inside Rome, the smallest country in the world. Its capital is Vatican City itself: in the Capitals game it shares Rome\'s circle, which stands for both capitals.',
       flag: 'maps/world/flags/va.svg'
     },
     'Åland Islands': {

@@ -30,7 +30,8 @@ What it does
   7. For every region records the position and size of its biggest piece, so the game can put a small
      click-circle on tiny countries ("marker"), and tags it with its continent and sub-region
      (for future continent maps).
-Needs numpy, scipy and OpenCV (cv2) for the chain boxes of the Pacific box (pip install numpy scipy opencv-python).
+Needs numpy, scipy and OpenCV (cv2) for the chain boxes of the Pacific box, and shapely for AREA_CUT
+(pip install numpy scipy opencv-python shapely).
 """
 import argparse, collections, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -152,9 +153,13 @@ BREAKAWAY_CUT = [
     ('South Ossetia', 'GEO', 'XSO', None, None),
 ]
 
-# COMBINE: two places drawn as ONE region on the map (the game keeps a separate entry for each, see maps/world/settings.js):
-# (host, twin). The host's shape holds both; the twin has no shape of its own ("twin" field in the shapes file).
-COMBINE = [('Saint Martin', 'Sint Maarten'), ('Sint Eustatius', 'Saba')]
+# AREA_CUT: disputed areas cut out of the country that holds them with an area operation (shapely), where the line in
+# the disputed-areas file does not run as one stretch inside the country: (BRK_NAME, parent code, new code, continent,
+# sub-region; None = the parent's). A region of its own like Crimea (grey in UN mode). Bits of the parent left cut off from
+# the rest stay with the parent (north of the Golan Heights: the Shebaa Farms, which Lebanon claims).
+AREA_CUT = [
+    ('Golan Heights', 'ISR', 'XGO', None, None),      # (held by Israel, claimed by Syria)
+]
 
 # ISO 2-letter codes (for the flag files) of countries that Natural Earth's ISO_A2 leaves empty
 ISO2_FIX = {'FRA': 'FR', 'NOR': 'NO', 'SXM': 'SX', 'SHN': 'SH', 'KOS': 'XK', 'TWN': 'TW'}
@@ -167,7 +172,22 @@ NUDGE_MARKER = {
     'Hong Kong': (1.5, -0.2), 'Macau': (-1.5, 0.3),
     'Qatar': (0.9, -0.9), 'Bahrain': (-0.6, 0.9),
     'Samoa': (-1.3, 0.5), 'American Samoa': (1.0, -0.6),
+    # the islands round Saint Martin (its two halves, Anguilla, Saint Barthélemy, Saba) are spread out like a fan;
+    # Sint Eustatius and Saint Kitts and Nevis stay
+    'Saint Martin': (-0.45, 0.1), 'Sint Maarten': (0.4, 0.05), 'Anguilla': (0.0, 0.35),
+    'Saint Barthélemy': (0.3, -0.25), 'Saba': (-0.45, 0.05),
+    'Golan Heights': (0.55, -0.15),                      # (between Lebanon and Israel: moved east, into Syria)
 }
+
+# The Fuegian archipelago: every island south of the Strait of Magellan (Tierra del Fuego), down to Cape Horn, without the
+# Diego Ramírez Islands. The line follows the middle of the strait (lon, lat).
+FUEGO = [(-68.3, -52.35), (-69.4, -52.5), (-70.1, -52.95), (-70.6, -53.25), (-71.0, -53.6), (-71.3, -53.95), (-72.0, -53.7),
+         (-72.5, -53.45), (-73.2, -53.05), (-74.0, -52.85), (-74.8, -52.6), (-76.0, -52.6), (-76.0, -56.2), (-63.0, -56.2),
+         (-63.0, -52.35), (-68.3, -52.35)]
+
+# JOIN: parts of two countries that are ONE place on the maps of all countries and territories (the game puts their
+# shapes together, keeping the border between them): part name -> the place's name. On UN maps each part is in its country.
+JOIN = {'Tierra del Fuego (Argentina)': 'Tierra del Fuego', 'Tierra del Fuego (Chile)': 'Tierra del Fuego'}
 
 SPLITS = [
     ('USA', 'Alaska',                  lambda lon, lat: lat > 50 and (lon < -129 or lon > 165), 'North America', 'Northern America'),
@@ -208,6 +228,10 @@ SPLITS = [
     ('SHN', 'Tristan da Cunha',       box(-13, -9, -41, -36),         'Africa', 'Western Africa'),
     ('RUS', 'Kaliningrad',             box(19, 23, 54, 55.8),          'Europe', 'Eastern Europe'),
     ('AZE', 'Nakhchivan',              box(44.7, 46.3, 38.8, 39.9),    'Asia', 'Western Asia'),   # (Azerbaijan's exclave: an autonomous republic)
+    ('COL', 'San Andrés and Providencia', box(-82, -80, 12.3, 14),     'North America', 'Central America'),   # (off Nicaragua)
+    ('IND', 'Andaman and Nicobar Islands', box(92, 94.5, 6.5, 14),     'Asia', 'Southern Asia'),
+    ('ARG', 'Tierra del Fuego (Argentina)', lambda lon, lat: lat < -52.6, 'South America', 'South America'),   # (see JOIN)
+    ('CHL', 'Tierra del Fuego (Chile)', lambda lon, lat: point_in_ring(lon, lat, FUEGO), 'South America', 'South America'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -624,6 +648,28 @@ def main():
         regions[brk_name]['pieces'] = [{'poly': [ring], 'src': new_code}]
         print('  breakaway %-22s cut out of %s' % (brk_name, parent['name']))
 
+    # ---- 2a''. disputed areas cut out with an area operation (AREA_CUT) ----
+    for brk_name, parent_code, new_code, cont, sub in AREA_CUT:
+        from shapely.geometry import Polygon
+        if not disputed.get(brk_name):
+            sys.exit('area cut %s is not in %s' % (brk_name, args.disputed))
+        parent = regions[parent_of_code[parent_code]]
+        cut = Polygon(polys(disputed[brk_name]['geometry'])[0][0])
+        pc = max(parent['pieces'], key=lambda pc: Polygon(pc['poly'][0]).intersection(cut).area)
+        whole = Polygon(pc['poly'][0], pc['poly'][1:])
+        inside = whole.intersection(cut)
+        if inside.geom_type != 'Polygon' or inside.area < cut.area * 0.99:
+            sys.exit('area cut %s: not inside %s' % (brk_name, parent['name']))
+        rest = whole.difference(cut)
+        rest = sorted(getattr(rest, 'geoms', [rest]), key=lambda g: -g.area)
+        parent['pieces'].remove(pc)
+        for g in rest:
+            parent['pieces'].append({'poly': [list(g.exterior.coords)] + [list(h.coords) for h in g.interiors], 'src': parent_code})
+        new_region(brk_name, new_code, {}, 'partial', cont=cont or parent['cont'], sub=sub or parent['sub'])
+        regions[brk_name]['un'] = False
+        regions[brk_name]['pieces'] = [{'poly': [list(inside.exterior.coords)], 'src': new_code}]
+        print('  area cut %-23s out of %s (%d bit(s) left with it)' % (brk_name, parent['name'], len(rest)))
+
     # ---- 2b. decor: pieces drawn without being part of the game ----
     for parent_code, new_name, test in DECOR:
         parent = regions[parent_of_code[parent_code]]
@@ -635,15 +681,6 @@ def main():
         regions[new_name]['un'] = False
         regions[new_name]['pieces'] = moved
         print('  decor %-27s %3d polygon(s) from %s' % (new_name, len(moved), parent['name']))
-
-    # ---- 2c. combined places: the twin's pieces go into the host's shape ----
-    hosts = {}
-    for host, twin in COMBINE:
-        regions[host]['pieces'] += regions[twin]['pieces']
-        regions[twin]['pieces'] = []
-        regions[twin]['twin'] = host
-        hosts[host] = twin
-        print('  combined %s with %s' % (twin, host))
 
     # ---- 3. simplify (topology-aware) ----
     simp = Simplifier(args.tolerance)
@@ -800,27 +837,17 @@ def main():
         return minx, maxx
 
     out_regions = []
-    twins = []                                          # twins of combined places: filled in after the loop
     sites = {spec['id']: [] for spec in INSETS}                        # (x, y, region name) points, for the chain boxes
     for r in regions.values():
-        if r.get('twin'):
-            twins.append(r)
-            continue
         if not r['polys']:                              # a parent whose every piece was split off (kept as an empty container)
             out_regions.append({'name': r['name'], 'code': r['code'], 'kind': r['kind'], 'un': r['un'], 'cont': r['cont'], 'sub': r['sub'], 'd': ''})
             continue
-        is_host = r['name'] in hosts
-        shared = r['code'] in MERGE_INTO.values() or is_host or r['name'] in JOINED   # edges between its pieces are not drawn
+        shared = r['code'] in MERGE_INTO.values() or r['name'] in JOINED   # edges between its pieces are not drawn
         d, stroke = region_paths(r['polys'], main_tf, seam=True, shared=shared)
-        # biggest piece -> marker position and size (a combined place: all its pieces together)
-        if is_host:
-            boxes = [bbox(poly[0]) for poly in r['polys']]
-            bx = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
-            cx, cy = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2
-        else:
-            best = max(r['polys'], key=lambda poly: abs(ring_area(poly[0])))
-            bx = bbox(best[0])
-            cx, cy = ring_centroid(best[0])
+        # biggest piece -> marker position and size
+        best = max(r['polys'], key=lambda poly: abs(ring_area(poly[0])))
+        bx = bbox(best[0])
+        cx, cy = ring_centroid(best[0])
         size = max((bx[2] - bx[0]) * K, (bx[3] - bx[1]) * K * 1.0)
         nlon, nlat = NUDGE_MARKER.get(r['name'], (0, 0))
         rec = {'name': r['name'], 'code': r['code'], 'kind': r['kind'], 'cont': r['cont'], 'sub': r['sub'], 'd': d,
@@ -829,8 +856,8 @@ def main():
             rec['mkn'] = [int(round(mx(cx + nlon))), int(round(my(cy + nlat)))]
         if r['code'] and r.get('iso2'):
             rec['iso2'] = r['iso2']                         # for the flag files
-        if is_host:
-            rec['twin_of'] = hosts[r['name']]               # (the other place that shares this shape)
+        if r['name'] in JOIN:
+            rec['join'] = JOIN[r['name']]                   # one place with another country's part on 'all' maps (see JOIN)
         if stroke:
             rec['s'] = stroke                           # outline without the hidden edges (see region_paths)
         if r['un']:
@@ -853,24 +880,18 @@ def main():
                     sel.append(poly)
             if not sel:
                 continue
-            # size and marker position of the piece as far as it shows in the box (a combined place: all pieces together)
+            # size and marker position of the biggest piece as far as it shows in the box
             best_sz, best_mk = -1, None
-            all_x, all_y = [], []
             for poly in sel:
                 pts = [spec['tf'](lon, lat) for lon, lat in poly[0]]
                 xs = [min(max(q[0], spec['x']), spec['x'] + spec['w']) for q in pts]
                 ys = [min(max(q[1], spec['y']), spec['y'] + spec['h']) for q in pts]
-                all_x += xs
-                all_y += ys
                 sz = max(max(xs) - min(xs), max(ys) - min(ys))
                 if sz > best_sz:
                     best_sz, best_mk = sz, [int(round((max(xs) + min(xs)) / 2)), int(round((max(ys) + min(ys)) / 2))]
                 for q in pts:                           # the points of this piece that lie inside the box
                     if spec['x'] <= q[0] <= spec['x'] + spec['w'] and spec['y'] <= q[1] <= spec['y'] + spec['h']:
                         sites[spec['id']].append((q[0], q[1], r['name']))
-            if is_host:
-                best_sz = max(max(all_x) - min(all_x), max(all_y) - min(all_y))
-                best_mk = [int(round((max(all_x) + min(all_x)) / 2)), int(round((max(all_y) + min(all_y)) / 2))]
             if (nlon or nlat) and best_mk:                    # nudge the circle in the box by the same number of degrees
                 q0, q1 = spec['tf'](cx, cy), spec['tf'](cx + nlon, cy + nlat)
                 best_mk = [best_mk[0] + int(round(q1[0] - q0[0])), best_mk[1] + int(round(q1[1] - q0[1]))]
@@ -880,18 +901,6 @@ def main():
                 ins[spec['id']]['s'] = ids
         if ins:
             rec['ins'] = ins
-        out_regions.append(rec)
-
-    for r in twins:                                     # twins: no shape of their own, they share their host's
-        host = [o for o in out_regions if o['name'] == r['twin']][0]
-        rec = {'name': r['name'], 'code': r['code'], 'kind': r['kind'], 'cont': r['cont'], 'sub': r['sub'], 'd': '',
-               'sz': 0, 'mk': host['mk'], 'twin': r['twin']}
-        if r.get('iso2'):
-            rec['iso2'] = r['iso2']
-        if r['un']:
-            rec['un'] = 1
-        if r['part_of']:
-            rec['part_of'] = r['part_of']
         out_regions.append(rec)
 
     # ---- 7. chain boxes around the island groups of the Pacific box ----

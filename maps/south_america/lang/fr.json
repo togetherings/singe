@@ -1,0 +1,106 @@
+{
+  "name": "Amérique du Sud",
+  "blurb": "Trouvez les pays d'Amérique du Sud",
+  "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles.",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Côte caraïbe",
+      "blurb": "Trouvez les 5 pays de la côte caraïbe de l'Amérique du Sud, et 2 lieux qui appartiennent à la France et aux Pays-Bas"
+    },
+    "south_america_amazonia": {
+      "name": "Amazonie",
+      "blurb": "Trouvez les 4 pays d'Amazonie",
+      "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
+    },
+    "south_america_southern_cone": {
+      "name": "Cône Sud",
+      "blurb": "Trouvez les 4 pays du Cône Sud"
+    },
+    "south_america": {
+      "name": "Amérique du Sud : pays de l'ONU",
+      "blurb": "Trouvez les 13 pays d'Amérique du Sud, et 2 lieux qui appartiennent à la France et aux Pays-Bas",
+      "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
+    },
+    "south_america_all": {
+      "name": "Amérique du Sud : tous les pays et territoires",
+      "blurb": "Trouvez chaque pays et territoire d'Amérique du Sud",
+      "credit": "Limites et capitales : Natural Earth (domaine public, naturalearthdata.com), comme sur la carte du monde. Les frontières suivent les lignes de fait de Natural Earth. Les petits pays et les îles sont marqués par des cercles. Les îles Galápagos sont montrées dans un cadre."
+    }
+  },
+  "regions": {
+    "Argentina": {
+      "name": "Argentine",
+      "info": "Sa partie de la Terre de Feu est, avec celle du Chili, un lieu à part sur les cartes de tous les pays et territoires. L'Argentine revendique les îles Malouines, qu'elle appelle Islas Malvinas."
+    },
+    "Aruba": {
+      "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela, l'une des Petites Antilles ; elle est aussi sur les cartes de l'Amérique du Nord."
+    },
+    "Bolivia": {
+      "name": "Bolivie",
+      "info": "La Paz est le siège du gouvernement ; Sucre est la capitale constitutionnelle."
+    },
+    "Bonaire": {
+      "info": "Une commune à statut particulier des Pays-Bas au large du Venezuela, l'une des Petites Antilles ; elle est aussi sur les cartes de l'Amérique du Nord."
+    },
+    "Brazil": {
+      "name": "Brésil",
+      "capital": "Brasilia"
+    },
+    "Chile": {
+      "name": "Chili",
+      "info": "L'île de Pâques (Rapa Nui) et sa partie de la Terre de Feu (avec celle de l'Argentine) sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Colombia": {
+      "name": "Colombie",
+      "capital": "Bogota",
+      "info": "San Andrés et Providencia, des îles au large du Nicaragua, sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Amérique du Nord."
+    },
+    "Curaçao": {
+      "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela, l'une des Petites Antilles ; elle est aussi sur les cartes de l'Amérique du Nord."
+    },
+    "Ecuador": {
+      "name": "Équateur",
+      "info": "Les îles Galápagos sont un lieu à part sur les cartes de tous les pays et territoires. Les îles Galápagos, loin dans le Pacifique, sont montrées dans un cadre sur ces cartes."
+    },
+    "Falkland Islands": {
+      "name": "Îles Malouines",
+      "info": "Un territoire britannique d'outre-mer dans l'Atlantique Sud. L'Argentine revendique ces îles, qu'elle appelle Islas Malvinas ; les deux pays se sont fait la guerre pour elles en 1982."
+    },
+    "French Guiana": {
+      "name": "Guyane",
+      "info": "Un département et région d'outre-mer de la France, sur la côte nord de l'Amérique du Sud."
+    },
+    "Galápagos Islands": {
+      "name": "Îles Galápagos",
+      "info": "Des îles loin dans le Pacifique, une province de l'Équateur. Elles sont montrées dans un cadre, déplacées vers l'est par rapport à leur vrai emplacement."
+    },
+    "Guyana": {
+      "info": "Anciennement appelé Guyane britannique (jusqu'en 1966)."
+    },
+    "Paraguay": {
+      "capital": "Asuncion"
+    },
+    "Peru": {
+      "name": "Pérou"
+    },
+    "San Andrés and Providencia": {
+      "name": "San Andrés et Providencia",
+      "info": "Des îles de la mer des Caraïbes, au large du Nicaragua : un département de la Colombie. Géographiquement en Amérique centrale, au large du Nicaragua, elles sont aussi sur les cartes de l'Amérique du Nord."
+    },
+    "Suriname": {
+      "info": "Anciennement appelé Guyane néerlandaise (jusqu'en 1975)."
+    },
+    "Tierra del Fuego": {
+      "name": "Terre de Feu",
+      "info": "Un archipel à la pointe sud de l'Amérique du Sud, au sud du détroit de Magellan, partagé entre l'Argentine et le Chili. La partie argentine est sa province de Terre de Feu (le drapeau est celui de cette province) ; la partie chilienne est dans sa région de Magallanes. Il n'a pas de capitale propre : les plus grandes villes sont Ushuaïa en Argentine et Porvenir au Chili."
+    },
+    "Trinidad and Tobago": {
+      "name": "Trinité-et-Tobago",
+      "capital": "Port-d'Espagne",
+      "info": "C'est l'un des pays des Petites Antilles : il est donc aussi sur les cartes de l'Amérique du Nord."
+    },
+    "Netherlands": {
+      "name": "Pays-Bas"
+    }
+  }
+}
