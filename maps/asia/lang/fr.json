@@ -120,7 +120,7 @@
     },
     "Japan": {
       "name": "Japon",
-      "info": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires."
+      "info": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie."
     },
     "Jordan": {
       "name": "Jordanie"
@@ -231,7 +231,7 @@
     },
     "Timor-Leste": {
       "name": "Timor oriental",
-      "info": "Aussi appelé Timor-Leste."
+      "info": "Aussi appelé Timor-Leste. Il est proche de l'Australie et figure aussi sur les cartes de l'Océanie."
     },
     "Turkmenistan": {
       "name": "Turkménistan",
@@ -263,6 +263,10 @@
     "Andaman and Nicobar Islands": {
       "name": "Îles Andaman-et-Nicobar",
       "info": "Des îles du golfe du Bengale, entre la Birmanie et l'Indonésie : un territoire de l'Union indienne."
+    },
+    "Ogasawara/Bonin Islands": {
+      "name": "Îles Ogasawara/Bonin",
+      "info": "Des îles du Japon dans le Pacifique, à environ 1 000 km au sud de Tokyo, dont elles font partie : les îles Bonin, les îles Volcano (avec Iwo Jima) et Minami-Torishima. Elles sont aussi sur les cartes de l'Océanie (en Micronésie) ; sur les autres cartes de l'Asie, elles font partie du Japon."
     }
   }
 }

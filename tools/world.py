@@ -43,6 +43,11 @@ from map_generation import read_features
 K = 20                      # SVG units per degree (of longitude, and of Miller "degree-equivalents" of latitude)
 LAT_TOP, LAT_BOTTOM = 84.0, -60.0       # the map shows these latitudes (Greenland reaches 83.6; Antarctica is left out)
 TOLERANCE = 0.03            # border simplification, in degrees (about 3 km)
+# SMALL ISLANDS keep their detail: a ring less than SMALL_EXTENT degrees across is simplified to FINE_TOLERANCE only (about 600 m), and
+# its points are written to a tenth of a map unit (about 500 m) instead of a whole one (about 5 km). The Lesser Antilles
+# and the Pacific islands keep much more of Natural Earth's outlines (Dominica: 5 points before, about 20 now; the file grows from about 555 to 790 KB).
+SMALL_EXTENT = 0.6
+FINE_TOLERANCE = 0.006
 
 
 def miller(lat):
@@ -204,7 +209,8 @@ SPLITS = [
     ('IOA', 'Christmas Island',        box(105.4, 105.9, -10.7, -10.3), 'Oceania', 'Australia and New Zealand'),
     ('IOA', 'Cocos (Keeling) Islands', box(96.6, 97.1, -12.4, -11.9),  'Oceania', 'Australia and New Zealand'),
     ('NZL', 'Tokelau',                 box(-173.2, -170.5, -10, -8),   'Oceania', 'Polynesia'),
-    ('CHL', 'Easter Island (Rapa Nui)', box(-110, -105, -28, -26),     'Oceania', 'Polynesia'),
+    ('CHL', 'Easter Island/Rapa Nui', box(-110, -105, -28, -26),       'Oceania', 'Polynesia'),
+    ('JPN', 'Ogasawara/Bonin Islands', box(136, 156, 19, 28.5),          'Oceania', 'Micronesia'),   # (with the Volcano Islands and Minami-Torishima)
     ('ECU', 'Galápagos Islands',       box(-92.2, -89, -1.6, 1.8),     'South America', 'South America'),
     ('AUS', 'Tasmania',                box(143.4, 149, -44, -39.2),    'Oceania', 'Australia and New Zealand'),
     ('CAN', 'Newfoundland',            box(-59.6, -52.5, 46.5, 51.8),  'North America', 'Northern America'),
@@ -261,6 +267,12 @@ LAKE_MIN_EXTENT = 0.5       # lakes smaller than this (degrees) are not drawn
 LAKE_FORCE = {'Lake Superior', 'Lake Michigan', 'Lake Huron', 'Lake Erie', 'Lake Ontario', 'Georgian Bay', 'North Channel'}   # the Great Lakes, even those inside one country
 LAKE_SKIP = {'Syvash', 'South Aral Sea', 'North Aral Sea', 'Lake Champlain', 'Lake Nasser'}   # (Syvash: disputed Crimea; the Aral Sea is already water in the borders file)
 CHAIN_PAD = 22              # Pacific chain boxes: space around the islands (units)
+# The same outlines on the main map (the Oceania maps): the area they are worked out in (west, east: degrees east, past
+# 180; south, north), and the places that get one.
+PACIFIC_AREA = (120.0, 245.0, -50.0, 36.0)
+PACIFIC_CHAINS = ['Palau', 'Micronesia', 'Marshall Islands', 'Northern Mariana Islands', 'Guam', 'Nauru', 'Kiribati', 'Tuvalu',
+                  'Solomon Islands', 'Vanuatu', 'Fiji', 'New Caledonia', 'Wallis and Futuna', 'Samoa', 'American Samoa', 'Tonga',
+                  'Niue', 'Cook Islands', 'Tokelau', 'French Polynesia', 'Pitcairn Islands', 'Hawaii', 'Ogasawara/Bonin Islands']
 CHAIN_RES = 4               # Pacific chain boxes: grid size used to work them out (units)
 
 
@@ -360,7 +372,8 @@ class Simplifier:
         for p in ring:
             self.owners[self.key(p)].add(owner)
 
-    def simplify(self, ring):
+    def simplify(self, ring, tol=None):
+        tol = self.tol if tol is None else tol          # (a border shared with a ring simplified before keeps that one's shape)
         pts = [tuple(p) for p in ring]
         if pts[0] == pts[-1]:
             pts = pts[:-1]
@@ -385,7 +398,7 @@ class Simplifier:
             canon = fwd if fwd <= rev else rev
             simp = self.cache.get(canon)
             if simp is None:
-                simp = dp(list(canon), self.tol)
+                simp = dp(list(canon), tol)
                 self.cache[canon] = simp
             res = simp if canon == fwd else list(reversed(simp))
             out.extend(res[:-1])
@@ -698,7 +711,7 @@ def main():
                 ext = max(bx[2] - bx[0], bx[3] - bx[1])
                 if k > 0 and (ext < 0.15 or pc['src'] in FILL_HOLES):   # tiny lakes are dropped (and slivers: FILL_HOLES)
                     continue
-                s = simp.simplify(ring)
+                s = simp.simplify(ring, FINE_TOLERANCE if ext < SMALL_EXTENT else None)
                 if len(s) < 3:
                     s = [tuple(p) for p in ring][:-1] if len(ring) > 3 else [tuple(p) for p in ring]
                 rings.append(s)
@@ -720,9 +733,10 @@ def main():
         for poly in polys_:
             for ring in poly:
                 pts, last = [], None
-                for lon, lat in ring:
-                    q = tf(lon, lat)
-                    q = (int(round(q[0])), int(round(q[1])))
+                tq = [tf(lon, lat) for lon, lat in ring]
+                fine = max(max(q[0] for q in tq) - min(q[0] for q in tq), max(q[1] for q in tq) - min(q[1] for q in tq)) < SMALL_EXTENT * K
+                for q in tq:
+                    q = (round(q[0], 1), round(q[1], 1)) if fine else (int(round(q[0])), int(round(q[1])))   # (see SMALL_EXTENT)
                     if q != last:
                         pts.append(q)
                         last = q
@@ -741,9 +755,15 @@ def main():
                 return True
             return seam and ((a_[0] == 0 and b_[0] == 0) or (a_[0] == W and b_[0] == W))
 
+        def num(v):                                     # 12, -3, .5, -1.2 (a tenth at most: see SMALL_EXTENT)
+            v = round(v, 1)
+            if v == int(v):
+                return '%d' % v
+            return ('%.1f' % v).replace('0.', '.', 1) if abs(v) < 1 else '%.1f' % v
+
         def emit(pts, closed=True):
-            seg = 'M%d,%d' % pts[0]
-            seg += 'l' + ' '.join('%d,%d' % (pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) for i in range(1, len(pts)))
+            seg = 'M%s,%s' % (num(pts[0][0]), num(pts[0][1]))
+            seg += 'l' + ' '.join('%s,%s' % (num(pts[i][0] - pts[i - 1][0]), num(pts[i][1] - pts[i - 1][1])) for i in range(1, len(pts)))
             return seg + ('z' if closed else '')
 
         d, s_, any_hidden = [], [], False
@@ -904,13 +924,15 @@ def main():
         out_regions.append(rec)
 
     # ---- 7. chain boxes around the island groups of the Pacific box ----
-    def chain_boxes(spec):
-        """Straight-sided outlines around each island group / territory: for every region, the part of the
-        padded convex hull of its islands that is nearer to its own islands than to any other region's land."""
+    def chain_paths(sites_, ox, oy, w, h, regions_):
+        """Straight-sided outlines around each island group / territory: for every region of regions_, the part of the
+        padded convex hull of its islands that is nearer to its own islands than to any other region's land.
+        sites_: (x, y, region name) points of the land around; ox, oy, w, h: the area worked on (map units).
+        Returns {region name: SVG path}."""
         import numpy as np, cv2
         from scipy.spatial import cKDTree
-        pts = np.array([(x - spec['x'], y - spec['y']) for x, y, _ in sites[spec['id']]], dtype=float)
-        names = [n for _, _, n in sites[spec['id']]]
+        pts = np.array([(x - ox, y - oy) for x, y, _ in sites_], dtype=float)
+        names = [n for _, _, n in sites_]
         keep, seen = [], set()
         for i, (x, y) in enumerate(pts):                  # thin the points out (one per 6 x 6 units)
             c = (int(x // 6), int(y // 6), names[i])
@@ -919,12 +941,12 @@ def main():
                 keep.append(i)
         pts = pts[keep]
         names = [names[i] for i in keep]
-        gw, gh = int(spec['w'] / CHAIN_RES) + 1, int(spec['h'] / CHAIN_RES) + 1
+        gw, gh = int(w / CHAIN_RES) + 1, int(h / CHAIN_RES) + 1
         gx, gy = np.meshgrid((np.arange(gw) + 0.5) * CHAIN_RES, (np.arange(gh) + 0.5) * CHAIN_RES)
         _, nearest = cKDTree(pts).query(np.c_[gx.ravel(), gy.ravel()])
         labels = np.array(names, dtype=object)[nearest].reshape(gh, gw)
-        paths = []
-        for rname in spec['regions']:
+        out = {}
+        for rname in regions_:
             mine = pts[[i for i, n in enumerate(names) if n == rname]]
             if len(mine) < 1:
                 continue
@@ -935,15 +957,37 @@ def main():
             hull = cv2.dilate(hull, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
             mask = ((labels == rname) & (hull > 0)).astype(np.uint8)
             contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            paths = []
             for c in contours:
                 if cv2.contourArea(c) < 4:
                     continue
                 c = cv2.approxPolyDP(c, 1.6, True).reshape(-1, 2)      # straight lines (1.6 grid cells = 6 units of slack)
                 if len(c) < 3:
                     continue
-                q = [(int(round(x * CHAIN_RES + spec['x'])), int(round(y * CHAIN_RES + spec['y']))) for x, y in c]
+                q = [(int(round(x * CHAIN_RES + ox)), int(round(y * CHAIN_RES + oy))) for x, y in c]
                 paths.append('M%d,%d' % q[0] + 'l' + ' '.join('%d,%d' % (q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]) for i in range(1, len(q))) + 'z')
-        return ''.join(paths)
+            if paths:
+                out[rname] = ''.join(paths)
+        return out
+
+    def chain_boxes(spec):
+        """The outlines in a box under the map: {region name: path}."""
+        return chain_paths(sites[spec['id']], spec['x'], spec['y'], spec['w'], spec['h'], spec['regions'])
+
+    # The same outlines on the main map, for the Pacific (the Oceania maps draw them: "chains" in their settings).
+    # Longitudes west of 0 are moved one world to the right (x past W), so the groups that cross 180 deg stay whole;
+    # the game draws them where the second copy of the world is.
+    def main_chains():
+        lon0, lon1, lat0, lat1 = PACIFIC_AREA
+        x0, x1, y0, y1 = mx(lon0), mx(lon1), my(lat1), my(lat0)
+        pts = []
+        for r in regions.values():
+            for poly in r['polys']:
+                for lon, lat in poly[0]:
+                    lon = lon + 360 if lon < 0 else lon
+                    if lon0 <= lon <= lon1 and lat0 <= lat <= lat1:
+                        pts.append((mx(lon), my(lat), r['name']))
+        return chain_paths(pts, x0, y0, x1 - x0, y1 - y0, PACIFIC_CHAINS)
 
     # ---- 8. lakes that cross borders (and the Great Lakes) ----
     lakes_out = []
@@ -1008,8 +1052,14 @@ def main():
                'w': round(spec['w'], 1), 'h': round(spec['h'], 1), 'lon0': lon0, 'lon1': lon1, 'lat0': lat0, 'lat1': lat1,
                's': round(spec['scale'], 4)}
         if spec.get('chains'):
-            rec['chains'] = chain_boxes(spec)
+            per = chain_boxes(spec)
+            rec['chains'] = ''.join(per.values())                       # (every outline, grey places' too)
+            for o in out_regions:                                     # each region's own: a click inside it counts
+                if o['name'] in per and spec['id'] in o.get('ins', {}):
+                    o['ins'][spec['id']]['c'] = per[o['name']]
         insets_out.append(rec)
+    for name, path in main_chains().items():
+        [o for o in out_regions if o['name'] == name][0]['ch'] = path
     data = {'id': 'world',
             'projection': {'type': 'miller', 'k': K, 'lat_top': LAT_TOP, 'lat_bottom': LAT_BOTTOM},
             'scale': K, 'size': [W, H], 'wrap': True, 'strip': [W, int(round(strip_h))], 'strip_y': int(round(strip_y)),

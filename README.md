@@ -25,6 +25,7 @@ SINGE comes in separate zipped packages of maps. Download them from the [Release
 | `singe-europe-<version>.zip` | Northern, Western, Central, Southern, Southeast and Eastern Europe, Europe (UN countries) and Europe (all countries and territories) |
 | `singe-asia-<version>.zip` | North and Central, East, Southeast, South and West Asia, Asia (UN countries) and Asia (all countries and territories) |
 | `singe-africa-<version>.zip` | North, West, Central, East and Southern Africa, Africa (UN countries) and Africa (all countries and territories) |
+| `singe-oceania-<version>.zip` | Australia and Melanesia, Micronesia, Polynesia, Oceania (UN countries) and Oceania (all countries and territories) |
 | `singe-north-america-<version>.zip` | North America, Central America, Caribbean: Greater Antilles and Lucayan Archipelago, Caribbean: Lesser Antilles, North America (UN countries) and North America (all countries and territories) |
 | `singe-south-america-<version>.zip` | Coastal Caribbean, Amazonia, Southern Cone, South America (UN countries) and South America (all countries and territories) |
 | `singe-world-<version>.zip` | World (UN countries) and World (all countries, territories and islands) |

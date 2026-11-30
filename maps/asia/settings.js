@@ -24,7 +24,9 @@
    them: in Asia by the main ridge of the Caucasus, often counted in Europe), Cyprus and Northern Cyprus (in Asia, often
    counted in Europe), Egypt (Africa and Asia: Sinai) and Indonesia (Asia and Oceania: Western New Guinea). Each is on
    these maps and its note says so. They can be on the Europe, Africa or Oceania maps too. Christmas Island and the
-   Cocos (Keeling) Islands (Australian, but on the Asian side of the Wallace Line) are on the Asia "all" map.
+   Cocos (Keeling) Islands (Australian, but on the Asian side of the Wallace Line) are on the Asia "all" map, and so are
+   the Golan Heights, the Andaman and Nicobar Islands and the Ogasawara/Bonin Islands (Japan's: also on the Oceania
+   maps, as is Timor-Leste).
    Region settings: every place of any of the seven maps, with its capital, info and flag: the World map's
    (maps/world/settings.js), with the notes about continents added. The flags are the World map's (maps/world/flags/),
    so the package lists each one it uses.
@@ -120,10 +122,10 @@
         'Bhutan', 'Brunei', 'Cambodia', 'China', 'Christmas Island', 'Cocos (Keeling) Islands', 'Cyprus', 'Egypt',
         'Georgia', 'Golan Heights', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan',
         'Kazakhstan', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia',
-        'Myanmar', 'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Okinawa Islands', 'Oman', 'Pakistan',
-        'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin', 'Saudi Arabia', 'Singapore', 'South Korea',
-        'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan', 'Thailand', 'Timor-Leste', 'Turkmenistan',
-        'Türkiye', 'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen'
+        'Myanmar', 'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Ogasawara/Bonin Islands',
+        'Okinawa Islands', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin',
+        'Saudi Arabia', 'Singapore', 'South Korea', 'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan',
+        'Thailand', 'Timor-Leste', 'Turkmenistan', 'Türkiye', 'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen'
       ]
     }
   },
@@ -234,7 +236,7 @@
     },
     'Japan': {
       capital: { name: 'Tokyo', lat: 35.687, lon: 139.7495, info: '' },
-      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories.',
+      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps.',
       flag: 'maps/world/flags/jp.svg'
     },
     'Jordan': {
@@ -398,7 +400,7 @@
     },
     'Timor-Leste': {
       capital: { name: 'Dili', lat: -8.5594, lon: 125.5795, info: '' },
-      info: 'Also known as East Timor.',
+      info: 'Also known as East Timor. It lies close to Australia and is on the Oceania maps too.',
       flag: 'maps/world/flags/tl.svg'
     },
     'Turkmenistan': {
@@ -439,6 +441,10 @@
     'Andaman and Nicobar Islands': {
       info: 'Islands in the Bay of Bengal, between Myanmar and Indonesia: a union territory of India.',
       flag: ''
+    },
+    'Ogasawara/Bonin Islands': {
+      info: 'Islands of Japan in the Pacific, about 1,000 km south of Tokyo, of which they are a part: the Bonin Islands, the Volcano Islands (with Iwo Jima) and Minami-Torishima. They are on the Oceania maps too (in Micronesia); on the other Asia maps they are part of Japan.',
+      flag: 'maps/world/flags/jp-13-ogasawara.svg'
     }
   }
 });

@@ -171,7 +171,22 @@
         "south_america_flags": "board.south_america_flags",
         "south_america_all": "board.south_america_all",
         "south_america_all_capitals": "board.south_america_all_capitals",
-        "south_america_all_flags": "board.south_america_all_flags"
+        "south_america_all_flags": "board.south_america_all_flags",
+        "oceania_melanesia": "board.oceania_melanesia",
+        "oceania_melanesia_capitals": "board.oceania_melanesia_capitals",
+        "oceania_melanesia_flags": "board.oceania_melanesia_flags",
+        "oceania_micronesia": "board.oceania_micronesia",
+        "oceania_micronesia_capitals": "board.oceania_micronesia_capitals",
+        "oceania_micronesia_flags": "board.oceania_micronesia_flags",
+        "oceania_polynesia": "board.oceania_polynesia",
+        "oceania_polynesia_capitals": "board.oceania_polynesia_capitals",
+        "oceania_polynesia_flags": "board.oceania_polynesia_flags",
+        "oceania": "board.oceania",
+        "oceania_capitals": "board.oceania_capitals",
+        "oceania_flags": "board.oceania_flags",
+        "oceania_all": "board.oceania_all",
+        "oceania_all_capitals": "board.oceania_all_capitals",
+        "oceania_all_flags": "board.oceania_all_flags"
       },
       "total": {
         "label": "all_maps",
@@ -348,6 +363,7 @@
         "maps/world/flags/iq.svg",
         "maps/world/flags/ir.svg",
         "maps/world/flags/jo.svg",
+        "maps/world/flags/jp-13-ogasawara.svg",
         "maps/world/flags/jp-47.svg",
         "maps/world/flags/jp.svg",
         "maps/world/flags/kg.svg",
@@ -547,6 +563,80 @@
           {
             "id": "africa_all",
             "file": "africa",
+            "shapes": "world",
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oceania",
+      "title": "package.oceania",
+      "description": "package.oceania_about",
+      "files": [
+        "maps/oceania/*",
+        "maps/world/shapes.js",
+        "maps/us/flags/hawaii.svg",
+        "maps/world/flags/as.svg",
+        "maps/world/flags/au-tas.svg",
+        "maps/world/flags/au.svg",
+        "maps/world/flags/ck.svg",
+        "maps/world/flags/cl-rapa-nui.svg",
+        "maps/world/flags/fj.svg",
+        "maps/world/flags/fm.svg",
+        "maps/world/flags/gu.svg",
+        "maps/world/flags/id.svg",
+        "maps/world/flags/jp-13-ogasawara.svg",
+        "maps/world/flags/ki.svg",
+        "maps/world/flags/mh.svg",
+        "maps/world/flags/mp.svg",
+        "maps/world/flags/nc.svg",
+        "maps/world/flags/nf.svg",
+        "maps/world/flags/nr.svg",
+        "maps/world/flags/nu.svg",
+        "maps/world/flags/nz.svg",
+        "maps/world/flags/pf.svg",
+        "maps/world/flags/pg.svg",
+        "maps/world/flags/pn.svg",
+        "maps/world/flags/pw.svg",
+        "maps/world/flags/sb.svg",
+        "maps/world/flags/tk.svg",
+        "maps/world/flags/tl.svg",
+        "maps/world/flags/to.svg",
+        "maps/world/flags/tv.svg",
+        "maps/world/flags/vu.svg",
+        "maps/world/flags/wf.svg",
+        "maps/world/flags/ws.svg"
+      ],
+      "config": {
+        "maps": [
+          {
+            "id": "oceania_melanesia",
+            "file": "oceania",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "oceania_micronesia",
+            "file": "oceania",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "oceania_polynesia",
+            "file": "oceania",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "oceania",
+            "file": "oceania",
+            "shapes": "world",
+            "scope": "un"
+          },
+          {
+            "id": "oceania_all",
+            "file": "oceania",
             "shapes": "world",
             "scope": "all"
           }

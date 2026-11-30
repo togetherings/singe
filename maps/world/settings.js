@@ -259,7 +259,7 @@
     },
     'Chile': {
       capital: { name: 'Santiago', lat: -33.4402, lon: -70.6505, info: '' },
-      info: 'Easter Island (Rapa Nui) and its part of Tierra del Fuego (together with Argentina\'s) are separate places on the maps of all countries and territories.',
+      info: 'Easter Island/Rapa Nui and its part of Tierra del Fuego (together with Argentina\'s) are separate places on the maps of all countries and territories. Easter Island/Rapa Nui is on the Oceania maps.',
       flag: 'maps/world/flags/cl.svg'
     },
     'China': {
@@ -590,7 +590,7 @@
     },
     'Japan': {
       capital: { name: 'Tokyo', lat: 35.687, lon: 139.7495, info: '' },
-      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories.',
+      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps.',
       flag: 'maps/world/flags/jp.svg'
     },
     'Kazakhstan': {
@@ -1319,8 +1319,8 @@
       info: '',
       flag: 'maps/world/flags/jp-47.svg'
     },
-    'Easter Island (Rapa Nui)': {
-      info: '',
+    'Easter Island/Rapa Nui': {
+      info: 'An island of Chile in the Pacific, 3,500 km off its coast, famous for its stone statues (moai). On the Oceania maps it is shown in a box at the east edge, at about its real latitude.',
       flag: 'maps/world/flags/cl-rapa-nui.svg'
     },
     'Sakhalin': {
@@ -1403,6 +1403,10 @@
     'Tierra del Fuego': {
       info: 'An archipelago at the southern tip of South America, south of the Strait of Magellan, shared by Argentina and Chile. Argentina\'s part is its province of Tierra del Fuego (the flag is that province\'s); Chile\'s part is in its Magallanes region. It has no capital of its own: the biggest towns are Ushuaia in Argentina and Porvenir in Chile.',
       flag: 'maps/world/flags/ar-v.svg'
+    },
+    'Ogasawara/Bonin Islands': {
+      info: 'Islands of Japan in the Pacific, about 1,000 km south of Tokyo, of which they are a part: the Bonin Islands, the Volcano Islands (with Iwo Jima) and Minami-Torishima. They are on the Oceania maps too (in Micronesia); on the other Asia maps they are part of Japan.',
+      flag: 'maps/world/flags/jp-13-ogasawara.svg'
     }
   }
 });
