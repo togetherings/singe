@@ -59,6 +59,7 @@
         "sierra_leone": "board.sierra_leone",
         "sierra_leone_capitals": "board.sierra_leone_capitals",
         "sierra_leone_flags": "board.sierra_leone_flags",
+        "sierra_leone_coast": "board.sierra_leone_coast",
         "us": "board.us",
         "us_capitals": "board.us_capitals",
         "us_flags": "board.us_flags",
@@ -71,6 +72,11 @@
         "continents": "board.continents",
         "plates": "board.plates",
         "plates_all": "board.plates_all",
+        "oceans": "board.oceans",
+        "seas_atlantic": "board.seas_atlantic",
+        "seas_pacific": "board.seas_pacific",
+        "seas_indian": "board.seas_indian",
+        "seas_all": "board.seas_all",
         "africa_north": "board.africa_north",
         "africa_north_capitals": "board.africa_north_capitals",
         "africa_north_flags": "board.africa_north_flags",
@@ -816,6 +822,8 @@
       "files": [
         "maps/continents/*",
         "maps/plates/*",
+        "maps/oceans/*",
+        "maps/seas/*",
         "maps/world/*",
         "maps/us/flags/alaska.svg",
         "maps/us/flags/hawaii.svg"
@@ -825,6 +833,11 @@
         "maps": [
           "continents",
           "plates",
+          "oceans",
+          {
+            "id": "seas",
+            "shapes": "oceans"
+          },
           {
             "id": "world",
             "file": "world",
@@ -846,12 +859,14 @@
       "title": "package.sierra_leone",
       "description": "package.sierra_leone_about",
       "files": [
-        "maps/sierra_leone/*"
+        "maps/sierra_leone/*",
+        "maps/sierra_leone_coast/*"
       ],
       "config": {
         "name": "package.sierra_leone_name",
         "maps": [
-          "sierra_leone"
+          "sierra_leone",
+          "sierra_leone_coast"
         ],
         "menu": {
           "group": "countries"

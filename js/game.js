@@ -252,7 +252,8 @@
     return { id: entry.id, file: entry.file, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', globe: true,
              shapes: shape, models: s.models || [], groups: s.groups || {}, learn: s.learn || {}, rotate: s.rotate,
              default_model: s.default_model, learn_first: s.learn_first !== false, pass_accuracy: s.pass_accuracy,
-             skip: s.skip, modes: { practice: true, regions: true, capitals: false, flags: false }, regions: [], known: known };
+             skip: s.skip, modes: { practice: true, regions: true, capitals: false, flags: false }, regions: [], known: known,
+             water: !!shape.water, menu_style: s.menu_style || 'slider' };
   }
 
   function buildMaps() {
@@ -359,7 +360,8 @@
                   cutouts: shape.wrap ? s.cutouts : null, chains: !!s.chains,
                   insets: insets, scope: scope, max_map_height: s.max_map_height,
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
-                  circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known });
+                  circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known,
+                  markers: !shape.wrap && regions.some(function (r) { return r.mk; }), learn_first: !!s.learn_first });
     });
     Object.keys(settings).forEach(function (id) {
       if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('SINGE: settings for "' + id + '" have no matching map shapes file.');
@@ -714,6 +716,7 @@
     var d = {}, at = {};
     Object.keys(map).forEach(function (k) { d[k] = map[k]; });
     d.id = globeBoard(map, model); d.model = model; d.base = map; d.regions = [];
+    if (model.goal !== undefined) d.pass_accuracy = { regions: model.goal };   // (a model with its own goal: the Indian seas' 100%)
     Object.keys(model.m).forEach(function (piece) {
       var name = model.m[piece], key = '#' + name;
       if (at[key] === undefined) {
@@ -728,10 +731,11 @@
   // regions; in colour on the Learn page), then the land over the plates, the borders between places and the edges
   // of the plates.
   function drawGlobeModel(map, model, v, colour) {
-    var geo = SingeGlobe.geo(map.shapes), pm = playMap(map, model);
+    var geo = SingeGlobe.geo(map.shapes), pm = playMap(map, model), water = map.water;
     // The coasts: every piece's outline, under the pieces. Each piece's own edge (in its colour) covers the outline
-    // where two pieces meet, so only the coast shows. (Not for the plates: they cover the whole globe.)
-    if (!geo.lines) {
+    // where two pieces meet, so only the coast shows. (Not for the plates, which cover the whole globe, nor for the
+    // water of the Oceans and Seas maps, whose land is drawn over it.)
+    if (!geo.lines && !water) {
       var coast = v.layer('gcoasts');
       Object.keys(geo.pieces).forEach(function (p) { v.add(geo.pieces[p], 'gcoast', coast); });
     }
@@ -740,16 +744,22 @@
       var c = colour && r.name && map.groups[r.name] && map.groups[r.name].colour;
       r.pieces.forEach(function (p) {
         if (!geo.pieces[p]) return;
-        var e = v.add(geo.pieces[p], 'region gp' + (r.off ? ' off inactive' : ''), layer);
+        var e = v.add(geo.pieces[p], 'region gp' + (water ? ' water' : '') + (r.off ? ' off inactive' : ''), layer);
         e.setAttribute('data-i', i);
         if (c) { e.style.fill = c; e.style.stroke = c; }
       });
     });
-    if (geo.land) v.add(geo.land, 'gland', v.layer('glandl'));
+    if (geo.land && !water) v.add(geo.land, 'gland', v.layer('glandl'));
     var lines = v.layer('glines');
     geo.borders.forEach(function (b) { if (model.m[b.a] !== model.m[b.b]) v.add(b.geometry, 'gborder', lines); });
     if (geo.lines) v.add(geo.lines, 'gedge', lines);
+    if (geo.land && water) v.add(geo.land, 'gcover', v.layer('gcoverl'));   // (the land over the water: it takes clicks, and they do nothing)
     return pm;
+  }
+  // How a globe starts turned: towards a model's "centre" ([lon, lat]: the Atlantic seas face the Atlantic), else the map's.
+  function modelRotate(map) {
+    var c = map.model && map.model.centre;
+    return c ? [-c[0], -c[1]] : (map.base || map).rotate;
   }
   // Where a place is, to turn the globe to it: its "centre" setting, or the middle of its pieces.
   function groupCentre(map, model, name) {
@@ -815,6 +825,7 @@
   // The menu card of a globe map: Learn and Play next to its name (until it has been played, only Play, which opens
   // Learn: the map's "learn_first"), the slider (once played) and how each of its boards is going.
   function globeCard(card, map, count) {
+    if (map.menu_style === 'boxes') { globeBoxes(card, map, count); return; }
     var fresh = map.learn_first && !mapPlayed(map), last = globeLast(map), saved = extra.m[map.id] || {};
     var head = el('div', 'gHead'), btns = el('span', 'gBtns');
     head.appendChild(el('h3', '', mapStr(map, 'name')));
@@ -834,7 +845,7 @@
       pick: function (m) { startGame(playMap(map, m), 'regions'); } }));
     var boards = globeBoards(map), st = el('div', 'gStatus');
     boards.forEach(function (id) {
-      var m = map.models.filter(function (x) { return globeBoard(map, x) === id; }), goal = goalFor(map, 'regions');
+      var m = map.models.filter(function (x) { return globeBoard(map, x) === id; }), goal = modelGoal(map, m[0]);
       var line = el('div', 'gLine'), n = playsOf(id), parts = [];
       if (goal) parts.push(tr('menu.goal', { pct: goal }));
       parts.push(scores[id] ? bestLine(id) : tr(n ? 'menu.no_result' : 'menu.not_played'));
@@ -846,6 +857,42 @@
       st.appendChild(line);
     });
     card.appendChild(st);
+  }
+
+  function modelGoal(map, model) { return model.goal !== undefined ? +model.goal : goalFor(map, 'regions'); }
+  function modelPlayed(map, model) { return playsOf(globeBoard(map, model)) > 0; }
+
+  // The menu card of a globe map shown as BOXES (the Seas map's "menu_style": 'boxes'): one box per model, like a
+  // map's mode buttons. The box plays its model; a small Learn button sits in its top corner. Until a box's model has
+  // been played (learn first), it has no Learn button and the box opens Learn.
+  function globeBoxes(card, map, count) {
+    card.appendChild(el('h3', '', mapStr(map, 'name')));
+    card.appendChild(el('div', 'blurb', mapStr(map, 'blurb') || ''));
+    langNote(card, map);
+    var row = el('div', 'gBoxes');
+    map.models.forEach(function (m) {
+      var id = globeBoard(map, m), goal = modelGoal(map, m), fresh = map.learn_first && !modelPlayed(map, m);
+      var box = el('div', 'gBox'), b = el('button', 'modeBtn');
+      b.setAttribute('data-map', map.id); b.setAttribute('data-mode', 'model-' + m.id);
+      b.appendChild(el('b', '', globeStr(map, 'models', m.id, 'title')));
+      if (goal) b.appendChild(el('small', 'goal', tr('menu.goal', { pct: goal })));
+      if (fresh) b.appendChild(el('small', '', tr('menu.learn_first')));
+      var holder = { total: 0, done: 0 };
+      statusLines(b, id, goal, holder);
+      count.total += holder.total; count.done += holder.done;
+      b.onclick = function () { if (fresh) showLearn(map, m); else startGame(playMap(map, m), 'regions'); };
+      box.appendChild(b);
+      if (!fresh) {
+        box.classList.add('hasLearn');
+        var l = el('button', 'gBoxLearn', modeLabel('practice'));
+        l.setAttribute('data-map', map.id); l.setAttribute('data-mode', 'learn-' + m.id);
+        l.setAttribute('aria-label', modeLabel('practice') + ': ' + globeStr(map, 'models', m.id, 'title'));
+        l.onclick = function () { showLearn(map, m); };
+        box.appendChild(l);
+      }
+      row.appendChild(box);
+    });
+    card.appendChild(row);
   }
 
   // ---- The Learn page of a globe map ----
@@ -866,7 +913,7 @@
     learn.map = null; learn.view = null;
     buildMenu();
     show('menu');
-    var b = map && $('menuList').querySelector('.gBtn[data-map="' + map.id + '"]');
+    var b = map && $('menuList').querySelector('.gBtn[data-map="' + map.id + '"], .gBox .modeBtn[data-map="' + map.id + '"]');
     if (b) b.focus();
   }
   function learnName(name) { return regionStr(learn.map, { name: name }, 'name'); }
@@ -880,12 +927,26 @@
     $('learnCredit').textContent = mapStr(map, 'credit') || '';
     var box = $('learnSliderBox');
     box.innerHTML = '';
-    box.appendChild(sliderWrap(map, { cur: model.id, done: (extra.m[map.id] || {}).done || [], pick: function (m) {
+    function pick(m) {
       learn.model = m; learn.sel = m.focus || null; drawLearn();
       if (learn.sel) learn.view.turnTo(groupCentre(map, m, learn.sel));
+      else if (m.centre) learn.view.turnTo(m.centre);
       var n = $('learnSliderBox').querySelector('[data-model="' + m.id + '"]');
       if (n) n.focus();
-    } }));
+    }
+    if (map.menu_style === 'boxes') {                 // (a map shown as boxes: a button for each model)
+      var row = el('div', 'gChoices');
+      map.models.forEach(function (m) {
+        var b = el('button', 'gChoice' + (m.id === model.id ? ' cur' : ''), globeStr(map, 'models', m.id, 'title'));
+        b.setAttribute('data-model', m.id);
+        b.setAttribute('aria-pressed', m.id === model.id ? 'true' : 'false');
+        b.onclick = function () { pick(m); };
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    } else {
+      box.appendChild(sliderWrap(map, { cur: model.id, done: (extra.m[map.id] || {}).done || [], pick: pick }));
+    }
     $('learnModel').textContent = globeStr(map, 'models', model.id, 'title');
     // the key: each place of this model, a button that shows what it is
     var key = $('learnKey'), names = [];
@@ -903,7 +964,7 @@
       key.appendChild(li);
     });
     // the globe, turned and zoomed as before
-    var old = learn.view, v = SingeGlobe.view({ cls: 'learnGlobe', rotate: old ? old.rotation() : map.rotate });
+    var old = learn.view, v = SingeGlobe.view({ cls: 'learnGlobe', rotate: old ? old.rotation() : modelRotate({ model: model, rotate: map.rotate }) });
     if (old) v.setZoom(old.zoom());
     drawGlobeModel(map, model, v, true);
     v.svg.addEventListener('click', function (e) {
@@ -983,15 +1044,17 @@
     var svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     function addRegion(r, i) {
-      var d = r.d;                       // ready-made path wins if supplied
-      if (!d) {
+      var d = r.d || '';                 // ready-made path wins if supplied (a place that is only a circle has none: a cape)
+      if (!d && r.poly) {
         d = 'M' + r.poly.map(function (p) {
           return ((p[0] - b[0]) * k).toFixed(1) + ',' + ((b[3] - p[1]) * k).toFixed(1);
         }).join('L') + 'Z';
       }
       var path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('d', d);
-      path.setAttribute('class', r.inactive ? (r.off ? 'region inactive off' : 'region inactive') : 'region');
+      var cls = r.inactive ? (r.off ? 'region inactive off' : 'region inactive') : 'region';
+      if (r.kind === 'water') cls += ' water';         // (a bay or estuary: drawn as water, Sierra Leone's coast map)
+      path.setAttribute('class', cls);
       path.setAttribute('data-name', r.name);
       path.setAttribute('data-i', i);    // index back into map.regions
       svg.appendChild(path);
@@ -1133,7 +1196,12 @@
       var w = r.capital && r.capital.withRegion;
       map.regions.forEach(function (q, k) { if (w && q.name === w) g.sharedWith[k] = true; });
     });
-    if (!g.wrap) { placeCaps(svg, capList(map, null), []); return; }
+    if (!g.wrap) {                                    // a flat map: capitals, and the circles of its tiny places (if any)
+      var flatMk = g.mode !== 'capitals' ? markerList(map, null) : [];
+      placeMarkers(svg, flatMk);
+      if (wantCaps) placeCaps(svg, capList(map, null), flatMk);
+      return;
+    }
     var wantMk = g.mode !== 'capitals';
     var mainMk = wantMk ? markerList(map, null) : [];
     placeMarkers(g.tile, mainMk);
@@ -1431,7 +1499,7 @@
     $('stripBox').style.marginTop = '';
     var svg;
     if (globe) {                                               // a globe map: the model's pieces on a globe (section 3c)
-      g.globe = SingeGlobe.view({ rotate: map.rotate });
+      g.globe = SingeGlobe.view({ rotate: modelRotate(map) });
       drawGlobeModel(map.base, map.model, g.globe, false);
       svg = g.globe.svg;
     } else svg = wrap ? buildWorld(map) : buildSvg(map);
@@ -1490,7 +1558,8 @@
       if (wrap && map.window) fitWindow(svg);         // (before fitWorld: the view decides the map's shape)
       if (!wrap) fitView(svg); else fitWorld();
       if (wrap) greyLakes(g.tile);                     // (after show: it measures the shapes)
-      if (mode === 'capitals' || practice || wrap) addCapitals(svg, map);   // practice shows capitals too; world maps add markers
+      // practice shows capitals too; world maps, and flat maps with tiny places (Sierra Leone's coast), add markers
+      if (mode === 'capitals' || practice || wrap || map.markers) addCapitals(svg, map);
       if (mode !== 'capitals' && !wrap) addHalos(svg, map);
     }
     $('promptFlag').classList.add('hidden');
@@ -1803,7 +1872,8 @@
     buildMenu();
     show('menu');
     // the keyboard goes back to the button of the game just left (and the page scrolls to it)
-    var mb = g.map && (g.map.base ? $('menuList').querySelector('.gBtn[data-map="' + g.map.base.id + '"][data-mode="play"]')
+    var mb = g.map && (g.map.base ? $('menuList').querySelector('.gBtn[data-map="' + g.map.base.id + '"][data-mode="play"], ' +
+                                                                 '.modeBtn[data-map="' + g.map.base.id + '"][data-mode="model-' + g.map.model.id + '"]')
                                   : $('menuList').querySelector('.modeBtn[data-map="' + g.map.id + '"][data-mode="' + g.mode + '"]'));
     if (mb) mb.focus();
   }

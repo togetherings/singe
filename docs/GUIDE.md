@@ -99,8 +99,8 @@ A map with `learn_first: true` in its settings starts with one button, **Play**,
 first, then play" under it). Learn then has a Play button of its own (in the game bar, next to Back). Once one of the
 map's games has been played (to the end, whatever the accuracy), its card has every button. The globe maps use it.
 
-## Globe maps: Continents and Tectonic plates
-The World package starts with two maps drawn on a globe that turns (drag it; zoom with the buttons, the wheel or two
+## Globe maps: Continents, Tectonic plates, Oceans and Seas
+The World package starts with four maps drawn on a globe that turns (drag it; zoom with the buttons, the wheel or two
 fingers; the arrow keys with Shift turn it). `js/globe.js` draws it with d3-geo's orthographic projection (`js/vendor/`,
 version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/README.md` says how):
 
@@ -124,6 +124,20 @@ version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/R
   Islands are in Oceania; Lord Howe and Norfolk Islands on Zealandia.
 - **Plates:** PB2002's 52 plates, each small one merged into the plate it is usually counted with (`MERGE` in
   `tools/globe.py`): 8 major plates, then 9 minor ones.
+- **Oceans and Seas** draw the same shapes file, `maps/oceans/shapes.js` (the Seas map's entry in edugame.json has
+  `"shapes": "oceans"`): water pieces from Natural Earth's sea areas, the 20 major seas each with its gulfs and bays
+  (`MAJOR_SEAS` in `tools/globe.py`), and the oceans with every other sea in them, the Southern Ocean in three sectors.
+  Its `water: true` draws the pieces as water and the land over them (grey, `.gcover`; a click on it does nothing).
+  Oceans: a slider (1, 3, 4, 5). Seas: `menu_style: 'boxes'`, a box per model, each with its own `goal`; the box plays,
+  and a small Learn button sits in its corner once that model has been played. Its Learn page has a button per model
+  instead of the slider, and turns the globe to the model's `centre`.
+
+## Sierra Leone: coast and islands
+`tools/sierra_leone_coast.py` makes `maps/sierra_leone_coast/shapes.js` from `data/sierra_leone/` (the tool says where
+each line runs). A region with `kind: 'water'` is drawn as water (`.region.water`); one with `off` is grey and not
+asked about (the districts behind, and the Moa round Tiwai Island). A place with `mk` (in map units) gets a circle while
+it is smaller than `marker_px` on screen, as on the World map; a place with no outline (`d: ''`, a cape) is only its
+circle. Flat maps get circles when any of their places has `mk`.
 
 ## Packages and the kit
 `packages` in `edugame.json` lists the zips: each has an `id` (lower-case letters, digits and -: `north-america`), a `title` and `description` (words in `lang/`, like `package.north_america`; Kolibri shows these), a short name `config.name` (`package.north_america_name`: "North America", the title of the map menu and the name on the site's menu), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed twice, once for UN countries (`world`) and once for everything (`world_all`). `package_files: ["maps/*"]` keeps each map only in the packages that list it.

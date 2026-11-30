@@ -41,9 +41,9 @@ PACKAGES = {
                       ["Amérique du Nord", "Amérique centrale"]),
     "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
-    "world": (["Continents", "Tectonic plates", "World: UN countries", "World: all countries, territories and islands"],
+    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories and islands"],
               ["Continents", "Plaques tectoniques"]),
-    "sierra-leone": (["Sierra Leone"], ["Sierra Leone", "Sierra Leone"]),
+    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast and islands"], ["Sierra Leone", "Sierra Leone : côte et îles"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
@@ -125,6 +125,8 @@ def check(browser, package, shots):
             check_oceania(game)
         if package == "south-america":
             check_claimed(game)
+        if package == "sierra-leone":
+            check_coast(game, page, shots)
         page.close()
     finally:
         server.shutdown()
@@ -333,7 +335,7 @@ def check_globe(game, page, shots):
     assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
     assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
     assert "Played 1 time" in cont.locator(".gStatus").inner_text()
-    assert game.locator("#menuDone").inner_text() == "1 of 5 done"                           # 100%: the Continents goal
+    assert game.locator("#menuDone").inner_text() == "1 of 10 done"                          # 100%: the Continents goal
     if shots:
         page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
     cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
@@ -353,6 +355,78 @@ def check_globe(game, page, shots):
     assert game.locator("#total").inner_text() == "17"
     if shots:
         page.screenshot(path=os.path.join(shots, "world-plates.png"))
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+    check_oceans_seas(game, page, shots)
+
+
+def check_oceans_seas(game, page, shots):
+    """The Oceans map (a slider: 1, 3, 4, 5) and the Seas map (four boxes, each with its own goal, and a Learn button
+    once played)."""
+    oceans = game.locator(".mapCard").nth(2)
+    assert oceans.locator(".gBtn").count() == 1
+    oceans.locator(".gBtn").click()
+    game.locator("#learnTitle:has-text('Choose the oceans')").wait_for()
+    assert game.locator("#learnSliderBox .gnode").count() == 4
+    assert game.locator("#learnKey .keyItem").count() == 5                                   # five oceans, at first
+    game.locator("#learnSliderBox .gnode[data-model='3']").click()
+    assert game.locator("#learnKey .keyItem").count() == 3
+    game.locator("#learnPlay").click()
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "3"
+    assert page.frames[1].evaluate(PLAY_GLOBE, ["oceans", "3"]) == 3
+    game.locator("#results:not(.hidden)").wait_for()
+    assert game.locator("#resAcc").inner_text() == "100%"
+    game.locator("#menuBtn").click()
+    seas = game.locator(".mapCard").nth(3)
+    assert seas.locator(".gBox").count() == 4 and seas.locator(".gBoxLearn").count() == 0    # not played: no Learn buttons
+    assert "Goal: 100%" in seas.locator(".gBox").nth(2).inner_text()                         # the Indian seas: 4 places
+    seas.locator(".gBox").nth(2).locator(".modeBtn").click()                                 # not played: opens Learn
+    game.locator("#learnTitle:has-text('Choose the seas')").wait_for()
+    assert game.locator("#learnSliderBox .gChoice").count() == 4
+    assert game.locator("#learnSliderBox .gChoice.cur").get_attribute("data-model") == "indian"
+    assert game.locator("#learnKey .keyItem").count() == 4
+    game.locator("#learnKey .keyItem", has_text="Red Sea").click()
+    assert "Bab-el-Mandeb" in game.locator("#learnInfoList").inner_text()
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-seas-learn.png"))
+    game.locator("#learnPlay").click()
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "4"
+    assert game.locator("#mapBox .gcover").count() == 1                                      # the land over the water
+    assert page.frames[1].evaluate(PLAY_GLOBE, ["seas", "indian"]) == 4
+    game.locator("#results:not(.hidden)").wait_for()
+    game.locator("#menuBtn").click()
+    seas = game.locator(".mapCard").nth(3)
+    box = seas.locator(".gBox").nth(2)
+    assert box.locator(".gBoxLearn").count() == 1 and "met" in box.locator(".modeBtn").get_attribute("class")
+    assert seas.locator(".gBoxLearn").count() == 1                                           # only the box that was played
+    assert game.locator("#menuDone").inner_text() == "3 of 10 done"
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-seas-menu.png"))
+    box.locator(".gBoxLearn").click()                                                        # its Learn button
+    game.locator("#learnTitle:has-text('Choose the seas')").wait_for()
+    game.locator("#learnBack").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
+def check_coast(game, page, shots):
+    """Sierra Leone's coast: bays and estuaries (water), shores, islands and capes (circles)."""
+    card = game.locator(".mapCard").nth(1)
+    card.locator(".modeBtn").nth(0).click()                                                  # Learn
+    game.locator("#mapBox svg").wait_for()
+    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 4
+    assert game.locator("#mapBox .mk").count() >= 3                                          # the capes, at least
+    game.locator("#mapBox .mk[data-name='Cape Sierra Leone']").dispatch_event("click")
+    game.locator("#infoBack:not(.hidden)").wait_for()
+    assert game.locator("#infoTitle").inner_text() == "Cap Sierra Leone"                    # (in French by now)
+    game.locator("#infoClose").click()
+    if shots:
+        page.screenshot(path=os.path.join(shots, "sierra-leone-coast.png"))
+    game.locator("#backBtn").click()
+    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "18"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
 

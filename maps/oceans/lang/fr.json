@@ -1,0 +1,92 @@
+{
+  "name": "Océans",
+  "blurb": "Un océan, ou trois, quatre ou cinq ? Découvrez les façons de partager les eaux du monde, puis trouvez les océans sur le globe.",
+  "credit": "Mers et océans : Natural Earth (domaine public, naturalearthdata.com), dessinés sur un globe avec d3-geo. Quand l'océan Austral n'est pas compté, ses eaux vont à l'océan qui est au nord, partagées au cap Horn, au cap des Aiguilles et en Tasmanie.",
+  "learn": {
+    "heading": "Choisissez les océans",
+    "intro": "Tous les océans sont reliés : où l'un finit et où commence le suivant est un choix humain. Certains comptent un seul océan mondial, d'autres trois, quatre ou cinq ; cinq est le plus courant aujourd'hui. Choisissez le modèle que vous voulez apprendre et jouer.",
+    "headings": {
+      "a": "Où il se trouve",
+      "b": "À savoir",
+      "c": "Pourquoi certains le comptent, et d'autres non"
+    },
+    "others_title": "D'autres idées d'océans et de mers, et pourquoi elles ne sont pas ici",
+    "others": [
+      {
+        "name": "Les sept mers",
+        "text": "Une vieille expression pour toutes les mers du monde. Lesquelles étaient les sept a changé selon les époques et les lieux : ce n'a jamais été un vrai compte."
+      },
+      {
+        "name": "La mer Caspienne",
+        "text": "Le plus grand lac du monde. On l'appelle une mer parce que son eau est salée, mais elle n'est pas reliée à l'océan."
+      },
+      {
+        "name": "La mer Morte",
+        "text": "Un autre lac salé, qui n'est pas relié à l'océan. Ses rives sont les terres les plus basses du monde, à environ 430 m sous le niveau de la mer."
+      }
+    ]
+  },
+  "regions": {
+    "World Ocean": {
+      "name": "Océan mondial",
+      "a": "Tous les océans réunis : une seule masse d'eau salée autour des continents.",
+      "b": "Il couvre environ 71 % de la surface de la Terre et contient environ 97 % de son eau.",
+      "c": "Les scientifiques parlent souvent d'un seul océan mondial, car l'eau, la chaleur et la vie circulent librement entre ses parties. Le partager en océans est un choix humain."
+    },
+    "Pacific Ocean": {
+      "name": "Océan Pacifique",
+      "a": "Entre l'Asie et l'Océanie à l'ouest et les Amériques à l'est.",
+      "b": "Le plus grand et le plus profond des océans : il couvre environ un tiers de la Terre, plus que toutes les terres réunies, et contient la fosse des Mariannes, profonde de près de 11 km.",
+      "c": "Tous les modèles le comptent. Magellan l'a appelé « pacifique » en 1520."
+    },
+    "Atlantic Ocean": {
+      "name": "Océan Atlantique",
+      "a": "Entre les Amériques à l'ouest et l'Europe et l'Afrique à l'est.",
+      "b": "Le deuxième plus grand océan. La dorsale médio-atlantique le parcourt en son milieu : un nouveau fond de mer s'y forme, et l'océan s'élargit lentement.",
+      "c": "Tous les modèles le comptent. Dans le modèle à trois océans, il comprend aussi l'océan Arctique."
+    },
+    "Indian Ocean": {
+      "name": "Océan Indien",
+      "a": "Entre l'Afrique, l'Asie et l'Australie.",
+      "b": "Le troisième plus grand et le plus chaud des océans. Ses vents de mousson portent les marchands entre l'Afrique, l'Arabie, l'Inde et l'Asie du Sud-Est depuis des milliers d'années.",
+      "c": "Tous les modèles le comptent. C'est le seul océan qui porte le nom d'un pays."
+    },
+    "Arctic Ocean": {
+      "name": "Océan Arctique",
+      "a": "Autour du pôle Nord, entre l'Amérique du Nord, l'Europe et l'Asie.",
+      "b": "Le plus petit et le moins profond des océans, couvert de glace de mer flottante une grande partie de l'année. La glace recule à mesure que le climat se réchauffe.",
+      "c": "Certaines listes anciennes le comptent comme une mer de l'Atlantique, parce qu'il est petit et presque entouré de terres."
+    },
+    "Southern Ocean": {
+      "name": "Océan Austral",
+      "a": "Autour de l'Antarctique, au sud d'environ 60° S.",
+      "b": "Le courant circumpolaire antarctique, le plus puissant de la Terre, en fait tout le tour d'ouest en est.",
+      "c": "Longtemps compté comme la partie sud des océans Atlantique, Indien et Pacifique. L'Organisation hydrographique internationale l'a proposé en 2000, et National Geographic le reconnaît depuis 2021."
+    }
+  },
+  "models": {
+    "1": {
+      "title": "Un seul océan mondial",
+      "short": "un seul océan mondial",
+      "add": "Un seul océan mondial"
+    },
+    "3": {
+      "title": "Trois océans",
+      "short": "trois océans",
+      "add": "Nouveau : les océans Pacifique, Atlantique et Indien",
+      "a": "Les trois grands bassins entre les continents : le Pacifique, l'Atlantique et l'océan Indien.",
+      "b": "Les eaux autour de l'Antarctique sont partagées entre eux, et l'Arctique est compté avec l'Atlantique.",
+      "c": "C'est ainsi que beaucoup de livres et de cartes anciens partageaient les océans."
+    },
+    "4": {
+      "title": "Quatre océans",
+      "short": "quatre océans",
+      "add": "Nouveau : l'océan Arctique"
+    },
+    "5": {
+      "title": "Cinq océans",
+      "short": "cinq océans",
+      "add": "Nouveau : l'océan Austral"
+    }
+  }
+}
