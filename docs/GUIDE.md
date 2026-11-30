@@ -33,7 +33,7 @@ The appearance is kept on the device. The language is kept in the learner's save
 
 **Pointing** (hover and keyboard): an unanswered place turns `--land-hover` (white in light, grey in dark), an answered one gets `--shade` (15%) lighter, and it gets an outline drawn above everything (`drawPointers` in `js/game.js`: copies of the shape's outline at the end of its group; a ring 5 pixels round a circle), a band of `--point` edged with `--line`. The hint and the wrong-part flash get a thick dashed outline.
 ## The site's menu
-`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled and changed): the first page of the website and of the all-maps offline copy. It has two cards, each with its own "x of y done": the continents and the World (Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns: `"menu": {"wide": true}`), and Countries (the packages with `"menu": {"group": "countries"}` in their config). Oceania is greyed, "Coming soon", until it has maps (`SOON` in `menu/menu.js`: remove it then). The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
+`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled and changed): the first page of the website and of the all-maps offline copy. It has two cards, each with its own "x of y done": the continents and the World (Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns: `"menu": {"wide": true}`), and Countries (the packages with `"menu": {"group": "countries"}` in their config). A set still to come can be shown greyed, "Coming soon" (`SOON` in `menu/menu.js`; Oceania was, before it had maps). The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
 
 ## The game bar and zoom buttons
 Line 1: Back (left; the ⌨ button for the list of keys is the kit's, beside Options in the header), Skip back / Skip (middle), Time and Found, or Practice's totals (right). Line 2: what to find, alone in the middle (just the name, no "Find:"; the flag in Flags mode, whose question is only for screen readers). Line 3: the feedback. The zoom buttons are a stack, ⌂ (the whole map) over + over −, at the top right of the map.
@@ -163,7 +163,8 @@ The regions: North and Central Asia (ESCAP's: Russia, Georgia, Armenia, Azerbaij
 countries), East Asia (M49's Eastern Asia), Southeast Asia (ASEAN, 11 with Timor-Leste), South Asia (SAARC: with
 Afghanistan, without Iran) and West Asia (M49's Western Asia without the Caucasus, plus Iran and Egypt). The regional
 maps have UN countries only (and Palestine); "Asia: all" adds Taiwan, Hong Kong, Macau, Northern Cyprus, Abkhazia,
-South Ossetia, Sakhalin, the Okinawa Islands, Christmas Island and the Cocos (Keeling) Islands (Australian, but on the
+South Ossetia, Sakhalin, the Okinawa Islands, the Ogasawara/Bonin Islands (also on the Oceania maps), the Golan Heights,
+the Andaman and Nicobar Islands, Christmas Island and the Cocos (Keeling) Islands (Australian, but on the
 Asian side of the Wallace Line).
 - **`view`** (`[west, south, east, north]` in degrees) sets a window's box by hand instead of fitting it to the places
   in the game. The two whole-Asia maps (`[26, -13.5, 150, 62]`) use it to cut Russia off at 62 deg N and 150 deg E:
@@ -196,6 +197,23 @@ Hawaii and Easter Island are left out (they are in Oceania).
 - The Galápagos are in a box off Ecuador, at about their real latitude (Amazonia and the whole-continent maps).
 - **Tierra del Fuego** is one place on the "all" maps, made of two parts in the shapes file (Argentina's and Chile's,
   with `join`): `worldScope` puts their shapes together, keeping the border, and its `part_of` is both countries.
+
+## Oceania maps
+Five more windows on the World map (`maps/oceania/settings.js`, `maps/oceania/lang/fr.json`). The regions are SINGE's own
+(the owner's choice): Australia and Melanesia (Australia, Papua New Guinea, the Solomon Islands, Vanuatu, Fiji, with
+Indonesia and Timor-Leste, which are in Asia too), Micronesia (Palau, Micronesia, the Marshall Islands, Nauru, Kiribati)
+and Polynesia (New Zealand, Samoa, Tonga, Tuvalu: the Polynesian Triangle). Hawaii, Easter Island/Rapa Nui and the
+Ogasawara/Bonin Islands are stand-ins on the UN maps. Christmas Island and the Cocos (Keeling) Islands stay on the Asia
+maps only.
+- **Across 180°:** the `view` of a map that goes past the 180th meridian is written with east longitudes past 180 (236 =
+  124 deg W). The game then draws the second copy of the world (`g.across`), and the keyboard uses the copy's places.
+  A cut-out box past 180 is placed the same way (Easter Island/Rapa Nui: `at: [232.85, -26.75]`).
+- **`chains: true`**: a dashed outline round each island group (`ch` in the shapes file, worked out by `tools/world.py`
+  over `PACIFIC_AREA` for `PACIFIC_CHAINS`, with longitudes west of 0 moved past 180). Each place's outline is also an
+  invisible click area under its islands (`.chainhit`): a click anywhere inside it counts. The World map's Pacific box
+  works the same way (`c` in each place's box record).
+- **Small islands** (less than `SMALL_EXTENT` = 0.6 deg across) are simplified to `FINE_TOLERANCE` (0.006 deg) and
+  written to a tenth of a map unit, everywhere on the World map's shapes.
 
 ## Disputed places
 - **`claimed_by`** (a region's settings): the countries that claim a disputed place. When one of them is asked for and

@@ -134,7 +134,7 @@
     },
     'Chile': {
       capital: { name: 'Santiago', lat: -33.4402, lon: -70.6505, info: '' },
-      info: 'Easter Island (Rapa Nui) and its part of Tierra del Fuego (together with Argentina\'s) are separate places on the maps of all countries and territories.',
+      info: 'Easter Island/Rapa Nui and its part of Tierra del Fuego (together with Argentina\'s) are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/cl.svg'
     },
     'Colombia': {

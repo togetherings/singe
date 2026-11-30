@@ -260,6 +260,9 @@
   /* straight-sided boxes around the island groups of the Pacific box, and big lakes drawn as water */
   .chain { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 3; opacity: .7; stroke-linejoin: round;
            vector-effect: non-scaling-stroke; pointer-events: none; }
+  .chain.off { opacity: .35; }
+  .chainhit { fill: transparent; stroke: none; pointer-events: fill; }      /* a click inside a group's outline is the group's */
+  #stripBox .chainhit { pointer-events: fill; }
   .lake { fill: var(--water); stroke: var(--line); stroke-width: 1; stroke-linejoin: round; pointer-events: none;
           fill-rule: evenodd; vector-effect: non-scaling-stroke; }
   .inbox { fill: var(--inbox-bg); stroke: var(--line); stroke-width: 1.5; pointer-events: none; vector-effect: non-scaling-stroke; }

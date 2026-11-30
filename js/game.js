@@ -151,7 +151,7 @@
     merge = merge || {};
     keep = keep || {};
     src.forEach(function (r) {
-      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn };
+      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn, ch: r.ch };
       Object.keys(r.ins || {}).forEach(function (k) { o.ins[k] = [r.ins[k]]; });
       by[r.name] = o;
     });
@@ -293,7 +293,7 @@
           }
         }
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
-                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn,
+                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn, ch: r.ch,
                        standIn: r.standIn, province: rs.province, info: rs.info, flag: r.standIn ? '' : rs.flag, capital: capital,
                        claimedBy: rs.claimed_by });
       });
@@ -341,7 +341,7 @@
                   pass_accuracy: s.pass_accuracy, skip: s.skip, modes: s.modes, regions: regions,
                   wrap: shape.wrap, strip: insets.length ? shape.strip : null, strip_y: insets.length ? shape.strip_y : null,
                   total: insets.length ? shape.total : null, lakes: shape.lakes, window: !!inGame, view_pad: s.view_pad, view: s.view,
-                  cutouts: shape.wrap ? s.cutouts : null,
+                  cutouts: shape.wrap ? s.cutouts : null, chains: !!s.chains,
                   insets: insets, scope: scope, max_map_height: s.max_map_height,
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
                   circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known });
@@ -782,7 +782,7 @@
       placeCaps(g.tile, capList(map, null), mainMk);
       (map.insets || []).forEach(function (ins) { placeCaps(g.strip, capList(map, ins), boxMk[ins.id]); });
     }
-    if (g.infinite) {                                 // second copy of the world, one world-width to the right
+    if (g.infinite || g.across) {                     // second copy of the world, one world-width to the right
       var copy = g.tile.cloneNode(true);
       copy.setAttribute('transform', 'translate(' + map.size[0] + ',0)');
       g.svg.appendChild(copy);
@@ -914,11 +914,23 @@
       tile.appendChild(box);
     });
   }
+  // GROUP OUTLINES ("chains"): a dashed outline round each island group of the Pacific (the World map's Pacific box, and
+  // the Oceania maps: "chains: true" in their settings), worked out by tools/world.py (each place's own: "c" in a box,
+  // "ch" on the main map). A click anywhere inside a place's outline counts as a click on that place (.chainhit: the
+  // same outline, filled invisibly, under the islands), so Kiribati can be found anywhere from Tarawa to Kiritimati.
+  function chainEls(parent, r, i, d) {
+    if (!r.inactive) parent.appendChild(svgEl('path', { d: d, 'class': 'chainhit', 'data-i': i, 'data-name': r.name }));
+    parent.appendChild(svgEl('path', { d: d, 'class': 'chain' + (r.off ? ' off' : '') }));
+  }
+  function addChains(parent, map) {
+    map.regions.forEach(function (r, i) { if (r.ch) chainEls(parent, r, i, r.ch); });
+  }
   function buildWorld(map) {
     var svg = svgEl('svg', { viewBox: '0 0 ' + map.size[0] + ' ' + map.size[1] });
     var tile = svgEl('g', { 'class': 'tile' });
     // (No wide invisible "halo" outlines on a world map: the circles of tiny regions do that job, and a halo several
     // times bigger than a tiny island overlapped its neighbours - Wallis and Futuna next to Samoa, for one.)
+    if (map.chains) addChains(tile, map);           // (under the regions: a click on an island is the island's)
     inOrder(map, function (r, i) { if (r.d) addRegion(tile, r, i, r.d, r.s); });
     // big lakes that cross borders (Great Lakes, Victoria, Malawi...) are drawn as water on top of the land
     (map.lakes || []).forEach(function (l) { tile.appendChild(svgEl('path', { d: l.d, 'class': 'lake' })); });
@@ -973,11 +985,13 @@
       svg.appendChild(clip);
       svg.appendChild(svgEl('rect', { 'class': 'inbox', x: ins.x, y: ins.y, width: ins.w, height: ins.h }));
       var grp = svgEl('g', { 'clip-path': 'url(#clip_' + ins.id + ')' });
+      map.regions.forEach(function (r, i) {          // each island group's outline (see chainEls), under the islands
+        ((r.ins && r.ins[ins.id]) || []).forEach(function (p) { if (p.c) chainEls(grp, r, i, p.c); });
+      });
       inOrder(map, function (r, i) {
         ((r.ins && r.ins[ins.id]) || []).forEach(function (p) { if (p.d) addRegion(grp, r, i, p.d, p.s); });
       });
       svg.appendChild(grp);
-      if (ins.chains) svg.appendChild(svgEl('path', { 'class': 'chain', d: ins.chains }));   // boxes around the island groups
       // the title is INSIDE the box, at the top right (where there is room)
       var title = svgEl('text', { 'class': 'intitle', x: ins.x + ins.w - 14, y: ins.y + 70, 'text-anchor': 'end' });
       title.textContent = insetTitle(map, ins);
@@ -1039,7 +1053,8 @@
     g = { map: map, mode: mode, order: shuffle(indices), pos: 0, wrong: 0, tries: 0,
           clicks: 0, found: 0, start: Date.now(), timer: null, done: {}, grade: {}, triesOf: {},
           wrap: wrap, root: $('game'), ratio: 1,
-          infinite: wrap && (map.infinite_scroll !== undefined ? !!map.infinite_scroll : !!CONFIG.infinite_scroll) };
+          infinite: wrap && (map.infinite_scroll !== undefined ? !!map.infinite_scroll : !!CONFIG.infinite_scroll),
+          across: wrap && !!map.view && map.view[2] > 180 };   // a window across 180 deg (Oceania: east of 180 is written 180 + degrees past it) needs the second copy
     kb.key = null; ptrMouse = null;
     $('mapBox').innerHTML = '';
     $('stripBox').innerHTML = '';
@@ -1063,7 +1078,7 @@
     function hoverHalo(e, on) {
       var t = e.target, cl = t.classList, k, els, key = null;
       if (!cl) return;
-      if ((cl.contains('halo') || cl.contains('region') || cl.contains('mk')) && !cl.contains('inactive')) {
+      if ((cl.contains('halo') || cl.contains('region') || cl.contains('mk') || cl.contains('chainhit')) && !cl.contains('inactive')) {
         els = g.root.querySelectorAll('.region[data-i="' + t.getAttribute('data-i') + '"], .mk[data-i="' + t.getAttribute('data-i') + '"]');
         for (k = 0; k < els.length; k++) els[k].classList.toggle('hover', on);
         if (g.mode !== 'capitals') key = 'r' + t.getAttribute('data-i');
@@ -1631,6 +1646,7 @@
         if (c0.tagName === 'circle') { x = +c0.getAttribute('cx'); y = +c0.getAttribute('cy'); }
         else if (!strip && r && r.mk) { x = r.mk[0]; y = r.mk[1]; }                  // a country's own middle (not its overseas parts')
         else { var b = el.getBBox(); x = b.x + b.width / 2; y = b.y + b.height / 2; }
+        if (!strip && g.across && x < zc.base.x) x += g.map.size[0];              // (a window across 180: the copy past it)
         out.push({ key: key, el: cap ? el.querySelector('.hit') : el, x: strip ? x * sx : x, y: strip ? sy0 + y * sx : y, strip: strip });
       }
     }

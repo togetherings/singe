@@ -34,6 +34,8 @@ PACKAGES = {
               "Asia: all countries and territories"], ["Asie du Nord et centrale", "Asie de l'Est"]),
     "africa": (["North Africa", "West Africa", "Central Africa", "East Africa", "Southern Africa", "Africa: UN countries",
                 "Africa: all countries and territories"], ["Afrique du Nord", "Afrique de l'Ouest"]),
+    "oceania": (["Australia and Melanesia", "Micronesia", "Polynesia", "Oceania: UN countries",
+                 "Oceania: all countries and territories"], ["Australie et Mélanésie", "Micronésie"]),
     "north-america": (["North America", "Central America", "Caribbean: Greater Antilles and Lucayan Archipelago",
                        "Caribbean: Lesser Antilles", "North America: UN countries", "North America: all countries and territories"],
                       ["Amérique du Nord", "Amérique centrale"]),
@@ -59,12 +61,18 @@ NA_MAPS = [(3, [-158, 14, -50, 70], [], []), (8, [-93.5, 6.5, -77, 18.6], [], ["
            (13, [-70.5, 9.8, -59.2, 18.9], [], ["Guadeloupe", "Martinique", "Saba", "Sint Eustatius", "Bonaire"]),
            (29, [-158, 6, -10, 70], ["lesser_antilles"], ["Guadeloupe", "San Andrés and Providencia"]),
            (47, [-158, 6, -10, 70], ["lesser_antilles"], [])]
+# The Oceania maps cross 180 deg (east of it written as 180 + degrees): places asked about, the box, the cut-out boxes,
+# and places of other countries asked about on the UN maps.
+OC_MAPS = [(7, [112, -44.5, 182.5, 3.5], [], []), (6, [128, -12.5, 211, 29], [], ["Ogasawara/Bonin Islands"]),
+           (6, [165, -48.5, 236, 29], ["easter_island"], ["Hawaii", "Easter Island/Rapa Nui"]),
+           (19, [112, -48.5, 236, 30], ["easter_island"], ["Hawaii", "Easter Island/Rapa Nui", "Ogasawara/Bonin Islands"]),
+           (31, [112, -48.5, 236, 30], ["easter_island"], [])]
 SA_MAPS = [(7, [-80, -4.5, -51, 13.5], [], ["French Guiana", "Bonaire"]), (4, [-86, -34.5, -34, 5.8], ["galapagos"], []),
            (4, [-81.5, -56.5, -52.5, -17], [], []), (15, [-86, -56.5, -34, 13.5], ["galapagos"], ["French Guiana"]),
            (21, [-86, -56.5, -34, 13.5], ["galapagos"], [])]
 # The Asia maps: how many places each asks about, and the box set by hand ("view": west, south, east, north) if any.
 ASIA_MAPS = [(9, [26, 30, 92, 62]), (5, None), (11, None), (8, None), (17, None), (50, [26, -13.5, 150, 62]),
-             (63, [26, -13.5, 150, 62])]
+             (64, [26, -13.5, 150, 62])]
 
 
 def check(browser, package, shots):
@@ -104,8 +112,10 @@ def check(browser, package, shots):
         if package == "europe":
             check_europe(game)
             check_twin_capitals(game)
-        if package in ("north-america", "south-america"):
-            check_americas(game, NA_MAPS if package == "north-america" else SA_MAPS)
+        if package in ("north-america", "south-america", "oceania"):
+            check_americas(game, {"north-america": NA_MAPS, "south-america": SA_MAPS, "oceania": OC_MAPS}[package])
+        if package == "oceania":
+            check_oceania(game)
         if package == "south-america":
             check_claimed(game)
         page.close()
@@ -174,18 +184,32 @@ def check_americas(game, maps):
         box = view_of(game)
         assert abs(box[0] - (view[0] + 180) * 20.0) < 1 and abs(box[2] - (view[2] - view[0]) * 20.0) < 1, (i, box)
         assert game.locator("#totReg").inner_text() == str(total), (i, game.locator("#totReg").inner_text())
-        assert game.locator("#mapBox .cutout").count() == len(cuts), i
+        assert game.locator("#mapBox .tile:not([transform]) .cutout").count() == len(cuts), i   # (not the copy past 180 deg)
         for name in stand_ins:
             el = game.locator('#mapBox .tile > .region[data-name="%s"]' % name)
-            assert el.count() == 1 and "inactive" not in el.get_attribute("class"), (i, name)
-        if i == len(maps) - 1 and len(maps) == 6:
+            assert el.count() >= 1 and "inactive" not in el.first.get_attribute("class"), (i, name)   # (two on a map across 180 deg)
+        if i == len(maps) - 1 and maps is NA_MAPS:
             for name in ("Saint Martin", "Sint Maarten", "Saba", "Sint Eustatius"):
                 assert game.locator('#mapBox .tile > .region[data-name="%s"]:not(.inactive)' % name).count() == 1, name
-        if i == len(maps) - 1 and len(maps) == 5:
+        if i == len(maps) - 1 and maps is SA_MAPS:
             assert game.locator('#mapBox .tile > .region[data-name="Tierra del Fuego"]:not(.inactive)').count() == 1
             assert game.locator('#mapBox .region[data-name^="Tierra del Fuego ("]').count() == 0
         game.locator("#backBtn").click()
         game.locator("#menu .mapCard").first.wait_for()
+
+
+def check_oceania(game):
+    """The Oceania maps cross 180 deg, so the second copy of the world is drawn; each island group has an outline, and a
+    click anywhere inside a place's outline counts (Kiribati, on Micronesia)."""
+    game.locator("#menu .mapCard").nth(1).locator(".modeBtn").nth(1).click()           # Micronesia, Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#mapBox svg > g.tile").count() == 2                          # (the copy past 180 deg)
+    assert game.locator('#mapBox .chainhit[data-name="Kiribati"]').count() >= 1
+    skip_to(game, "Kiribati")
+    game.locator('#mapBox .chainhit[data-name="Kiribati"]').first.dispatch_event("click")
+    game.locator("#found:has-text('1')").wait_for()
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
 
 
 def skip_to(game, name, tries=80):
@@ -407,14 +431,13 @@ def check_site(browser, shots):
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
         assert names[0].startswith("Studies In Geography: Europe") and "Next" in names[0], names
-        assert names[1:] == ["Studies In Geography: Asia", "Studies In Geography: Africa", "Oceania",
+        assert names[1:] == ["Studies In Geography: Asia", "Studies In Geography: Africa", "Studies In Geography: Oceania",
                              "Studies In Geography: North America", "Studies In Geography: South America", "Studies In Geography: World",
                              "Studies In Geography: Sierra Leone", "Studies In Geography: United States",
                              "Studies In Geography: British Isles", "Studies In Geography: France"], names
-        assert page.locator(".eg-menu-soon").count() == 1                 # Oceania: still to come, not a button
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Sets of maps"
         assert page.locator("#egMenuCountries h2").inner_text() == "Countries"
-        assert page.locator("#egMenuDone").inner_text() == "0 of 6 done"
+        assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
         assert page.locator("#egMenuDoneCountries").inner_text() == "0 of 4 done"
         world = page.locator("#egMenuList li.wide")                       # the World takes both columns
         assert world.count() == 1 and "World" in world.inner_text()
@@ -440,7 +463,7 @@ def check_site(browser, shots):
 
         page.locator(".eg-menu-link").click()                             # back to the sets of maps
         page.locator("#egMenuDoneCountries:has-text('1 of 4 done')").wait_for()
-        assert page.locator("#egMenuDone").inner_text() == "0 of 6 done"
+        assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
         assert "done" in page.locator("#egMenuListCountries .eg-menu-item").first.get_attribute("class")
         assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")
         if shots:

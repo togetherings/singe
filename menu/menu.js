@@ -11,11 +11,12 @@
     group  "countries": listed in the second card, "Countries", with its own "x of y done" (the maps of single
            countries); the others are in the first card (the continents and the World)
 
-  SOON: sets of maps still to come, shown greyed (not buttons) after the package named in "after" (Oceania).
+  SOON: sets of maps still to come, shown greyed (not buttons) after the package named in "after", like
+  { after: "africa", title: "menu.soon_oceania", about: "menu.soon" } (words in lang/). Empty now.
 */
 (function () {
   var t = EduGame.t, site = EduGame.site();
-  var SOON = [{ after: "africa", title: "menu.soon_oceania", about: "menu.soon" }];
+  var SOON = [];
   function el(id) { return document.getElementById(id); }
   function make(tag, cls, text) {
     var e = document.createElement(tag);
