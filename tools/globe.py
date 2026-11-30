@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Make the shapes of the two globe maps (the World package's Continents and Tectonic plates maps).
 
-    python3 tools/globe.py NE_COUNTRIES.geojson PB2002_plates.json PB2002_boundaries.json
+    python3 tools/globe.py NE_COUNTRIES.geojson PB2002_plates.json PB2002_boundaries.json NE_MARINE.geojson
 
   NE_COUNTRIES   Natural Earth 10m Admin 0 - Countries (data/natural_earth/ne_10m_admin_0_countries.geojson.zip)
   PB2002_*       Peter Bird's PB2002 plate model as GeoJSON (github.com/fraxen/tectonicplates, GeoJSON/;
                  Open Data Commons Attribution License)
+  NE_MARINE      Natural Earth 10m Geography - Marine Polys (data/natural_earth/ne_10m_geography_marine_polys.geojson.zip)
 
-Writes maps/continents/shapes.js and maps/plates/shapes.js. Needs shapely.
+Writes maps/continents/shapes.js, maps/plates/shapes.js and maps/oceans/shapes.js (the Oceans and Seas maps). Needs
+shapely.
 
 CONTINENTS: every country goes into one of 15 PIECES. A model of the continents (maps/continents/settings.js) says
 which continent each piece belongs to, so the same pieces draw every model:
@@ -180,6 +182,107 @@ def write(path, head, data):
     print(path, os.path.getsize(path) // 1024, 'KB')
 
 
+# ---- Oceans and seas ----
+# Natural Earth's marine areas cover the whole sea, each named. The game has 27 pieces: the 20 major seas (each with
+# the gulfs, bays and straits in it listed here), and the oceans with everything else in them (the minor seas). Each
+# minor area goes to the ocean it is joined to (through other minor areas). The Southern Ocean is cut into three
+# sectors at Cape Horn (67.3 W), Cape Agulhas (20 E) and Tasmania (146.9 E), for the models with three and four oceans.
+MAJOR_SEAS = {
+    'MED': ['Mediterranean Sea', 'Adriatic Sea', 'Aegean Sea', 'Alboran Sea', 'Balearic Sea', 'Ionian Sea', 'Ligurian Sea',
+            'Tyrrhenian Sea', 'Sea of Crete', 'Golfe du Lion', 'Gulf of Sidra', 'Gulf of Gabès', 'Sea of Marmara',
+            'Dardanelles', 'Bosporus'],
+    'BLK': ['Black Sea', 'Sea of Azov'],
+    'BAL': ['Baltic Sea', 'Gulf of Bothnia', 'Gulf of Finland', 'Gulf of Riga', 'Kattegat', 'Øresund', 'Mecklenburger Bucht',
+            'Kaliningrad', 'Stettiner Haff'],
+    'NTH': ['North Sea', 'Skagerrak', 'Waddenzee'],
+    'CAR': ['Caribbean Sea', 'Gulf of Honduras', 'Golfo de Urabá'],
+    'GOM': ['Gulf of Mexico', 'Bahía de Campeche'],
+    'HUD': ['Hudson Bay', 'James Bay'],
+    'GUI': ['Gulf of Guinea', 'Bight of Benin', 'Bight of Biafra'],
+    'RED': ['Red Sea', 'Gulf of Aqaba', 'Gulf of Suez', 'Bab el Mandeb'],
+    'PER': ['Persian Gulf'],
+    'ARB': ['Arabian Sea', 'Gulf of Kutch', 'Gulf of Khambhät', 'Gulf of Masira'],
+    'BEN': ['Bay of Bengal'],
+    'SCS': ['South China Sea', 'Gulf of Thailand', 'Gulf of Tonkin', 'Qiongzhou Strait'],
+    'ECS': ['East China Sea', 'Hangzhou Bay', 'Taiwan Strait'],
+    'JPN': ['Sea of Japan', 'East Korea Bay', 'Tatar Strait'],
+    'PHI': ['Philippine Sea'],
+    'BER': ['Bering Sea', "Gulf of Anadyr'", 'Bristol Bay', 'Norton Sound', 'Karaginskiy Gulf'],
+    'OKH': ['Sea of Okhotsk', 'Shelikhova Gulf', 'Gulf of Sakhalin', 'Uda Bay'],
+    'COR': ['Coral Sea', 'Great Barrier Reef', 'Gulf of Papua'],
+    'TAS': ['Tasman Sea'],
+}
+OCEAN_OF = {'North Atlantic Ocean': 'ATL', 'South Atlantic Ocean': 'ATL', 'North Pacific Ocean': 'PAC',
+            'South Pacific Ocean': 'PAC', 'INDIAN OCEAN': 'IND', 'Arctic Ocean': 'ARC', 'SOUTHERN OCEAN': 'SOU'}
+SOUTHERN_SECTORS = {'SOU_A': [box(-67.3, -91, 20, 0)], 'SOU_I': [box(20, -91, 146.9, 0)],
+                    'SOU_P': [box(146.9, -91, 181, 0), box(-181, -91, -67.3, 0)]}
+
+
+def ocean_pieces(marine):
+    feats = []
+    for f in marine['features']:
+        g = shape(f['geometry']).buffer(0)
+        if not g.is_empty:
+            feats.append([f['properties']['name'], g, None])
+    for k, names in MAJOR_SEAS.items():
+        found = [x for x in feats if x[0] in names]
+        missing = set(names) - set(x[0] for x in found)
+        if missing:
+            sys.exit('marine areas not found: %s' % ', '.join(sorted(missing)))
+        for x in found:
+            x[2] = k
+    for x in feats:
+        if x[0] in OCEAN_OF:
+            x[2] = OCEAN_OF[x[0]]
+    # each other area: the ocean reached first through other minor areas (then by the longest shared edge)
+    oceans = set(OCEAN_OF.values())
+    todo = [x for x in feats if x[2] is None]
+    for step in range(60):
+        if not todo:
+            break
+        done = []
+        for x in todo:
+            best, length = None, 0
+            near = x[1].buffer(0.05)
+            for y in feats:
+                if y[2] in oceans:
+                    shared = near.intersection(y[1].boundary).length if near.intersects(y[1]) else 0
+                    if shared > length:
+                        best, length = y[2], shared
+            if best:
+                done.append((x, best))
+        for x, o in done:
+            x[2] = o
+        todo = [x for x in todo if x[2] is None]
+    for x in todo:                                   # (not joined to anything: the nearest ocean)
+        x[2] = min((y for y in feats if y[2] in oceans), key=lambda y: x[1].distance(y[1]))[2]
+    pieces = {}
+    for name, g, k in feats:
+        pieces.setdefault(k, []).append(g)
+    out = {k: unary_union(v).buffer(0) for k, v in pieces.items()}
+    seas = unary_union([g for k, g in out.items() if k in MAJOR_SEAS])
+    for k in list(out):                              # (Natural Earth's oceans overlap some seas: the seas win)
+        if k not in MAJOR_SEAS:
+            out[k] = out[k].difference(seas).buffer(0)
+    sou = out.pop('SOU')
+    for k, boxes in SOUTHERN_SECTORS.items():
+        out[k] = sou.intersection(unary_union(boxes))
+    return out
+
+
+def shared_borders(pieces, tol):
+    borders = []
+    for i, (a, ga) in enumerate(pieces):
+        for b, gb in pieces[i + 1:]:
+            if not ga.buffer(0.01).intersects(gb):
+                continue
+            for ln in linemerge_safe(ga.boundary.intersection(gb.boundary.buffer(0.02))):
+                ln = ln.simplify(tol)
+                if ln.length > 0.05:
+                    borders.append([a, b, [v for x, y in ln.coords for v in (round(x, 2), round(y, 2))]])
+    return borders
+
+
 # ---- Plates ----
 MAJOR = ['AF', 'AN', 'AU', 'EU', 'IN', 'NA', 'PA', 'SA']
 MINOR = ['AR', 'CA', 'CO', 'JF', 'NZ', 'PS', 'SC', 'SO', 'SU']
@@ -209,11 +312,12 @@ def plate_of(code):
 
 
 def main():
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 5:
         sys.exit(__doc__)
     countries = json.load(open(sys.argv[1], encoding='utf-8'))
     plates = json.load(open(sys.argv[2], encoding='utf-8'))
     bounds = json.load(open(sys.argv[3], encoding='utf-8'))
+    marine = json.load(open(sys.argv[4], encoding='utf-8'))
 
     parts = continent_pieces(countries)
     pieces = [(k, unary_union(v)) for k, v in sorted(parts.items())]
@@ -257,6 +361,46 @@ def main():
                   'Commons Attribution License)\n   and Natural Earth 5.1.2 10m Admin 0 - Countries (public domain), for the land.'),
           {'id': 'plates', 'globe': True, 'pieces': {c: p for c, p in pshapes}, 'lines': lines, 'land': land_rings,
            'major': MAJOR, 'minor': MINOR})
+    write_oceans(parts, marine)
+
+
+def write_oceans(parts, marine):
+    water = sorted(ocean_pieces(marine).items())
+    # The land is drawn over the water, so the water needs no coast of its own: each piece is simplified, grown 0.4
+    # degrees into the land and the gaps left by simplifying (never into a piece already made), and its islands filled
+    # in. The pieces then meet exactly, with no gaps, and stay small.
+    world = box(-180, -90, 180, 90)
+    simple = [(k, g.simplify(0.15, preserve_topology=True).buffer(0)) for k, g in water]
+    grown, taken = [], unary_union([g for k, g in simple])
+    for k, g in simple:
+        g = g.buffer(0.4, quad_segs=2).intersection(world).difference(taken).union(g).buffer(0)
+        g = unary_union([Polygon(p.exterior) for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon'])
+        g = g.difference(unary_union([h for j, h in grown] + [h for j, h in simple if j != k])).buffer(0)
+        grown.append((k, g))
+        taken = taken.union(g)
+    land = unary_union([g for v in parts.values() for g in v])
+    land_rings = rings([('land', land)], 0.15, 0.08)[0][1]
+    # Any gap left between the pieces and the drawn land goes to the piece it shares the longest edge with.
+    drawn_land = unary_union([Polygon([(r[0][i], r[0][i + 1]) for i in range(0, len(r[0]), 2)]).buffer(0) for r in land_rings])
+    gaps = world.difference(unary_union([g for k, g in grown] + [drawn_land]))
+    grown = dict(grown)
+    for gp in getattr(gaps, 'geoms', [gaps]):
+        if gp.geom_type != 'Polygon' or gp.area < 1e-6:
+            continue
+        edge = gp.buffer(0.02)
+        k = max(grown, key=lambda j: edge.intersection(grown[j]).area)
+        grown[k] = grown[k].union(gp.buffer(0.005)).buffer(0)
+    others = {}
+    for k in sorted(grown):                          # (the slight overlap of a filled gap is taken off its neighbours)
+        grown[k] = grown[k].difference(unary_union([others[j] for j in others])).buffer(0)
+        others[k] = grown[k]
+    grown = sorted(grown.items())
+    shapes = rings(grown, 0.0, 0.05)
+    write(os.path.join(ROOT, 'maps', 'oceans', 'shapes.js'),
+          HEAD % ('Oceans and Seas', 'Sources: Natural Earth 5.1.2 10m Geography - Marine Polys and Admin 0 - Countries (public domain,\n'
+                  '   naturalearthdata.com). The land is drawn over the water; tools/globe.py says which areas make each piece.'),
+          {'id': 'oceans', 'globe': True, 'water': True, 'pieces': {k: p for k, p in shapes},
+           'borders': shared_borders(water, 0.1), 'land': land_rings})
 
 
 if __name__ == '__main__':

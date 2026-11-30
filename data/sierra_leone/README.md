@@ -13,6 +13,10 @@ Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange:
 Licence: **CC BY-IGO** (<https://creativecommons.org/licenses/by/3.0/igo/>). These files are modified versions of that
 data; the original publishers do not endorse them. Please keep this attribution and the list of changes below.
 
+## Used by
+`tools/sierra_leone.py` (the districts map) and `tools/sierra_leone_coast.py` (the coast and islands map:
+`python3 tools/sierra_leone_coast.py FOLDER`, with this zip unzipped into FOLDER).
+
 ## What is here
 | File | Contents |
 |---|---|

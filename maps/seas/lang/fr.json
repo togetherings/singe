@@ -1,0 +1,200 @@
+{
+  "name": "Mers",
+  "blurb": "Les 20 grandes mers du monde, océan par océan, sur le globe.",
+  "credit": "Mers et océans : Natural Earth (domaine public, naturalearthdata.com), dessinés sur un globe avec d3-geo. Chaque mer comprend ses golfes et ses baies ; la mer de Marmara est dessinée avec la Méditerranée et la mer d'Azov avec la mer Noire.",
+  "learn": {
+    "heading": "Choisissez les mers",
+    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, ou toutes à la fois avec les océans.",
+    "headings": {
+      "a": "Où elle se trouve",
+      "b": "À savoir",
+      "c": "Son océan"
+    }
+  },
+  "regions": {
+    "Atlantic Ocean": {
+      "name": "Océan Atlantique",
+      "a": "Entre les Amériques, l'Europe et l'Afrique.",
+      "b": "Le deuxième plus grand océan.",
+      "c": "Les mers de l'Atlantique sont dans la première case."
+    },
+    "Pacific Ocean": {
+      "name": "Océan Pacifique",
+      "a": "Entre l'Asie, l'Océanie et les Amériques.",
+      "b": "Le plus grand et le plus profond des océans.",
+      "c": "Les mers du Pacifique sont dans la deuxième case."
+    },
+    "Indian Ocean": {
+      "name": "Océan Indien",
+      "a": "Entre l'Afrique, l'Asie et l'Australie.",
+      "b": "Le plus chaud des océans.",
+      "c": "Les mers de l'océan Indien sont dans la troisième case."
+    },
+    "Arctic Ocean": {
+      "name": "Océan Arctique",
+      "a": "Autour du pôle Nord.",
+      "b": "Le plus petit des océans, couvert de glace de mer une grande partie de l'année.",
+      "c": "Aucune de ses mers n'est parmi les 20 grandes mers."
+    },
+    "Southern Ocean": {
+      "name": "Océan Austral",
+      "a": "Autour de l'Antarctique.",
+      "b": "Il a le courant le plus puissant de la Terre.",
+      "c": "Aucune de ses mers n'est parmi les 20 grandes mers."
+    },
+    "Mediterranean Sea": {
+      "name": "Mer Méditerranée",
+      "a": "Entre l'Europe, l'Afrique et l'Asie, reliée à l'océan par l'étroit détroit de Gibraltar.",
+      "b": "Son nom veut dire « au milieu des terres ». Sur ses rives ont vécu l'Égypte, la Grèce et la Rome antiques.",
+      "c": "L'Atlantique. Cette carte comprend ses mers plus petites, comme l'Adriatique et l'Égée, et la mer de Marmara."
+    },
+    "Black Sea": {
+      "name": "Mer Noire",
+      "a": "Entre l'Europe et l'Asie, reliée à la Méditerranée par le Bosphore, à Istanbul.",
+      "b": "Sous environ 150 m, son eau n'a presque pas d'oxygène : les vieilles épaves s'y conservent bien.",
+      "c": "L'Atlantique, par la Méditerranée. La mer d'Azov est dessinée avec elle."
+    },
+    "Baltic Sea": {
+      "name": "Mer Baltique",
+      "a": "Dans le nord de l'Europe, entre la Scandinavie, la Finlande, les pays baltes, la Pologne et l'Allemagne.",
+      "b": "Son eau est saumâtre : bien moins salée que l'océan, car beaucoup de rivières s'y jettent.",
+      "c": "L'Atlantique, par les détroits du Danemark et la mer du Nord."
+    },
+    "North Sea": {
+      "name": "Mer du Nord",
+      "a": "Entre la Grande-Bretagne, la Norvège, le Danemark, l'Allemagne, les Pays-Bas, la Belgique et la France.",
+      "b": "Peu profonde et agitée, riche en poissons, en pétrole et en gaz, et bordée d'éoliennes.",
+      "c": "L'Atlantique."
+    },
+    "Caribbean Sea": {
+      "name": "Mer des Caraïbes",
+      "a": "Entre l'Amérique centrale, l'Amérique du Sud et les îles des Caraïbes.",
+      "b": "Chaude et claire, avec des récifs de corail. Les ouragans la traversent de juin à novembre.",
+      "c": "L'Atlantique. Le canal de Panama la relie au Pacifique."
+    },
+    "Gulf of Mexico": {
+      "name": "Golfe du Mexique",
+      "a": "Entre les États-Unis, le Mexique et Cuba.",
+      "b": "Un grand bassin presque fermé. Le Mississippi s'y jette, et beaucoup de plates-formes pétrolières s'y dressent.",
+      "c": "L'Atlantique, par le détroit de Floride et le canal du Yucatán. Depuis 2025, le gouvernement des États-Unis l'appelle golfe d'Amérique."
+    },
+    "Hudson Bay": {
+      "name": "Baie d'Hudson",
+      "a": "Une immense mer intérieure dans le nord du Canada.",
+      "b": "Gelée environ la moitié de l'année : les ours polaires chassent les phoques sur sa glace.",
+      "c": "Comptée ici avec l'Atlantique, auquel elle s'ouvre par le détroit d'Hudson. Certains la comptent avec l'océan Arctique."
+    },
+    "Gulf of Guinea": {
+      "name": "Golfe de Guinée",
+      "a": "Au large de l'Afrique de l'Ouest, là où se croisent l'équateur et le méridien de Greenwich.",
+      "b": "Des fleuves comme le Niger et la Volta s'y jettent, et il a du pétrole et de riches zones de pêche.",
+      "c": "L'Atlantique. La côte de la Sierra Leone est un peu au nord-ouest."
+    },
+    "Red Sea": {
+      "name": "Mer Rouge",
+      "a": "Entre l'Afrique et la péninsule Arabique.",
+      "b": "L'une des mers les plus salées, avec des récifs de corail. Le canal de Suez la relie à la Méditerranée.",
+      "c": "L'océan Indien, par le détroit de Bab-el-Mandeb."
+    },
+    "Persian Gulf/Arabian Gulf": {
+      "name": "Golfe Persique/golfe Arabique",
+      "a": "Entre la péninsule Arabique et l'Iran.",
+      "b": "Peu profond et chaud. Une grande partie du pétrole du monde en sort par le détroit d'Ormuz.",
+      "c": "L'océan Indien. L'Iran et la plupart du monde l'appellent golfe Persique ; les pays arabes de ses rives l'appellent golfe Arabique."
+    },
+    "Arabian Sea": {
+      "name": "Mer d'Arabie",
+      "a": "Entre la péninsule Arabique, le Pakistan et l'Inde.",
+      "b": "Ses vents de mousson changent de direction avec les saisons, ce dont les marchands se servent pour naviguer depuis des milliers d'années.",
+      "c": "L'océan Indien."
+    },
+    "Bay of Bengal": {
+      "name": "Golfe du Bengale",
+      "a": "Entre l'Inde, le Bangladesh, la Birmanie et le Sri Lanka.",
+      "b": "La plus grande baie du monde. Le Gange et le Brahmapoutre s'y jettent par le plus grand delta du monde.",
+      "c": "L'océan Indien."
+    },
+    "South China Sea": {
+      "name": "Mer de Chine méridionale",
+      "a": "Entre la Chine, le Viêt Nam, les Philippines, la Malaisie et Bornéo.",
+      "b": "L'une des routes maritimes les plus fréquentées du monde. Plusieurs pays revendiquent ses îles et ses eaux.",
+      "c": "Le Pacifique. Les Philippines appellent sa partie est la mer des Philippines occidentale, et le Viêt Nam l'appelle mer de l'Est."
+    },
+    "East China Sea": {
+      "name": "Mer de Chine orientale",
+      "a": "Entre la Chine, la Corée, les îles du sud du Japon et Taïwan.",
+      "b": "Peu profonde, sur un large plateau continental. Le Yangzi s'y jette près de Shanghai.",
+      "c": "Le Pacifique."
+    },
+    "Sea of Japan/East Sea": {
+      "name": "Mer du Japon/mer de l'Est",
+      "a": "Entre le Japon, la Corée et la Russie.",
+      "b": "Presque fermée, reliée à l'océan seulement par des détroits étroits.",
+      "c": "Le Pacifique. Le Japon et la plupart du monde l'appellent mer du Japon ; la Corée l'appelle mer de l'Est."
+    },
+    "Philippine Sea": {
+      "name": "Mer des Philippines",
+      "a": "À l'est des Philippines et de Taïwan, et au sud du Japon.",
+      "b": "Elle se trouve sur la plaque philippine. La fosse des Mariannes, le point le plus profond de l'océan, est à son bord est.",
+      "c": "Le Pacifique."
+    },
+    "Bering Sea": {
+      "name": "Mer de Béring",
+      "a": "Entre l'Extrême-Orient russe et l'Alaska, au nord des îles Aléoutiennes.",
+      "b": "Riche en poissons. Le détroit de Béring, au nord, la relie à l'océan Arctique, entre l'Asie et l'Amérique du Nord.",
+      "c": "Le Pacifique."
+    },
+    "Sea of Okhotsk": {
+      "name": "Mer d'Okhotsk",
+      "a": "Entre l'Extrême-Orient russe, le Kamtchatka, les îles Kouriles et Hokkaidō.",
+      "b": "Une grande partie gèle en hiver : sa glace de mer descend plus au sud que toute autre dans l'hémisphère nord.",
+      "c": "Le Pacifique."
+    },
+    "Coral Sea": {
+      "name": "Mer de Corail",
+      "a": "Au large du nord-est de l'Australie, à l'ouest du Vanuatu et de la Nouvelle-Calédonie.",
+      "b": "Elle abrite la Grande Barrière de corail, le plus grand ensemble de récifs coralliens du monde.",
+      "c": "Le Pacifique."
+    },
+    "Tasman Sea": {
+      "name": "Mer de Tasman",
+      "a": "Entre l'Australie et la Nouvelle-Zélande.",
+      "b": "Les Australiens et les Néo-Zélandais l'appellent « le fossé ». Elle recouvre une partie de Zealandia, le continent englouti.",
+      "c": "Le Pacifique."
+    }
+  },
+  "models": {
+    "atlantic": {
+      "title": "Mers de l'Atlantique",
+      "short": "mers de l'Atlantique",
+      "add": "Les mers de l'Atlantique",
+      "a": "Huit mers de l'océan Atlantique : la Méditerranée, la mer Noire, la Baltique et la mer du Nord, la mer des Caraïbes, le golfe du Mexique, la baie d'Hudson et le golfe de Guinée.",
+      "b": "Beaucoup sont presque fermées par des terres, reliées à l'océan par des détroits étroits.",
+      "c": "L'océan Atlantique."
+    },
+    "pacific": {
+      "title": "Mers du Pacifique",
+      "short": "mers du Pacifique",
+      "add": "Les mers du Pacifique",
+      "a": "Huit mers de l'océan Pacifique : les mers de Chine méridionale et orientale, la mer du Japon, la mer des Philippines, la mer de Béring, la mer d'Okhotsk, la mer de Corail et la mer de Tasman.",
+      "b": "Toutes sont le long du côté ouest du Pacifique, entre la haute mer et les côtes et les îles de l'Asie et de l'Océanie.",
+      "c": "L'océan Pacifique."
+    },
+    "indian": {
+      "title": "Mers de l'océan Indien",
+      "short": "mers de l'océan Indien",
+      "add": "Les mers de l'océan Indien",
+      "a": "Quatre mers du nord de l'océan Indien : la mer Rouge, le golfe Persique, la mer d'Arabie et le golfe du Bengale.",
+      "b": "Les routes du commerce de la mousson entre l'Afrique, l'Arabie, l'Inde et l'Asie du Sud-Est.",
+      "c": "L'océan Indien."
+    },
+    "all": {
+      "title": "Tous les océans et les grandes mers",
+      "short": "tous les océans et les grandes mers",
+      "add": "Les océans et les grandes mers",
+      "a": "Les cinq océans et les 20 grandes mers ensemble.",
+      "b": "Chaque mer est une partie de son océan : ici, l'océan est la haute mer autour de ses mers.",
+      "c": "Tous les océans."
+    }
+  }
+}

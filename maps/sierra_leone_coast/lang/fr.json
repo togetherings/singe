@@ -1,0 +1,79 @@
+{
+  "name": "Sierra Leone : côte et îles",
+  "blurb": "Trouvez les baies et les estuaires, les rivages et les péninsules, les îles et les caps",
+  "credit": "Côte et îles : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Modifié par SINGE : les contours de l'eau, de la péninsule de Turner et de l'île de Tiwai sont dessinés à la main et sont approximatifs.",
+  "regions": {
+    "Sierra Leone River": {
+      "name": "Fleuve Sierra Leone",
+      "info": "La large embouchure salée (l'estuaire) de la Rokel et de la crique de Port Loko, large de 6 à 16 km. Freetown est sur sa rive sud et Lungi sur sa rive nord. C'est l'un des plus grands ports naturels du monde, et une zone humide protégée."
+    },
+    "Scarcies estuary": {
+      "name": "Estuaire des Scarcies",
+      "info": "Là où la Grande Scarcies et la Petite Scarcies rejoignent la mer, parmi des îles de mangrove. Ses marais sont défrichés pour cultiver le riz."
+    },
+    "Yawri Bay": {
+      "name": "Baie de Yawri",
+      "info": "La large baie entre l'extrémité sud de la péninsule de Freetown et la péninsule de Shenge, bordée de mangroves et riche en poissons et en oiseaux."
+    },
+    "Sherbro River": {
+      "name": "Rivière Sherbro",
+      "info": "L'eau derrière l'île Sherbro, où la Jong et d'autres rivières atteignent la mer par des criques et des mangroves."
+    },
+    "Freetown Peninsula": {
+      "name": "Péninsule de Freetown",
+      "info": "Aussi appelée péninsule de Sierra Leone. Ses montagnes, les monts du Lion (Serra Leoa), ont donné son nom au pays. Freetown est à sa pointe nord."
+    },
+    "Bullom Shore": {
+      "name": "Côte Bullom",
+      "info": "La rive nord basse du fleuve Sierra Leone, en face de Freetown, où se trouvent Lungi et l'aéroport international. Elle doit son nom au peuple bullom (sherbro). Sur cette carte, c'est la chefferie de Kaffu Bullom."
+    },
+    "Shenge Peninsula": {
+      "name": "Péninsule de Shenge",
+      "info": "Une étroite péninsule au sud de la baie de Yawri, avec la ville de pêcheurs de Shenge à sa pointe."
+    },
+    "Turner's Peninsula": {
+      "name": "Péninsule de Turner",
+      "info": "Une longue et étroite bande de sable entre la mer et les lagunes derrière elle, de l'île Sherbro à Sulima, près de la frontière avec le Liberia. Elle est dessinée ici large d'environ 4 km."
+    },
+    "Sherbro Island": {
+      "name": "Île Sherbro",
+      "info": "La plus grande île de la Sierra Leone, environ 600 km². Bonthe, sur sa côte est, était autrefois un port important."
+    },
+    "Banana Islands": {
+      "name": "Îles Banana",
+      "info": "Trois petites îles au large de l'extrémité sud de la péninsule de Freetown : Dublin, Ricketts et Mes-Meheux."
+    },
+    "Turtle Islands": {
+      "name": "Îles Turtle",
+      "info": "Un groupe de petites îles basses à l'ouest de l'île Sherbro, où vivent des communautés de pêcheurs."
+    },
+    "Plantain Island": {
+      "name": "Île Plantain",
+      "info": "Une petite île au large de Shenge, où se trouvait un comptoir anglais de traite des esclaves au XVIIIe siècle."
+    },
+    "Bunce Island": {
+      "name": "Île Bunce",
+      "info": "Une toute petite île du fleuve Sierra Leone. D'environ 1670 à 1807, c'était un fort britannique de traite des esclaves : des milliers d'Africains ont été envoyés d'ici vers les Amériques."
+    },
+    "Tasso Island": {
+      "name": "Île Tasso",
+      "info": "Une île du fleuve Sierra Leone, près de l'île Bunce, et une chefferie à elle seule."
+    },
+    "Tiwai Island": {
+      "name": "Île Tiwai",
+      "info": "Une île de la rivière Moa (à l'intérieur des terres, pas sur la côte), protégée comme réserve naturelle : elle abrite de nombreuses espèces de singes, et des hippopotames pygmées. Son contour ici est approximatif."
+    },
+    "Cape Sierra Leone": {
+      "name": "Cap Sierra Leone",
+      "info": "La pointe nord-ouest de la péninsule de Freetown, à l'embouchure du fleuve Sierra Leone, avec un phare."
+    },
+    "Tagrin Point": {
+      "name": "Pointe Tagrin",
+      "info": "La pointe de la côte Bullom, de l'autre côté de l'embouchure du fleuve Sierra Leone, en face de Freetown."
+    },
+    "Cape St Ann": {
+      "name": "Cap Sainte-Anne",
+      "info": "La pointe ouest de l'île Sherbro."
+    }
+  }
+}
