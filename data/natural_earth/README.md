@@ -10,6 +10,7 @@ game's zips (`data/*` is in `exclude` in edugame.json). Unzip them before use.
 |---|---|
 | `ne_10m_admin_0_countries.geojson.zip` | `tools/world.py`: every border and island of `maps/world/shapes.js` (the World and Africa maps) |
 | `ne_10m_admin_0_disputed_areas.geojson.zip` | `tools/world.py --disputed`: *Admin 0 – Disputed Areas* (the whole file): the lines inside Moldova and Georgia along which Transnistria, Abkhazia and South Ossetia are cut out (`BREAKAWAY_CUT`), the line along which Western Sahara is cut off Morocco, the outlines that pick Crimea, Ceuta, Melilla and Isla del Perejil out of Russia and Spain, and the Golan Heights' outline, cut out of Israel with shapely (`AREA_CUT`) |
+| (the same file) | `tools/globe.py`: the land of the Continents and Tectonic plates maps (`maps/continents/`, `maps/plates/`; see `data/pb2002/README.md`) |
 | `ne_10m_lakes.geojson.zip` | `tools/world.py --lakes`: the lakes that cross borders, and the Great Lakes |
 | `ne_10m_admin_0_map_units_british_isles.geojson.zip` | `tools/british_isles.py`: Natural Earth's *Admin 0 – Map Units* (the UK as England, Scotland, Wales and N. Ireland), only the 17 units that reach the British Isles map's area |
 | `ne_10m_admin_1_cornwall.geojson.zip` | `tools/british_isles.py`: Cornwall alone, from *Admin 1 – States, Provinces* |

@@ -1,0 +1,136 @@
+{
+  "name": "Plaques tectoniques",
+  "blurb": "Découvrez les plaques en lesquelles se brise l'enveloppe de la Terre, puis trouvez-les sur le globe.",
+  "credit": "Plaques : le modèle PB2002 (Peter Bird, 2003), par Hugo Ahlenius, Nordpil (Open Data Commons Attribution License, github.com/fraxen/tectonicplates) ; chaque petite plaque est réunie à la plaque avec laquelle on la compte d'habitude. Terres : Natural Earth (domaine public). Dessiné sur un globe avec d3-geo.",
+  "learn": {
+    "heading": "Choisissez les plaques",
+    "intro": "L'enveloppe de la Terre est brisée en morceaux appelés plaques tectoniques, qui bougent très lentement. Les listes ne sont pas d'accord : certaines ne comptent que les grandes, d'autres des dizaines. Choisissez les plaques majeures, ou les plaques majeures et mineures ensemble.",
+    "headings": {
+      "a": "Ce qu’elle porte",
+      "b": "Comment elle bouge",
+      "c": "Majeure ou mineure"
+    }
+  },
+  "regions": {
+    "African Plate": {
+      "name": "Plaque africaine",
+      "a": "L'Afrique, et le fond de la mer autour d'elle jusqu'au milieu de l'océan Atlantique.",
+      "b": "Elle avance lentement vers le nord-est, d'environ 2 cm par an, contre l'Europe : cette poussée a soulevé les Alpes.",
+      "c": "Majeure."
+    },
+    "Antarctic Plate": {
+      "name": "Plaque antarctique",
+      "a": "L'Antarctique et le fond de la mer autour.",
+      "b": "Elle est presque entourée de dorsales où se forme un nouveau fond de mer, donc elle bouge à peine.",
+      "c": "Majeure."
+    },
+    "Australian Plate": {
+      "name": "Plaque australienne",
+      "a": "L'Australie, la Nouvelle-Guinée, l'île du Nord de la Nouvelle-Zélande et une grande partie de l'est de l'océan Indien.",
+      "b": "L'une des plus rapides : environ 7 cm par an vers le nord, contre l'Asie du Sud-Est. Elle soulève les montagnes de Nouvelle-Guinée.",
+      "c": "Majeure. Certains la réunissent avec la plaque indienne en une seule plaque indo-australienne."
+    },
+    "Eurasian Plate": {
+      "name": "Plaque eurasiatique",
+      "a": "La plus grande partie de l'Europe et de l'Asie.",
+      "b": "Elle bouge lentement. D'autres plaques poussent contre elle par le sud (les plaques africaine, arabique et indienne), soulevant les Alpes, les monts Zagros et l'Himalaya.",
+      "c": "Majeure."
+    },
+    "Indian Plate": {
+      "name": "Plaque indienne",
+      "a": "L'Inde, le Pakistan, le Bangladesh, le Sri Lanka et une partie de l'océan Indien.",
+      "b": "Elle remonte vers le nord de 4 à 5 cm par an, et pousse contre l'Asie depuis environ 50 millions d'années, soulevant l'Himalaya.",
+      "c": "Majeure dans la plupart des listes aujourd'hui. Certains la réunissent avec la plaque australienne en une seule plaque indo-australienne."
+    },
+    "North American Plate": {
+      "name": "Plaque nord-américaine",
+      "a": "L'Amérique du Nord, le Groenland, Cuba, la moitié ouest de l'Atlantique Nord, l'extrême est de la Russie et le nord du Japon.",
+      "b": "Elle s'éloigne de l'Europe vers l'ouest, d'environ 2,5 cm par an, à mesure que l'océan Atlantique s'élargit.",
+      "c": "Majeure."
+    },
+    "Pacific Plate": {
+      "name": "Plaque pacifique",
+      "a": "La plus grande partie du fond de l'océan Pacifique, Hawaï, et une bande de la Californie.",
+      "b": "La plus grande plaque, et l'une des plus rapides : de 7 à 10 cm par an vers le nord-ouest. Sur ses bords se trouve la ceinture de feu, avec la plupart des volcans et des grands séismes du monde.",
+      "c": "Majeure : la plus grande de toutes, presque entièrement sous la mer."
+    },
+    "South American Plate": {
+      "name": "Plaque sud-américaine",
+      "a": "L'Amérique du Sud et la moitié ouest de l'Atlantique Sud.",
+      "b": "Elle avance vers l'ouest, d'environ 3 cm par an, au-dessus de la plaque de Nazca, qui s'enfonce sous elle : cela soulève les Andes.",
+      "c": "Majeure."
+    },
+    "Arabian Plate": {
+      "name": "Plaque arabique",
+      "a": "La péninsule Arabique, la Jordanie, et une partie de l'Irak et de la Syrie.",
+      "b": "Elle s'est séparée de l'Afrique le long de la mer Rouge, et pousse contre l'Asie d'environ 2 cm par an, soulevant les monts Zagros en Iran.",
+      "c": "Mineure, même si elle porte toute une péninsule."
+    },
+    "Caribbean Plate": {
+      "name": "Plaque caraïbe",
+      "a": "La plus grande partie de l'Amérique centrale, et les îles de l'est des Caraïbes.",
+      "b": "Elle avance vers l'est d'environ 2 cm par an par rapport aux Amériques. Les Petites Antilles sont des volcans le long de son bord est.",
+      "c": "Mineure."
+    },
+    "Cocos Plate": {
+      "name": "Plaque de Cocos",
+      "a": "Le fond de la mer au large de la côte pacifique du Mexique et de l'Amérique centrale.",
+      "b": "Elle s'enfonce sous l'Amérique centrale, jusqu'à 8 cm par an, et nourrit ses volcans.",
+      "c": "Mineure : entièrement sous la mer."
+    },
+    "Juan de Fuca Plate": {
+      "name": "Plaque Juan de Fuca",
+      "a": "Un petit morceau de fond de mer au large de l'Oregon, de l'État de Washington et de la Colombie-Britannique.",
+      "b": "Le reste d'une plaque bien plus grande. Elle s'enfonce sous l'Amérique du Nord et nourrit des volcans comme le mont Saint Helens.",
+      "c": "Mineure : la plus petite plaque de cette carte."
+    },
+    "Nazca Plate": {
+      "name": "Plaque de Nazca",
+      "a": "Le fond du sud-est de l'océan Pacifique, au large de l'Amérique du Sud.",
+      "b": "Elle s'enfonce sous l'Amérique du Sud, soulevant les Andes et causant certains des plus grands séismes jamais mesurés, comme celui du Chili en 1960.",
+      "c": "Mineure."
+    },
+    "Philippine Sea Plate": {
+      "name": "Plaque philippine",
+      "a": "Le fond de la mer à l'est des Philippines et de Taïwan, et au sud du Japon.",
+      "b": "Elle s'enfonce sous ses voisines à l'ouest, tandis que la plaque pacifique s'enfonce sous elle à l'est, dans la fosse des Mariannes, le point le plus profond de l'océan.",
+      "c": "Mineure."
+    },
+    "Scotia Plate": {
+      "name": "Plaque Scotia",
+      "a": "Le fond de la mer entre l'Amérique du Sud et l'Antarctique, avec les îles Sandwich du Sud.",
+      "b": "Elle s'est formée quand le passage de Drake s'est ouvert entre l'Amérique du Sud et l'Antarctique, laissant l'océan Austral faire tout le tour de la Terre.",
+      "c": "Mineure."
+    },
+    "Somali Plate": {
+      "name": "Plaque somalienne",
+      "a": "L'Afrique de l'Est à l'est du rift, avec la Corne de l'Afrique, Madagascar et l'ouest de l'océan Indien.",
+      "b": "Elle s'éloigne lentement du reste de l'Afrique le long du rift est-africain, de quelques millimètres par an.",
+      "c": "Mineure. Certains la comptent encore dans la plaque africaine."
+    },
+    "Sunda Plate": {
+      "name": "Plaque de la Sonde",
+      "a": "La plus grande partie de l'Asie du Sud-Est : l'Indochine, la péninsule Malaise, Sumatra, Java et Bornéo.",
+      "b": "Les plaques indienne et australienne s'enfoncent sous elle, ce qui fait les volcans de Sumatra et de Java, et le tsunami de l'océan Indien de 2004.",
+      "c": "Mineure. Beaucoup de listes la comptent encore dans la plaque eurasiatique."
+    }
+  },
+  "models": {
+    "major": {
+      "title": "Huit plaques majeures",
+      "short": "plaques majeures",
+      "add": "Les plaques majeures",
+      "a": "À elles huit, les plaques majeures portent tous les continents et la plupart des océans. (Les plaques mineures sont en gris ici.)",
+      "b": "Les plaques bougent de quelques centimètres par an, à peu près à la vitesse où poussent les ongles. Là où elles se rencontrent, la terre tremble, et des montagnes et des volcans se forment.",
+      "c": "Huit plaques sont bien plus grandes que les autres. Certaines listes en ont sept, avec les plaques indienne et australienne réunies en une plaque indo-australienne ; la plupart les séparent aujourd'hui."
+    },
+    "all": {
+      "title": "Plaques majeures et mineures",
+      "short": "plaques majeures et mineures",
+      "add": "Nouveau : neuf plaques mineures",
+      "a": "Les neuf plaques mineures portent des morceaux de terre comme l'Arabie, la Corne de l'Afrique et l'Asie du Sud-Est, et des parties du fond des mers.",
+      "b": "Beaucoup de séismes et de volcans se produisent le long de leurs bords : les Andes se soulèvent là où la plaque de Nazca s'enfonce sous l'Amérique du Sud.",
+      "c": "Ces neuf sont les plaques mineures habituelles. Il en existe des dizaines encore plus petites (le modèle utilisé ici en a 52) ; cette carte réunit chacune d'elles à la plaque avec laquelle on la compte d'habitude."
+    }
+  }
+}

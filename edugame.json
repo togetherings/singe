@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.singe",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "languages": [
     "en",
     "fr"
@@ -68,6 +68,9 @@
         "world_all": "board.world_all",
         "world_all_capitals": "board.world_all_capitals",
         "world_all_flags": "board.world_all_flags",
+        "continents": "board.continents",
+        "plates": "board.plates",
+        "plates_all": "board.plates_all",
         "africa_north": "board.africa_north",
         "africa_north_capitals": "board.africa_north_capitals",
         "africa_north_flags": "board.africa_north_flags",
@@ -282,6 +285,7 @@
         "maps/world/flags/xk.svg"
       ],
       "config": {
+        "name": "package.europe_name",
         "maps": [
           {
             "id": "europe_north",
@@ -404,6 +408,7 @@
         "maps/world/flags/ye.svg"
       ],
       "config": {
+        "name": "package.asia_name",
         "maps": [
           {
             "id": "asia_north_central",
@@ -523,6 +528,7 @@
         "maps/world/flags/zw.svg"
       ],
       "config": {
+        "name": "package.africa_name",
         "maps": [
           {
             "id": "africa_north",
@@ -609,6 +615,7 @@
         "maps/world/flags/ws.svg"
       ],
       "config": {
+        "name": "package.oceania_name",
         "maps": [
           {
             "id": "oceania_melanesia",
@@ -697,6 +704,7 @@
         "maps/world/flags/vi.svg"
       ],
       "config": {
+        "name": "package.north_america_name",
         "maps": [
           {
             "id": "north_america_north",
@@ -766,6 +774,7 @@
         "maps/world/flags/ve.svg"
       ],
       "config": {
+        "name": "package.south_america_name",
         "maps": [
           {
             "id": "south_america_coastal",
@@ -805,12 +814,17 @@
       "title": "package.world",
       "description": "package.world_about",
       "files": [
+        "maps/continents/*",
+        "maps/plates/*",
         "maps/world/*",
         "maps/us/flags/alaska.svg",
         "maps/us/flags/hawaii.svg"
       ],
       "config": {
+        "name": "package.world_name",
         "maps": [
+          "continents",
+          "plates",
           {
             "id": "world",
             "file": "world",
@@ -835,6 +849,7 @@
         "maps/sierra_leone/*"
       ],
       "config": {
+        "name": "package.sierra_leone_name",
         "maps": [
           "sierra_leone"
         ],
@@ -856,6 +871,7 @@
         "maps/world/flags/vi.svg"
       ],
       "config": {
+        "name": "package.us_name",
         "maps": [
           "us"
         ],
@@ -886,6 +902,7 @@
         "maps/world/flags/je.svg"
       ],
       "config": {
+        "name": "package.british_isles_name",
         "maps": [
           "british_isles"
         ],
@@ -902,6 +919,7 @@
         "maps/france/*"
       ],
       "config": {
+        "name": "package.france_name",
         "maps": [
           "france"
         ],

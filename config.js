@@ -22,7 +22,7 @@ window.SINGE_CONFIG = {
   // with its own "modes" setting. (Capitals and Flags also need capital / flag data.)
   default_modes: { practice: true, regions: true, capitals: true, flags: false },
 
-  // Modes that have a saved score (Practice has none).
+  // Modes that have a saved score (Learn, "practice", has none).
   scored_modes: ['regions', 'capitals', 'flags'],
 
   // Accuracy goal (%) for each scored mode. A map can set its own in maps/<map>/settings.js.

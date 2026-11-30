@@ -1,0 +1,238 @@
+{
+  "name": "Continents",
+  "blurb": "Sept continents, ou six, ou huit ? Découvrez les façons de les compter, puis trouvez-les sur le globe.",
+  "credit": "Terres : Natural Earth (domaine public, naturalearthdata.com), dessinées sur un globe avec d3-geo. Les limites entre les continents sont un choix de SINGE : les monts et le fleuve Oural, la mer Caspienne et le Caucase, le canal de Suez, la frontière entre le Panama et la Colombie, et la ligne de Lydekker entre l'Asie et l'Océanie.",
+  "learn": {
+    "heading": "Choisissez les continents",
+    "intro": "Personne n'est d'accord sur une seule liste de continents : chaque pays enseigne son propre nombre. Sept et six sont les plus courants. Choisissez le modèle que vous voulez apprendre et jouer.",
+    "headings": {
+      "a": "Les terres",
+      "b": "Les habitants",
+      "c": "Pourquoi certains le comptent, et d’autres non"
+    },
+    "lane_names": [
+      "Eurasie",
+      "Europe et Asie",
+      "Sous-continents"
+    ],
+    "others_title": "D’autres idées de continents, et pourquoi elles ne sont pas ici",
+    "others": [
+      {
+        "name": "L’Arctique",
+        "text": "Ce n'est pas un continent : il n'y a pas de terre sous le pôle Nord, seulement l'océan Arctique, couvert de glace de mer qui flotte. Les terres autour appartiennent à l'Amérique du Nord, à l'Europe et à l'Asie."
+      },
+      {
+        "name": "La Corne de l’Afrique (plaque somalienne)",
+        "text": "L'Afrique de l'Est se sépare lentement le long du rift est-africain, et dans des millions d'années la Corne pourrait devenir une terre à part. Aujourd'hui elle est encore reliée à l'Afrique, le rift passe au milieu de pays, et les gens des deux côtés partagent leur histoire."
+      },
+      {
+        "name": "La Basse-Californie",
+        "text": "Elle est sur la plaque pacifique et s'éloigne du reste du Mexique, ce qui a ouvert le golfe de Californie. C'est une petite péninsule, et ses habitants sont mexicains."
+      },
+      {
+        "name": "La Sibérie orientale",
+        "text": "Certains géologues la placent sur la plaque nord-américaine, ou sur une petite plaque d'Okhotsk. Aucune mer ni aucun bord clair ne la sépare du reste de l'Asie, peu de gens y vivent, et elle fait partie de la Russie."
+      }
+    ]
+  },
+  "regions": {
+    "Afro-Eurasia": {
+      "name": "Afro-Eurasie",
+      "a": "L'Afrique, l'Europe et l'Asie en un seul bloc de terre, reliées à Suez : la plus grande masse de terre du monde.",
+      "b": "Plus de huit habitants du monde sur dix vivent ici.",
+      "c": "Les géographes utilisent ce nom pour l'ensemble de ces terres, mais peu d'écoles en font un seul continent."
+    },
+    "Eurasia": {
+      "name": "Eurasie",
+      "a": "L'Europe et l'Asie forment un seul bloc de terre : aucune mer ne les sépare. La plus grande partie se trouve sur la plaque eurasiatique.",
+      "b": "Environ deux habitants du monde sur trois vivent ici.",
+      "c": "Un seul continent en Russie et dans quelques autres pays. La plupart le séparent en Europe et Asie, pour leur histoire et leur culture."
+    },
+    "Africa": {
+      "name": "Afrique",
+      "a": "La plus grande partie se trouve sur la plaque africaine, avec la plaque somalienne à l'est. Le Sahara, le plus grand désert chaud du monde, couvre une grande partie du nord.",
+      "b": "Environ 1,5 milliard de personnes dans 54 pays, qui parlent plus de 2 000 langues.",
+      "c": "Tous les modèles comptent l'Afrique comme un continent ; seul le modèle à quatre continents la réunit à l'Europe et à l'Asie."
+    },
+    "Europe": {
+      "name": "Europe",
+      "a": "L'extrémité ouest de l'Eurasie. Sa limite est passe en général par l'Oural (les monts et le fleuve), la mer Caspienne et le Caucase.",
+      "b": "Environ 750 millions de personnes, qui partagent une grande partie de leur histoire, de leurs langues et de leur religion.",
+      "c": "L'Europe est un continent par son histoire et sa culture, pas par ses terres : la limite avec l'Asie a été tracée par les hommes, et elle a changé avec le temps."
+    },
+    "Asia": {
+      "name": "Asie",
+      "a": "Le plus grand continent, avec les plus hautes montagnes (l'Himalaya) et le lac le plus profond (le Baïkal).",
+      "b": "Environ 4,8 milliards de personnes : près de six habitants de la Terre sur dix.",
+      "c": "L'Asie est si grande et si variée que certains en séparent des parties, comme des sous-continents."
+    },
+    "America": {
+      "name": "Amérique",
+      "a": "L'Amérique du Nord et l'Amérique du Sud, reliées par l'étroite bande de terre du Panama.",
+      "b": "Environ 1 milliard de personnes. La plupart parlent espagnol, anglais ou portugais, des langues venues d'Europe, et beaucoup de langues autochtones sont encore parlées.",
+      "c": "Un seul continent dans une grande partie de l'Amérique latine et du sud de l'Europe (en France aussi), et deux dans la plupart des autres pays."
+    },
+    "North America": {
+      "name": "Amérique du Nord",
+      "a": "Des îles arctiques du Canada jusqu'au Panama, avec les îles des Caraïbes et le Groenland. La plus grande partie se trouve sur la plaque nord-américaine.",
+      "b": "Environ 600 millions de personnes dans 23 pays.",
+      "c": "Un continent dans le modèle à sept continents ; la moitié de l'Amérique dans les autres."
+    },
+    "South America": {
+      "name": "Amérique du Sud",
+      "a": "Surtout sur la plaque sud-américaine, avec les Andes, les plus longues montagnes sur terre, le long de sa côte ouest, et la forêt amazonienne.",
+      "b": "Environ 440 millions de personnes dans 12 pays ; la plupart parlent espagnol ou portugais.",
+      "c": "Elle a été un continent-île pendant la plus grande partie de son histoire : elle n'est reliée à l'Amérique du Nord que depuis environ 3 millions d'années."
+    },
+    "Oceania": {
+      "name": "Océanie",
+      "a": "L'Australie, la Nouvelle-Guinée, la Nouvelle-Zélande et des milliers d'îles du Pacifique. L'Australie et la Nouvelle-Guinée sont sur le même plateau peu profond, et étaient reliées par la terre pendant les glaciations.",
+      "b": "Environ 45 millions de personnes : Aborigènes d'Australie, Papous, Mélanésiens, Micronésiens, Polynésiens, et ceux qui sont venus ensuite.",
+      "c": "On l'appelle parfois simplement Australie, surtout autrefois. Océanie est plus courant aujourd'hui, car le nom comprend les îles du Pacifique."
+    },
+    "Antarctica": {
+      "name": "Antarctique",
+      "a": "Une terre autour du pôle Sud, sous une couche de glace qui atteint presque 5 km d'épaisseur par endroits. Elle est sur sa propre plaque.",
+      "b": "Personne n'y vit pour toujours : seulement des scientifiques et ceux qui les aident, quelques milliers en été.",
+      "c": "Certains la laissent de côté parce que personne n'y vit (comme dans le modèle olympique). La plupart la comptent, parce que c'est clairement un continent."
+    },
+    "Zealandia": {
+      "name": "Zealandia",
+      "a": "Un bloc de croûte continentale d'environ 4,9 millions de km², dont environ 94 % sont sous la mer. Les géologues l'ont décrit comme un continent en 2017.",
+      "b": "Ses terres émergées sont la Nouvelle-Zélande et la Nouvelle-Calédonie, avec l'île Norfolk et l'île Lord Howe : le pays des Maoris et des Kanaks.",
+      "c": "Certains disent qu'un continent doit être surtout fait de terres émergées. D'autres disent que seule compte la roche en dessous."
+    },
+    "Indian subcontinent": {
+      "name": "Sous-continent indien",
+      "a": "Il se trouve sur la plaque indienne, qui s'est détachée de l'ancien continent du sud, a remonté vers le nord et a heurté l'Asie il y a environ 50 millions d'années. Le choc soulève encore l'Himalaya.",
+      "b": "Près de 2 milliards de personnes en Inde, au Pakistan, au Bangladesh, au Népal, au Bhoutan, au Sri Lanka et aux Maldives, qui partagent une longue histoire, et beaucoup de langues et de religions. On l'appelle souvent l'Asie du Sud.",
+      "c": "Il est rattaché à l'Asie aujourd'hui, donc la plupart le comptent dans l'Asie. Sa propre plaque et son histoire en font le sous-continent le plus connu."
+    },
+    "Arabia": {
+      "name": "Arabie",
+      "a": "Elle est sur sa propre plaque arabique, qui s'est séparée de l'Afrique le long de la mer Rouge il y a 25 à 30 millions d'années, et pousse maintenant contre l'Asie, soulevant les monts Zagros.",
+      "b": "L'arabe est parlé presque partout, et la région partage une longue histoire et un mode de vie. L'islam est né ici.",
+      "c": "La plupart la comptent dans l'Asie, au Moyen-Orient. Sa plaque porte aussi la Jordanie et une partie de l'Irak et de la Syrie, que cette carte laisse avec l'Asie."
+    },
+    "Southeast Asia": {
+      "name": "Asie du Sud-Est",
+      "a": "Une grande partie se trouve sur la plaque de la Sonde, une plaque mineure. Pendant les glaciations, les mers peu profondes se sont asséchées et ont relié beaucoup de ses îles au continent.",
+      "b": "Environ 690 millions de personnes, dont les pays travaillent ensemble dans l'ASEAN : la culture du riz, les pluies de mousson, et un mélange de cultures indiennes, chinoises, islamiques et locales.",
+      "c": "La plaque de la Sonde est petite, et les Philippines et l'est de l'Indonésie sont sur d'autres plaques ; peu la considèrent comme plus qu'une partie de l'Asie."
+    },
+    "Central America": {
+      "name": "Amérique centrale",
+      "a": "Un étroit pont de terre sorti de la mer il y a environ 3 millions d'années, qui relie l'Amérique du Nord et l'Amérique du Sud. Une grande partie se trouve sur la plaque caraïbe.",
+      "b": "Sept pays et environ 50 millions de personnes. La plupart parlent espagnol (anglais au Belize), et le nord a des racines mayas.",
+      "c": "En général comptée dans l'Amérique du Nord. Certains y ajoutent le Mexique ; quelques-uns la mettent avec l'Amérique du Sud."
+    },
+    "Caribbean": {
+      "name": "Caraïbes",
+      "a": "Des chaînes d'îles, dont beaucoup sont des volcans, le long des bords de la plaque caraïbe. Cuba et les Bahamas sont sur la plaque nord-américaine.",
+      "b": "Environ 44 millions de personnes, qui partagent une histoire de colonies et d'esclavage, et des langues créoles, des musiques et une cuisine.",
+      "c": "Ce sont des îles, pas un bloc de terre : la plupart voient les Caraïbes comme une région de l'Amérique du Nord plutôt qu'un sous-continent."
+    },
+    "Greenland": {
+      "name": "Groenland",
+      "a": "La plus grande île du monde, couverte aux quatre cinquièmes par une calotte de glace. Sa roche fait partie de l'Amérique du Nord.",
+      "b": "Environ 57 000 personnes, en majorité des Inuits (Kalaallit). Il se gouverne lui-même au sein du royaume de Danemark : ses liens sont avec l'Europe.",
+      "c": "La roche dit Amérique du Nord, l'histoire dit Europe. Certains l'appellent un sous-continent, parce qu'il ne va bien ni avec l'une ni avec l'autre."
+    },
+    "Madagascar": {
+      "name": "Madagascar",
+      "a": "Elle s'est séparée de l'Afrique il y a environ 160 millions d'années, et de l'Inde il y a environ 90 millions d'années. On l'appelle souvent un micro-continent.",
+      "b": "Environ 30 millions de personnes. La langue malgache est venue avec des colons de Bornéo, mêlée de racines africaines. La plupart de ses plantes et de ses animaux, comme les lémuriens, ne vivent nulle part ailleurs.",
+      "c": "C'est une île proche de l'Afrique, sur la plaque somalienne (souvent comptée dans la plaque africaine) : la plupart la comptent dans l'Afrique."
+    }
+  },
+  "models": {
+    "4": {
+      "title": "Quatre continents",
+      "short": "quatre continents",
+      "add": "Des terres que l’on peut traverser à pied",
+      "a": "L'Afrique, l'Europe et l'Asie se touchent à Suez, et l'Amérique du Nord et du Sud au Panama : quatre blocs de terre, avec l'Océanie et l'Antarctique.",
+      "b": "Comptés ainsi, chaque continent est une terre que l'on pourrait, en théorie, traverser à pied.",
+      "c": "Peu d'écoles l'enseignent. La plupart séparent des terres que l'on voit comme différentes, même là où elles se touchent."
+    },
+    "5e": {
+      "title": "Cinq continents, avec l’Eurasie",
+      "short": "cinq continents (Eurasie)",
+      "add": "Nouveau : l’Afrique",
+      "a": "L'Afrique est sur sa propre plaque. Seule l'étroite bande de terre de Suez la relie à l'Asie, et un canal la coupe aujourd'hui.",
+      "b": "Le Sahara et la mer Méditerranée ont longtemps séparé l'Afrique par le commerce, les langues et l'histoire.",
+      "c": "Personne ne conteste que l'Afrique soit un continent. La seule question est : où séparer ensuite ?"
+    },
+    "6e": {
+      "title": "Six continents, avec l’Eurasie",
+      "short": "six continents (Eurasie)",
+      "add": "Nouveau : l’Amérique du Nord et du Sud",
+      "a": "Les deux Amériques ont été séparées pendant des millions d'années : le Panama ne les relie que depuis environ 3 millions d'années.",
+      "b": "Enseigné ainsi en Russie et dans quelques autres pays d'Europe de l'Est.",
+      "c": "L'Europe et l'Asie restent ensemble, parce qu'aucune mer ni aucun bord de plaque ne les sépare."
+    },
+    "5o": {
+      "title": "Cinq continents, comme les Jeux olympiques",
+      "short": "cinq continents (olympiques)",
+      "add": "Nouveau : l’Europe et l’Asie",
+      "a": "Aucune mer ne sépare l'Europe de l'Asie. Ce sont les hommes qui ont tracé la limite, le long de l'Oural, de la mer Caspienne et du Caucase.",
+      "b": "L'Europe est séparée de l'Asie par l'histoire et la culture, pas par les terres. Les cinq anneaux olympiques représentent les cinq continents où vivent des hommes.",
+      "c": "L'Antarctique est laissé de côté (en gris sur le globe) parce que personne n'y vit pour toujours."
+    },
+    "6o": {
+      "title": "Six continents, avec une seule Amérique",
+      "short": "six continents (une Amérique)",
+      "add": "Nouveau : l’Antarctique",
+      "a": "L'Antarctique est clairement un continent : une terre sous une épaisse couche de glace, sur sa propre plaque.",
+      "b": "Enseigné ainsi dans une grande partie de l'Amérique latine et du sud de l'Europe, et en France.",
+      "c": "L'Amérique reste un seul continent, relié au Panama."
+    },
+    "7": {
+      "title": "Sept continents",
+      "short": "sept continents",
+      "add": "Les deux chemins se rejoignent",
+      "a": "L'Afrique, l'Amérique du Nord, l'Amérique du Sud, l'Antarctique, l'Asie, l'Europe et l'Océanie.",
+      "b": "Le modèle enseigné dans les pays anglophones, en Chine, en Inde et dans beaucoup d'autres. L'Océanie est parfois simplement appelée Australie, surtout dans les livres anciens ; Océanie est plus courant aujourd'hui.",
+      "c": "Il mélange les deux raisons de tracer une limite : les Amériques sont séparées par les terres, l'Europe et l'Asie par l'histoire et la culture."
+    },
+    "8": {
+      "title": "Huit continents",
+      "short": "huit continents",
+      "add": "Nouveau : Zealandia"
+    },
+    "9": {
+      "title": "Huit continents et un sous-continent",
+      "short": "huit continents et un sous-continent",
+      "add": "Nouveau : le sous-continent indien"
+    },
+    "10": {
+      "title": "Huit continents et deux sous-continents",
+      "short": "huit continents et deux sous-continents",
+      "add": "Nouveau : l’Arabie"
+    },
+    "11": {
+      "title": "Huit continents et trois sous-continents",
+      "short": "huit continents et trois sous-continents",
+      "add": "Nouveau : l’Asie du Sud-Est"
+    },
+    "12": {
+      "title": "Huit continents et quatre sous-continents",
+      "short": "huit continents et quatre sous-continents",
+      "add": "Nouveau : l’Amérique centrale"
+    },
+    "13": {
+      "title": "Huit continents et cinq sous-continents",
+      "short": "huit continents et cinq sous-continents",
+      "add": "Nouveau : les Caraïbes"
+    },
+    "14": {
+      "title": "Huit continents et six sous-continents",
+      "short": "huit continents et six sous-continents",
+      "add": "Nouveau : le Groenland"
+    },
+    "15": {
+      "title": "Huit continents et sept sous-continents",
+      "short": "huit continents et sept sous-continents",
+      "add": "Nouveau : Madagascar"
+    }
+  }
+}

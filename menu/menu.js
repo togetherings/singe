@@ -41,7 +41,8 @@
       var mark = make("span", "eg-menu-mark", pkg.done ? "✓" : (opts.mark || String(n)));
       mark.setAttribute("aria-hidden", "true");
       var text = make("span", "eg-menu-text");
-      var name = make("span", "eg-menu-name", pkg.title);
+      // (the set's short name, "World": its config "name"; the full title, "Studies In Geography: World", is for Kolibri)
+      var name = make("span", "eg-menu-name", pkg.config && pkg.config.name ? t(pkg.config.name) : pkg.title);
       text.appendChild(name);
       if (pkg.description) { text.appendChild(make("span", "eg-menu-about", pkg.description)); }
       if (!pkg.done && !nextShown) {
