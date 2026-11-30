@@ -127,13 +127,74 @@
   .langNote { display: inline-block; font-size: .8rem; opacity: .85; margin: 0 0 8px; padding: 0 8px;
               border: 1px solid var(--line); border-radius: 10px; }
 
+  /* ---------- Globe maps (Continents, Tectonic plates): js/globe.js, js/game.js section 3c ---------- */
+  .gHead { display: flex; align-items: flex-start; gap: 8px 12px; flex-wrap: wrap; }
+  .gHead h3 { flex: 1; }
+  .gBtns { display: flex; gap: 8px; }
+  .gBtn { padding: 4px 14px; font-weight: bold; }
+  .gBtn.main { background: var(--accent); color: #fff; }
+  .gBtn.main:hover, .gBtn.main:focus-visible { background: var(--accent-strong); }
+  .gslider { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; margin: 4px 0 6px; }
+  .gSliderWrap { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .gtrack { fill: none; stroke: var(--off-line); stroke-width: 4; stroke-linecap: round; }
+  .gnode { cursor: pointer; outline: none; }
+  .gnode circle { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+  .gnode text { text-anchor: middle; font: bold 11px sans-serif; fill: var(--text); pointer-events: none; }
+  .gnode.ok circle { fill: var(--good); } .gnode.ok text { fill: #fff; }
+  .gnode.cur circle { fill: var(--accent); } .gnode.cur text { fill: #fff; }
+  .gnode:hover circle, .gnode:focus-visible circle { stroke-width: 4; }
+  .glane { font: italic 12px Georgia, serif; fill: var(--text); opacity: .75; text-anchor: middle; }
+  .gStatus { font-size: .9rem; }
+  .gLine { opacity: .85; }
+  .gLine.met { opacity: 1; color: var(--met-line); font-weight: bold; }
+  svg.globe { display: block; margin: 0 auto; touch-action: none; }
+  #mapBox svg.globe { max-height: none; }
+  .gsea { fill: var(--map-sea); } .grim { fill: none; stroke: var(--line); stroke-width: 2; }
+  .ggrid { fill: none; stroke: var(--line); stroke-opacity: .12; stroke-width: .6; }
+  svg.globe .region { stroke: var(--land); stroke-width: .8; vector-effect: none; }
+  svg.globe .region.done { stroke: var(--good); } svg.globe .region.done.retry { stroke: var(--retry); }
+  svg.globe .region.done.hinted, svg.globe .region.wrong, svg.globe .region.hint { stroke: var(--bad); }
+  svg.globe .region.off { stroke: var(--off); }
+  .gcoast { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+  .gland { fill: var(--line); fill-opacity: .16; stroke: none; pointer-events: none; }
+  .gborder, .gedge { fill: none; stroke: var(--line); stroke-width: 1.3; stroke-linejoin: round; pointer-events: none; }
+  .gedge { stroke-width: 1.6; }
+  .learnGlobe .region:hover { filter: brightness(1.1); }
+  .learnGlobe.hasSel .gp:not(.sel) { opacity: .4; }
+  /* the Learn page: the globe on the left, the rest on the right (under it when the page is narrow or upright) */
+  body.learnPage { --pageW: 1200px; }
+  #learnTop { margin-bottom: 10px; }
+  #learnBody { display: flex; gap: 18px; align-items: flex-start; }
+  #learnGlobeBox { flex: none; width: min(560px, 46%); }
+  #learnGlobe svg { width: 100%; height: auto; cursor: grab; }
+  #learnDrag { text-align: center; font-size: .9rem; opacity: .8; margin: 4px 0 0; }
+  #learnSide { flex: 1; min-width: 0; }
+  .lcard { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+  .lhead { display: flex; align-items: flex-start; gap: 8px 12px; flex-wrap: wrap; }
+  .lhead h2 { flex: 1; margin: 0; font-size: 1.35rem; }
+  #learnPlay { background: var(--accent); color: #fff; font-weight: bold; }
+  #learnPlay:hover, #learnPlay:focus-visible { background: var(--accent-strong); }
+  #learnIntro { margin: 6px 0; }
+  #learnModel { margin: 4px 0 4px; font-size: 1.1rem; }
+  #learnKey { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .keyItem { padding: 2px 10px; font-size: .95rem; border-width: 1px; }
+  .keyItem i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--line); margin-inline-end: 6px; vertical-align: -1px; }
+  .keyItem.sel { border-width: 3px; padding: 0 8px; font-weight: bold; }
+  #learnInfoTitle { margin: 0 0 4px; font-size: 1.2rem; }
+  .lcard dl { margin: 0; } .lcard dt { font-weight: bold; margin-top: 6px; } .lcard dd { margin: 0; }
+  #learnMore summary { font-weight: bold; cursor: pointer; }
+  #learnMore.hidden { display: none; }
+  @media (max-width: 760px), (orientation: portrait) {
+    #learnBody { flex-direction: column; } #learnGlobeBox { width: 100%; }
+  }
+
   /* ---------- Game bar ----------
      A grid of three columns; everything is aligned to the TOP of its row. The outer columns are
      equal, so anything in the middle column stays centred. Normal layout:
         row 1   the prompt (left, two columns wide)                       Back to menu (right)
         row 2   zoom buttons (left)       skip + back arrows (centre)     Time / Found (right)
         row 3   feedback message (full width)
-     Practice has no skip arrows, so the box with the number of regions and capitals takes their
+     Learn has no skip arrows, so the box with the number of regions and capitals takes their
      place in the centre of row 2, and Back to menu moves down to the right of that row.
      Flags mode: the flag sits in the middle and spans rows 1 and 2, and the skip arrows sit under it:
         row 1   prompt                    flag (rows 1-2)                 Back to menu
@@ -146,7 +207,7 @@
   body.overlay #frame { margin: 6px auto; padding: 6px; }
   body.overlay #game { position: relative; }
   body.overlay .credit { margin-top: 3px; font-size: .75rem; line-height: 1.25; }
-  /* The bar: line 1 = Back and the keys button (left), Skip back / Skip (middle), Time and Found or Practice's totals
+  /* The bar: line 1 = Back and the keys button (left), Skip back / Skip (middle), Time and Found or Learn's totals
      (right); line 2 = what to find, alone in the middle (the flag in Flags mode); line 3 = the feedback.
      Each line is either above the map (#bar) or laid over its top (#mapTop), as the map's "overlay" setting says. */
   #bar { display: flex; flex-direction: column; gap: 6px; }
@@ -161,7 +222,7 @@
   #stats { grid-column: 3; justify-self: end; display: grid; grid-template-columns: auto auto;
            column-gap: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
   #stats .num { min-width: 3.2em; text-align: end; }
-  #game.practice #stats { display: none; }             /* Practice has no timer or score... */
+  #game.practice #stats { display: none; }             /* Learn has no timer or score... */
   #totals { grid-column: 3; justify-self: end; display: none; grid-template-columns: auto auto;   /* ...but totals */
             column-gap: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
   #totals .num { min-width: 3.2em; text-align: end; }
@@ -350,7 +411,7 @@
   <!-- ======================= MENU PAGE ======================= -->
   <div id="menu">
     <div id="menuTop">
-      <h2 data-t="menu.title"></h2>
+      <h2 id="menuTitle"></h2>
       <span id="menuDone"></span>
     </div>
     <div id="menuList"></div>
@@ -363,6 +424,7 @@
       <div id="row1">
         <span id="topBtns">
           <button id="backBtn" data-t="game.back" data-t-attr="title:game.back_hint,aria-label:game.back_hint"></button>
+          <button id="playBtn" class="hidden" data-t="menu.play"></button>
         </span>
         <span id="skipBtns" class="hidden">
           <button id="skipPrev" data-t="skip.prev_icon" data-t-attr="title:skip.prev,aria-label:skip.prev"></button>
@@ -396,6 +458,26 @@
     <div id="gameCredit" class="credit"></div>
   </div>
 
+  <!-- ============ LEARN PAGE OF A GLOBE MAP (Continents, Tectonic plates: js/game.js section 3c) ============ -->
+  <div id="learn" class="hidden">
+    <div id="learnTop"><button id="learnBack" data-t="game.back" data-t-attr="title:game.back_hint"></button></div>
+    <div id="learnBody">
+      <div id="learnGlobeBox"><div id="learnGlobe"></div><p id="learnDrag"></p></div>
+      <div id="learnSide">
+        <section class="lcard">
+          <div class="lhead"><h2 id="learnTitle"></h2><button id="learnPlay"></button></div>
+          <p id="learnIntro"></p>
+          <div id="learnSliderBox"></div>
+          <h3 id="learnModel"></h3>
+          <ul id="learnKey"></ul>
+        </section>
+        <section class="lcard" aria-live="polite"><h3 id="learnInfoTitle"></h3><dl id="learnInfoList"></dl></section>
+        <details class="lcard" id="learnMore"><summary id="learnMoreTitle"></summary><dl id="learnMoreList"></dl></details>
+      </div>
+    </div>
+    <div id="learnCredit" class="credit"></div>
+  </div>
+
   <div id="rotateHint" role="alertdialog">
     <div class="turn" aria-hidden="true">&#x21BB;</div>
     <div data-t="rotate.hint"></div>
@@ -417,7 +499,7 @@
 <div id="tip" class="hidden"></div>
 <div id="kbdRing" class="hidden" aria-hidden="true"></div>
 
-<!-- Information panel (Practice mode): shown when a region or capital that has information is clicked -->
+<!-- Information panel (Learn mode): shown when a region or capital that has information is clicked -->
 <!-- Full-size flag (Flags mode): shown when the flag is clicked -->
 <div id="flagBack" class="hidden">
   <div id="flagCard" role="dialog" aria-modal="true" data-t-attr="aria-label:flag.full_alt">
@@ -440,6 +522,9 @@
      (maps/<name>/shapes.js and maps/<name>/settings.js). -->
 
 <!-- ======================= GAME CODE ======================= -->
+<script src="js/vendor/d3-array.min.js"></script>   <!-- the globe maps (js/vendor/README.md) -->
+<script src="js/vendor/d3-geo.min.js"></script>
+<script src="js/globe.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

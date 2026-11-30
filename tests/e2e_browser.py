@@ -41,12 +41,18 @@ PACKAGES = {
                       ["Amérique du Nord", "Amérique centrale"]),
     "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
-    "world": (["World: UN countries", "World: all countries, territories and islands"], None),
+    "world": (["Continents", "Tectonic plates", "World: UN countries", "World: all countries, territories and islands"],
+              ["Continents", "Plaques tectoniques"]),
     "sierra-leone": (["Sierra Leone"], ["Sierra Leone", "Sierra Leone"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
 }
+# The title of each package's map menu (its short name), in English and French.
+TITLES = {"europe": ("Europe", "Europe"), "asia": ("Asia", "Asie"), "africa": ("Africa", "Afrique"), "oceania": ("Oceania", "Océanie"),
+          "north-america": ("North America", "Amérique du Nord"), "south-america": ("South America", "Amérique du Sud"),
+          "world": ("World", "Monde"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
+          "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France")}
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
@@ -87,19 +93,20 @@ def check(browser, package, shots):
         game = page.frame_locator("#game")
         game.locator(".mapCard").first.wait_for()
         assert [t.strip() for t in game.locator(".mapCard h3").all_inner_texts()] == english
-        assert game.locator("#menu h2").inner_text() == "Choose a map"
+        assert game.locator("#menu h2").inner_text() == TITLES[package][0]
+        if package == "world":
+            check_globe(game, page, shots)
         # The kit's Options panel: French, then the map names follow.
         game.locator(".eg-options-button").click()
         game.locator(".eg-card label[lang=fr]").click()
         game.locator(".eg-card .eg-primary").click()
-        game.locator("#menu h2:has-text('Choisissez une carte')").wait_for()
-        if french:
-            game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
-        else:
-            assert game.locator(".langNote").count() == len(english)   # not translated yet: it says so
+        game.locator("#menu h2:has-text('%s')" % TITLES[package][1]).wait_for()
+        game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
+        if package == "world":
+            assert game.locator(".langNote").count() == 2               # the World maps aren't translated yet: they say so
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
-        game.locator(".modeBtn").nth(1).click()                         # Regions
+        game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
         game.locator("#prompt:not(:empty)").wait_for()
         game.locator("#backBtn:has-text('Retour')").wait_for()            # in French
         if shots:
@@ -270,6 +277,86 @@ def check_africa(game):
         game.locator("#menu .mapCard").first.wait_for()
 
 
+# Plays a globe map's round with no mistakes: the places of a model are numbered in the order its pieces first
+# name them (js/game.js, playMap), so the right place for each prompt can be worked out from its settings.
+PLAY_GLOBE = """async ([mapId, modelId]) => {
+  const s = window.GeoMapSettings.find(x => x.id === mapId), m = s.models.find(x => x.id === modelId).m;
+  const order = [];
+  Object.keys(m).forEach(p => { if (order.indexOf(m[p]) < 0) order.push(m[p]); });
+  const game = document.getElementById('game');
+  for (let n = 0; n < 60 && !game.classList.contains('hidden'); n++) {
+    const want = document.getElementById('prompt').textContent, i = order.indexOf(want);
+    const el = document.querySelector('#mapBox .region[data-i="' + i + '"]');
+    if (!el) return 'no ' + want;
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return order.filter(x => x).length;
+}"""
+
+
+def check_globe(game, page, shots):
+    """The globe maps (Continents, Tectonic plates): Learn first, the Learn page, a round, then the slider on the menu."""
+    cont = game.locator(".mapCard").nth(0)
+    assert cont.locator(".gBtn").count() == 1 and cont.locator(".gslider").count() == 0     # not played: only Play
+    cont.locator(".gBtn").click()                                                            # ... which opens Learn
+    game.locator("#learn:not(.hidden)").wait_for()
+    assert game.locator("#learnTitle").inner_text() == "Choose the continents"
+    assert game.locator("#learnSliderBox .gnode").count() == 14
+    assert game.locator("#learnPlay").inner_text() == "Play: seven continents"
+    assert game.locator("#learnKey .keyItem").count() == 7
+    assert game.locator("#learnInfoTitle").inner_text() == "Both paths meet"
+    assert game.locator("#learnGlobe path.gp").count() > 0 and game.locator("#learnDrag").inner_text()
+    game.locator("#learnSliderBox .gnode[data-model='10']").click()                          # + Arabia
+    assert game.locator("#learnInfoTitle").inner_text() == "New: Arabia"
+    assert game.locator("#learnKey .keyItem.sel").inner_text().strip() == "Arabia"
+    assert game.locator("#learnKey .keyItem").count() == 10
+    game.locator("#learnKey .keyItem", has_text="Africa").click()                            # a place's own information
+    assert game.locator("#learnInfoTitle").inner_text() == "Africa"
+    assert "Sahara" in game.locator("#learnInfoList").inner_text()
+    game.locator("#learnMore summary").click()
+    assert game.locator("#learnMoreList dt").count() == 4 and "Arctic" in game.locator("#learnMoreList").inner_text()
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-learn.png"))
+    game.locator("#learnSliderBox .gnode[data-model='7']").click()
+    game.locator("#learnPlay").click()                                                       # seven continents
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "7"
+    frame = page.frames[1]
+    assert frame.evaluate(PLAY_GLOBE, ["continents", "7"]) == 7
+    game.locator("#results:not(.hidden)").wait_for()
+    assert game.locator("#resAcc").inner_text() == "100%"
+    assert "Seven continents" in game.locator("#resMap").inner_text()
+    game.locator("#menuBtn").click()
+    cont = game.locator(".mapCard").nth(0)
+    assert cont.locator(".gBtn").count() == 2                                                # played: Learn and Play
+    assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
+    assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
+    assert "Played 1 time" in cont.locator(".gStatus").inner_text()
+    assert game.locator("#menuDone").inner_text() == "1 of 5 done"                           # 100%: the Continents goal
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
+    cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "5"
+    assert game.locator("#mapBox .region.off").count() > 0                                   # Antarctica: grey
+    game.locator("#backBtn").click()
+    # Tectonic plates: two boards, one per model
+    plates = game.locator(".mapCard").nth(1)
+    plates.locator(".gBtn").click()
+    game.locator("#learnTitle:has-text('Choose the plates')").wait_for()
+    assert game.locator("#learnSliderBox .gnode").count() == 2
+    game.locator("#learnSliderBox .gnode[data-model='all']").click()
+    assert game.locator("#learnKey .keyItem").count() == 17
+    game.locator("#learnPlay").click()
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "17"
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-plates.png"))
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
 def check_tries_and_label(browser, errors):
     """Wrong tries stay with their prompt through Skip and Back (and so does the hint), and a name label shown at
     the edge of a phone's screen stays on the screen."""
@@ -430,11 +517,9 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("Studies In Geography: Europe") and "Next" in names[0], names
-        assert names[1:] == ["Studies In Geography: Asia", "Studies In Geography: Africa", "Studies In Geography: Oceania",
-                             "Studies In Geography: North America", "Studies In Geography: South America", "Studies In Geography: World",
-                             "Studies In Geography: Sierra Leone", "Studies In Geography: United States",
-                             "Studies In Geography: British Isles", "Studies In Geography: France"], names
+        assert names[0].startswith("Europe") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
+        assert names[1:] == ["Asia", "Africa", "Oceania", "North America", "South America", "World",
+                             "Sierra Leone", "United States", "British Isles", "France"], names
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Sets of maps"
         assert page.locator("#egMenuCountries h2").inner_text() == "Countries"
         assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
