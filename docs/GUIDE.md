@@ -125,9 +125,17 @@ version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/R
 - **Plates:** PB2002's 52 plates, each small one merged into the plate it is usually counted with (`MERGE` in
   `tools/globe.py`): 8 major plates, then 9 minor ones.
 - **Oceans and Seas** draw the same shapes file, `maps/oceans/shapes.js` (the Seas map's entry in edugame.json has
-  `"shapes": "oceans"`): water pieces from Natural Earth's sea areas, the 20 major seas each with its gulfs and bays
-  (`MAJOR_SEAS` in `tools/globe.py`), and the oceans with every other sea in them, the Southern Ocean in three sectors.
-  Its `water: true` draws the pieces as water and the land over them (grey, `.gcover`; a click on it does nothing).
+  `"shapes": "oceans"`): water pieces from the IHO's limits of the oceans and seas (1953, `data/iho/`): the 20 major
+  seas, some with the smaller seas next to them (`MAJOR_SEAS` in `tools/globe.py`), the oceans with every other sea
+  that opens onto them, the Southern Ocean (south of 60° S) in three sectors, and `OTH_PAC`: the seas closed off from
+  their ocean by a major sea (the Yellow Sea, the Bohai Sea, the Seto Inland Sea), listed in the shapes file's `other`
+  and drawn in their own shade (`--other-sea`) when they are not a place. Its `water: true` draws the pieces as water
+  and the land over them (grey, `.gcover`; a click on it does nothing), and the shapes file's `lakes` (the Caspian Sea)
+  over the land. The water pieces run on under the land, so only the land's coast shows.
+- **The pointer's outline** on a globe place is its pieces' outlines, with its pieces drawn again over them, so only the
+  place's outer edge shows: no seams where the Southern Ocean's sectors meet, or where a piece is cut at 180°. A shape
+  round a pole (Antarctica) is written without its corners at the pole, and land cut at 180° (Chukotka, Fiji) is
+  joined across it (`stitch_180`), so the land shows no seams either.
   Oceans: a slider (1, 3, 4, 5). Seas: `menu_style: 'boxes'`, a box per model, each with its own `goal`; the box plays,
   and a small Learn button sits in its corner once that model has been played. Its Learn page has a button per model
   instead of the slider, and turns the globe to the model's `centre`.

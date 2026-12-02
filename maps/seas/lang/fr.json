@@ -1,10 +1,10 @@
 {
   "name": "Mers",
   "blurb": "Les 20 grandes mers du monde, océan par océan, sur le globe.",
-  "credit": "Mers et océans : Natural Earth (domaine public, naturalearthdata.com), dessinés sur un globe avec d3-geo. Chaque mer comprend ses golfes et ses baies ; la mer de Marmara est dessinée avec la Méditerranée et la mer d'Azov avec la mer Noire.",
+  "credit": "Limites des mers et des océans : Organisation hydrographique internationale, Limites des océans et des mers (1953), numérisées par Rainer Sieger, PANGAEA (CC BY 3.0). Terres : Natural Earth (domaine public). Dessinés sur un globe avec d3-geo. Certaines mers comprennent les mers plus petites à côté d'elles : la partie « Son océan » de chaque mer dit lesquelles.",
   "learn": {
     "heading": "Choisissez les mers",
-    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, ou toutes à la fois avec les océans.",
+    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, ou toutes à la fois avec les océans. D'autres mers fermées à l'océan, comme la mer Jaune, sont d'un autre bleu : elles ne sont pas dans les jeux.",
     "headings": {
       "a": "Où elle se trouve",
       "b": "À savoir",
@@ -64,7 +64,7 @@
       "name": "Mer du Nord",
       "a": "Entre la Grande-Bretagne, la Norvège, le Danemark, l'Allemagne, les Pays-Bas, la Belgique et la France.",
       "b": "Peu profonde et agitée, riche en poissons, en pétrole et en gaz, et bordée d'éoliennes.",
-      "c": "L'Atlantique."
+      "c": "L'Atlantique. Le Skagerrak, entre la Norvège et le Danemark, est dessiné avec elle."
     },
     "Caribbean Sea": {
       "name": "Mer des Caraïbes",
@@ -94,7 +94,7 @@
       "name": "Mer Rouge",
       "a": "Entre l'Afrique et la péninsule Arabique.",
       "b": "L'une des mers les plus salées, avec des récifs de corail. Le canal de Suez la relie à la Méditerranée.",
-      "c": "L'océan Indien, par le détroit de Bab-el-Mandeb."
+      "c": "L'océan Indien, par le détroit de Bab-el-Mandeb. Le golfe de Suez et le golfe d'Aqaba, à son extrémité nord, sont dessinés avec elle."
     },
     "Persian Gulf/Arabian Gulf": {
       "name": "Golfe Persique/golfe Arabique",
@@ -106,7 +106,7 @@
       "name": "Mer d'Arabie",
       "a": "Entre la péninsule Arabique, le Pakistan et l'Inde.",
       "b": "Ses vents de mousson changent de direction avec les saisons, ce dont les marchands se servent pour naviguer depuis des milliers d'années.",
-      "c": "L'océan Indien."
+      "c": "L'océan Indien. Le golfe d'Oman et le golfe d'Aden, ses deux bras, sont dessinés avec elle."
     },
     "Bay of Bengal": {
       "name": "Golfe du Bengale",
@@ -118,19 +118,19 @@
       "name": "Mer de Chine méridionale",
       "a": "Entre la Chine, le Viêt Nam, les Philippines, la Malaisie et Bornéo.",
       "b": "L'une des routes maritimes les plus fréquentées du monde. Plusieurs pays revendiquent ses îles et ses eaux.",
-      "c": "Le Pacifique. Les Philippines appellent sa partie est la mer des Philippines occidentale, et le Viêt Nam l'appelle mer de l'Est."
+      "c": "Le Pacifique. Le golfe de Thaïlande, le golfe du Tonkin et la mer de Natuna sont dessinés avec elle. Les Philippines appellent sa partie est la mer des Philippines occidentale, et le Viêt Nam l'appelle mer de l'Est."
     },
     "East China Sea": {
       "name": "Mer de Chine orientale",
       "a": "Entre la Chine, la Corée, les îles du sud du Japon et Taïwan.",
       "b": "Peu profonde, sur un large plateau continental. Le Yangzi s'y jette près de Shanghai.",
-      "c": "Le Pacifique."
+      "c": "Le Pacifique. Le détroit de Taïwan est dessiné avec elle."
     },
     "Sea of Japan/East Sea": {
       "name": "Mer du Japon/mer de l'Est",
       "a": "Entre le Japon, la Corée et la Russie.",
       "b": "Presque fermée, reliée à l'océan seulement par des détroits étroits.",
-      "c": "Le Pacifique. Le Japon et la plupart du monde l'appellent mer du Japon ; la Corée l'appelle mer de l'Est."
+      "c": "Le Pacifique. Le Japon et la plupart du monde l'appellent mer du Japon ; la Corée l'appelle mer de l'Est. Le détroit de Tartarie, au nord, est dessiné avec elle."
     },
     "Philippine Sea": {
       "name": "Mer des Philippines",
@@ -142,7 +142,7 @@
       "name": "Mer de Béring",
       "a": "Entre l'Extrême-Orient russe et l'Alaska, au nord des îles Aléoutiennes.",
       "b": "Riche en poissons. Le détroit de Béring, au nord, la relie à l'océan Arctique, entre l'Asie et l'Amérique du Nord.",
-      "c": "Le Pacifique."
+      "c": "Le Pacifique. Le golfe d'Anadyr est dessiné avec elle."
     },
     "Sea of Okhotsk": {
       "name": "Mer d'Okhotsk",
@@ -160,7 +160,7 @@
       "name": "Mer de Tasman",
       "a": "Entre l'Australie et la Nouvelle-Zélande.",
       "b": "Les Australiens et les Néo-Zélandais l'appellent « le fossé ». Elle recouvre une partie de Zealandia, le continent englouti.",
-      "c": "Le Pacifique."
+      "c": "Le Pacifique. Le détroit de Bass, entre l'Australie et la Tasmanie, est dessiné avec elle."
     }
   },
   "models": {

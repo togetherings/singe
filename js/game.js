@@ -744,7 +744,8 @@
       var c = colour && r.name && map.groups[r.name] && map.groups[r.name].colour;
       r.pieces.forEach(function (p) {
         if (!geo.pieces[p]) return;
-        var e = v.add(geo.pieces[p], 'region gp' + (water ? ' water' : '') + (r.off ? ' off inactive' : ''), layer);
+        var e = v.add(geo.pieces[p], 'region gp' + (water ? ' water' : '') + (geo.other[p] ? ' other' : '') +
+                      (r.off ? ' off inactive' : ''), layer);
         e.setAttribute('data-i', i);
         if (c) { e.style.fill = c; e.style.stroke = c; }
       });
@@ -753,7 +754,11 @@
     var lines = v.layer('glines');
     geo.borders.forEach(function (b) { if (model.m[b.a] !== model.m[b.b]) v.add(b.geometry, 'gborder', lines); });
     if (geo.lines) v.add(geo.lines, 'gedge', lines);
-    if (geo.land && water) v.add(geo.land, 'gcover', v.layer('gcoverl'));   // (the land over the water: it takes clicks, and they do nothing)
+    if (geo.land && water) {                     // (the land over the water: it takes clicks, and they do nothing; and the lakes)
+      var cover = v.layer('gcoverl');
+      v.add(geo.land, 'gcover', cover);
+      if (geo.lakes) v.add(geo.lakes, 'gcover glake', cover);
+    }
     return pm;
   }
   // How a globe starts turned: towards a model's "centre" ([lon, lat]: the Atlantic seas face the Atlantic), else the map's.
@@ -2060,7 +2065,7 @@
     var flash = g.root.querySelectorAll('#mapBox .hint, #stripBox .hint, #mapBox .notmain, #stripBox .notmain');
     [ptrMouse, kb.key, flash].forEach(function (key, n) {
       if (!key || (n === 1 && key === ptrMouse)) return;
-      var els = n === 2 ? key : kbEls(key);
+      var els = n === 2 ? key : kbEls(key), covers = [];
       for (var e = 0; e < els.length; e++) {
         if (n < 2 && (els[e].classList.contains('hint') || els[e].classList.contains('notmain'))) continue;   // drawn below
         var cls0 = n === 2 && els[e].classList.contains('hint') ? ' ptr-flash' : '';
@@ -2084,7 +2089,19 @@
           c.setAttribute('aria-hidden', 'true');
           (el.tagName === 'circle' && els[e].classList.contains('cap') ? els[e].parentNode : el.parentNode).appendChild(c);
         });
+        if (el.classList.contains('gp')) covers.push(el);
       }
+      // A globe place made of several pieces (the Southern Ocean's sectors, a piece cut at 180 degrees): its pieces
+      // are drawn again over the outlines, in their own colour, so only the place's outer edge shows, not the seams
+      // between its pieces.
+      covers.forEach(function (el) {
+        var c = el.cloneNode(false), st = window.getComputedStyle(el);
+        c.removeAttribute('style');
+        c.setAttribute('class', 'ptr ptr-cover');
+        c.setAttribute('aria-hidden', 'true');
+        c.style.fill = st.fill; c.style.stroke = st.fill; c.style.filter = st.filter; c.style.opacity = st.opacity;
+        el.parentNode.appendChild(c);
+      });
     });
   }   // key: the highlighted place ('r' + region number, 'c' + capital)
 

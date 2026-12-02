@@ -1,7 +1,7 @@
 {
   "name": "Océans",
   "blurb": "Un océan, ou trois, quatre ou cinq ? Découvrez les façons de partager les eaux du monde, puis trouvez les océans sur le globe.",
-  "credit": "Mers et océans : Natural Earth (domaine public, naturalearthdata.com), dessinés sur un globe avec d3-geo. Quand l'océan Austral n'est pas compté, ses eaux vont à l'océan qui est au nord, partagées au cap Horn, au cap des Aiguilles et en Tasmanie.",
+  "credit": "Limites des mers et des océans : Organisation hydrographique internationale, Limites des océans et des mers (1953), numérisées par Rainer Sieger, PANGAEA (CC BY 3.0). Terres : Natural Earth (domaine public). Dessinés sur un globe avec d3-geo. L'océan Austral est l'eau au sud de 60° S. Quand l'océan Austral n'est pas compté, ses eaux vont à l'océan qui est au nord, partagées au cap Horn, au cap des Aiguilles et en Tasmanie.",
   "learn": {
     "heading": "Choisissez les océans",
     "intro": "Tous les océans sont reliés : où l'un finit et où commence le suivant est un choix humain. Certains comptent un seul océan mondial, d'autres trois, quatre ou cinq ; cinq est le plus courant aujourd'hui. Choisissez le modèle que vous voulez apprendre et jouer.",

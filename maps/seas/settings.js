@@ -12,7 +12,9 @@
                 mistake is 75%)
      All        the five oceans and the 20 seas (goal 80%)
    A model's "goal" is its own pass mark, its "centre" ([lon, lat]) where the globe starts. Places not in a model are
-   drawn as plain water. Each sea's Natural Earth area includes its gulfs and bays (tools/globe.py, MAJOR_SEAS).
+   drawn as plain water. The limits are the IHO's (1953); some seas include the smaller seas next to them
+   (tools/globe.py, MAJOR_SEAS). OTH_PAC: the minor seas closed off from the ocean (the Yellow Sea, the Bohai Sea, the
+   Seto Inland Sea), in their own shade (--other-sea), never in a game.
    Translations: maps/seas/lang/<code>.json.
    ========================================================================== */
 (function () {
@@ -21,11 +23,12 @@
               ARB: 'Arabian Sea', BEN: 'Bay of Bengal', SCS: 'South China Sea', ECS: 'East China Sea', JPN: 'Sea of Japan/East Sea',
               PHI: 'Philippine Sea', BER: 'Bering Sea', OKH: 'Sea of Okhotsk', COR: 'Coral Sea', TAS: 'Tasman Sea' };
   var OCEAN = { ATL: 'Atlantic Ocean', PAC: 'Pacific Ocean', IND: 'Indian Ocean', ARC: 'Arctic Ocean',
-                SOU_A: 'Southern Ocean', SOU_I: 'Southern Ocean', SOU_P: 'Southern Ocean' };
+                SOU_A: 'Southern Ocean', SOU_I: 'Southern Ocean', SOU_P: 'Southern Ocean' }, OTHER = ['OTH_PAC'];
   function model(seas, oceans) {
     var m = {}, k;
     for (k in OCEAN) m[k] = oceans ? OCEAN[k] : '';
     for (k in SEA) m[k] = seas.indexOf(k) >= 0 ? SEA[k] : '';
+    OTHER.forEach(function (o) { m[o] = ''; });
     return m;
   }
   var ATL = ['MED', 'BLK', 'BAL', 'NTH', 'CAR', 'GOM', 'HUD', 'GUI'], IND = ['RED', 'PER', 'ARB', 'BEN'],
@@ -36,7 +39,7 @@
     id: 'seas',
     name: 'Seas',
     blurb: 'The 20 major seas of the world, ocean by ocean, on the globe.',
-    credit: 'Seas and oceans: Natural Earth (public domain, naturalearthdata.com), drawn on a globe with d3-geo. Each sea includes its own gulfs and bays; the Sea of Marmara is drawn with the Mediterranean and the Sea of Azov with the Black Sea.',
+    credit: 'Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land: Natural Earth (public domain). Drawn on a globe with d3-geo. Some seas include the smaller seas next to them: each sea\'s "Its ocean" says which.',
     menu_style: 'boxes',
     learn_first: true,
     default_model: 'atlantic',
@@ -44,7 +47,7 @@
     skip: true,
     learn: {
       heading: 'Choose the seas',
-      intro: 'A sea is a part of an ocean, often partly closed in by land. Learn the major seas of one ocean at a time, or all of them with the oceans.',
+      intro: 'A sea is a part of an ocean, often partly closed in by land. Learn the major seas of one ocean at a time, or all of them with the oceans. Other seas closed off from the ocean, like the Yellow Sea, are shaded in another blue: they are not in the games.',
       headings: { a: 'Where it is', b: 'About it', c: 'Its ocean' }
     },
     groups: {
@@ -63,7 +66,7 @@
         'Its water is brackish: much less salty than the ocean, because so many rivers flow into it.',
         'The Atlantic, through the straits of Denmark and the North Sea.'),
       'North Sea': sea('#8c6bb1', [3, 56], 'Between Great Britain, Norway, Denmark, Germany, the Netherlands, Belgium and France.',
-        'Shallow and stormy, rich in fish, oil and gas, and lined with wind farms.', 'The Atlantic.'),
+        'Shallow and stormy, rich in fish, oil and gas, and lined with wind farms.', 'The Atlantic. The Skagerrak, between Norway and Denmark, is drawn with it.'),
       'Caribbean Sea': sea('#2a9d8f', [-75, 15], 'Between Central America, South America and the islands of the Caribbean.',
         'Warm and clear, with coral reefs. Hurricanes cross it from June to November.', 'The Atlantic. The Panama Canal joins it to the Pacific.'),
       'Gulf of Mexico': sea('#c0477a', [-90, 25], 'Between the United States, Mexico and Cuba.',
@@ -77,30 +80,30 @@
         'The Atlantic. Sierra Leone\'s coast is a little to the north-west of it.'),
       'Red Sea': sea('#d14f4f', [38, 21], 'Between Africa and the Arabian Peninsula.',
         'One of the saltiest seas, with coral reefs. The Suez Canal joins it to the Mediterranean.',
-        'The Indian Ocean, through the strait of Bab-el-Mandeb.'),
+        'The Indian Ocean, through the strait of Bab-el-Mandeb. The Gulf of Suez and the Gulf of Aqaba, at its north end, are drawn with it.'),
       'Persian Gulf/Arabian Gulf': sea('#e8b65c', [51, 27], 'Between the Arabian Peninsula and Iran.',
         'Shallow and warm. Much of the world\'s oil is shipped out of it through the Strait of Hormuz.',
         'The Indian Ocean. Iran and most of the world call it the Persian Gulf; the Arab countries on its shores call it the Arabian Gulf.'),
       'Arabian Sea': sea('#4fb8d6', [64, 15], 'Between the Arabian Peninsula, Pakistan and India.',
         'Its monsoon winds change direction with the seasons, which traders have used for sailing for thousands of years.',
-        'The Indian Ocean.'),
+        'The Indian Ocean. The Gulf of Oman and the Gulf of Aden, its two arms, are drawn with it.'),
       'Bay of Bengal': sea('#9b7bd4', [88, 15], 'Between India, Bangladesh, Myanmar and Sri Lanka.',
         'The largest bay in the world. The Ganges and the Brahmaputra flow into it through the largest river delta in the world.',
         'The Indian Ocean.'),
       'South China Sea': sea('#e07a5f', [114, 12], 'Between China, Vietnam, the Philippines, Malaysia and Borneo.',
         'One of the busiest shipping routes in the world. Several countries claim its islands and waters.',
-        'The Pacific. The Philippines calls its eastern part the West Philippine Sea, and Vietnam calls it the East Sea.'),
+        'The Pacific. The Gulf of Thailand, the Gulf of Tonkin and the Natuna Sea are drawn with it. The Philippines calls its eastern part the West Philippine Sea, and Vietnam calls it the East Sea.'),
       'East China Sea': sea('#d9a23c', [126, 29], 'Between China, Korea, the southern islands of Japan and Taiwan.',
-        'Shallow, over a wide continental shelf. The Yangtze flows into it near Shanghai.', 'The Pacific.'),
+        'Shallow, over a wide continental shelf. The Yangtze flows into it near Shanghai.', 'The Pacific. The Taiwan Strait is drawn with it.'),
       'Sea of Japan/East Sea': sea('#8c6bb1', [135, 40], 'Between Japan, Korea and Russia.',
         'Almost closed in, joined to the ocean only by narrow straits.',
-        'The Pacific. Japan and most of the world call it the Sea of Japan; Korea calls it the East Sea.'),
+        'The Pacific. Japan and most of the world call it the Sea of Japan; Korea calls it the East Sea. The Strait of Tartary, in its north, is drawn with it.'),
       'Philippine Sea': sea('#2a9d8f', [133, 20], 'East of the Philippines and Taiwan, and south of Japan.',
         'It lies over the Philippine Sea Plate. The Mariana Trench, the deepest place in the ocean, is at its eastern edge.',
         'The Pacific.'),
       'Bering Sea': sea('#7fb069', [-178, 58], 'Between the far east of Russia and Alaska, north of the Aleutian Islands.',
         'Rich in fish. The Bering Strait at its north joins it to the Arctic Ocean, between Asia and North America.',
-        'The Pacific.'),
+        'The Pacific. The Gulf of Anadyr is drawn with it.'),
       'Sea of Okhotsk': sea('#c0477a', [149, 53], 'Between the far east of Russia, Kamchatka, the Kuril Islands and Hokkaido.',
         'Much of it freezes in winter: its sea ice reaches further south than any other in the northern hemisphere.',
         'The Pacific.'),
@@ -108,7 +111,7 @@
         'Home of the Great Barrier Reef, the largest system of coral reefs in the world.', 'The Pacific.'),
       'Tasman Sea': sea('#d14f4f', [160, -38], 'Between Australia and New Zealand.',
         'Australians and New Zealanders call it "the ditch". It lies over part of Zealandia, the sunken continent.',
-        'The Pacific.')
+        'The Pacific. Bass Strait, between Australia and Tasmania, is drawn with it.')
     },
     models: [
       { id: 'atlantic', board: 'seas_atlantic', goal: 80, centre: [-25, 35], title: 'Atlantic seas', short: 'Atlantic seas',

@@ -3,7 +3,8 @@
    map draws too)
    --------------------------------------------------------------------------
    A GLOBE MAP like the Continents map (maps/continents/settings.js explains the settings). Its pieces are water: the
-   20 major seas (the Seas map's places), and the oceans with every other sea in them (ATL, PAC, IND, ARC, and the
+   20 major seas (the Seas map's places), the other seas closed off by them (OTH_PAC), and the oceans with every
+   other sea in them (ATL, PAC, IND, ARC, and the
    Southern Ocean cut into three sectors, SOU_A, SOU_I, SOU_P, at Cape Horn, Cape Agulhas and Tasmania). The land is
    drawn over the water (grey; a click on it does nothing). Here each sea belongs to its ocean.
    Models (the owner's choice, 2026-11-30): one world ocean, then three (the Arctic counted with the Atlantic, the
@@ -25,6 +26,7 @@
     m.SOU_A = southern ? 'Southern Ocean' : NAME.ATL;
     m.SOU_I = southern ? 'Southern Ocean' : NAME.IND;
     m.SOU_P = southern ? 'Southern Ocean' : NAME.PAC;
+    m.OTH_PAC = NAME.PAC;                          // (the Pacific's other seas, closed off by its major seas: the Yellow Sea...)
     return m;
   }
   var one = model(false, false);
@@ -34,7 +36,7 @@
     id: 'oceans',
     name: 'Oceans',
     blurb: 'One ocean, or three, four or five? Learn the ways of dividing the world\'s water, then find the oceans on the globe.',
-    credit: 'Seas and oceans: Natural Earth (public domain, naturalearthdata.com), drawn on a globe with d3-geo. Where the Southern Ocean is not counted, its water goes to the ocean north of it, divided at Cape Horn, Cape Agulhas and Tasmania.',
+    credit: 'Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land: Natural Earth (public domain). Drawn on a globe with d3-geo. The Southern Ocean is the water south of 60° S. Where the Southern Ocean is not counted, its water goes to the ocean north of it, divided at Cape Horn, Cape Agulhas and Tasmania.',
     learn_first: true,
     default_model: '5',
     rotate: [-20, -10],

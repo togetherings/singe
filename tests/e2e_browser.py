@@ -393,7 +393,9 @@ def check_oceans_seas(game, page, shots):
     game.locator("#learnPlay").click()
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "4"
-    assert game.locator("#mapBox .gcover").count() == 1                                      # the land over the water
+    assert game.locator("#mapBox .gcover:not(.glake)").count() == 1                          # the land over the water
+    assert game.locator("#mapBox .gcover.glake").count() == 1                                # and the Caspian Sea, a lake
+    assert game.locator("#mapBox .region.water.off.other").count() >= 1                      # the other seas (the Yellow Sea)
     assert page.frames[1].evaluate(PLAY_GLOBE, ["seas", "indian"]) == 4
     game.locator("#results:not(.hidden)").wait_for()
     game.locator("#menuBtn").click()

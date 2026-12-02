@@ -15,4 +15,4 @@ Rebuild the Continents, Tectonic plates and Oceans (and Seas) maps' shapes (need
 after unzipping this file and Natural Earth's countries into `/tmp/ne`):
 
     python3 tools/globe.py /tmp/ne/ne_10m_admin_0_countries.geojson /tmp/ne/PB2002_plates.json /tmp/ne/PB2002_boundaries.json \
-        /tmp/ne/ne_10m_geography_marine_polys.geojson
+        data/iho/Limits_of_oceans_and_seas.tab
