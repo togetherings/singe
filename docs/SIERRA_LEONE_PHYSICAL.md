@@ -1,0 +1,132 @@
+# Sierra Leone's physical maps: how they were drawn, and why the places have their names
+
+This page covers two maps in the Sierra Leone package:
+
+- **Land and mountains:** the land regions, the mountain ranges, and the highest peaks.
+- **Coast, rivers, and lakes:** the estuaries and bays, the shores, islands, and capes, the rivers, and the lakes.
+
+It records the data we used, the rules that draw each place, and what we found out while choosing the names.
+Rebuild steps are in docs/GUIDE.md.
+
+## Data
+
+| Data | Used for | Licence |
+|---|---|---|
+| Copernicus GLO-90 elevation model (14 tiles, about 90 m) | land regions, ranges, peaks, Lake Sonfon, the Bumbuna reservoir | Copernicus licence (its credit line is in CREDITS.md) |
+| GMBA Mountain Inventory v2 | checking and naming the ranges | CC BY 4.0 |
+| HydroRIVERS v1.0 | the rivers | HydroSHEDS licence |
+| HydroLAKES v1.0 | Lake Mape and Lake Mabesi | CC BY 4.0 |
+| SINGE's Sierra Leone boundaries (`data/sierra_leone/`) | the country, the coast, the Western Area | CC BY-IGO |
+| World Database on Protected Areas (WDPA) | **checking only**: the names and positions of forest reserves, national parks, and marine protected areas | not shared: its licence doesn't allow sharing the data, so none of it is in this repository or in the game |
+
+## Land and mountains
+
+### Land regions
+
+- **There are four regions:** coastal swamps, interior plains, interior plateau, and the Sierra Leone Peninsula
+  Mountains.
+- **The lines come from the elevation data.** Coastal swamps are land below 30 m. The interior plateau is land
+  above 250 m. The interior plains are the land in between.
+- **The Sierra Leone Peninsula Mountains** follow the Western Area's coast exactly. On the east, they end at the foot of
+  the mountains (about the 40 m line west of Waterloo), not at the Western Area's border. We chose the topography
+  over the border, so the low land around Waterloo is coastal swamps.
+- **Islands get the colour of their own height.** The Banana Islands stay with the peninsula, because Dublin
+  rises to about 237 m. Tasso Island (at most about 21 m) is coastal swamps.
+- **Smoothing** makes the regions readable instead of blocky: each region's mask is blurred (Gaussian), its
+  outline is the 0.5 line of the blur, small pieces and holes are dropped, and the outline is simplified
+  (0.004°).
+- **Names for notes, not regions:** the Guinea Highlands, the Fouta Djallon, the Guinean mangroves, and the
+  bolilands (seasonally flooded grassland) are explained in the notes. Ecoregions (RESOLVE) could be a later map.
+
+### Mountain ranges: the rule
+
+- **A range is rough land:** more than 300 m between the highest and lowest point within about 4 km.
+- **We first tried height alone** (land above 500 m). It matched GMBA's ranges poorly (about 30% overlap), because
+  the plateau is high but flat. Ruggedness finds the mountains, not the plateau.
+- **Names and places come from the protected areas and GMBA.** Each range's rough land is kept where it lies in, or
+  next to, the reserve or park that carries its name (from WDPA, used only to check). The shapes are smoothed the
+  same way as the regions.
+- **Every range is called "Mountains" or "Hills",** the names used in Sierra Leone. None is called a "Range",
+  even where GMBA uses that word.
+
+### The nine ranges, and where their names come from
+
+| Range | Where its name and place come from | What we found |
+|---|---|---|
+| Loma Mountains | Loma Mountains National Park | Sierra Leone's highest range, with Bintumani. |
+| Tingi Hills | Sankan Biriwa (Tingi Hills) reserve | Sankanbiriwa is its highest peak. |
+| Wara Wara Mountains | Wara Wara Hills reserve, just north of Kabala | The reserve says "Hills". The owner chose "Mountains", the other name in use, because they are the high peaks around Kabala. |
+| Sula Mountains | GMBA's "Kunsulma Range" | GMBA's Kunsulma Range is broadly the Sula Mountains, the usual name. Lake Sonfon lies in them. |
+| Kangari Hills | Kangari Hills reserve | |
+| Kambui Hills | Kambui Hills and Extensions, and Kambui South reserves | GMBA's "Kambui Hills" outline is mostly on the Nimini Hills, so we didn't use GMBA's outline here. The rough land makes three pieces, and all three are mostly in the reserves (about 85%, 100%, and 78%), so all three are kept. |
+| Nimini Hills | Nimini Hills North, Nimini South, Dodo Hills, and Gboi Hills reserves | The Gboi Hills are north of Kenema, not in the south-east. |
+| Gori Hills | Gori Hills reserve | GMBA calls them the "Kongotan Range". GMBA's outline and the Gori Hills reserve overlap by about 87%, so they are the same hills. |
+| Kuru Hills | Kuru Hills reserve | |
+
+### Peaks
+
+The peaks are circles. Each uses its official height, because the elevation data is smoothed over about 90 m and
+reads lower than the summit.
+
+| Peak | Range | Official height | Elevation data |
+|---|---|---|---|
+| Bintumani (Loma Mansa) | Loma Mountains | 1,945 m | 1,927 m |
+| Sankanbiriwa | Tingi Hills | 1,850 m | 1,698 m |
+| Picket Hill | Sierra Leone Peninsula Mountains | 888 m | 871 m |
+
+## Coast, rivers, and lakes
+
+This map is the coast map joined with the rivers and lakes, because the rivers flow into the estuaries.
+
+### Estuaries and bays
+
+- **Names.** The coastal waters that were called "rivers" are the wide, salty mouths of rivers: estuaries. They
+  use the official names of Sierra Leone's marine protected areas, with the capital "Estuary":
+  - Sierra Leone River Estuary (was "Sierra Leone River")
+  - Scarcies River Estuary (was "Scarcies estuary")
+  - Sherbro River Estuary (was "Sherbro River")
+  - Yawri Bay (a bay, so its name stays)
+- **Shapes:**
+  - **Seaward edge:** each estuary is the water behind a straight "mouth line" between two headlands:
+    - Sierra Leone River Estuary: Cape Sierra Leone to Tagrin Point.
+    - Scarcies River Estuary: the north shore of the Great Scarcies mouth to the southern headland, across
+      Kortimaw Island.
+    - Yawri Bay: Cape Shilling to Shenge Point.
+    - Sherbro River Estuary: two mouths. One runs from Shenge Point to Cape St Ann. The other is the gap at the
+      east end of Sherbro Island, by Turner's Peninsula.
+  - **Everything else follows the real coastline** from the boundary data. Every creek joined to an estuary is part
+    of it, whatever its width. Kagboro Creek, behind the Shenge Peninsula, goes with Yawri Bay.
+- The Sherbro's wide outer water, between Shenge and Sherbro Island, counts as part of the estuary for now.
+- The protected-area outlines were used only to check the estuaries' size. The game's shapes come from the boundary
+  data.
+
+### Lakes
+
+| Lake | How it is drawn | What we found |
+|---|---|---|
+| Lake Sonfon | From the elevation data: the flat basin up to the 556 m line, smoothed | Its published height is 549 m, and the basin is flat at 549 to 556 m. The 556 m line gives about 7.5 km² (6.2 km² smoothed). The usual figure is 8.2 km², and in the dry season plants cover the lake, so sources give different sizes. HydroLAKES doesn't have it. |
+| Bumbuna reservoir | From the elevation data: the dam lake's water surface, filled up to the 255 m line, smoothed | The elevation data shows a flat water surface at 232 m, only 12.7 km². The reservoir's stated area is 21 km², so the water was low when the data was recorded. Filling to 255 m, stopped at the dam, gives about 21 km². HydroLAKES doesn't have it. |
+| Lake Mape | HydroLAKES | HydroLAKES has two large lakes in Pujehun District, without names. OpenStreetMap's outline of Lake Mape (7.10 to 7.18° N, 11.71 to 11.85° W) matches the western one (about 26 km²), so that is Lake Mape. |
+| Lake Mabesi | HydroLAKES | The eastern one (about 15 km²). |
+
+### Rivers
+
+- **Lines:** HydroRIVERS. It has no names, so each river is named by hand, and its sources go in this table when
+  the map is built.
+- **Other names go after a slash**, like the World map's places: one river can have different names along its
+  course, or in different languages.
+- **Each river is followed along its main stem to its source,** without a cut-off by size. With a size cut-off,
+  the Pampana would start about 20 km south of Lake Sonfon and wouldn't touch it.
+- **Rivers are cut where they cross a lake,** so they leave from the lake's edge.
+
+What we found:
+
+- **Lake Sonfon is the source of the Pampana/Jong.** In HydroRIVERS, the stream leaving the lake's south end is the
+  main stem all the way to the sea: it is the bigger branch at every junction, and it reaches the Sherbro River
+  Estuary after about 340 km. An FAO survey of African inland waters (Welcomme, 1979) also gives the Jong's
+  source as a small lake at 9° 15′ N, 11° 31′ W, which is Lake Sonfon.
+- **The Bumbuna reservoir is on the Seli/Rokel.** The Bumbuna Dam holds back the Seli, the upper Rokel. In
+  HydroRIVERS, the river runs about 21 km down the middle of the reservoir, leaves just below the dam, and reaches
+  the Sierra Leone River Estuary at its eastern end.
+- **Lake Mape and Lake Mabesi** drain through short channels into a larger river, which reaches the sea behind
+  Turner's Peninsula.

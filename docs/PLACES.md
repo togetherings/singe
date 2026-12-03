@@ -1,0 +1,119 @@
+# Which places are on the maps, and why
+
+This page explains the rules SINGE uses to choose the places on its maps, and why we chose them. If you want to
+add or remove a place, check it against these rules first, and add any new rule here. The owner made these choices
+while the maps were being built (2026-11 to 2026-12).
+
+## Two kinds of country maps
+
+Every continent and the World have two kinds of maps:
+
+- **UN maps** ("UN countries"): the 193 UN member countries, plus the two UN observer states, Vatican City and
+  Palestine.
+- **All maps** ("all countries and territories"): the UN countries, plus territories, disputed places, and some
+  parts of countries that people often treat as places of their own.
+
+The new **"World: territories and other places"** map shows only what the All maps add. The UN countries are
+grey, and it has its own scoreboard in the World package.
+
+## UN maps
+
+- **Breakaway and partly recognised places** are part of the country they are in. Somaliland is part of Somalia,
+  Abkhazia and South Ossetia are part of Georgia, and Transnistria is part of Moldova.
+- **Places whose control is disputed** are grey and can't be clicked. Examples are Crimea, the Golan Heights,
+  Western Sahara, and Kosovo.
+- **Claimed by both:** on maps where a disputed place can be clicked (Crimea, the Falklands, Gibraltar, and so on),
+  clicking it when either claimant is asked isn't counted as wrong. A message says that both claim it.
+- **Kashmir:** each part stays with the country that holds it: India, Pakistan, or China.
+- **Parts of countries that aren't on the map** can be played as stand-ins, so the map has no holes. Examples are
+  French Guiana, Guadeloupe, Martinique, Bonaire, Saba, Sint Eustatius, and the Canary Islands. They are labelled
+  with their country, as in "Guadeloupe (France)", and have no flag and no capital of their own.
+- **Self-governing territories** (Aruba, Curaçao, and the British, US, Danish, and French territories) are only on
+  the All maps.
+
+## All maps
+
+A place is added to the All maps when it meets one of the rules below. Places that don't meet a rule are often
+mentioned in a note on their country instead.
+
+### Territories
+
+- **People must live there all year.** Places with no permanent residents are left out, such as the Chagos
+  Islands, the French Southern Territories, and South Georgia and the South Sandwich Islands.
+- **Military bases** are left out, such as Akrotiri and Dhekelia, and Guantanamo Bay.
+
+### Disputed and breakaway places
+
+- These are separate places on the All maps. Examples are Western Sahara, Somaliland, Northern Cyprus, Kosovo,
+  Taiwan, Crimea, the Golan Heights, Abkhazia, South Ossetia, and Transnistria.
+- They get a capital when another state recognises them as sovereign. Transnistria is the one exception that has
+  a capital anyway.
+- **Kashmir** is one place on the All maps, named "Kashmir". It is made from all the disputed parts in Natural
+  Earth's disputed areas file, together about 222,955 km²: Jammu and Kashmir, Azad Kashmir, Gilgit-Baltistan,
+  Aksai Chin, the Shaksgam Valley, Siachen, and Demchok. It has no flag and no capital. Arunachal Pradesh, which
+  China also claims, stays with India.
+
+### Exclaves
+
+- An exclave is a part of a country cut off from the rest by another country or the sea.
+- **The size rule: Nakhchivan's size and up.** Exclaves smaller than Nakhchivan (about 5,500 km²) are left out,
+  because there are many small ones and they crowd the map. Oman's Musandam is an example of one that is too small.
+- **In:** Nakhchivan, Kaliningrad, and Cabinda. Cabinda has no flag, because the only flag is the separatists'.
+- The size rule is only for exclaves. Islands and autonomous regions don't need to pass it.
+
+### Autonomous regions
+
+- **A region must meet all three tests:**
+  1. It is the only region of its kind in its country. Regions that share their status with others, like
+     Scotland, Wales, and Northern Ireland, or the states of a federation, are more like federal states, so they
+     don't count.
+  2. It has its own lawmaking parliament and a leader chosen in the region.
+  3. Its self-rule is guaranteed by a constitution, a peace agreement, or a treaty, because of a distinct people or
+     history.
+- **There is no size test.** Gagauzia is small, but it passes all three tests.
+- **In:**
+  - The Kurdistan Region of Iraq: Erbil, Duhok, Sulaymaniyah, and Halabja. The disputed areas around Kirkuk stay
+    with Iraq, and Iraq's note explains them.
+  - Karakalpakstan (Uzbekistan).
+  - Zanzibar (Tanzania).
+  - Bougainville (Papua New Guinea).
+  - Gagauzia (Moldova).
+  - Bangsamoro (the Philippines). It is included now because it is about to meet all three tests.
+- **Out:**
+  - Republika Srpska. It isn't the only region of its kind: Bosnia and Herzegovina has two. Bosnia's note mentions it.
+  - Vancouver Island. It isn't autonomous.
+- **A note only:** Tibet. China's note mentions it. The Tibet Autonomous Region fails the first test, because it
+  shares its status with China's four other autonomous regions.
+
+### Islands and island groups
+
+There is no single size rule for islands. Each one is chosen case by case, with these reasons:
+
+- **Island groups are one place, not many small dots.** Examples are the Socotra Archipelago, Lakshadweep, the
+  Andaman and Nicobar Islands, and the Arctic Archipelago. The Arctic Archipelago replaces Baffin Island, because
+  the whole group is the place people know.
+- **Islands that are a province or region of their own** are in: Hainan, Jeju, Prince Edward Island, Tasmania,
+  Sicily, Sardinia, and Corsica.
+- **Islands with a history of their own** are in. Newfoundland stays, with a note that it was a separate dominion
+  until 1949.
+- **One place for islands that belong together.** Sakhalin and the Kuril Islands are one place, as they are one
+  Russian oblast, with the Sakhalin Oblast flag. A note says Japan claims the southern Kurils. Tierra del Fuego is
+  one place for the whole archipelago, both Argentina's part and Chile's.
+- **Too small, or not a place of its own:** Gotland, Bornholm, Rodrigues, Lampedusa, Isla del Perejil, and Mount
+  Athos are left out.
+- **Names:** "Outer Hebrides" (it was "Hebrides"). Island names have only one bracket, as in "Easter Island/Rapa Nui
+  (Chile)".
+
+## Notes
+
+- **A country's note names the places split off from it** on the All maps, on every map. For example, Denmark's
+  note mentions Greenland.
+- **Notes start with former names** (Burma, Ivory Coast), then other or planned capitals.
+
+## Flags and capitals
+
+- **Flags are never drawn.** They are public-domain SVG files from Wikipedia (Wikimedia Commons), listed in
+  CREDITS.md. A place with no flag of its own is left out of Flags mode, and so is a place whose only flag is its
+  country's (Saint Martin, Svalbard, the Galápagos).
+- **Capitals:** territories and parts of countries have no capital, unless another state recognises them as
+  sovereign. The new places in this update have no capitals.
