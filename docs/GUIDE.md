@@ -127,8 +127,9 @@ version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/R
 - **Oceans and Seas** draw the same shapes file, `maps/oceans/shapes.js` (the Seas map's entry in edugame.json has
   `"shapes": "oceans"`): water pieces from the IHO's limits of the oceans and seas (1953, `data/iho/`): the 20 major
   seas, some with the smaller seas next to them (`MAJOR_SEAS` in `tools/globe.py`), the oceans with every other sea
-  that opens onto them, the Southern Ocean (south of 60° S) in three sectors, and `OTH_PAC`: the seas closed off from
-  their ocean by a major sea (the Yellow Sea, the Bohai Sea, the Seto Inland Sea), listed in the shapes file's `other`
+  that opens onto them, the Southern Ocean (south of 60° S) in three sectors, and `OTH_PAC`, `OTH_IND`: the seas closed
+  off from their ocean by a major sea (the Yellow Sea, the Bohai Sea, the Seto Inland Sea; the Andaman Sea with the
+  straits of Malacca and Singapore, by choice: `OCEAN_FIX`), listed in the shapes file's `other`
   and drawn in their own shade (`--other-sea`) when they are not a place. Its `water: true` draws the pieces as water
   and the land over them (grey, `.gcover`; a click on it does nothing), and the shapes file's `lakes` (the Caspian Sea)
   over the land. The water pieces run on under the land, so only the land's coast shows.

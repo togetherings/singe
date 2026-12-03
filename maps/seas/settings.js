@@ -13,8 +13,9 @@
      All        the five oceans and the 20 seas (goal 80%)
    A model's "goal" is its own pass mark, its "centre" ([lon, lat]) where the globe starts. Places not in a model are
    drawn as plain water. The limits are the IHO's (1953); some seas include the smaller seas next to them
-   (tools/globe.py, MAJOR_SEAS). OTH_PAC: the minor seas closed off from the ocean (the Yellow Sea, the Bohai Sea, the
-   Seto Inland Sea), in their own shade (--other-sea), never in a game.
+   (tools/globe.py, MAJOR_SEAS). OTH_PAC and OTH_IND: the minor seas closed off from the ocean (the Yellow Sea, the Bohai
+   Sea, the Seto Inland Sea; the Andaman Sea with the straits of Malacca and Singapore), in their own shade
+   (--other-sea), never in a game.
    Translations: maps/seas/lang/<code>.json.
    ========================================================================== */
 (function () {
@@ -23,7 +24,7 @@
               ARB: 'Arabian Sea', BEN: 'Bay of Bengal', SCS: 'South China Sea', ECS: 'East China Sea', JPN: 'Sea of Japan/East Sea',
               PHI: 'Philippine Sea', BER: 'Bering Sea', OKH: 'Sea of Okhotsk', COR: 'Coral Sea', TAS: 'Tasman Sea' };
   var OCEAN = { ATL: 'Atlantic Ocean', PAC: 'Pacific Ocean', IND: 'Indian Ocean', ARC: 'Arctic Ocean',
-                SOU_A: 'Southern Ocean', SOU_I: 'Southern Ocean', SOU_P: 'Southern Ocean' }, OTHER = ['OTH_PAC'];
+                SOU_A: 'Southern Ocean', SOU_I: 'Southern Ocean', SOU_P: 'Southern Ocean' }, OTHER = ['OTH_PAC', 'OTH_IND'];
   function model(seas, oceans) {
     var m = {}, k;
     for (k in OCEAN) m[k] = oceans ? OCEAN[k] : '';

@@ -241,9 +241,11 @@ CONTAINERS = {'Atlantic Ocean': 'ATL', 'North Atlantic Ocean': 'ATL', 'South Atl
               'Pacific Ocean': 'PAC', 'North Pacific Ocean': 'PAC', 'South Pacific Ocean': 'PAC',
               'Indian Ocean': 'IND', 'Arctic Ocean': 'ARC'}
 OCEAN_OF_CODE = {'21': 'ARC', '22': 'ATL', '23': 'IND', '24': 'ATL', '25': 'ATL', '26': 'PAC'}   # (the IHO's numbers)
-# A minor sea that opens onto two oceans and would go to the wrong one: the Drake Passage lies east of Cape Horn,
-# where the Atlantic and the Pacific meet (the line the Southern Ocean's sectors use too).
-OCEAN_FIX = {'Drake Passage': 'ATL'}
+# Minor seas whose piece is chosen here, not by the rule: the Drake Passage lies east of Cape Horn, where the Atlantic
+# and the Pacific meet (the line the Southern Ocean's sectors use too); the Andaman Sea opens onto the Indian Ocean only
+# through a narrow gap, so it is one of the other seas (the owner's choice, 2026-12-03), with the Strait of Malacca and
+# the Singapore Strait that join it to the South China Sea.
+OCEAN_FIX = {'Drake Passage': 'ATL', 'Burma Sea, Andaman Sea': 'OTH_IND', 'Malacca Strait': 'OTH_IND', 'Singapore Strait': 'OTH_IND'}
 SOUTH = -60.0
 SOUTHERN_SECTORS = {'SOU_A': [box(-67.3, -91, 20, SOUTH)], 'SOU_I': [box(20, -91, 146.9, SOUTH)],
                     'SOU_P': [box(146.9, -91, 181, SOUTH), box(-181, -91, -67.3, SOUTH)]}
@@ -341,6 +343,8 @@ def ocean_pieces(areas, water):
         pieces[o] = g
     for n, g in minors.items():
         k = ocean_of.get(n) or 'OTH_' + OCEAN_OF_CODE[areas[n][1][:2]]
+        if k.startswith('OTH_') and n in OCEAN_FIX:
+            print('  other sea (chosen):', n, '->', k)
         if n not in ocean_of:
             print('  closed off:', n, '->', k)
         pieces[k] = unary_union([pieces[k], g]) if k in pieces else g

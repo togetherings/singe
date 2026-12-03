@@ -27,6 +27,7 @@
     m.SOU_I = southern ? 'Southern Ocean' : NAME.IND;
     m.SOU_P = southern ? 'Southern Ocean' : NAME.PAC;
     m.OTH_PAC = NAME.PAC;                          // (the Pacific's other seas, closed off by its major seas: the Yellow Sea...)
+    m.OTH_IND = NAME.IND;                          // (the Andaman Sea, with the straits of Malacca and Singapore)
     return m;
   }
   var one = model(false, false);
