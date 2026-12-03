@@ -159,7 +159,7 @@
     "Tanzania": {
       "name": "Tanzanie",
       "capital": "Dodoma",
-      "info": "Née en 1964 de l'union du Tanganyika et de Zanzibar. Dodoma est la capitale ; Dar es Salam, l'ancienne capitale, est la plus grande ville."
+      "info": "Née en 1964 de l'union du Tanganyika et de Zanzibar. Dodoma est la capitale ; Dar es Salam, l'ancienne capitale, est la plus grande ville. Zanzibar est un lieu à part sur les cartes de tous les pays et territoires."
     },
     "The Gambia": {
       "name": "Gambie"
@@ -225,6 +225,17 @@
     },
     "France": {
       "name": "France"
+    },
+    "Zanzibar": {
+      "name": "Zanzibar",
+      "info": "Les îles d'Unguja (souvent appelée Zanzibar elle-même) et de Pemba. Zanzibar s'est unie au Tanganyika en 1964 pour former la Tanzanie, et elle a son propre président et son propre parlement pour ses affaires."
+    },
+    "Cabinda": {
+      "name": "Cabinda",
+      "info": "Une exclave de l'Angola, entre la république du Congo et la république démocratique du Congo, riche en pétrole. Un mouvement séparatiste veut son indépendance. Elle n'a pas de drapeau à elle, sauf celui des séparatistes."
+    },
+    "Angola": {
+      "info": "Le Cabinda, son exclave, est un lieu à part sur les cartes de tous les pays et territoires."
     }
   }
 }

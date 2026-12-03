@@ -41,9 +41,6 @@
     "Aruba": {
       "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela ; elle est aussi sur les cartes de l'Amérique du Sud."
     },
-    "Baffin Island": {
-      "name": "Île de Baffin"
-    },
     "Barbados": {
       "name": "Barbade"
     },
@@ -60,7 +57,7 @@
       "name": "Îles Vierges britanniques"
     },
     "Canada": {
-      "info": "L'île de Baffin et Terre-Neuve sont des lieux à part sur les cartes de tous les pays et territoires."
+      "info": "L'archipel arctique, Terre-Neuve et l'Île-du-Prince-Édouard sont des lieux à part sur les cartes de tous les pays et territoires."
     },
     "Cayman Islands": {
       "name": "Îles Caïmans"
@@ -109,7 +106,7 @@
     },
     "Newfoundland": {
       "name": "Terre-Neuve",
-      "info": "Le drapeau est celui de la province de Terre-Neuve-et-Labrador, qui comprend aussi le Labrador sur le continent."
+      "info": "Le drapeau est celui de la province de Terre-Neuve-et-Labrador, qui comprend aussi le Labrador sur le continent. Terre-Neuve était un dominion à part entière, comme le Canada, jusqu'à ce qu'elle rejoigne le Canada en 1949."
     },
     "Panama": {
       "capital": "Panama"
@@ -174,6 +171,14 @@
     },
     "Colombia": {
       "name": "Colombie"
+    },
+    "Arctic Archipelago": {
+      "name": "Archipel arctique",
+      "info": "Les îles du nord du Canada, au nord du continent : l'île de Baffin, l'île d'Ellesmere, l'île Victoria et des milliers d'autres. La plupart sont au Nunavut, quelques-unes dans les Territoires du Nord-Ouest. Peu de gens y vivent, surtout des Inuits."
+    },
+    "Prince Edward Island": {
+      "name": "Île-du-Prince-Édouard",
+      "info": "La plus petite province du Canada, une île du golfe du Saint-Laurent. Le pont de la Confédération, long d'environ 13 km, la relie au continent."
     }
   }
 }

@@ -280,6 +280,9 @@
       var list = shape.wrap ? worldScope(shape.regions, scope, s.merge, keep) : shape.regions;
       // A WINDOW on a world map (the Africa maps): only the regions named in "in_game" are asked about; the others
       // are drawn grey, like the countries outside the UN in 'un' scope. The view fits the regions in the game.
+      // not_un (the World map's "territories and other places"): the UN countries (and Vatican City and Palestine) are
+      // grey; the territories, parts, and disputed places are the game. Not a window: the map still goes round the world.
+      if (s.not_un) list.forEach(function (r) { if (r.un) r.off = true; });
       var inGame = null;
       if (s.in_game) {
         inGame = {};

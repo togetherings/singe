@@ -69,6 +69,9 @@
         "world_all": "board.world_all",
         "world_all_capitals": "board.world_all_capitals",
         "world_all_flags": "board.world_all_flags",
+        "world_other": "board.world_other",
+        "world_other_capitals": "board.world_other_capitals",
+        "world_other_flags": "board.world_other_flags",
         "continents": "board.continents",
         "plates": "board.plates",
         "plates_all": "board.plates_all",
@@ -845,6 +848,11 @@
           },
           {
             "id": "world_all",
+            "file": "world",
+            "scope": "all"
+          },
+          {
+            "id": "world_other",
             "file": "world",
             "scope": "all"
           }

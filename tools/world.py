@@ -7,6 +7,7 @@ world map. Names, capitals and options live in maps/world/settings.js (see world
 which writes the first version of that file).
 
   python3 world.py ne_10m_admin_0_countries.geojson --lakes ne_10m_lakes.geojson \
+      --admin1 ne_10m_admin_1_autonomous_regions.geojson \
       --disputed ne_10m_admin_0_disputed_areas.geojson --out ../maps/world/shapes.js
   (Natural Earth 5.1.2: data/natural_earth/, unzipped)
 
@@ -17,7 +18,8 @@ What it does
   2. Cleans up names (the source abbreviates many: "Dem. Rep. Congo", "St. Vin. and Gren.").
   3. SPLITS far-away or special parts out of their parent (French Guiana, Alaska, Hawaii, Kaliningrad,
      Svalbard...). Each part keeps "part_of" = its parent's name, so the game can put them back together
-     when the map's scope is 'un' (see SPLITS below to add or remove a split).
+     when the map's scope is 'un' (see SPLITS below to add or remove a split). AREA_SPLITS cuts parts out along a
+     line inland (Kashmir, the autonomous regions: docs/PLACES.md has the rules).
   4. Draws everything with the Miller cylindrical projection. Unlike Albers, this projection repeats
      sideways, which is what lets the game scroll the map around the world without end.
   5. Simplifies the borders (every border shared by two countries is simplified once, so neighbours still
@@ -68,7 +70,7 @@ def my(lat): return (miller(LAT_TOP) - miller(lat)) * K
 # Which source features to drop, merge, rename
 # ---------------------------------------------------------------------------
 DROP = {'ATA',            # Antarctica
-        'PGA', 'BJN', 'SER', 'SCR', 'KAS',      # Spratly Is., Bajo Nuevo, Serranilla Bank, Scarborough Reef, Siachen Glacier
+        'PGA', 'BJN', 'SER', 'SCR',             # Spratly Is., Bajo Nuevo, Serranilla Bank, Scarborough Reef
         # uninhabited islands and territories are not on the map at all:
         'UMI',                                  # U.S. Minor Outlying Islands (Caribbean and Pacific)
         'HMD', 'CLP', 'SGS', 'ATF', 'CSI',      # Heard & McDonald, Clipperton, South Georgia & S. Sandwich, French Southern & Antarctic Lands, Coral Sea Is.
@@ -77,7 +79,8 @@ MERGE_INTO = {'CNM': 'CYP',      # Cyprus U.N. buffer zone -> Cyprus
               'WSB': 'CYP',      # Akrotiri (British base) -> Cyprus
               'ESB': 'CYP',      # Dhekelia (British base) -> Cyprus
               'KAB': 'KAZ',      # Baikonur (leased by Russia) -> Kazakhstan
-              'USG': 'CUB'}      # Guantanamo Bay -> Cuba
+              'USG': 'CUB',      # Guantanamo Bay -> Cuba
+              'KAS': 'IND'}      # Siachen Glacier (held by India, claimed by Pakistan) -> India: part of Kashmir (see AREA_SPLITS)
 
 RENAMES = {
     'Saint Helena': 'Saint Helena, Ascension and Tristan da Cunha',      # (becomes an empty container: its pieces are split off below)
@@ -170,7 +173,7 @@ AREA_CUT = [
 ISO2_FIX = {'FRA': 'FR', 'NOR': 'NO', 'SXM': 'SX', 'SHN': 'SH', 'KOS': 'XK', 'TWN': 'TW'}
 
 # JOINED: regions made of pieces that were cut and glued back together: the cut edges are not drawn
-JOINED = {'Western Sahara', 'Morocco', 'Bosnia and Herzegovina'}
+JOINED = {'Western Sahara', 'Morocco', 'Bosnia and Herzegovina', 'Kashmir (India)'}
 
 # NUDGE_MARKER: circles of neighbours that are too close together are moved apart: name -> (degrees east, degrees north)
 NUDGE_MARKER = {
@@ -192,7 +195,29 @@ FUEGO = [(-68.3, -52.35), (-69.4, -52.5), (-70.1, -52.95), (-70.6, -53.25), (-71
 
 # JOIN: parts of two countries that are ONE place on the maps of all countries and territories (the game puts their
 # shapes together, keeping the border between them): part name -> the place's name. On UN maps each part is in its country.
-JOIN = {'Tierra del Fuego (Argentina)': 'Tierra del Fuego', 'Tierra del Fuego (Chile)': 'Tierra del Fuego'}
+JOIN = {'Tierra del Fuego (Argentina)': 'Tierra del Fuego', 'Tierra del Fuego (Chile)': 'Tierra del Fuego',
+        'Kashmir (India)': 'Kashmir', 'Kashmir (Pakistan)': 'Kashmir', 'Kashmir (China)': 'Kashmir'}
+
+# The Outer Hebrides (the Western Isles: Lewis and Harris to Barra, and St Kilda), west of the Minch (lon, lat)
+OUTER_HEBRIDES = [(-9.0, 56.7), (-9.0, 58.7), (-6.0, 58.7), (-6.0, 58.0), (-6.55, 57.5), (-7.1, 57.1), (-7.15, 56.7), (-9.0, 56.7)]
+
+# AREA_SPLITS: parts cut out of a country with an area operation (shapely), along a line inland: (parent code, new
+# name, source, ids, continent, sub-region). Like SPLITS, each is a place of its own only on the maps of all countries
+# and territories, and part of its country on UN maps. source 'disputed': names (BRK_NAME) in Natural Earth's disputed-
+# areas file, whose lines are the countries file's own. source 'admin1': adm1_code values in --admin1 (Natural Earth's
+# Admin 1 - States, Provinces, cut down to the countries used: data/natural_earth/ne_10m_admin_1_autonomous_regions);
+# there the cut follows the province lines inland, and the country's own coast and borders elsewhere.
+# The autonomous regions pass the rule in docs/PLACES.md. The three parts of Kashmir are one place on 'all' maps (JOIN).
+AREA_SPLITS = [
+    ('IND', 'Kashmir (India)',    'disputed', ['Jammu and Kashmir', 'Demchok', 'Siachen Glacier'], 'Asia', 'Southern Asia'),
+    ('PAK', 'Kashmir (Pakistan)', 'disputed', ['Azad Kashmir', 'Gilgit-Baltistan'],              'Asia', 'Southern Asia'),
+    ('CHN', 'Kashmir (China)',    'disputed', ['Aksai Chin', 'Shaksam Valley'],                  'Asia', 'Southern Asia'),
+    ('IRQ', 'Kurdistan Region',   'admin1', ['IRQ-3046', 'IRQ-3050', 'IRQ-3242'],     'Asia', 'Western Asia'),    # Duhok, Erbil, Sulaymaniyah (with Halabja)
+    ('UZB', 'Karakalpakstan',     'admin1', ['UZB-356'],                              'Asia', 'Central Asia'),
+    ('MDA', 'Gagauzia',           'admin1', ['MDA-1626'],                             'Europe', 'Eastern Europe'),
+    ('PHL', 'Bangsamoro',         'admin1', ['PHL-2574', 'PHL-2576', 'PHL-5527', 'PHL-2519', 'PHL-2511'], 'Asia', 'South-Eastern Asia'),
+    # (Lanao del Sur, Maguindanao, Cotabato City, Basilan, Tawi-Tawi; Sulu left Bangsamoro in 2024)
+]
 
 SPLITS = [
     ('USA', 'Alaska',                  lambda lon, lat: lat > 50 and (lon < -129 or lon > 165), 'North America', 'Northern America'),
@@ -214,11 +239,13 @@ SPLITS = [
     ('ECU', 'Galápagos Islands',       box(-92.2, -89, -1.6, 1.8),     'South America', 'South America'),
     ('AUS', 'Tasmania',                box(143.4, 149, -44, -39.2),    'Oceania', 'Australia and New Zealand'),
     ('CAN', 'Newfoundland',            box(-59.6, -52.5, 46.5, 51.8),  'North America', 'Northern America'),
-    ('CAN', 'Baffin Island',           box(-82, -60, 62.5, 74),        'North America', 'Northern America'),
+    ('CAN', 'Arctic Archipelago',      lambda lon, lat: -125 <= lon <= -60 and (lat >= 67.5 or (lat >= 62.5 and lon >= -82)),
+                                                                        'North America', 'Northern America'),   # (every island north of the mainland, Baffin Island too)
+    ('CAN', 'Prince Edward Island',    box(-64.5, -61.9, 45.9, 47.1),  'North America', 'Northern America'),
     ('JPN', 'Okinawa Islands',         box(122.8, 131.6, 24, 27.9),    'Asia', 'Eastern Asia'),
     ('GBR', 'Orkney Islands',          box(-3.5, -2.2, 58.7, 59.5),    'Europe', 'Northern Europe'),
     ('GBR', 'Shetland Islands',        box(-2.1, -0.6, 59.8, 61.0),    'Europe', 'Northern Europe'),
-    ('GBR', 'Hebrides',                box(-8.9, -5.7, 55.3, 58.6),    'Europe', 'Northern Europe'),
+    ('GBR', 'Outer Hebrides',          lambda lon, lat: point_in_ring(lon, lat, OUTER_HEBRIDES), 'Europe', 'Northern Europe'),
     ('FRA', 'Corsica',                 box(8.4, 9.7, 41.3, 43.2),      'Europe', 'Western Europe'),
     ('GRC', 'Crete',                   box(23.4, 26.5, 34.8, 35.8),    'Europe', 'Southern Europe'),
     ('ITA', 'Sardinia',                box(8.0, 9.9, 38.8, 41.35),     'Europe', 'Southern Europe'),
@@ -229,7 +256,15 @@ SPLITS = [
     ('PRT', 'Madeira',                 box(-17.4, -15.8, 29.9, 33.3),  'Africa', 'Northern Africa'),
     ('ESP', 'Ceuta',                   'Ceuta',                        'Africa', 'Northern Africa'),
     ('ESP', 'Melilla',                 'Melilla',                      'Africa', 'Northern Africa'),
-    ('RUS', 'Sakhalin',                box(141.5, 144.9, 45.8, 54.6),  'Asia', 'Eastern Asia'),
+    ('RUS', 'Sakhalin and the Kuril Islands', lambda lon, lat: box(141.0, 144.9, 45.8, 54.6)(lon, lat) or box(145.3, 156.8, 43.3, 50.9)(lon, lat),
+                                                                        'Asia', 'Eastern Asia'),   # (Russia's Sakhalin Oblast; Japan claims the southern Kurils)
+    ('CHN', 'Hainan',                  box(108.4, 111.2, 18.0, 20.2),  'Asia', 'Eastern Asia'),
+    ('KOR', 'Jeju',                    box(126.0, 127.1, 33.1, 33.6),  'Asia', 'Eastern Asia'),
+    ('YEM', 'Socotra Archipelago',     box(52.0, 55.0, 11.9, 13.0),    'Asia', 'Western Asia'),
+    ('IND', 'Lakshadweep',             box(71.0, 74.5, 8.0, 12.5),     'Asia', 'Southern Asia'),
+    ('TZA', 'Zanzibar',                box(39.0, 40.1, -6.6, -4.8),    'Africa', 'Eastern Africa'),   # (Unguja and Pemba)
+    ('PNG', 'Bougainville',            box(154.0, 156.2, -7.0, -4.6),  'Oceania', 'Melanesia'),        # (with Buka)
+    ('AGO', 'Cabinda',                 box(11.6, 13.2, -6.1, -4.3),    'Africa', 'Middle Africa'),     # (Angola's exclave)
     ('SHN', 'Saint Helena',            box(-6.3, -5.4, -16.3, -15.7),  'Africa', 'Western Africa'),
     ('SHN', 'Tristan da Cunha',       box(-13, -9, -41, -36),         'Africa', 'Western Africa'),
     ('RUS', 'Kaliningrad',             box(19, 23, 54, 55.8),          'Europe', 'Eastern Europe'),
@@ -414,6 +449,8 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--tolerance', type=float, default=TOLERANCE)
     ap.add_argument('--lakes', help='Natural Earth ne_10m_lakes.geojson (optional): draws the lakes that cross borders and the Great Lakes')
+    ap.add_argument('--admin1', required=True,
+                    help='Natural Earth admin 1 (the cut-down data/natural_earth/ne_10m_admin_1_autonomous_regions.geojson): the provinces of AREA_SPLITS')
     ap.add_argument('--disputed', required=True,
                     help='Natural Earth ne_10m_admin_0_disputed_areas.geojson: the lines of the breakaway states in BREAKAWAY_CUT')
     args = ap.parse_args()
@@ -631,6 +668,52 @@ def main():
         regions[new_name]['un'] = False
         regions[new_name]['pieces'] = moved
         print('  split %-26s %3d polygon(s) from %s' % (new_name, len(moved), parent['name']))
+
+    # ---- 2'. parts cut out with an area operation (AREA_SPLITS) ----
+    from shapely.geometry import Polygon as SPolygon, shape as sshape
+    from shapely.ops import unary_union as sunion
+    admin1 = {f['properties']['adm1_code']: f for f in read_features(args.admin1)}
+
+    def spieces(g):
+        return [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.area > 1e-6]
+
+    def as_piece(q, src):
+        return {'poly': [list(q.exterior.coords)] + [list(h.coords) for h in q.interiors], 'src': src}
+    for parent_code, new_name, source, ids, cont, sub in AREA_SPLITS:
+        parent = regions[parent_of_code[parent_code]]
+        if source == 'disputed':
+            missing = [n for n in ids if not disputed.get(n)]
+            if missing:
+                sys.exit('area split %s: %s not in %s' % (new_name, missing, args.disputed))
+            cutter = sunion([sshape(disputed[n]['geometry']) for n in ids])
+        else:
+            missing = [c for c in ids if c not in admin1]
+            if missing:
+                sys.exit('area split %s: %s not in %s' % (new_name, missing, args.admin1))
+            a = sunion([sshape(admin1[c]['geometry']).buffer(0) for c in ids])
+            others = sunion([sshape(f['geometry']).buffer(0) for c, f in admin1.items()
+                             if f['properties']['adm0_a3'] == parent_code and c not in ids])
+            cutter = a.union(a.buffer(0.05).difference(others))     # (out to the country's own coast and borders)
+        moved, keep = [], []
+        for pc in parent['pieces']:
+            whole = SPolygon(pc['poly'][0], pc['poly'][1:])
+            if not whole.is_valid:
+                whole = whole.buffer(0)
+            inter = whole.intersection(cutter) if whole.intersects(cutter) else None
+            if inter is None or inter.area < 1e-5:
+                keep.append(pc)
+            elif inter.area >= 0.98 * whole.area:
+                moved.append(pc)
+            else:
+                moved += [as_piece(q, parent_code) for q in spieces(inter)]
+                keep += [as_piece(q, parent_code) for q in spieces(whole.difference(cutter))]
+        if not moved:
+            sys.exit('area split %s found nothing in %s' % (new_name, parent['name']))
+        parent['pieces'] = keep
+        new_region(new_name, parent['code'], {}, 'part', part_of=parent['name'], cont=cont, sub=sub)
+        regions[new_name]['un'] = False
+        regions[new_name]['pieces'] = moved
+        print('  area split %-21s %3d polygon(s) from %s' % (new_name, len(moved), parent['name']))
 
     # ---- 2a. breakaway: disputed pieces that become regions of their own ----
     for parent_code, new_name, test, cont, sub in BREAKAWAY:

@@ -30,7 +30,7 @@
                        Armenia.
                    The "all" map adds Kosovo, Northern Cyprus, Transnistria, Crimea, Abkhazia, South Ossetia,
                    Nakhchivan, Kaliningrad, the Faroe and Åland Islands, Svalbard, Gibraltar, the Isle of Man,
-                   Jersey, Guernsey, the Hebrides, Orkney and Shetland, Corsica, Sardinia, Sicily, Crete, the Balearic
+                   Jersey, Guernsey, the Outer Hebrides, Orkney and Shetland, Gagauzia, Corsica, Sardinia, Sicily, Crete, the Balearic
                    Islands and the Azores: the World "all" map's places in Europe, except those on the Africa maps
                    (the Canary Islands, Madeira, Ceuta and Melilla).
                    (translations: maps/europe/lang/<code>.json)
@@ -152,21 +152,24 @@
         { id: 'azores', regions: ['Azores', 'Portugal'], area: [-31.6, 36.7, -24.9, 40.1], at: [-24.8, 42], scale: 1.5 }
       ],
       in_game: [
-        'Abkhazia', 'Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Azores', 'Balearic Islands',
-        'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Corsica', 'Crete', 'Crimea', 'Croatia',
-        'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Faroe Islands', 'Finland', 'France', 'Georgia', 'Germany',
-        'Gibraltar', 'Greece', 'Guernsey', 'Hebrides', 'Hungary', 'Iceland', 'Ireland', 'Isle of Man', 'Italy',
-        'Jersey', 'Kaliningrad', 'Kazakhstan', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg',
-        'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Nakhchivan', 'Netherlands', 'North Macedonia',
-        'Northern Cyprus', 'Norway', 'Orkney Islands', 'Poland', 'Portugal', 'Romania', 'Russia', 'San Marino',
+        'Abkhazia', 'Åland Islands', 'Albania', 'Andorra', 'Armenia', 'Austria', 'Azerbaijan', 'Azores',
+        'Balearic Islands', 'Belarus', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Corsica', 'Crete', 'Crimea',
+        'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Faroe Islands', 'Finland', 'France', 'Gagauzia',
+        'Georgia', 'Germany', 'Gibraltar', 'Greece', 'Guernsey', 'Hungary', 'Iceland', 'Ireland', 'Isle of Man',
+        'Italy', 'Jersey', 'Kaliningrad', 'Kazakhstan', 'Kosovo', 'Latvia', 'Liechtenstein', 'Lithuania', 'Luxembourg',
+        'Malta', 'Moldova', 'Monaco', 'Montenegro', 'Nakhchivan', 'Netherlands', 'North Macedonia', 'Northern Cyprus',
+        'Norway', 'Orkney Islands', 'Outer Hebrides', 'Poland', 'Portugal', 'Romania', 'Russia', 'San Marino',
         'Sardinia', 'Serbia', 'Shetland Islands', 'Sicily', 'Slovakia', 'Slovenia', 'South Ossetia', 'Spain',
-        'Svalbard', 'Sweden', 'Switzerland', 'Transnistria', 'Türkiye', 'Ukraine', 'United Kingdom', 'Vatican City',
-        'Åland Islands'
+        'Svalbard', 'Sweden', 'Switzerland', 'Transnistria', 'Türkiye', 'Ukraine', 'United Kingdom', 'Vatican City'
       ]
     }
   },
 
   regions: {
+    'Gagauzia': {
+      info: 'An autonomous region in southern Moldova, home of the Gagauz, a Turkic-speaking Christian people, with its own assembly and an elected leader, the Bașkan. Its capital is Comrat, and its land is in several pieces.',
+      flag: 'maps/world/flags/md-ga.svg'
+    },
     'Abkhazia': {
       capital: { name: 'Sukhumi', lat: 43.02, lon: 41.02, info: '' },
       info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
@@ -302,8 +305,8 @@
       info: '',
       flag: 'maps/world/flags/gg.svg'
     },
-    'Hebrides': {
-      info: '',
+    'Outer Hebrides': {
+      info: 'The Western Isles (Na h-Eileanan Siar), from Lewis and Harris to Barra, with St Kilda. The Inner Hebrides, such as Skye and Mull, stay part of the United Kingdom on these maps. The flag is the Western Isles Council\'s.',
       flag: 'maps/world/flags/gb-els.svg'
     },
     'Hungary': {
@@ -376,7 +379,7 @@
     },
     'Moldova': {
       capital: { name: 'Chișinău', lat: 47.005, lon: 28.8577, info: '' },
-      info: 'Formerly called Moldavia (until 1991). On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
+      info: 'Formerly called Moldavia (until 1991). Gagauzia is a separate place on the maps of all countries and territories. On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
       flag: 'maps/world/flags/md.svg'
     },
     'Monaco': {
@@ -435,7 +438,7 @@
     },
     'Russia': {
       capital: { name: 'Moscow', lat: 55.7541, lon: 37.6136, info: '' },
-      info: 'Kaliningrad and Sakhalin are separate places on the maps of all countries and territories. Russia is in both Europe and Asia. Most Russians live in its European part, west of the Ural Mountains, where Moscow is; its Asian part, Siberia, is about three-quarters of its land. This map is cut off at 59° E, near the Urals.',
+      info: 'Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories. Russia is in both Europe and Asia. Most Russians live in its European part, west of the Ural Mountains, where Moscow is; its Asian part, Siberia, is about three-quarters of its land. This map is cut off at 59° E, near the Urals.',
       flag: 'maps/world/flags/ru.svg'
     },
     'San Marino': {
@@ -513,7 +516,7 @@
     },
     'United Kingdom': {
       capital: { name: 'London', lat: 51.5019, lon: -0.1187, info: '' },
-      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
+      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Outer Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/gb.svg'
     },
     'Vatican City': {

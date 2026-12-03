@@ -26,7 +26,7 @@
                    Eustatius, Bonaire, San Andrés and Providencia) are in the game on the maps of UN countries too,
                    named with their country ("Guadeloupe (France)") and with no capital or flag. Self-governing
                    territories (Puerto Rico, Aruba, the Cayman Islands...) are grey there.
-                   The "all" map adds Alaska, Newfoundland, Baffin Island, Greenland, Bermuda, Saint Pierre and
+                   The "all" map adds Alaska, Newfoundland, the Arctic Archipelago, Prince Edward Island, Greenland, Bermuda, Saint Pierre and
                    Miquelon, Puerto Rico, the Cayman Islands, the Turks and Caicos Islands, the U.S. and British
                    Virgin Islands, Anguilla, Montserrat, Saint Martin, Sint Maarten, Saint Barthélemy, Aruba and
                    Curaçao. Hawaii is left out (it is in Oceania).
@@ -126,11 +126,11 @@
         { id: 'lesser_antilles', regions: ['Anguilla', 'Antigua and Barbuda', 'Barbados', 'Bonaire', 'British Virgin Islands', 'Dominica', 'Grenada', 'Guadeloupe', 'Guyana', 'Martinique', 'Montserrat', 'Puerto Rico', 'Saba', 'Saint Barthélemy', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Martin', 'Saint Vincent and the Grenadines', 'Sint Eustatius', 'Sint Maarten', 'Trinidad and Tobago', 'U.S. Virgin Islands', 'Venezuela'], area: [-65.3, 9.9, -59.2, 18.9], at: [-46.1, 54.1], scale: 5.85 }
       ],
       in_game: [
-        'Alaska', 'Anguilla', 'Antigua and Barbuda', 'Aruba', 'Baffin Island', 'Barbados', 'Belize', 'Bermuda',
+        'Alaska', 'Anguilla', 'Antigua and Barbuda', 'Arctic Archipelago', 'Aruba', 'Barbados', 'Belize', 'Bermuda',
         'Bonaire', 'British Virgin Islands', 'Canada', 'Cayman Islands', 'Costa Rica', 'Cuba', 'Curaçao', 'Dominica',
         'Dominican Republic', 'El Salvador', 'Greenland', 'Grenada', 'Guadeloupe', 'Guatemala', 'Haiti', 'Honduras',
-        'Jamaica', 'Martinique', 'Mexico', 'Montserrat', 'Newfoundland', 'Nicaragua', 'Panama', 'Puerto Rico',
-        'Saba', 'Saint Barthélemy', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Martin',
+        'Jamaica', 'Martinique', 'Mexico', 'Montserrat', 'Newfoundland', 'Nicaragua', 'Panama', 'Prince Edward Island',
+        'Puerto Rico', 'Saba', 'Saint Barthélemy', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Martin',
         'Saint Pierre and Miquelon', 'Saint Vincent and the Grenadines', 'San Andrés and Providencia',
         'Sint Eustatius', 'Sint Maarten', 'The Bahamas', 'Trinidad and Tobago', 'Turks and Caicos Islands',
         'U.S. Virgin Islands', 'United States'
@@ -139,6 +139,10 @@
   },
 
   regions: {
+    'Prince Edward Island': {
+      info: 'Canada\'s smallest province, an island in the Gulf of Saint Lawrence. The Confederation Bridge, about 13 km long, joins it to the mainland.',
+      flag: ''
+    },
     'Alaska': {
       info: 'A state of the United States.',
       flag: 'maps/us/flags/alaska.svg'
@@ -156,8 +160,8 @@
       info: 'A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too.',
       flag: 'maps/world/flags/aw.svg'
     },
-    'Baffin Island': {
-      info: '',
+    'Arctic Archipelago': {
+      info: 'The islands of northern Canada, north of the mainland: Baffin Island, Ellesmere Island, Victoria Island, and thousands more. Most are in Nunavut, some in the Northwest Territories. Few people live there, most of them Inuit.',
       flag: ''
     },
     'Barbados': {
@@ -184,7 +188,7 @@
     },
     'Canada': {
       capital: { name: 'Ottawa', lat: 45.4186, lon: -75.702, info: '' },
-      info: 'Baffin Island and Newfoundland are separate places on the maps of all countries and territories.',
+      info: 'The Arctic Archipelago, Newfoundland, and Prince Edward Island are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/ca.svg'
     },
     'Cayman Islands': {
@@ -267,7 +271,7 @@
       flag: 'maps/world/flags/ms.svg'
     },
     'Newfoundland': {
-      info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland.',
+      info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland. Newfoundland was a dominion of its own, like Canada, until it joined Canada in 1949.',
       flag: 'maps/world/flags/ca-nl.svg'
     },
     'Nicaragua': {

@@ -99,7 +99,8 @@
       "info": "Ngerulmud, dans l'État de Melekeok, est la capitale depuis 2006 ; avant, c'était Koror."
     },
     "Papua New Guinea": {
-      "name": "Papouasie-Nouvelle-Guinée"
+      "name": "Papouasie-Nouvelle-Guinée",
+      "info": "Bougainville est un lieu à part sur les cartes de tous les pays et territoires."
     },
     "Pitcairn Islands": {
       "name": "Îles Pitcairn",
@@ -140,6 +141,10 @@
     },
     "Japan": {
       "name": "Japon"
+    },
+    "Bougainville": {
+      "name": "Bougainville",
+      "info": "Les îles de Bougainville et de Buka, une région autonome de la Papouasie-Nouvelle-Guinée depuis qu'un accord de paix a mis fin à une guerre en 2001. Lors d'un référendum en 2019, près de 98 % des votants ont choisi l'indépendance ; les discussions avec le gouvernement de Papouasie-Nouvelle-Guinée continuent."
     }
   }
 }

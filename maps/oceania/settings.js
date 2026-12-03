@@ -22,7 +22,8 @@
                    Hawaii, Easter Island/Rapa Nui and the Ogasawara/Bonin Islands are "stand-ins" on the maps of UN
                    countries: named with their country, with no capital or flag. The "all" map adds Tasmania, Norfolk
                    Island, New Caledonia, Guam, the Northern Mariana Islands, American Samoa, French Polynesia, Wallis
-                   and Futuna, the Pitcairn Islands, the Cook Islands, Niue and Tokelau. Christmas Island and the Cocos
+                   and Futuna, the Pitcairn Islands, the Cook Islands, Niue, Tokelau, and Bougainville (Papua New Guinea's
+                   autonomous region). Christmas Island and the Cocos
                    (Keeling) Islands are on the Asia maps only.
                    (translations: maps/oceania/lang/<code>.json)
    Places in two continents (also on the Asia maps): Indonesia, Timor-Leste and the Ogasawara/Bonin Islands. Their notes
@@ -107,16 +108,20 @@
         { id: 'easter_island', regions: ['Easter Island/Rapa Nui', 'Chile'], area: [-109.5, -27.25, -109.15, -27.0], at: [232.85, -26.75], scale: 9 }
       ],
       in_game: [
-        'American Samoa', 'Australia', 'Cook Islands', 'Easter Island/Rapa Nui', 'Fiji', 'French Polynesia', 'Guam',
-        'Hawaii', 'Indonesia', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru', 'New Caledonia', 'New Zealand',
-        'Niue', 'Norfolk Island', 'Northern Mariana Islands', 'Ogasawara/Bonin Islands', 'Palau', 'Papua New Guinea',
-        'Pitcairn Islands', 'Samoa', 'Solomon Islands', 'Tasmania', 'Timor-Leste', 'Tokelau', 'Tonga', 'Tuvalu',
-        'Vanuatu', 'Wallis and Futuna'
+        'American Samoa', 'Australia', 'Bougainville', 'Cook Islands', 'Easter Island/Rapa Nui', 'Fiji',
+        'French Polynesia', 'Guam', 'Hawaii', 'Indonesia', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru',
+        'New Caledonia', 'New Zealand', 'Niue', 'Norfolk Island', 'Northern Mariana Islands',
+        'Ogasawara/Bonin Islands', 'Palau', 'Papua New Guinea', 'Pitcairn Islands', 'Samoa', 'Solomon Islands',
+        'Tasmania', 'Timor-Leste', 'Tokelau', 'Tonga', 'Tuvalu', 'Vanuatu', 'Wallis and Futuna'
       ]
     }
   },
 
   regions: {
+    'Bougainville': {
+      info: 'Bougainville and Buka islands, an autonomous region of Papua New Guinea since a peace agreement in 2001 ended a war there. In a referendum in 2019, almost 98% voted for independence; talks with Papua New Guinea\'s government continue.',
+      flag: 'maps/world/flags/pg-nsb.svg'
+    },
     'American Samoa': {
       info: 'A territory of the United States.',
       flag: 'maps/world/flags/as.svg'
@@ -208,7 +213,7 @@
     },
     'Papua New Guinea': {
       capital: { name: 'Port Moresby', lat: -9.4647, lon: 147.1925, info: '' },
-      info: '',
+      info: 'Bougainville is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/pg.svg'
     },
     'Pitcairn Islands': {
