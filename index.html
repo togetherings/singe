@@ -47,6 +47,10 @@
     --off: #e4e4e4; --off-line: #a8a8a8;   /* regions that are not part of the game: pale, so they stay in the background */
     --water-q: #8fc1e3;                    /* water that is part of the game (a sea, a bay) before it is answered */
     --other-sea: #d3dee6;                  /* the Seas map's other (minor) seas, closed off from their ocean: not the ocean, not in the game */
+    --river-q: #74b2de;                    /* a river in the game (Sierra Leone's coast, rivers, and lakes map), lighter than lakes */
+    --river-off: #c3dcee;                  /* a tributary: drawn faint, not in the game */
+    --lake-q: #1c4f86; --lake-edge: #ffffff;   /* a lake in the game: darker than the rivers, with a white edge */
+    --range-q: #e6d6bb;                    /* a mountain range in the game (Sierra Leone's land and mountains map) */
     --pageW: 760px;      /* page width; wider for horizontal maps (body.wide) */
   }
   html[data-theme="dark"] {
@@ -61,6 +65,9 @@
     --off: #34404c; --off-line: #4b5a69;   /* blue-grey: clearly not the sea, but calm */
     --water-q: #2b5f86;
     --other-sea: #213444;
+    --river-q: #3f80b4; --river-off: #26445c;
+    --lake-q: #a9d2f2; --lake-edge: #0b1d2e;
+    --range-q: #4a4036;
     --tip-bg: #ffffff; --tip-text: #000000; --backdrop: rgba(0,0,0,.65);
   }
   * { box-sizing: border-box; }
@@ -296,10 +303,18 @@
   .halo { fill: none; stroke: rgba(0,0,0,0); stroke-width: 28px; pointer-events: stroke;
           vector-effect: non-scaling-stroke; cursor: pointer; }
   .region.water { fill: var(--water-q); }   /* a sea, bay or estuary in the game (Oceans, Seas, Sierra Leone's coast) */
-  .region.done { fill: var(--good); stroke: var(--done-line); cursor: default; }
+  .region.done, .region.range.done { fill: var(--good); stroke: var(--done-line); cursor: default; }
   .region.off, .region.off:hover, .capitals .region.off, .capitals .region.off:hover { fill: var(--off); stroke: var(--off-line); cursor: default; }
   .region.done.retry { fill: var(--retry); }
-  .region.off.water { fill: var(--water); stroke: none; }   /* water drawn but not asked about (the Moa round Tiwai Island) */
+  .region.off.water { fill: var(--water); stroke: none; }   /* water drawn but not asked about */
+  .region.water.river { fill: var(--river-q); stroke: none; }   /* a river (a band), lighter than the lakes */
+  .region.off.water.river { fill: var(--river-off); }          /* a tributary: faint */
+  .region.water.lakeplace { fill: var(--lake-q); stroke: var(--lake-edge); stroke-width: 2.5; paint-order: stroke; }
+     /* a lake: dark, with a white edge outside it (the edge is drawn first, so it never covers a narrow lake) */
+  .region.range { fill: var(--range-q); }   /* a mountain range, over the land regions */
+  .region.water.done { fill: var(--good); }
+  .region.water.done.retry { fill: var(--retry); }
+  .region.water.done.hinted, .region.water.wrong, .region.water.hint { fill: var(--bad); }
   .region.notmain, .mk.notmain { fill: var(--retry); }   /* a part of the country was clicked, not its main area: flashes yellow */
   /* The hint and the wrong-part flash also get a thick dashed outline, so they never look like an answered place
      (even when the pulse is off for people who ask for less motion) */

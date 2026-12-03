@@ -14,8 +14,25 @@ Licence: **CC BY-IGO** (<https://creativecommons.org/licenses/by/3.0/igo/>). The
 data; the original publishers do not endorse them. Please keep this attribution and the list of changes below.
 
 ## Used by
-`tools/sierra_leone.py` (the districts map) and `tools/sierra_leone_coast.py` (the coast and islands map:
-`python3 tools/sierra_leone_coast.py FOLDER`, with this zip unzipped into FOLDER).
+`tools/sierra_leone.py` (the districts map), `tools/sierra_leone_coast.py` (the coast, rivers, and lakes map), and
+`tools/sierra_leone_physical.py` (the data in `physical/`), with this zip unzipped into FOLDER:
+
+    python3 tools/sierra_leone_physical.py FOLDER DEM HYDRORIVERS HYDROLAKES   # (only to remake physical/: see the tool)
+    python3 tools/sierra_leone_coast.py FOLDER
+    python3 tools/sierra_leone_land.py
+
+## physical/: SINGE's own data for the physical maps
+Made by `tools/sierra_leone_physical.py` from the Copernicus GLO-90 elevation model, HydroRIVERS, and HydroLAKES (which
+are not in this repository: the tool says where to get them) and the boundaries here; `docs/SIERRA_LEONE_PHYSICAL.md`
+explains every line. CREDITS.md has the credits.
+
+| File | Contents |
+|---|---|
+| `physical/land_regions.geojson` | The four land regions: coastal swamps, interior plains, interior plateau, Sierra Leone Peninsula Mountains. |
+| `physical/ranges.geojson` | The nine mountain ranges. |
+| `physical/peaks.geojson` | Bintumani, Sankanbiriwa, and Picket Hill: where the elevation data is highest, with the official heights. |
+| `physical/lakes.geojson` | Lake Sonfon and the Bumbuna reservoir (from the elevation data), Lake Mape and Lake Mabesi (HydroLAKES). |
+| `physical/rivers.geojson` | The eight main rivers (named) and the main tributaries (unnamed): HydroRIVERS' main stems, simplified. |
 
 ## What is here
 | File | Contents |

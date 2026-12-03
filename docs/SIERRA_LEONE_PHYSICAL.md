@@ -6,7 +6,12 @@ This page covers two maps in the Sierra Leone package:
 - **Coast, rivers, and lakes:** the estuaries and bays, the shores, islands, and capes, the rivers, and the lakes.
 
 It records the data we used, the rules that draw each place, and what we found out while choosing the names.
-Rebuild steps are in docs/GUIDE.md.
+
+**How the maps are made.** `tools/sierra_leone_physical.py` reads the big source data (the elevation tiles, HydroRIVERS,
+and HydroLAKES, which are not in this repository) and writes small files to `data/sierra_leone/physical/`: the land
+regions, ranges, peaks, lakes, and river lines. `tools/sierra_leone_coast.py` and `tools/sierra_leone_land.py` make the
+two maps from those files and the boundary data, so the maps can be rebuilt without the big data. Rebuild commands are
+in `data/sierra_leone/README.md`.
 
 ## Data
 
@@ -14,7 +19,7 @@ Rebuild steps are in docs/GUIDE.md.
 |---|---|---|
 | Copernicus GLO-90 elevation model (14 tiles, about 90 m) | land regions, ranges, peaks, Lake Sonfon, the Bumbuna reservoir | Copernicus licence (its credit line is in CREDITS.md) |
 | GMBA Mountain Inventory v2 | checking and naming the ranges | CC BY 4.0 |
-| HydroRIVERS v1.0 | the rivers | HydroSHEDS licence |
+| HydroRIVERS v1.0 | the rivers | HydroSHEDS licence agreement: free for non-commercial and commercial use, with credit; SINGE shares only its own simplified lines, not the data |
 | HydroLAKES v1.0 | Lake Mape and Lake Mabesi | CC BY 4.0 |
 | SINGE's Sierra Leone boundaries (`data/sierra_leone/`) | the country, the coast, the Western Area | CC BY-IGO |
 | World Database on Protected Areas (WDPA) | **checking only**: the names and positions of forest reserves, national parks, and marine protected areas | not shared: its licence doesn't allow sharing the data, so none of it is in this repository or in the game |
@@ -43,9 +48,11 @@ Rebuild steps are in docs/GUIDE.md.
 - **A range is rough land:** more than 300 m between the highest and lowest point within about 4 km.
 - **We first tried height alone** (land above 500 m). It matched GMBA's ranges poorly (about 30% overlap), because
   the plateau is high but flat. Ruggedness finds the mountains, not the plateau.
-- **Names and places come from the protected areas and GMBA.** Each range's rough land is kept where it lies in, or
-  next to, the reserve or park that carries its name (from WDPA, used only to check). The shapes are smoothed the
-  same way as the regions.
+- **Names and places come from the protected areas and GMBA.** Each range has seed points, placed by hand where the
+  reserve or park that carries its name is (WDPA, looked at only: none of its data is used). The rough land that
+  touches a seed point's circle is the range, as far as a wider circle round the same points (`RANGES` in
+  `tools/sierra_leone_physical.py`). Land two ranges reach goes to the nearer one. The shapes are smoothed the same
+  way as the regions.
 - **Every range is called "Mountains" or "Hills",** the names used in Sierra Leone. None is called a "Range",
   even where GMBA uses that word.
 
@@ -104,20 +111,43 @@ This map is the coast map joined with the rivers and lakes, because the rivers f
 
 | Lake | How it is drawn | What we found |
 |---|---|---|
-| Lake Sonfon | From the elevation data: the flat basin up to the 556 m line, smoothed | Its published height is 549 m, and the basin is flat at 549 to 556 m. The 556 m line gives about 7.5 km² (6.2 km² smoothed). The usual figure is 8.2 km², and in the dry season plants cover the lake, so sources give different sizes. HydroLAKES doesn't have it. |
-| Bumbuna reservoir | From the elevation data: the dam lake's water surface, filled up to the 255 m line, smoothed | The elevation data shows a flat water surface at 232 m, only 12.7 km². The reservoir's stated area is 21 km², so the water was low when the data was recorded. Filling to 255 m, stopped at the dam, gives about 21 km². HydroLAKES doesn't have it. |
+| Lake Sonfon | From the elevation data: the flat basin up to the 556 m line, smoothed, then drawn about 450 m wider on every side | Its published height is 549 m, and the basin is flat at 549 to 556 m. The 556 m line gives about 7.5 km² (6.3 km² smoothed). The usual figure is 8.2 km², and in the dry season plants cover the lake, so sources give different sizes. HydroLAKES doesn't have it. |
+| Bumbuna reservoir | From the elevation data: the dam lake's water surface, filled up to the 255 m line, smoothed, then drawn about 450 m wider on every side | The elevation data shows a flat water surface at 232 m, only 12.7 km². The reservoir's stated area is 21 km², so the water was low when the data was recorded. Filling to 255 m, stopped at the dam, gives about 21 km² (19 km² smoothed). HydroLAKES doesn't have it. |
 | Lake Mape | HydroLAKES | HydroLAKES has two large lakes in Pujehun District, without names. OpenStreetMap's outline of Lake Mape (7.10 to 7.18° N, 11.71 to 11.85° W) matches the western one (about 26 km²), so that is Lake Mape. |
 | Lake Mabesi | HydroLAKES | The eastern one (about 15 km²). |
 
+**Making the lakes stand out from their rivers** (the owner's choice, 2026-12-03): lakes are darker than rivers, with
+a white edge (dark theme: lighter, with a dark edge). Lake Sonfon and the Bumbuna reservoir are narrow, so they are
+drawn about 450 m wider on every side, and have a circle while they are small on screen, like the small islands.
+Their notes say they are drawn larger.
+
 ### Rivers
 
-- **Lines:** HydroRIVERS. It has no names, so each river is named by hand, and its sources go in this table when
-  the map is built.
+- **Eight main rivers are in the game** (the owner's choice): the Great Scarcies, Little Scarcies, Rokel, Jong, Sewa,
+  Waanje, Moa, and Mano. The border rivers are in, the Mano especially.
+- **Lines:** HydroRIVERS. It has no names, so each river is named by hand (the table below). On the map each is a band
+  about 1.3 km wide, a little wider for more water.
 - **Other names go after a slash**, like the World map's places: one river can have different names along its
   course, or in different languages.
 - **Each river is followed along its main stem to its source,** without a cut-off by size. With a size cut-off,
   the Pampana would start about 20 km south of Lake Sonfon and wouldn't touch it.
-- **Rivers are cut where they cross a lake,** so they leave from the lake's edge.
+- **Rivers are cut where they reach an estuary or cross a lake,** so they leave from the lake's edge.
+- **Tributaries are drawn faint and unnamed, and can't be clicked** (the owner's choice). Counting a tributary as
+  part of a bigger river would teach the wrong name (the Bafi isn't the Sewa). Faint lines show where each main
+  river's water comes from, and the Sewa's two headwaters, the Bagbe and the Bafi, show above where it begins. The
+  faint ones: the Bagbe, the Bafi, the Meli, the Mabole, the Mongo, the Teye, the Bankasoka, and the Bagru (the last
+  five matched to their lines by position only).
+
+| River | Where its names come from |
+|---|---|
+| Great Scarcies River/Kolenté River | Called the Kolenté in Guinea, where it rises, and the Great Scarcies in Sierra Leone. |
+| Little Scarcies River/Kaba River | Also called the Kaba. |
+| Rokel River/Seli River | Called the Seli in its upper course, where the Bumbuna Dam is; the estuary it flows into is the Sierra Leone River. |
+| Jong River/Pampana River | Its upper course, from Lake Sonfon, is the Pampana (a groundwater report lists it as "the Jong (Pampana)"); it is also called the Taia. |
+| Sewa River/Kittam River | It begins where the Bagbe and the Bafi meet (8.70° N, 11.25° W, where HydroRIVERS has a junction), and below its meeting with the Waanje it is the Kittam (the owner's choice: one river). Our line is about 248 km to the Waanje; the published length is 240 km. |
+| Waanje River | One name. Lake Mape and Lake Mabesi drain into it. |
+| Moa River/Makona River | Called the Makona upstream, in Guinea and along the border. |
+| Mano River | One name. |
 
 What we found:
 
@@ -128,5 +158,5 @@ What we found:
 - **The Bumbuna reservoir is on the Seli/Rokel.** The Bumbuna Dam holds back the Seli, the upper Rokel. In
   HydroRIVERS, the river runs about 21 km down the middle of the reservoir, leaves just below the dam, and reaches
   the Sierra Leone River Estuary at its eastern end.
-- **Lake Mape and Lake Mabesi** drain through short channels into a larger river, which reaches the sea behind
-  Turner's Peninsula.
+- **Lake Mape and Lake Mabesi** drain through short channels into the Waanje, which joins the Sewa and reaches the
+  sea, as the Kittam, behind Turner's Peninsula.

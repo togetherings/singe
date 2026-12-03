@@ -60,6 +60,7 @@
         "sierra_leone_capitals": "board.sierra_leone_capitals",
         "sierra_leone_flags": "board.sierra_leone_flags",
         "sierra_leone_coast": "board.sierra_leone_coast",
+        "sierra_leone_land": "board.sierra_leone_land",
         "us": "board.us",
         "us_capitals": "board.us_capitals",
         "us_flags": "board.us_flags",
@@ -868,13 +869,15 @@
       "description": "package.sierra_leone_about",
       "files": [
         "maps/sierra_leone/*",
-        "maps/sierra_leone_coast/*"
+        "maps/sierra_leone_coast/*",
+        "maps/sierra_leone_land/*"
       ],
       "config": {
         "name": "package.sierra_leone_name",
         "maps": [
           "sierra_leone",
-          "sierra_leone_coast"
+          "sierra_leone_coast",
+          "sierra_leone_land"
         ],
         "menu": {
           "group": "countries"

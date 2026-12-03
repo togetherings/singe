@@ -1,23 +1,71 @@
 {
-  "name": "Sierra Leone : côte et îles",
-  "blurb": "Trouvez les baies et les estuaires, les rivages et les péninsules, les îles et les caps",
-  "credit": "Côte et îles : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Modifié par SINGE : les contours de l'eau, de la péninsule de Turner et de l'île de Tiwai sont dessinés à la main et sont approximatifs.",
+  "name": "Sierra Leone : côte, rivières et lacs",
+  "blurb": "Trouvez les estuaires et les baies, les rivages et les péninsules, les îles et les caps, et les rivières et les lacs",
+  "credit": "Côte et îles : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Rivières : HydroRIVERS (Lehner et Grill, 2013 ; www.hydrosheds.org), simplifié. Lac Mape et lac Mabesi : HydroLAKES (Messager et al., 2016 ; CC BY 4.0). Lac Sonfon et réservoir de Bumbuna : tracés à partir du modèle d'élévation Copernicus GLO-90 (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Modifié par SINGE : les embouchures des estuaires, la péninsule de Turner et l'île de Tiwai sont dessinées à la main et sont approximatives, et le lac Sonfon et le réservoir de Bumbuna sont dessinés plus larges qu'ils ne le sont.",
   "regions": {
-    "Sierra Leone River": {
-      "name": "Fleuve Sierra Leone",
-      "info": "La large embouchure salée (l'estuaire) de la Rokel et de la crique de Port Loko, large de 6 à 16 km. Freetown est sur sa rive sud et Lungi sur sa rive nord. C'est l'un des plus grands ports naturels du monde, et une zone humide protégée."
+    "Sierra Leone River Estuary": {
+      "name": "Estuaire du fleuve Sierra Leone",
+      "info": "La large embouchure salée (l'estuaire) de la Rokel et de la Bankasoka (la crique de Port Loko), large de 6 à 16 km. Freetown est sur sa rive sud et Lungi sur sa rive nord. C'est l'un des plus grands ports naturels du monde, et une zone humide protégée."
     },
-    "Scarcies estuary": {
+    "Scarcies River Estuary": {
       "name": "Estuaire des Scarcies",
-      "info": "Là où la Grande Scarcies et la Petite Scarcies rejoignent la mer, parmi des îles de mangrove. Ses marais sont défrichés pour cultiver le riz."
+      "info": "L'estuaire où la Grande Scarcies et la Petite Scarcies rejoignent la mer, parmi des îles de mangrove. Ses marais sont défrichés pour cultiver le riz."
     },
     "Yawri Bay": {
       "name": "Baie de Yawri",
       "info": "La large baie entre l'extrémité sud de la péninsule de Freetown et la péninsule de Shenge, bordée de mangroves et riche en poissons et en oiseaux."
     },
-    "Sherbro River": {
-      "name": "Rivière Sherbro",
-      "info": "L'eau derrière l'île Sherbro, où la Jong et d'autres rivières atteignent la mer par des criques et des mangroves."
+    "Sherbro River Estuary": {
+      "name": "Estuaire de la rivière Sherbro",
+      "info": "L'estuaire derrière l'île Sherbro, où la Jong, la Sewa (sous le nom de Kittam) et d'autres rivières atteignent la mer par des criques et des mangroves."
+    },
+    "Great Scarcies River/Kolenté River": {
+      "name": "Grande Scarcies/Kolenté",
+      "info": "Elle prend sa source dans le Fouta-Djalon, en Guinée, où on l'appelle la Kolenté, et forme une partie de la frontière avec la Guinée avant d'atteindre la mer dans l'estuaire des Scarcies."
+    },
+    "Little Scarcies River/Kaba River": {
+      "name": "Petite Scarcies/Kaba",
+      "info": "Elle prend sa source dans le Fouta-Djalon, en Guinée, où on l'appelle la Kaba, et traverse le nord de la Sierra Leone, par le parc national d'Outamba-Kilimi, jusqu'à l'estuaire des Scarcies."
+    },
+    "Rokel River/Seli River": {
+      "name": "Rokel/Seli",
+      "info": "L'une des plus grandes rivières de la Sierra Leone. Elle prend sa source dans les monts Loma, où on l'appelle la Seli, et remplit le réservoir de Bumbuna avant d'atteindre l'estuaire du fleuve Sierra Leone."
+    },
+    "Jong River/Pampana River": {
+      "name": "Jong/Pampana",
+      "info": "Elle commence au lac Sonfon, dans les monts Sula, où on l'appelle la Pampana ; on l'appelle aussi la Taia. Elle atteint l'estuaire de la rivière Sherbro près de Mattru Jong."
+    },
+    "Sewa River/Kittam River": {
+      "name": "Sewa/Kittam",
+      "info": "Elle commence là où la Bagbe et la Bafi se rejoignent, parmi les gisements de diamants du district de Kono, et coule vers le sud-ouest, à l'est de Bo. Près de la côte, elle rejoint la Waanje et devient la Kittam, qui coule derrière la péninsule de Turner jusqu'à l'estuaire de la rivière Sherbro."
+    },
+    "Waanje River": {
+      "name": "Waanje",
+      "info": "Elle prend sa source près de Kenema et coule vers le sud-ouest pour rejoindre la Sewa près de la côte. Le lac Mape et le lac Mabesi s'y déversent."
+    },
+    "Moa River/Makona River": {
+      "name": "Moa/Makona",
+      "info": "Elle prend sa source en Guinée, où on l'appelle la Makona, et forme une partie de la frontière entre la Sierra Leone et la Guinée. Elle passe près de l'île de Tiwai et atteint la mer à Sulima."
+    },
+    "Mano River": {
+      "name": "Mano",
+      "info": "Elle forme une partie de la frontière entre la Sierra Leone et le Liberia. L'Union du fleuve Mano, qui réunit la Sierra Leone, le Liberia, la Guinée et la Côte d'Ivoire, porte son nom."
+    },
+    "Lake Sonfon": {
+      "name": "Lac Sonfon",
+      "info": "Un lac de montagne dans les monts Sula, à environ 550 m d'altitude, où commence la Pampana/Jong. À la saison sèche, des plantes le recouvrent. Il est dessiné un peu plus grand ici, pour qu'on le voie."
+    },
+    "Bumbuna reservoir": {
+      "name": "Réservoir de Bumbuna",
+      "info": "Le lac derrière le barrage de Bumbuna, sur la Seli/Rokel, le premier barrage hydroélectrique de la Sierra Leone, achevé en 2009. Il est dessiné un peu plus large ici, pour qu'on le voie."
+    },
+    "Lake Mape": {
+      "name": "Lac Mape",
+      "info": "Un grand lac peu profond près de la côte, dans le district de Pujehun, dans le parc national des lacs Mape et Mabesi. Ses poissons nourrissent les villages autour."
+    },
+    "Lake Mabesi": {
+      "name": "Lac Mabesi",
+      "info": "Un lac peu profond à côté du lac Mape, dans le même parc national, avec au nord une île boisée qui est inondée à la saison des pluies."
     },
     "Freetown Peninsula": {
       "name": "Péninsule de Freetown",

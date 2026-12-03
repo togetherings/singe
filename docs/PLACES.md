@@ -51,7 +51,8 @@ mentioned in a note on their country instead.
 - **Kashmir** is one place on the All maps, named "Kashmir". It is made from all the disputed parts in Natural
   Earth's disputed areas file, together about 222,955 km²: Jammu and Kashmir, Azad Kashmir, Gilgit-Baltistan,
   Aksai Chin, the Shaksgam Valley, Siachen, and Demchok. It has no flag and no capital. Arunachal Pradesh, which
-  China also claims, stays with India.
+  China also claims, stays with India. Natural Earth draws the Siachen Glacier as a place of its own; SINGE puts it
+  with India, which holds it (it was left out of the maps before, a hole in Kashmir).
 
 ### Exclaves
 
@@ -78,7 +79,8 @@ mentioned in a note on their country instead.
   - Zanzibar (Tanzania).
   - Bougainville (Papua New Guinea).
   - Gagauzia (Moldova).
-  - Bangsamoro (the Philippines). It is included now because it is about to meet all three tests.
+  - Bangsamoro (the Philippines). It elected its first parliament in September 2026, so it now meets all three tests.
+    Sulu left it in 2024, so it is Lanao del Sur, Maguindanao, Cotabato City, Basilan, and Tawi-Tawi.
 - **Out:**
   - Republika Srpska. It isn't the only region of its kind: Bosnia and Herzegovina has two. Bosnia's note mentions it.
   - Vancouver Island. It isn't autonomous.
@@ -101,6 +103,8 @@ There is no single size rule for islands. Each one is chosen case by case, with 
   one place for the whole archipelago, both Argentina's part and Chile's.
 - **Too small, or not a place of its own:** Gotland, Bornholm, Rodrigues, Lampedusa, Isla del Perejil, and Mount
   Athos are left out.
+- **The Outer Hebrides** are the Western Isles only (Lewis and Harris to Barra, with St Kilda); the Inner Hebrides
+  stay with the United Kingdom. The British Isles map still has one "Hebrides" place, Inner and Outer.
 - **Names:** "Outer Hebrides" (it was "Hebrides"). Island names have only one bracket, as in "Easter Island/Rapa Nui
   (Chile)".
 
@@ -117,3 +121,13 @@ There is no single size rule for islands. Each one is chosen case by case, with 
   country's (Saint Martin, Svalbard, the Galápagos).
 - **Capitals:** territories and parts of countries have no capital, unless another state recognises them as
   sovereign. The new places in this update have no capitals.
+- **New places with no flag:** Cabinda (only the separatists' flag exists), Kashmir, the Socotra Archipelago,
+  Lakshadweep, the Arctic Archipelago, Hainan (Chinese provinces have no flags), Jeju, and Prince Edward Island. Jeju's
+  and Prince Edward Island's flags can be added if public-domain copies are supplied.
+
+## How the shapes are made
+
+`tools/world.py`: `SPLITS` takes islands and exclaves out of their country by where each piece is; `AREA_SPLITS` cuts
+Kashmir and the mainland autonomous regions out along a line inland (Natural Earth's disputed-areas lines for
+Kashmir, its province lines for the rest: `data/natural_earth/ne_10m_admin_1_autonomous_regions.geojson.zip`);
+`JOIN` makes Kashmir's three parts one place on the All maps.

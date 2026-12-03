@@ -1,0 +1,71 @@
+{
+  "name": "Sierra Leone : relief et montagnes",
+  "blurb": "Trouvez les régions naturelles, les chaînes de montagnes et les plus hauts sommets",
+  "credit": "Altitudes : Copernicus GLO-90 (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Chaînes de montagnes vérifiées avec l'inventaire des montagnes GMBA v2 (Snethlage et al., 2022 ; CC BY 4.0). Côte : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange. Licence : CC BY-IGO. Tracé par SINGE à partir des altitudes : les limites des régions sont lissées et approximatives.",
+  "regions": {
+    "Coastal swamps": {
+      "name": "Marais côtiers",
+      "info": "Les terres basses le long de la côte et du cours inférieur des rivières, sous environ 30 m : des mangroves (une partie des mangroves guinéennes qui bordent la côte de l'Afrique de l'Ouest), des plages, et des prairies inondées à la saison des pluies (les bolilands). Une grande partie sert à cultiver le riz."
+    },
+    "Interior plains": {
+      "name": "Plaines intérieures",
+      "info": "Des terres ondulées entre les marais côtiers et le plateau, entre environ 30 et 250 m d'altitude, avec des prairies, des champs et des forêts."
+    },
+    "Interior plateau": {
+      "name": "Plateau intérieur",
+      "info": "Les hautes terres du nord et de l'est, au-dessus d'environ 250 m : une partie des hauts plateaux guinéens, qui continuent en Guinée et au Liberia. La plupart des chaînes de montagnes s'élèvent au-dessus. Au nord, en Guinée, s'élève le Fouta-Djalon, où naissent les Scarcies."
+    },
+    "Sierra Leone Peninsula Mountains": {
+      "name": "Montagnes de la péninsule de Sierra Leone",
+      "info": "Les montagnes de la péninsule de Freetown, qui ont donné son nom à la Sierra Leone (Serra Leoa, les monts du Lion). Elles s'élèvent brusquement de la mer jusqu'à Picket Hill. Sur cette carte, elles s'arrêtent à leur pied à l'est, à l'ouest de Waterloo, et les îles Banana sont avec elles."
+    },
+    "Loma Mountains": {
+      "name": "Monts Loma",
+      "info": "Les plus hautes montagnes de la Sierra Leone, au nord-est, avec le Bintumani (Loma Mansa). Elles sont protégées par le parc national des monts Loma."
+    },
+    "Tingi Hills": {
+      "name": "Collines de Tingi",
+      "info": "Des collines à l'est, près de la frontière avec la Guinée, avec le Sankanbiriwa, le deuxième plus haut sommet de la Sierra Leone. Une réserve forestière."
+    },
+    "Wara Wara Mountains": {
+      "name": "Monts Wara Wara",
+      "info": "Des sommets escarpés juste au nord de Kabala, dans le nord. Aussi appelés collines de Wara Wara."
+    },
+    "Sula Mountains": {
+      "name": "Monts Sula",
+      "info": "Une longue chaîne de collines dans le nord, riche en or et en minerai de fer. Le lac Sonfon s'y trouve. Certaines cartes les appellent la chaîne de Kunsulma."
+    },
+    "Kangari Hills": {
+      "name": "Collines de Kangari",
+      "info": "Des collines boisées au centre du pays, entre Makeni et Bo, protégées par une réserve forestière."
+    },
+    "Kambui Hills": {
+      "name": "Collines de Kambui",
+      "info": "Des collines boisées près de Kenema, à l'est, en trois morceaux, protégées par une réserve forestière."
+    },
+    "Nimini Hills": {
+      "name": "Collines de Nimini",
+      "info": "Des collines à l'est, entre Kenema et Koidu, avec les collines de Gboi et de Dodo."
+    },
+    "Gori Hills": {
+      "name": "Collines de Gori",
+      "info": "Des collines à l'extrême est, près de Kailahun et des frontières avec la Guinée et le Liberia. Certaines cartes les appellent la chaîne de Kongotan."
+    },
+    "Kuru Hills": {
+      "name": "Collines de Kuru",
+      "info": "Des collines dans le nord, près de la frontière avec la Guinée, protégées par une réserve forestière."
+    },
+    "Bintumani": {
+      "name": "Bintumani",
+      "info": "Aussi appelé Loma Mansa : le point le plus haut de la Sierra Leone, 1 945 m, dans les monts Loma."
+    },
+    "Sankanbiriwa": {
+      "name": "Sankanbiriwa",
+      "info": "Le plus haut sommet des collines de Tingi, 1 850 m : le deuxième de la Sierra Leone."
+    },
+    "Picket Hill": {
+      "name": "Picket Hill",
+      "info": "Le point le plus haut de la péninsule de Freetown, 888 m."
+    }
+  }
+}

@@ -44,7 +44,8 @@ PACKAGES = {
     "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories, and islands",
                "World: territories and other places"],
               ["Continents", "Plaques tectoniques"]),
-    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast and islands"], ["Sierra Leone", "Sierra Leone : côte et îles"]),
+    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
+                     ["Sierra Leone", "Sierra Leone : côte, rivières et lacs"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
@@ -440,12 +441,17 @@ def check_oceans_seas(game, page, shots):
 
 
 def check_coast(game, page, shots):
-    """Sierra Leone's coast: bays and estuaries (water), shores, islands and capes (circles)."""
+    """Sierra Leone's coast, rivers, and lakes: estuaries and a bay, rivers, and lakes (water), shores, islands, and capes
+    (circles); and its land and mountains: regions, ranges, and peaks (circles)."""
     card = game.locator(".mapCard").nth(1)
     card.locator(".modeBtn").nth(0).click()                                                  # Learn
     game.locator("#mapBox svg").wait_for()
-    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 4
-    assert game.locator("#mapBox .mk").count() >= 3                                          # the capes, at least
+    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 16              # 4 estuaries, 8 rivers, 4 lakes
+    assert game.locator("#mapBox .region.river:not(.inactive)").count() == 8
+    assert game.locator("#mapBox .region.lakeplace").count() == 4
+    assert game.locator("#mapBox .region.river.off").count() >= 7                           # the tributaries: faint
+    assert game.locator("#mapBox .mk").count() >= 5                                          # the capes and two lakes, at least
+    assert game.locator("#mapBox .mk[data-name='Bumbuna reservoir']").count() == 1
     game.locator("#mapBox .mk[data-name='Cape Sierra Leone']").dispatch_event("click")
     game.locator("#infoBack:not(.hidden)").wait_for()
     assert game.locator("#infoTitle").inner_text() == "Cap Sierra Leone"                    # (in French by now)
@@ -455,7 +461,24 @@ def check_coast(game, page, shots):
     game.locator("#backBtn").click()
     card.locator(".modeBtn").nth(1).click()                                                  # Regions
     game.locator("#prompt:not(:empty)").wait_for()
-    assert game.locator("#total").inner_text() == "18"
+    assert game.locator("#total").inner_text() == "30"
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+    # the land and mountains map: 4 regions, 9 ranges, 3 peaks (circles)
+    card = game.locator(".mapCard").nth(2)
+    card.locator(".modeBtn").nth(0).click()                                                  # Learn
+    game.locator("#mapBox svg").wait_for()
+    assert game.locator("#mapBox .mk").count() == 3
+    game.locator("#mapBox .mk[data-name='Bintumani']").dispatch_event("click")
+    game.locator("#infoBack:not(.hidden)").wait_for()
+    assert "1 945 m" in game.locator("#infoText").inner_text() or "1,945 m" in game.locator("#infoText").inner_text()
+    game.locator("#infoClose").click()
+    if shots:
+        page.screenshot(path=os.path.join(shots, "sierra-leone-land.png"))
+    game.locator("#backBtn").click()
+    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "16"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
 

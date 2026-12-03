@@ -1062,6 +1062,9 @@
       path.setAttribute('d', d);
       var cls = r.inactive ? (r.off ? 'region inactive off' : 'region inactive') : 'region';
       if (r.kind === 'water') cls += ' water';         // (a bay or estuary: drawn as water, Sierra Leone's coast map)
+      if (r.kind === 'river') cls += ' water river';   // (a river: a band of water, lighter; a tributary is faint and off)
+      if (r.kind === 'lake') cls += ' water lakeplace';   // (a lake: darker, with a white edge)
+      if (r.kind === 'range') cls += ' range';         // (a mountain range: its own colour, over the land regions)
       path.setAttribute('class', cls);
       path.setAttribute('data-name', r.name);
       path.setAttribute('data-i', i);    // index back into map.regions

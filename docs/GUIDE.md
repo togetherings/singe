@@ -141,15 +141,19 @@ version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/R
   `goal`; the box plays, and a small Learn button sits at its bottom once that model has been played. Its Learn page has a button per model
   instead of the slider, and turns the globe to the model's `centre`.
 
-## Sierra Leone: coast and islands
-`tools/sierra_leone_coast.py` makes `maps/sierra_leone_coast/shapes.js` from `data/sierra_leone/` (the tool says where
-each line runs). A region with `kind: 'water'` is drawn as water (`.region.water`); one with `off` is grey and not
-asked about (the districts behind, and the Moa round Tiwai Island). A place with `mk` (in map units) gets a circle while
+## Sierra Leone: coast, rivers, and lakes; land and mountains
+`tools/sierra_leone_coast.py` makes `maps/sierra_leone_coast/shapes.js` from `data/sierra_leone/` and the rivers and lakes
+in `data/sierra_leone/physical/`; `tools/sierra_leone_land.py` makes `maps/sierra_leone_land/shapes.js` from the land
+regions, ranges, and peaks there. `tools/sierra_leone_physical.py` makes `physical/` from the big source data (the
+tools say where each line runs; `docs/SIERRA_LEONE_PHYSICAL.md` explains why). A region with `kind: 'water'` is drawn
+as water (`.region.water`), `'river'` as a lighter band (`.region.river`; faint when `off`: the tributaries), `'lake'`
+darker with a white edge (`.region.lakeplace`), and `'range'` in its own colour over the land (`.region.range`); one
+with `off` is grey and not asked about (the districts behind). A place with `mk` (in map units) gets a circle while
 it is smaller than `marker_px` on screen, as on the World map; a place with no outline (`d: ''`, a cape) is only its
 circle. Flat maps get circles when any of their places has `mk`.
 
 ## Packages and the kit
-`packages` in `edugame.json` lists the zips: each has an `id` (lower-case letters, digits, and -: `north-america`), a `title` and `description` (words in `lang/`, like `package.north_america`; Kolibri shows these), a short name `config.name` (`package.north_america_name`: "North America", the title of the map menu and the name on the site's menu), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed twice, once for UN countries (`world`) and once for everything (`world_all`). `package_files: ["maps/*"]` keeps each map only in the packages that list it.
+`packages` in `edugame.json` lists the zips: each has an `id` (lower-case letters, digits, and -: `north-america`), a `title` and `description` (words in `lang/`, like `package.north_america`; Kolibri shows these), a short name `config.name` (`package.north_america_name`: "North America", the title of the map menu and the name on the site's menu), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed three times, for UN countries (`world`), for everything (`world_all`), and for only the places that aren't UN countries (`world_other`: its variant has `not_un: true`, which greys the UN countries). `package_files: ["maps/*"]` keeps each map only in the packages that list it.
 
 On the website, the kit's menu page (`menu.html`, with `menu/menu.js` and `menu/menu.css`; `pages.menu` in `edugame.json`) lists the packages as sets of maps, in `packages`' order, with their `title` and `description`. A package can change how it shows there with `config.menu` (`{"wide": true}`, `{"count": false}`, `{"mark": "★"}`: the kit's docs/platforms/GITHUB_PAGES.md, "A site with a menu"; and SINGE's own `{"group": "countries"}`). Its words are the kit's, with SINGE's own `kit.menu`, `kit.menu_heading` and `kit.get_download` in `lang/`. The menu page is never in a zip.
 
@@ -290,6 +294,11 @@ maps only.
   (World, Europe, Asia), as Somaliland into Somalia. Crimea and the Golan Heights stay grey.
 - Israel's capital is West Jerusalem (the owner's choice): its government sits there, and its annexation of East
   Jerusalem isn't recognised internationally.
+- **Kashmir** is three parts in the shapes file (`Kashmir (India)`, `(Pakistan)`, `(China)`, cut out with Natural
+  Earth's disputed-areas lines: `AREA_SPLITS` in `tools/world.py`) that `JOIN` makes one place on the All maps; on the
+  UN maps each part is in its country. Clicking Kashmir when one of the three is asked isn't counted as a mistake
+  (it is part of each). The autonomous regions (the Kurdistan Region, Karakalpakstan, Gagauzia, Bangsamoro) are cut out
+  the same way along province lines. `docs/PLACES.md` has the rules for which places are on the maps.
 
 ## World map (and later continent maps)
 `maps/world.js` is generated from Natural Earth data (public domain: ne_10m_admin_0_countries) by `tools/world.py`;
