@@ -117,7 +117,7 @@
   },
   "models": {
     "major": {
-      "title": "Huit plaques majeures",
+      "title": "Plaques majeures",
       "short": "plaques majeures",
       "add": "Les plaques majeures",
       "a": "À elles huit, les plaques majeures portent tous les continents et la plupart des océans. (Les plaques mineures sont en gris ici.)",
@@ -127,7 +127,7 @@
     "all": {
       "title": "Plaques majeures et mineures",
       "short": "plaques majeures et mineures",
-      "add": "Nouveau : neuf plaques mineures",
+      "add": "Les plaques majeures et mineures",
       "a": "Les neuf plaques mineures portent des morceaux de terre comme l'Arabie, la Corne de l'Afrique et l'Asie du Sud-Est, et des parties du fond des mers.",
       "b": "Beaucoup de séismes et de volcans se produisent le long de leurs bords : les Andes se soulèvent là où la plaque de Nazca s'enfonce sous l'Amérique du Sud.",
       "c": "Ces neuf sont les plaques mineures habituelles. Il en existe des dizaines encore plus petites (le modèle utilisé ici en a 52) ; cette carte réunit chacune d'elles à la plaque avec laquelle on la compte d'habitude."

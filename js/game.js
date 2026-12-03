@@ -867,8 +867,8 @@
   function modelGoal(map, model) { return model.goal !== undefined ? +model.goal : goalFor(map, 'regions'); }
   function modelPlayed(map, model) { return playsOf(globeBoard(map, model)) > 0; }
 
-  // The menu card of a globe map shown as BOXES (the Seas map's "menu_style": 'boxes'): one box per model, like a
-  // map's mode buttons. The box plays its model; a small Learn button sits in its top corner. Until a box's model has
+  // The menu card of a globe map shown as BOXES (the "menu_style": 'boxes' of the Seas and Tectonic plates maps): one box
+  // per model, like a map's mode buttons. The box plays its model; a small Learn button sits at its bottom. Until a box's model has
   // been played (learn first), it has no Learn button and the box opens Learn.
   function globeBoxes(card, map, count) {
     card.appendChild(el('h3', '', mapStr(map, 'name')));

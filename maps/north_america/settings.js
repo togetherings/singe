@@ -101,7 +101,7 @@
     },
     north_america: {
       name: 'North America: UN countries',
-      blurb: 'Find the 23 countries of North America, and 6 places that belong to France, the Netherlands and Colombia',
+      blurb: 'Find the 23 countries of North America, and 6 places that belong to France, the Netherlands, and Colombia',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles. The map is cut off in the far north and west, and the Lesser Antilles are shown enlarged in a box.',
       view: [-158, 6, -10, 70],
@@ -347,7 +347,7 @@
     },
     'United States': {
       capital: { name: 'Washington, D.C.', lat: 38.9015, lon: -77.0114, info: '' },
-      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
+      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/us.svg'
     }
   }

@@ -92,7 +92,7 @@
     },
     africa: {
       name: 'Africa: UN countries',
-      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal and France',
+      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal, and France',
       orientation: 'vertical',
       in_game: [
         'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon',

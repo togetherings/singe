@@ -35,7 +35,7 @@
   id: 'asia',
   name: 'Asia',
   blurb: 'Find the countries of Asia',
-  credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles.',
+  credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles.',
   insets: false,
   infinite_scroll: false,
   view_pad: 0.04,
@@ -55,7 +55,7 @@
       name: 'North and Central Asia',
       blurb: 'Find the 9 countries of North and Central Asia',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, 30, 92, 62],
       in_game: [
         'Armenia', 'Azerbaijan', 'Georgia', 'Kazakhstan', 'Kyrgyzstan', 'Russia', 'Tajikistan', 'Turkmenistan',
@@ -100,7 +100,7 @@
       name: 'Asia: UN countries',
       blurb: 'Find the 50 countries of Asia (49 UN members and Palestine)',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, -13.5, 150, 62],
       in_game: [
         'Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia', 'China',
@@ -115,7 +115,7 @@
       name: 'Asia: all countries and territories',
       blurb: 'Find every country and territory of Asia',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, -13.5, 150, 62],
       in_game: [
         'Abkhazia', 'Afghanistan', 'Andaman and Nicobar Islands', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh',
@@ -344,7 +344,7 @@
     },
     'Russia': {
       capital: { name: 'Moscow', lat: 55.7541, lon: 37.6136, info: '' },
-      info: 'Russia is in both Europe and Asia. Its Asian part, Siberia, east of the Ural Mountains, is about three-quarters of its land, but most Russians live in its European part, west of the Urals, where Moscow is. This map is cut off in the north and east, so northern Siberia, Kamchatka and Chukotka don\'t show. Kaliningrad and Sakhalin are separate places on the maps of all countries and territories.',
+      info: 'Russia is in both Europe and Asia. Its Asian part, Siberia, east of the Ural Mountains, is about three-quarters of its land, but most Russians live in its European part, west of the Urals, where Moscow is. This map is cut off in the north and east, so northern Siberia, Kamchatka, and Chukotka don\'t show. Kaliningrad and Sakhalin are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/ru.svg'
     },
     'Sakhalin': {

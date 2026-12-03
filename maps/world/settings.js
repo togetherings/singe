@@ -68,8 +68,8 @@
   zoom_levels: 5,
   variants: {
     world: { name: 'World: UN countries', blurb: 'Find the 193 UN member countries, plus Vatican City and Palestine' },
-    world_all: { name: 'World: all countries, territories and islands',
-                 blurb: 'Find every country, territory and island of the world' }
+    world_all: { name: 'World: all countries, territories, and islands',
+                 blurb: 'Find every country, territory, and island of the world' }
   },
   insets: { caribbean: { title: 'Caribbean Islands' }, pacific: { title: 'Pacific Islands' } },
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
@@ -136,7 +136,7 @@
     },
     'Australia': {
       capital: { name: 'Canberra', lat: -35.283, lon: 149.129, info: '' },
-      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island and Tasmania are separate places on the maps of all countries and territories.',
+      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/au.svg'
     },
     'Austria': {
@@ -387,7 +387,7 @@
     },
     'Spain': {
       capital: { name: 'Madrid', lat: 40.402, lon: -3.6853, info: '' },
-      info: 'The Balearic Islands, the Canary Islands, Ceuta and Melilla are separate places on the maps of all countries and territories.',
+      info: 'The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/es.svg'
     },
     'Estonia': {
@@ -417,7 +417,7 @@
     },
     'France': {
       capital: { name: 'Paris', lat: 48.8581, lon: 2.353, info: '' },
-      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon and Wallis and Futuna are separate places on the maps of all countries and territories.',
+      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon, and Wallis and Futuna are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/fr.svg'
     },
     'Faroe Islands': {
@@ -436,7 +436,7 @@
     },
     'United Kingdom': {
       capital: { name: 'London', lat: 51.5019, lon: -0.1187, info: '' },
-      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
+      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/gb.svg'
     },
     'Georgia': {
@@ -834,7 +834,7 @@
     },
     'Netherlands': {
       capital: { name: 'Amsterdam', lat: 52.3676, lon: 4.9041, info: '' },
-      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius and Sint Maarten are separate places on the maps of all countries and territories.',
+      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament, and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius, and Sint Maarten are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/nl.svg'
     },
     'Norway': {
@@ -854,7 +854,7 @@
     },
     'New Zealand': {
       capital: { name: 'Wellington', lat: -41.2921, lon: 174.7772, info: '' },
-      info: 'The Cook Islands, Niue and Tokelau are separate places on the maps of all countries and territories.',
+      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/nz.svg'
     },
     'Oman': {
@@ -1141,7 +1141,7 @@
     },
     'United States': {
       capital: { name: 'Washington, D.C.', lat: 38.9015, lon: -77.0114, info: '' },
-      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
+      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/us.svg'
     },
     'Uzbekistan': {

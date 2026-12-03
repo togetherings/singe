@@ -275,7 +275,7 @@
     },
     'France': {
       capital: { name: 'Paris', lat: 48.8581, lon: 2.353, info: '' },
-      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon and Wallis and Futuna are separate places on the maps of all countries and territories.',
+      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon, and Wallis and Futuna are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/fr.svg'
     },
     'Georgia': {
@@ -395,7 +395,7 @@
     },
     'Netherlands': {
       capital: { name: 'Amsterdam', lat: 52.3676, lon: 4.9041, info: '' },
-      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius and Sint Maarten are separate places on the maps of all countries and territories.',
+      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament, and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius, and Sint Maarten are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/nl.svg'
     },
     'North Macedonia': {
@@ -478,7 +478,7 @@
     },
     'Spain': {
       capital: { name: 'Madrid', lat: 40.402, lon: -3.6853, info: '' },
-      info: 'The Balearic Islands, the Canary Islands, Ceuta and Melilla are separate places on the maps of all countries and territories. Spain is mostly in Europe; the Canary Islands, Ceuta and Melilla are in Africa (they are on the Africa maps).',
+      info: 'The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories. Spain is mostly in Europe; the Canary Islands, Ceuta, and Melilla are in Africa (they are on the Africa maps).',
       flag: 'maps/world/flags/es.svg'
     },
     'Svalbard': {
@@ -513,7 +513,7 @@
     },
     'United Kingdom': {
       capital: { name: 'London', lat: 51.5019, lon: -0.1187, info: '' },
-      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
+      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/gb.svg'
     },
     'Vatican City': {

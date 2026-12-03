@@ -23,13 +23,13 @@ data; the original publishers do not endorse them. Please keep this attribution 
 | `sle_admin_boundaries_unofficial.geojson.zip` | The full package, with the same 14 files and fields as the original HDX download (`sle_admin0` to `sle_admin4`, their `_em` edge-matched versions, `sle_adminlines`, `sle_adminlines_em`, `sle_adminpoints`, `sle_admincapitals`). |
 | `sle_admin2.geojson` | Districts (18), unzipped for easy viewing on GitHub. |
 | `sle_admin3.geojson` | Chiefdoms (176 chiefdoms), unzipped. |
-| `sle_admincapitals.geojson` | National, provincial and **district capitals**, unzipped. |
+| `sle_admincapitals.geojson` | National, provincial, and **district capitals**, unzipped. |
 
 Every feature that was changed has an extra last field, `unofficial_change`, saying what changed (empty for untouched
 features). The files are the same as the original in every other way (WGS84 longitude/latitude, same field order).
 
 ## Changes from the original (v02)
-1. **New Bandajuma District** (Southern Province), made from chiefdoms of Bo, Pujehun and Kenema Districts:
+1. **New Bandajuma District** (Southern Province), made from chiefdoms of Bo, Pujehun, and Kenema Districts:
    Wonde (Bo); Sowa, Pejeh (Futa Peje), Barri, Makpele, Soro Gbema (Pujehun); Langrama, Niawa, Tunkia (Kenema).
    Capital: Bandajuma (7.572, -11.651).
 2. **New Kpanguima District** (Eastern Province; also spelled Kpanguma or Panguma), made from chiefdoms of Kenema and
@@ -50,7 +50,7 @@ features). The files are the same as the original in every other way (WGS84 long
    Chiefdoms that continue an old name (Mongo, Neya, Nieni, Njaluahun) keep their original P-code; all new chiefdoms have none.
    **Other chiefdom splits around the country are not covered by this release.**
 8. District and province outlines (`admin2`, `admin1`) are re-drawn by merging chiefdom pieces; Kenema, Kailahun, Bo,
-   Pujehun, Bombali, Koinadugu, Falaba and Karene Districts and the Eastern, Southern, Northern and North Western
+   Pujehun, Bombali, Koinadugu, Falaba, and Karene Districts and the Eastern, Southern, Northern, and North Western
    Provinces therefore differ from the original. Districts and provinces that did not change are copied unchanged.
 9. `area_sqkm` of re-drawn features is the sum of the `area_sqkm` of their sections. `center_lat` / `center_lon` of
    re-drawn features were recalculated.

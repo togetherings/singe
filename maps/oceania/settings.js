@@ -84,7 +84,7 @@
     },
     oceania: {
       name: 'Oceania: UN countries',
-      blurb: 'Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and 3 places that belong to the United States, Chile and Japan',
+      blurb: 'Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and 3 places that belong to the United States, Chile, and Japan',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts. The map crosses the 180th meridian; Easter Island/Rapa Nui is shown in a box at its east edge.',
       view: [112, -48.5, 236, 30],
@@ -123,7 +123,7 @@
     },
     'Australia': {
       capital: { name: 'Canberra', lat: -35.283, lon: 149.129, info: '' },
-      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island and Tasmania are separate places on the maps of all countries and territories.',
+      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/au.svg'
     },
     'Cook Islands': {
@@ -158,7 +158,7 @@
     },
     'Kiribati': {
       capital: { name: 'Tarawa', lat: 1.3382, lon: 173.0176, info: '' },
-      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands and the Line Islands.',
+      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands, and the Line Islands.',
       flag: 'maps/world/flags/ki.svg'
     },
     'Marshall Islands': {
@@ -182,7 +182,7 @@
     },
     'New Zealand': {
       capital: { name: 'Wellington', lat: -41.2921, lon: 174.7772, info: '' },
-      info: 'The Cook Islands, Niue and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand and Easter Island): the Māori are a Polynesian people.',
+      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand, and Easter Island): the Māori are a Polynesian people.',
       flag: 'maps/world/flags/nz.svg'
     },
     'Niue': {

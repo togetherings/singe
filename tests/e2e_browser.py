@@ -41,7 +41,7 @@ PACKAGES = {
                       ["Amérique du Nord", "Amérique centrale"]),
     "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
-    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories and islands"],
+    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories, and islands"],
               ["Continents", "Plaques tectoniques"]),
     "sierra-leone": (["Sierra Leone", "Sierra Leone: coast and islands"], ["Sierra Leone", "Sierra Leone : côte et îles"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
@@ -298,7 +298,8 @@ PLAY_GLOBE = """async ([mapId, modelId]) => {
 
 
 def check_globe(game, page, shots):
-    """The globe maps (Continents, Tectonic plates): Learn first, the Learn page, a round, then the slider on the menu."""
+    """The globe maps (Continents, then Tectonic plates as boxes): Learn first, the Learn page, a round, then the slider
+    on the menu."""
     cont = game.locator(".mapCard").nth(0)
     assert cont.locator(".gBtn").count() == 1 and cont.locator(".gslider").count() == 0     # not played: only Play
     cont.locator(".gBtn").click()                                                            # ... which opens Learn
@@ -343,12 +344,14 @@ def check_globe(game, page, shots):
     assert game.locator("#total").inner_text() == "5"
     assert game.locator("#mapBox .region.off").count() > 0                                   # Antarctica: grey
     game.locator("#backBtn").click()
-    # Tectonic plates: two boards, one per model
+    # Tectonic plates: two boxes, each with its own board
     plates = game.locator(".mapCard").nth(1)
-    plates.locator(".gBtn").click()
+    assert plates.locator(".gBox").count() == 2 and plates.locator(".gslider").count() == 0
+    assert plates.locator(".gBox").nth(0).locator("b").inner_text() == "Major plates"
+    plates.locator(".gBox").nth(1).locator(".modeBtn").click()                               # not played: opens Learn
     game.locator("#learnTitle:has-text('Choose the plates')").wait_for()
-    assert game.locator("#learnSliderBox .gnode").count() == 2
-    game.locator("#learnSliderBox .gnode[data-model='all']").click()
+    assert game.locator("#learnSliderBox .gChoice").count() == 2
+    assert game.locator("#learnSliderBox .gChoice.cur").get_attribute("data-model") == "all"
     assert game.locator("#learnKey .keyItem").count() == 17
     game.locator("#learnPlay").click()
     game.locator("#prompt:not(:empty)").wait_for()

@@ -5,7 +5,7 @@ digitized by Rainer Sieger: International Hydrographic Organization, IHO; Sieger
 seas in digitized, machine readable form* [dataset]. Alfred Wegener Institute, Helmholtz Centre for Polar and Marine
 Research, Bremerhaven, PANGAEA, <https://doi.org/10.1594/PANGAEA.777975>. Licence:
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): it may be shared and changed, with credit (SINGE credits it
-in CREDITS.md, in the maps' credit lines and in the shapes file's header). This file is only for rebuilding the maps:
+in CREDITS.md, in the maps' credit lines, and in the shapes file's header). This file is only for rebuilding the maps:
 it is never in the game's zips.
 
 | File | Used by |

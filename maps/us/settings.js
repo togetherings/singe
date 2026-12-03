@@ -17,7 +17,7 @@
   name: 'United States',
   blurb: 'Find the 50 states, D.C. and 5 territories',
   image: 'maps/us/flag.svg',
-  credit: 'Boundaries: U.S. Census Bureau (public domain). Alaska, Hawaii and the territories are moved closer and resized, and Washington D.C. is enlarged.',
+  credit: 'Boundaries: U.S. Census Bureau (public domain). Alaska, Hawaii, and the territories are moved closer and resized, and Washington D.C. is enlarged.',
   orientation: 'horizontal',
   zoom_levels: 5,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
