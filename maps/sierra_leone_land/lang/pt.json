@@ -1,0 +1,46 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Serra Leoa: relevo e montanhas",
+  "blurb": "Encontra as regiões naturais, as cordilheiras e os picos mais altos",
+  "regions": {
+    "Coastal swamps": {
+      "name": "Pântanos costeiros"
+    },
+    "Interior plains": {
+      "name": "Planícies interiores"
+    },
+    "Interior plateau": {
+      "name": "Planalto interior"
+    },
+    "Sierra Leone Peninsula Mountains": {
+      "name": "Montanhas da península da Serra Leoa"
+    },
+    "Loma Mountains": {
+      "name": "Montes Loma"
+    },
+    "Tingi Hills": {
+      "name": "Colinas Tingi"
+    },
+    "Wara Wara Mountains": {
+      "name": "Montes Wara Wara"
+    },
+    "Sula Mountains": {
+      "name": "Montes Sula"
+    },
+    "Kangari Hills": {
+      "name": "Colinas Kangari"
+    },
+    "Kambui Hills": {
+      "name": "Colinas Kambui"
+    },
+    "Nimini Hills": {
+      "name": "Colinas Nimini"
+    },
+    "Gori Hills": {
+      "name": "Colinas Gori"
+    },
+    "Kuru Hills": {
+      "name": "Colinas Kuru"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Amerika Selatan",
+  "blurb": "Temukan negara-negara Amerika Selatan",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Pantai Karibia",
+      "blurb": "Temukan 5 negara pantai Karibia Amerika Selatan, dan 2 tempat milik Prancis dan Belanda"
+    },
+    "south_america_amazonia": {
+      "name": "Amazonia",
+      "blurb": "Temukan 4 negara Amazonia"
+    },
+    "south_america_southern_cone": {
+      "name": "Kerucut Selatan",
+      "blurb": "Temukan 4 negara Kerucut Selatan"
+    },
+    "south_america": {
+      "name": "Amerika Selatan: negara-negara PBB",
+      "blurb": "Temukan 13 negara Amerika Selatan, dan 2 tempat milik Prancis dan Belanda"
+    },
+    "south_america_all": {
+      "name": "Amerika Selatan: semua negara dan wilayah",
+      "blurb": "Temukan setiap negara dan wilayah Amerika Selatan"
+    }
+  }
+}

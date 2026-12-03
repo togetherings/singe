@@ -1,0 +1,132 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Mabara",
+  "blurb": "Mabara saba, au sita, au manane? Jifunze njia za kuyahesabu, kisha uyatafute kwenye tufe.",
+  "regions": {
+    "Africa": {
+      "name": "Afrika"
+    },
+    "Europe": {
+      "name": "Ulaya"
+    },
+    "America": {
+      "name": "Amerika"
+    },
+    "North America": {
+      "name": "Amerika Kaskazini"
+    },
+    "South America": {
+      "name": "Amerika Kusini"
+    },
+    "Antarctica": {
+      "name": "Antaktika"
+    },
+    "Indian subcontinent": {
+      "name": "Bara Hindi"
+    },
+    "Arabia": {
+      "name": "Uarabuni"
+    },
+    "Southeast Asia": {
+      "name": "Asia ya Kusini-Mashariki"
+    },
+    "Central America": {
+      "name": "Amerika ya Kati"
+    },
+    "Caribbean": {
+      "name": "Karibi"
+    },
+    "Greenland": {
+      "name": "Grinlandi"
+    },
+    "Madagascar": {
+      "name": "Madagaska"
+    }
+  },
+  "learn": {
+    "heading": "Chagua mabara",
+    "headings": {
+      "a": "Ardhi",
+      "b": "Watu",
+      "c": "Kwa nini wengine wanalihesabu na wengine hawalihesabu"
+    },
+    "others_title": "Mawazo mengine ya mabara, na kwa nini hayapo hapa",
+    "lane_names": [
+      "Eurasia",
+      "Ulaya na Asia",
+      "Mabara madogo"
+    ]
+  },
+  "models": {
+    "4": {
+      "title": "Mabara manne",
+      "short": "mabara manne",
+      "add": "Ardhi unayoweza kuivuka kwa miguu"
+    },
+    "5e": {
+      "title": "Mabara matano, pamoja na Eurasia",
+      "short": "mabara matano (Eurasia)",
+      "add": "Mpya: Afrika"
+    },
+    "6e": {
+      "title": "Mabara sita, pamoja na Eurasia",
+      "short": "mabara sita (Eurasia)",
+      "add": "Mpya: Amerika Kaskazini na Kusini"
+    },
+    "5o": {
+      "title": "Mabara matano, kwa njia ya Olimpiki",
+      "short": "mabara matano (Olimpiki)",
+      "add": "Mpya: Ulaya na Asia"
+    },
+    "6o": {
+      "title": "Mabara sita, pamoja na Amerika moja",
+      "short": "mabara sita (Amerika moja)",
+      "add": "Mpya: Antaktika"
+    },
+    "7": {
+      "title": "Mabara saba",
+      "short": "mabara saba",
+      "add": "Njia zote mbili zinakutana"
+    },
+    "8": {
+      "title": "Mabara manane",
+      "short": "mabara manane",
+      "add": "Mpya: Zealandia"
+    },
+    "9": {
+      "title": "Mabara manane na bara dogo moja",
+      "short": "mabara manane na bara dogo moja",
+      "add": "Mpya: Bara Hindi"
+    },
+    "10": {
+      "title": "Mabara manane na mabara madogo mawili",
+      "short": "mabara manane na mabara madogo mawili",
+      "add": "Mpya: Uarabuni"
+    },
+    "11": {
+      "title": "Mabara manane na mabara madogo matatu",
+      "short": "mabara manane na mabara madogo matatu",
+      "add": "Mpya: Asia ya Kusini-Mashariki"
+    },
+    "12": {
+      "title": "Mabara manane na mabara madogo manne",
+      "short": "mabara manane na mabara madogo manne",
+      "add": "Mpya: Amerika ya Kati"
+    },
+    "13": {
+      "title": "Mabara manane na mabara madogo matano",
+      "short": "mabara manane na mabara madogo matano",
+      "add": "Mpya: Karibi"
+    },
+    "14": {
+      "title": "Mabara manane na mabara madogo sita",
+      "short": "mabara manane na mabara madogo sita",
+      "add": "Mpya: Grinlandi"
+    },
+    "15": {
+      "title": "Mabara manane na mabara madogo saba",
+      "short": "mabara manane na mabara madogo saba",
+      "add": "Mpya: Madagaska"
+    }
+  }
+}

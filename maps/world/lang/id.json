@@ -1,0 +1,23 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Dunia",
+  "blurb": "Temukan negara-negara di dunia",
+  "variants": {
+    "world": {
+      "name": "Dunia: negara-negara PBB",
+      "blurb": "Temukan 193 negara anggota PBB, ditambah Vatikan dan Palestina"
+    },
+    "world_all": {
+      "name": "Dunia: semua negara, wilayah, dan pulau",
+      "blurb": "Temukan setiap negara, wilayah, dan pulau di dunia"
+    },
+    "world_other": {
+      "name": "Dunia: wilayah dan tempat lain",
+      "blurb": "Temukan tempat-tempat di peta semua negara dan wilayah yang bukan negara PBB"
+    }
+  },
+  "insets": {
+    "caribbean": "Kepulauan Karibia",
+    "pacific": "Kepulauan Pasifik"
+  }
+}

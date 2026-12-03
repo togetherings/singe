@@ -1,0 +1,34 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Visiwa vya Uingereza",
+  "blurb": "Tafuta mataifa, visiwa, na Maeneo Tegemezi ya Taji ya Uingereza Kuu na Ayalandi",
+  "regions": {
+    "England": {
+      "name": "Uingereza"
+    },
+    "Scotland": {
+      "name": "Uskoti"
+    },
+    "Wales": {
+      "name": "Welisi"
+    },
+    "Northern Ireland": {
+      "name": "Ayalandi ya Kaskazini"
+    },
+    "Ireland": {
+      "name": "Ayalandi"
+    },
+    "Isle of Man": {
+      "name": "Kisiwa cha Man"
+    },
+    "Isle of Wight": {
+      "name": "Kisiwa cha Wight"
+    },
+    "Orkney Islands": {
+      "name": "Visiwa vya Orkney"
+    },
+    "Shetland Islands": {
+      "name": "Visiwa vya Shetland"
+    }
+  }
+}

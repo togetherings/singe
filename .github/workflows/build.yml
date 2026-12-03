@@ -8,8 +8,8 @@
 #     the maps differ a lot from one package to the next).
 #   * Publish a release (Releases > Draft a new release, with a tag like v0.5.0 that matches "version" in
 #     edugame.json): bundles of the package zips (release-bundles: every language, and one per language), the
-#     offline copy of the website (singe-all-maps-<version>.zip) and the Sierra Leone boundary data zip are
-#     attached to it.
+#     offline copy of the website (singe-all-maps-<version>.zip), the Sierra Leone boundary data zip, and the
+#     geodata zip (data/geodata/README.md) are attached to it.
 name: Build
 
 on:
@@ -55,12 +55,42 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$GITHUB_REF_NAME" "${{ steps.data.outputs.file }}" --clobber
 
+  # The published geodata (data/geodata/): checks places.json and groupings.json are up to date with the game, and
+  # attaches the geodata zip (with the shapes as GeoJSON) to releases.
+  geodata:
+    name: Geodata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Check that data/geodata is up to date
+        run: python3 tools/geodata.py --check
+      - name: Make the zip
+        id: zip
+        run: |
+          pip install shapely
+          if [ "${{ github.event_name }}" = "release" ]; then v="$GITHUB_REF_NAME"; else v="dev-${GITHUB_SHA::7}"; fi
+          out="singe-geodata-${v}.zip"
+          python3 tools/geodata.py --zip "$out"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: geodata
+          path: ${{ steps.zip.outputs.file }}
+      - name: Attach it to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.zip.outputs.file }}" --clobber
+
   # The name the "Protect main" ruleset asks for (see docs/platforms/GITHUB_PAGES.md in the kit): it passes only
   # when every job above passed. Add new jobs to "needs".
   checks-passed:
     name: Checks passed
     if: always()
-    needs: [kit, boundary-data]
+    needs: [kit, boundary-data, geodata]
     runs-on: ubuntu-latest
     steps:
       - name: Every check passed

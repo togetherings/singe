@@ -51,6 +51,10 @@
     --river-off: #c3dcee;                  /* a tributary: drawn faint, not in the game */
     --lake-q: #1c4f86; --lake-edge: #ffffff;   /* a lake in the game: darker than the rivers, with a white edge */
     --range-q: #e6d6bb;                    /* a mountain range in the game (Sierra Leone's land and mountains map) */
+    /* Sierra Leone's land and mountains map: each place has a land colour until it is answered, from pale sand by the sea
+       to dark brown in the hills and mountains: earth colours, each well lighter or darker than the answer colours, so an
+       answered place still stands out (2.3:1 or more against green; the plain land is 3:1) */
+    --tone-coast: #f4eedb; --tone-plains: #ece1c2; --tone-plateau: #e4d3ad; --tone-hills: #5e4b3c; --tone-mountains: #4d3b2f;
     --pageW: 760px;      /* page width; wider for horizontal maps (body.wide) */
   }
   html[data-theme="dark"] {
@@ -68,6 +72,7 @@
     --river-q: #3f80b4; --river-off: #26445c;
     --lake-q: #a9d2f2; --lake-edge: #0b1d2e;
     --range-q: #4a4036;
+    --tone-coast: #34322b; --tone-plains: #3d382c; --tone-plateau: #463e2f; --tone-hills: #4e4233; --tone-mountains: #584a38;
     --tip-bg: #ffffff; --tip-text: #000000; --backdrop: rgba(0,0,0,.65);
   }
   * { box-sizing: border-box; }
@@ -303,6 +308,11 @@
   .halo { fill: none; stroke: rgba(0,0,0,0); stroke-width: 28px; pointer-events: stroke;
           vector-effect: non-scaling-stroke; cursor: pointer; }
   .region.water { fill: var(--water-q); }   /* a sea, bay or estuary in the game (Oceans, Seas, Sierra Leone's coast) */
+  .region.tone-coast:not(.done):not(.wrong):not(.hint) { fill: var(--tone-coast); }
+  .region.tone-plains:not(.done):not(.wrong):not(.hint) { fill: var(--tone-plains); }
+  .region.tone-plateau:not(.done):not(.wrong):not(.hint) { fill: var(--tone-plateau); }
+  .region.tone-hills:not(.done):not(.wrong):not(.hint) { fill: var(--tone-hills); }
+  .region.tone-mountains:not(.done):not(.wrong):not(.hint) { fill: var(--tone-mountains); }
   .region.done, .region.range.done { fill: var(--good); stroke: var(--done-line); cursor: default; }
   .region.off, .region.off:hover, .capitals .region.off, .capitals .region.off:hover { fill: var(--off); stroke: var(--off-line); cursor: default; }
   .region.done.retry { fill: var(--retry); }

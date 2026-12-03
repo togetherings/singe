@@ -12,14 +12,15 @@ drawn here where the data has none (the owner's choices, 2026-11-30 and 2026-12-
   Estuaries and bays: the water behind a straight mouth line between two headlands (ESTUARIES: the first edges of each
     outline are its mouths; the rest of the outline lies on land), with the land cut out, so the coast and every creek
     joined to the water are the data's own. The Sherbro River Estuary's outline follows Sherbro Island's south shore.
-  Rivers: the eight main rivers, as bands about 1.3 km wide (wider for more water), cut where they reach an estuary or a
+  Rivers: the ten main rivers (with the Meli and the Morro on the borders), as bands about 1.3 km wide (wider for more water), cut where they reach an estuary or a
     lake (a river's end near a lake is joined to its edge). The main tributaries are drawn faint, not in the game. The
     Moa River runs round Tiwai Island.
   Lakes: Lake Sonfon and the Bumbuna reservoir are drawn about 450 m wider on every side than they are (LAKE_WIDER), so
     they show beside their rivers, and have a circle while small on screen; Lake Mape and Lake Mabesi as they are.
   Shores and peninsulas: the Freetown Peninsula is the Western Area west of 12.97 W (its neck at Waterloo); the Bullom
     Shore is Kaffu Bullom chiefdom; the Shenge Peninsula is the land west of 12.78 W at Shenge; Turner's Peninsula is
-    the land within about 4 km of the open sea from Sherbro Island to Sulima (the data has no lagoons to divide it).
+    the land between the sea and the Kittam, the Waanje, and Lakes Mape and Mabesi, then a line from Lake Mabesi to the
+    Moa, so it ends at Sulima (TURNER_EAST: the data has no lagoons there to divide it).
   Islands: the data's own (Sherbro, the Banana Islands, the Turtle Islands, Plantain Island, Tasso Island as its
     chiefdom, Bunce Island). Tiwai Island, in the Moa River, is joined to the mainland in the data (the chiefdom borders
     run through the river), so it is drawn here as an oval of about 12 km2 where it is, with the river round it.
@@ -54,6 +55,8 @@ ESTUARIES = {
     'Sherbro River Estuary': [(-12.956, 7.921), 'SHERBRO_SOUTH', (-12.50, 7.376), (-12.45, 7.382), (-12.30, 7.36),
                               (-12.25, 7.85), (-12.70, 7.85), (-12.85, 7.905)],          # Shenge Point - Cape St Ann, and
 }                                                                                         # the gap by Turner's Peninsula
+TURNER_EAST = [(-11.681, 7.17), (-11.5375, 7.05)]   # Turner's Peninsula's inland edge from Lake Mabesi to the Moa
+TURNER_SEED = (-12.2, 7.325)                       # a point on Turner's Peninsula, near its middle
 LAKE_WIDER = {'Lake Sonfon': 0.004, 'Bumbuna reservoir': 0.004}     # degrees added on every side (about 450 m)
 RIVER_HALF = 0.0055                         # half the width of a river band (degrees), plus up to RIVER_MORE for more water
 RIVER_MORE = 0.003
@@ -158,14 +161,23 @@ def main():
     places.append(('Bullom Shore', 'land', chiefdom['Kaffu Bullom'].intersection(mainland), None))
     shenge = max(parts(mainland.intersection(box(-13.0, 7.86, -12.78, 7.98))), key=lambda p: p.area)
     places.append(('Shenge Peninsula', 'land', shenge, None))
-    # Turner's Peninsula: the land within about 4 km of the open sea, from Sherbro Island's east end to Sulima
-    coast = []
-    pts = list(mainland.exterior.coords)
-    for a, b in zip(pts, pts[1:]):
-        mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        if -12.53 < mx < -11.56 and my < 7.395 and not land.contains(Point(mx - 0.006, my - 0.008)):
-            coast.append(LineString([a, b]))
-    turner = max(parts(unary_union(coast).buffer(0.035).intersection(mainland)), key=lambda p: p.area)
+    # Turner's Peninsula: the land between the sea and the Kittam, the Waanje, and Lakes Mape and Mabesi, then a line from
+    # Lake Mabesi to the Moa, which ends it at Sulima (about 113 km from its west tip, as sources give its length)
+    edge = [g for n, g in lakes if n in ('Lake Mape', 'Lake Mabesi')]
+    for f in load(phys, 'rivers'):
+        if f['properties']['name'] in ('Sewa River/Kittam River', 'Waanje River', 'Moa River/Makona River'):
+            g = shape(f['geometry'])
+            edge.append(g.buffer(0.001))
+            if f['properties']['name'].startswith('Sewa'):          # the Kittam's mouth: joined to the estuary's shore
+                ends = [c for l in getattr(g, 'geoms', [g]) for c in (l.coords[0], l.coords[-1])]
+                end = Point(min(ends, key=lambda c: mainland.exterior.distance(Point(c))))
+                shore = mainland.exterior.interpolate(mainland.exterior.project(end))
+                edge.append(LineString([end, shore]).buffer(0.001))
+    mabesi = dict(lakes)['Lake Mabesi']
+    start = mabesi.exterior.interpolate(mabesi.exterior.project(Point(TURNER_EAST[0])))
+    edge.append(LineString([start] + TURNER_EAST).buffer(0.001))
+    cut = mainland.intersection(box(-12.6, 6.9, -11.4, 7.45)).difference(unary_union(edge))
+    turner = min((p for p in parts(cut) if p.intersects(Point(TURNER_SEED).buffer(0.01))), key=lambda p: p.area)
     places.append(("Turner's Peninsula", 'land', turner, None))
     places.append(('Sherbro Island', 'land', sherbro, None))
     for name, b in [('Banana Islands', box(-13.27, 8.04, -13.1, 8.17)), ('Turtle Islands', box(-13.1, 7.57, -12.97, 7.69)),

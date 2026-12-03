@@ -1,0 +1,78 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Placas tectónicas",
+  "blurb": "Aprende las placas en que se rompe la capa exterior de la Tierra y luego encuéntralas en el globo.",
+  "regions": {
+    "African Plate": {
+      "name": "Placa Africana"
+    },
+    "Antarctic Plate": {
+      "name": "Placa Antártica"
+    },
+    "Australian Plate": {
+      "name": "Placa Australiana"
+    },
+    "Eurasian Plate": {
+      "name": "Placa Euroasiática"
+    },
+    "Indian Plate": {
+      "name": "Placa India"
+    },
+    "North American Plate": {
+      "name": "Placa Norteamericana"
+    },
+    "Pacific Plate": {
+      "name": "Placa del Pacífico"
+    },
+    "South American Plate": {
+      "name": "Placa Sudamericana"
+    },
+    "Arabian Plate": {
+      "name": "Placa Arábiga"
+    },
+    "Caribbean Plate": {
+      "name": "Placa del Caribe"
+    },
+    "Cocos Plate": {
+      "name": "Placa de Cocos"
+    },
+    "Juan de Fuca Plate": {
+      "name": "Placa de Juan de Fuca"
+    },
+    "Nazca Plate": {
+      "name": "Placa de Nazca"
+    },
+    "Philippine Sea Plate": {
+      "name": "Placa del Mar de Filipinas"
+    },
+    "Scotia Plate": {
+      "name": "Placa Scotia"
+    },
+    "Somali Plate": {
+      "name": "Placa Somalí"
+    },
+    "Sunda Plate": {
+      "name": "Placa de la Sonda"
+    }
+  },
+  "learn": {
+    "heading": "Elige las placas",
+    "headings": {
+      "a": "Lo que lleva",
+      "b": "Cómo se mueve",
+      "c": "Mayor o menor"
+    }
+  },
+  "models": {
+    "major": {
+      "title": "Placas mayores",
+      "short": "placas mayores",
+      "add": "Las placas mayores"
+    },
+    "all": {
+      "title": "Placas mayores y menores",
+      "short": "placas mayores y menores",
+      "add": "Las placas mayores y menores"
+    }
+  }
+}

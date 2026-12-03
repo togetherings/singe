@@ -1,0 +1,27 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "América del Sur",
+  "blurb": "Encuentra los países de América del Sur",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Costa caribeña",
+      "blurb": "Encuentra los 5 países de la costa caribeña de América del Sur y 2 lugares que pertenecen a Francia y los Países Bajos"
+    },
+    "south_america_amazonia": {
+      "name": "Amazonia",
+      "blurb": "Encuentra los 4 países de la Amazonia"
+    },
+    "south_america_southern_cone": {
+      "name": "Cono Sur",
+      "blurb": "Encuentra los 4 países del Cono Sur"
+    },
+    "south_america": {
+      "name": "América del Sur: países de la ONU",
+      "blurb": "Encuentra los 13 países de América del Sur y 2 lugares que pertenecen a Francia y los Países Bajos"
+    },
+    "south_america_all": {
+      "name": "América del Sur: todos los países y territorios",
+      "blurb": "Encuentra cada país y territorio de América del Sur"
+    }
+  }
+}

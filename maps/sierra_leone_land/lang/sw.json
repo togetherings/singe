@@ -1,0 +1,46 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leone: ardhi na milima",
+  "blurb": "Tafuta kanda za ardhi, safu za milima, na vilele vya juu zaidi",
+  "regions": {
+    "Coastal swamps": {
+      "name": "Mabwawa ya pwani"
+    },
+    "Interior plains": {
+      "name": "Nyanda za ndani"
+    },
+    "Interior plateau": {
+      "name": "Uwanda wa juu wa ndani"
+    },
+    "Sierra Leone Peninsula Mountains": {
+      "name": "Milima ya Rasi ya Sierra Leone"
+    },
+    "Loma Mountains": {
+      "name": "Milima ya Loma"
+    },
+    "Tingi Hills": {
+      "name": "Vilima vya Tingi"
+    },
+    "Wara Wara Mountains": {
+      "name": "Milima ya Wara Wara"
+    },
+    "Sula Mountains": {
+      "name": "Milima ya Sula"
+    },
+    "Kangari Hills": {
+      "name": "Vilima vya Kangari"
+    },
+    "Kambui Hills": {
+      "name": "Vilima vya Kambui"
+    },
+    "Nimini Hills": {
+      "name": "Vilima vya Nimini"
+    },
+    "Gori Hills": {
+      "name": "Vilima vya Gori"
+    },
+    "Kuru Hills": {
+      "name": "Vilima vya Kuru"
+    }
+  }
+}

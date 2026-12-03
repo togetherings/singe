@@ -1,0 +1,23 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Dunia",
+  "blurb": "Tafuta nchi za dunia",
+  "variants": {
+    "world": {
+      "name": "Dunia: nchi za UN",
+      "blurb": "Tafuta nchi 193 wanachama wa UN, pamoja na Vatikani na Palestina"
+    },
+    "world_all": {
+      "name": "Dunia: nchi, maeneo, na visiwa vyote",
+      "blurb": "Tafuta kila nchi, eneo, na kisiwa duniani"
+    },
+    "world_other": {
+      "name": "Dunia: maeneo na mahali pengine",
+      "blurb": "Tafuta mahali kwenye ramani ya nchi na maeneo yote ambapo si nchi za UN"
+    }
+  },
+  "insets": {
+    "caribbean": "Visiwa vya Karibi",
+    "pacific": "Visiwa vya Pasifiki"
+  }
+}

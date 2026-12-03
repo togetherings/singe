@@ -1,0 +1,76 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Estados Unidos",
+  "blurb": "Encontra os 50 estados, D.C. e 5 territórios",
+  "regions": {
+    "Mississippi": {
+      "name": "Mississípi"
+    },
+    "North Carolina": {
+      "name": "Carolina do Norte"
+    },
+    "Virginia": {
+      "name": "Virgínia"
+    },
+    "West Virginia": {
+      "name": "Virgínia Ocidental"
+    },
+    "Louisiana": {
+      "name": "Luisiana"
+    },
+    "Florida": {
+      "name": "Flórida"
+    },
+    "New Mexico": {
+      "name": "Novo México"
+    },
+    "South Dakota": {
+      "name": "Dakota do Sul"
+    },
+    "California": {
+      "name": "Califórnia"
+    },
+    "Georgia": {
+      "name": "Geórgia"
+    },
+    "Pennsylvania": {
+      "name": "Pensilvânia"
+    },
+    "New York": {
+      "name": "Nova Iorque"
+    },
+    "Hawaii": {
+      "name": "Havai"
+    },
+    "American Samoa": {
+      "name": "Samoa Americana"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Ilhas Virgens Americanas"
+    },
+    "New Jersey": {
+      "name": "Nova Jérsei"
+    },
+    "Northern Mariana Islands": {
+      "name": "Ilhas Marianas do Norte"
+    },
+    "South Carolina": {
+      "name": "Carolina do Sul"
+    },
+    "New Hampshire": {
+      "name": "Nova Hampshire"
+    },
+    "North Dakota": {
+      "name": "Dakota do Norte"
+    },
+    "Puerto Rico": {
+      "name": "Porto Rico"
+    },
+    "Alaska": {
+      "name": "Alasca"
+    },
+    "District of Columbia": {
+      "name": "Distrito de Colúmbia"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "América del Norte",
+  "blurb": "Encuentra los países de América del Norte",
+  "variants": {
+    "north_america_north": {
+      "name": "América del Norte",
+      "blurb": "Encuentra los 3 países de América del Norte"
+    },
+    "north_america_central": {
+      "name": "América Central",
+      "blurb": "Encuentra los 7 países de América Central y 1 lugar que pertenece a Colombia"
+    },
+    "north_america_greater_antilles": {
+      "name": "Caribe: Antillas Mayores y archipiélago de las Lucayas",
+      "blurb": "Encuentra los 5 países de las Antillas Mayores y el archipiélago de las Lucayas"
+    },
+    "north_america_lesser_antilles": {
+      "name": "Caribe: Antillas Menores",
+      "blurb": "Encuentra los 8 países de las Antillas Menores y 5 lugares que pertenecen a Francia y los Países Bajos"
+    },
+    "north_america": {
+      "name": "América del Norte: países de la ONU",
+      "blurb": "Encuentra los 23 países de América del Norte y 6 lugares que pertenecen a Francia, los Países Bajos y Colombia"
+    },
+    "north_america_all": {
+      "name": "América del Norte: todos los países y territorios",
+      "blurb": "Encuentra cada país y territorio de América del Norte"
+    }
+  }
+}

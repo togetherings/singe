@@ -1,0 +1,67 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Estados Unidos",
+  "blurb": "Encuentra los 50 estados, D.C. y 5 territorios",
+  "regions": {
+    "Mississippi": {
+      "name": "Misisipi"
+    },
+    "North Carolina": {
+      "name": "Carolina del Norte"
+    },
+    "West Virginia": {
+      "name": "Virginia Occidental"
+    },
+    "Louisiana": {
+      "name": "Luisiana"
+    },
+    "Michigan": {
+      "name": "Míchigan"
+    },
+    "New Mexico": {
+      "name": "Nuevo México"
+    },
+    "South Dakota": {
+      "name": "Dakota del Sur"
+    },
+    "Pennsylvania": {
+      "name": "Pensilvania"
+    },
+    "Missouri": {
+      "name": "Misuri"
+    },
+    "New York": {
+      "name": "Nueva York"
+    },
+    "Hawaii": {
+      "name": "Hawái"
+    },
+    "American Samoa": {
+      "name": "Samoa Americana"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Islas Vírgenes de los Estados Unidos"
+    },
+    "New Jersey": {
+      "name": "Nueva Jersey"
+    },
+    "Northern Mariana Islands": {
+      "name": "Islas Marianas del Norte"
+    },
+    "South Carolina": {
+      "name": "Carolina del Sur"
+    },
+    "New Hampshire": {
+      "name": "Nuevo Hampshire"
+    },
+    "North Dakota": {
+      "name": "Dakota del Norte"
+    },
+    "District of Columbia": {
+      "name": "Distrito de Columbia"
+    },
+    "Oregon": {
+      "name": "Oregón"
+    }
+  }
+}

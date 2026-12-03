@@ -82,6 +82,7 @@
   var DEFAULT_LANG = EG.config.languages[0];
   var lang = DEFAULT_LANG;             // the language in use (EduGame.language())
   var MAPTEXT = {};                    // 'map file|language' -> map text, or null (no translation)
+  var PLACETEXT = {};                  // language -> the place catalogue's text (maps/places/lang/<code>.json), or null
 
   function tr(key, params) { return EG.t(key, params); }
   function modeLabel(mode) { return tr('mode.' + mode); }
@@ -108,7 +109,9 @@
           }
         });
       });
-    })).then(done, done);
+    }).concat(L === DEFAULT_LANG || PLACETEXT.hasOwnProperty(L) || !window.GeoPlaces ? [] : [
+      EG.loadLanguage('maps/places/lang', { language: L }).then(function (text) { PLACETEXT[L] = text || null; })
+    ])).then(done, done);
   }
   function mapTextFor(map) { return lang === DEFAULT_LANG ? null : MAPTEXT[map.file + '|' + lang] || null; }
   // Map-level text (field: 'name', 'blurb' or 'credit'): translated if available, else the settings file's.
@@ -119,17 +122,23 @@
   // Region-level text (field: 'name', 'capital', 'info' or 'capital_info').
   // A stand-in (a part of a country that is not on the map, on a map of UN countries) is named with its country:
   // "Guadeloupe (France)".
+  // The place catalogue's text (maps/places/lang/<code>.json) for a place of a World-type map, or null.
+  function placeText(map, name) {
+    var p = map.places && lang !== DEFAULT_LANG && PLACETEXT[lang];
+    return (p && p.regions && p.regions[name]) || null;
+  }
   function regionStr(map, r, field) {
-    var m = mapTextFor(map), x = m && m.regions && m.regions[r.name];
-    if (field === 'name' && r.standIn) return tr('label.stand_in', { place: (x && x.name) || r.name, country: placeName(map, r.standIn) });
+    var m = mapTextFor(map), x = m && m.regions && m.regions[r.name], y = placeText(map, r.name);
+    if (field === 'name' && r.standIn) return tr('label.stand_in', { place: (x && x.name) || (y && y.name) || r.name, country: placeName(map, r.standIn) });
     if (x && x[field]) return x[field];
+    if (y && y[field] && !(r.own && r.own[field])) return y[field];   // (not when the map has its own text: its English is different)
     return field === 'name' ? r.name : field === 'capital' ? (r.capital && r.capital.name) :
            field === 'info' ? r.info : (r.capital && r.capital.info);
   }
   // The name of a place by its English name (in the map's language), whether or not it is in the game.
   function placeName(map, name) {
-    var m = mapTextFor(map), x = m && m.regions && m.regions[name];
-    return (x && x.name) || name;
+    var m = mapTextFor(map), x = m && m.regions && m.regions[name], y = placeText(map, name);
+    return (x && x.name) || (y && y.name) || name;
   }
 
   /* =====================================================================
@@ -151,7 +160,7 @@
     merge = merge || {};
     keep = keep || {};
     src.forEach(function (r) {
-      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn, ch: r.ch };
+      var o = { name: r.name, kind: r.kind, d: r.d || '', s: r.s || '', mk: r.mk, sz: r.sz || 0, small: r.small, cont: r.cont, sub: r.sub, un: !!r.un, ins: {}, decor: !!r.decor, part_of: r.part_of, mkn: r.mkn, ch: r.ch, tone: r.tone };
       Object.keys(r.ins || {}).forEach(function (k) { o.ins[k] = [r.ins[k]]; });
       by[r.name] = o;
     });
@@ -256,6 +265,31 @@
              water: !!shape.water, menu_style: s.menu_style || 'slider' };
   }
 
+  // The place catalogue (maps/places/places.js) with a map's own region settings over it: a field the map sets
+  // replaces the catalogue's, and in "capital" each field it sets replaces the catalogue's ('' switches one off).
+  function withPlaces(own) {
+    var all = window.GeoPlaces || {}, out = {};
+    Object.keys(all).concat(Object.keys(own)).forEach(function (n) {
+      if (out[n]) return;
+      var o = {}, c = all[n] || {}, m = own[n] || {};
+      Object.keys(c).forEach(function (k) { o[k] = c[k]; });
+      Object.keys(m).forEach(function (k) {
+        if (k !== 'capital' || !c.capital) { o[k] = m[k]; return; }
+        var cap = {};
+        Object.keys(c.capital).forEach(function (f) { cap[f] = c.capital[f]; });
+        Object.keys(m.capital).forEach(function (f) { if (m.capital[f] === '') delete cap[f]; else cap[f] = m.capital[f]; });
+        o.capital = cap;
+      });
+      out[n] = o;
+    });
+    return out;
+  }
+  // Which texts a map sets itself (so the catalogue's translations, of other English, aren't used for them).
+  function ownText(own) {
+    var c = own.capital || {};
+    return { info: !!own.info, capital: !!c.name, capital_info: !!c.info };
+  }
+
   function buildMaps() {
     var settings = {}, maps = [];
     var shapes = {};
@@ -271,7 +305,8 @@
       Object.keys(variant).forEach(function (k) { s[k] = variant[k]; });
       Object.keys(entry).forEach(function (k) { if (k !== 'id' && k !== 'file') s[k] = entry[k]; });   // what the package's entry changes (scope)
       if (shape.globe) { maps.push(globeMapOf(entry, s, shape)); return; }
-      var byName = s.regions || {}, known = {}, kindOf = {}, regions = [];
+      // World-type maps share the place catalogue (maps/places/places.js): a map's own "regions" only add to it or change it.
+      var byName = shape.wrap ? withPlaces(s.regions || {}) : s.regions || {}, known = {}, kindOf = {}, regions = [];
       // World-type maps (shape.wrap) list every country AND territory; "scope" decides which are in the game
       // ('un': UN members + Vatican + Palestine, parts merged into their country; 'all': everything, parts separate).
       var scope = shape.wrap ? (s.scope === 'all' ? 'all' : 'un') : undefined;
@@ -301,7 +336,7 @@
         kindOf[r.name] = r.kind;
         if (noTerritories && r.kind === 'territory') return;
         var inactive = (noTerritories && r.kind === 'district') || !!r.off || !!r.decor;
-        var rs = inactive ? {} : (byName[r.name] || {}), c = r.standIn ? null : rs.capital, capital = null;   // (a stand-in: no capital, no flag)
+        var rs = inactive ? {} : (byName[r.name] || {}), own = (s.regions || {})[r.name], c = r.standIn ? null : rs.capital, capital = null;   // (a stand-in: no capital, no flag)
         if (c && c.name) {
           if (typeof c.lat === 'number' && typeof c.lon === 'number') {
             capital = { name: c.name, lonlat: [c.lon, c.lat], info: c.info, hideInPractice: c.hide_in_practice, withRegion: c.with,
@@ -312,9 +347,9 @@
           }
         }
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
-                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn, ch: r.ch,
+                       off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn, ch: r.ch, tone: r.tone,
                        standIn: r.standIn, province: rs.province, info: rs.info, flag: r.standIn ? '' : rs.flag, capital: capital,
-                       claimedBy: rs.claimed_by });
+                       claimedBy: rs.claimed_by, own: shape.wrap && own ? ownText(own) : null });
       });
       // CUT-OUT BOXES ("cutouts", windows only): a place shown in a box moved over the sea (Svalbard, the Azores) has its
       // circle (marker) moved into the box too, and is that much bigger or smaller there.
@@ -349,11 +384,11 @@
         var h = regions[r.capHost];
         (h.capMembers = h.capMembers || [r.capHost]).push(i);
       });
-      Object.keys(byName).forEach(function (n) {      // catch typos in region names
+      Object.keys(s.regions || {}).forEach(function (n) {      // catch typos in region names
         if (!known[n]) console.warn('SINGE: settings for "' + entry.file + '" mention "' + n + '", which is not a region in the map shapes.');
       });
       var frames = (shape.frames || []).filter(function (f) { return !(noTerritories && kindOf[f.region] === 'territory'); });
-      maps.push({ id: entry.id, file: entry.file, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', image: s.image,
+      maps.push({ id: entry.id, file: entry.file, places: !!shape.wrap, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', image: s.image,
                   bounds: shape.bounds, scale: shape.scale, projection: shape.projection,
                   origin: shape.origin, size: shape.size, frames: frames,
                   zoom_levels: s.zoom_levels, zoom_step: s.zoom_step, orientation: s.orientation,
@@ -1065,6 +1100,7 @@
       if (r.kind === 'river') cls += ' water river';   // (a river: a band of water, lighter; a tributary is faint and off)
       if (r.kind === 'lake') cls += ' water lakeplace';   // (a lake: darker, with a white edge)
       if (r.kind === 'range') cls += ' range';         // (a mountain range: its own colour, over the land regions)
+      if (r.tone) cls += ' tone-' + r.tone;            // (a land colour before it is answered: Sierra Leone's land map)
       path.setAttribute('class', cls);
       path.setAttribute('data-name', r.name);
       path.setAttribute('data-i', i);    // index back into map.regions
@@ -2462,7 +2498,9 @@
   ENTRIES.forEach(function (e) {                     // the same map can be listed twice (the World map in two scopes)
     if (!loaded['s|' + e.shapes]) files.push({ src: 'maps/' + e.shapes + '/shapes.js', kind: 'shapes' });
     if (!loaded['m|' + e.file]) files.push({ src: 'maps/' + e.file + '/settings.js', kind: 'settings' });
+    if (e.shapes === 'world' && !loaded.places) files.push({ src: 'maps/places/places.js', kind: 'settings' });   // the place catalogue
     loaded['s|' + e.shapes] = loaded['m|' + e.file] = true;
+    if (e.shapes === 'world') loaded.places = true;
   });
   // First what was saved (the results, and the language), at the same time as the files load; then start.
   var pendingStart = 2;

@@ -1,0 +1,76 @@
+# Languages
+
+SINGE is written in English, and every map is in French too. This page lists the other languages: the drafts
+waiting for a review, and the ones planned. How the language files work is in [GUIDE.md](GUIDE.md) ("Interface
+text" and "Map text").
+
+## The languages
+
+| Language | Code | Status | What is translated |
+|---|---|---|---|
+| English | `en` | The default | Everything |
+| French | `fr` | Done | Everything |
+| Spanish | `es` | **Draft**, needs a review | The interface, the maps' names and descriptions, every place's name, and the capitals' names |
+| Portuguese | `pt` | **Draft**, needs a review | The same |
+| Swahili | `sw` | **Draft**, needs a review | The same |
+| Indonesian | `id` | **Draft**, needs a review | The same |
+
+**Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
+spoken across many countries, and so they could be tested before the notes are settled). Each says so where players
+choose a language ("Español (borrador)", "Kiswahili (rasimu)"...), and its files have `"_draft"` at the top.
+
+**Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, and the Learn pages'
+longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
+are added, so they will be translated once they are settled.
+
+**Questions for reviewers:**
+
+- **Spanish:** the draft aims at a neutral Spanish for Latin America and Spain. The keyboard words follow Spanish
+  keyboards (Mayús, Re Pág, Av Pág, Inicio, Fin); Latin American keyboards often print the English names.
+- **Portuguese:** the draft follows European Portuguese, as used in Angola, Mozambique, Guinea-Bissau, Cabo Verde,
+  and São Tomé and Príncipe ("ecrã", "ficheiro", "Moscovo"). A Brazilian Portuguese file (`pt-BR`) would only need
+  the words that differ.
+- **Swahili:** many place names follow common East African use (Marekani, Ufaransa, Uingereza). Check which names
+  learners know, and the words for map features (hori for an estuary, rasi for a peninsula or cape).
+- **Indonesian:** names follow common Indonesian use (Amerika Serikat, Prancis, Tiongkok). "Wilayah" is used for the
+  Regions mode and for territories.
+
+## Reviewing a draft
+
+You don't need to know how the game is built. Everything to review is in one spreadsheet per language:
+
+| Language | File |
+|---|---|
+| Spanish | [docs/translations/es.csv](translations/es.csv) |
+| Portuguese | [docs/translations/pt.csv](translations/pt.csv) |
+| Swahili | [docs/translations/sw.csv](translations/sw.csv) |
+| Indonesian | [docs/translations/id.csv](translations/id.csv) |
+
+1. Download the file and open it in a spreadsheet program (LibreOffice Calc, Excel, or Google Sheets).
+2. Each row has the **English**, the **Draft**, and sometimes a **Note for translators** (where the text is shown,
+   how long it can be).
+3. Where the draft is wrong, unclear, or not how people say it, write your wording in **Suggestion**. Leave it empty
+   where the draft is good.
+4. Keep anything in `{braces}`, like `{name}` or `{n}`: the game fills it in. Keep `**` round words: it makes them
+   bold.
+5. Send the file back (an issue on GitHub, or by email to the owner), and say which country's usage you followed.
+
+The **Key** and **File** columns tell the developer where each text goes. After a review, the suggestions go into
+the language files, and when a native speaker has checked a whole language, `"_draft"` and the word "draft" in its
+name are taken out.
+
+After changing a language file, make the review files again: `python3 tools/review_files.py` (with EduGame Kit
+installed, so the kit's own words have their English too).
+
+## Planned
+
+The next languages, once the notes are settled (the owner's list, 2026-12-03):
+
+- **The other UN languages:** Arabic, Chinese, and Russian. Arabic is written right to left; EduGame Kit already
+  turns the page round for it.
+- **Widely spoken in South Asia:** Hindi, Bangla (Bengali), and Urdu (right to left).
+- **Persian** (right to left).
+- **West Africa:** Hausa, and Krio (Sierra Leone's lingua franca).
+- **Turkish** and **German**.
+
+Each will start as a draft, like the four above.

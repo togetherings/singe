@@ -1,0 +1,27 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "América do Sul",
+  "blurb": "Encontra os países da América do Sul",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Costa das Caraíbas",
+      "blurb": "Encontra os 5 países da costa das Caraíbas da América do Sul e 2 lugares que pertencem a França e aos Países Baixos"
+    },
+    "south_america_amazonia": {
+      "name": "Amazónia",
+      "blurb": "Encontra os 4 países da Amazónia"
+    },
+    "south_america_southern_cone": {
+      "name": "Cone Sul",
+      "blurb": "Encontra os 4 países do Cone Sul"
+    },
+    "south_america": {
+      "name": "América do Sul: países da ONU",
+      "blurb": "Encontra os 13 países da América do Sul e 2 lugares que pertencem a França e aos Países Baixos"
+    },
+    "south_america_all": {
+      "name": "América do Sul: todos os países e territórios",
+      "blurb": "Encontra cada país e território da América do Sul"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Samudra",
+  "blurb": "Satu samudra, atau tiga, empat, atau lima? Pelajari cara-cara membagi perairan dunia, lalu temukan samudra di bola dunia.",
+  "regions": {
+    "World Ocean": {
+      "name": "Samudra dunia"
+    },
+    "Pacific Ocean": {
+      "name": "Samudra Pasifik"
+    },
+    "Atlantic Ocean": {
+      "name": "Samudra Atlantik"
+    },
+    "Indian Ocean": {
+      "name": "Samudra Hindia"
+    },
+    "Arctic Ocean": {
+      "name": "Samudra Arktik"
+    },
+    "Southern Ocean": {
+      "name": "Samudra Selatan"
+    }
+  },
+  "learn": {
+    "heading": "Pilih samudra",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya",
+      "c": "Mengapa ada yang menghitungnya dan ada yang tidak"
+    },
+    "others_title": "Gagasan samudra dan laut lainnya, dan mengapa tidak ada di sini"
+  },
+  "models": {
+    "1": {
+      "title": "Satu samudra dunia",
+      "short": "satu samudra dunia",
+      "add": "Satu samudra dunia"
+    },
+    "3": {
+      "title": "Tiga samudra",
+      "short": "tiga samudra",
+      "add": "Baru: Samudra Pasifik, Atlantik, dan Hindia"
+    },
+    "4": {
+      "title": "Empat samudra",
+      "short": "empat samudra",
+      "add": "Baru: Samudra Arktik"
+    },
+    "5": {
+      "title": "Lima samudra",
+      "short": "lima samudra",
+      "add": "Baru: Samudra Selatan"
+    }
+  }
+}

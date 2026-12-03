@@ -1,0 +1,34 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "França",
+  "blurb": "Encontra as 18 regiões de França, incluindo as ultramarinas",
+  "regions": {
+    "Brittany": {
+      "name": "Bretanha"
+    },
+    "Corsica": {
+      "name": "Córsega"
+    },
+    "French Guiana": {
+      "name": "Guiana Francesa"
+    },
+    "Normandy": {
+      "name": "Normandia"
+    },
+    "Occitania": {
+      "name": "Occitânia"
+    },
+    "Guadeloupe": {
+      "name": "Guadalupe"
+    },
+    "Martinique": {
+      "name": "Martinica"
+    },
+    "Réunion": {
+      "name": "Reunião"
+    },
+    "Mayotte": {
+      "name": "Maiote"
+    }
+  }
+}

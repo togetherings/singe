@@ -81,6 +81,16 @@ reads lower than the summit.
 | Sankanbiriwa | Tingi Hills | 1,850 m | 1,698 m |
 | Picket Hill | Sierra Leone Peninsula Mountains | 888 m | 871 m |
 
+### Colours
+
+Each place has a land colour until it is answered (the owner's choice, 2026-12-03, after the mockups): pale sand for the
+coastal swamps, pale tan for the interior plains, tan for the interior plateau, dark brown for the hills (and the
+Sierra Leone Peninsula Mountains), and a darker brown for the two ranges above 1,500 m (the Loma Mountains and the
+Tingi Hills). They are earth colours, each well lighter or darker than the answer colours (green, yellow, and
+vermillion; 2.3:1 or more against green), so an answered place still stands out when it turns green, yellow, or
+vermillion, with colour blindness too. The colours are in `index.html` (`--tone-...`, with darker
+ones for the dark theme), and `tools/sierra_leone_land.py` gives each place its `tone`.
+
 ## Coast, rivers, and lakes
 
 This map is the coast map joined with the rivers and lakes, because the rivers flow into the estuaries.
@@ -107,6 +117,16 @@ This map is the coast map joined with the rivers and lakes, because the rivers f
 - The protected-area outlines were used only to check the estuaries' size. The game's shapes come from the boundary
   data.
 
+### Turner's Peninsula
+
+- **What the sources say.** Wikipedia's short article gives it as about 110 km long, running west along the coast, with
+  Lake Mape and the Waanje behind it. It doesn't say where its east end is, and OpenStreetMap only marks its west tip.
+- **How it is drawn** (the owner's choice, 2026-12-03): the land between the sea and the Kittam, the Waanje, and Lakes
+  Mape and Mabesi; then, east of Lake Mabesi, a line drawn by hand to the Moa (`TURNER_EAST` in
+  `tools/sierra_leone_coast.py`), so it ends at the Moa at Sulima.
+- **Why it ends at the Moa.** Measured from its west tip at the Sherbro River Estuary, it is about 95 km to the east end
+  of Lake Mape, about 100 km to Lake Mabesi, and about 113 km to Sulima. Only the Moa matches the 110 km.
+
 ### Lakes
 
 | Lake | How it is drawn | What we found |
@@ -123,8 +143,11 @@ Their notes say they are drawn larger.
 
 ### Rivers
 
-- **Eight main rivers are in the game** (the owner's choice): the Great Scarcies, Little Scarcies, Rokel, Jong, Sewa,
-  Waanje, Moa, and Mano. The border rivers are in, the Mano especially.
+- **Ten main rivers are in the game** (the owner's choice): the Great Scarcies, Little Scarcies, Rokel, Jong, Sewa,
+  Waanje, Moa, and Mano, and two border rivers, the Meli and the Morro (added 2026-12-03). Every river that forms part
+  of a border is in. The rest of the borders are lines over land: with Guinea, in the north and north-east, across the
+  Loma Mountains and the Tingi Hills rather than along them; with Liberia, round the "Parrot's Beak" in Kailahun
+  District, where the short Magowi (not in the game) forms part of it.
 - **Lines:** HydroRIVERS. It has no names, so each river is named by hand (the table below). On the map each is a band
   about 1.3 km wide, a little wider for more water.
 - **Other names go after a slash**, like the World map's places: one river can have different names along its
@@ -135,7 +158,7 @@ Their notes say they are drawn larger.
 - **Tributaries are drawn faint and unnamed, and can't be clicked** (the owner's choice). Counting a tributary as
   part of a bigger river would teach the wrong name (the Bafi isn't the Sewa). Faint lines show where each main
   river's water comes from, and the Sewa's two headwaters, the Bagbe and the Bafi, show above where it begins. The
-  faint ones: the Bagbe, the Bafi, the Meli, the Mabole, the Mongo, the Teye, the Bankasoka, and the Bagru (the last
+  faint ones: the Bagbe, the Bafi, the Mabole, the Mongo, the Teye, the Bankasoka, and the Bagru (the last
   five matched to their lines by position only).
 
 | River | Where its names come from |
@@ -145,9 +168,11 @@ Their notes say they are drawn larger.
 | Rokel River/Seli River | Called the Seli in its upper course, where the Bumbuna Dam is; the estuary it flows into is the Sierra Leone River. |
 | Jong River/Pampana River | Its upper course, from Lake Sonfon, is the Pampana (a groundwater report lists it as "the Jong (Pampana)"); it is also called the Taia. |
 | Sewa River/Kittam River | It begins where the Bagbe and the Bafi meet (8.70° N, 11.25° W, where HydroRIVERS has a junction), and below its meeting with the Waanje it is the Kittam (the owner's choice: one river). Our line is about 248 km to the Waanje; the published length is 240 km. |
-| Waanje River | One name. Lake Mape and Lake Mabesi drain into it. |
+| Waanje River | One name. Lake Mape and Lake Mabesi drain into it, and the short channels from the lakes are drawn with it, so the lakes connect to it. It doesn't reach the Moa: its source, near Kenema, is about 8 km from the Moa at its closest. |
 | Moa River/Makona River | Called the Makona upstream, in Guinea and along the border. |
 | Mano River | One name. |
+| Meli River | One name. A tributary of the Moa; the border with Guinea follows it down to the Moa (Makona). About 115 km of it is in or along Sierra Leone. |
+| Morro River | Also spelled Moro. A tributary of the Mano; the border with Liberia follows it, then the Mano, to the sea (more than 145 km together). About 76 km of it is along Sierra Leone. |
 
 What we found:
 

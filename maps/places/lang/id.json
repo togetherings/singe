@@ -1,0 +1,463 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "regions": {
+    "Prince Edward Island": {
+      "name": "Pulau Prince Edward"
+    },
+    "Socotra Archipelago": {
+      "name": "Kepulauan Sokotra"
+    },
+    "Kurdistan Region": {
+      "name": "Wilayah Kurdistan"
+    },
+    "Arctic Archipelago": {
+      "name": "Kepulauan Arktik"
+    },
+    "Afghanistan": {
+      "name": "Afganistan"
+    },
+    "Åland Islands": {
+      "name": "Kepulauan Åland"
+    },
+    "United Arab Emirates": {
+      "name": "Uni Emirat Arab"
+    },
+    "American Samoa": {
+      "name": "Samoa Amerika"
+    },
+    "Antigua and Barbuda": {
+      "name": "Antigua dan Barbuda"
+    },
+    "Austria": {
+      "capital": "Wina"
+    },
+    "Belgium": {
+      "name": "Belgia",
+      "capital": "Brussel"
+    },
+    "The Bahamas": {
+      "name": "Bahama"
+    },
+    "Bosnia and Herzegovina": {
+      "name": "Bosnia dan Herzegovina"
+    },
+    "Saint Barthélemy": {
+      "name": "Saint-Barthélemy"
+    },
+    "Brazil": {
+      "name": "Brasil",
+      "capital": "Brasilia"
+    },
+    "Central African Republic": {
+      "name": "Republik Afrika Tengah"
+    },
+    "Canada": {
+      "name": "Kanada"
+    },
+    "Switzerland": {
+      "name": "Swiss"
+    },
+    "Chile": {
+      "name": "Chili"
+    },
+    "China": {
+      "name": "Tiongkok"
+    },
+    "Côte d'Ivoire": {
+      "name": "Pantai Gading"
+    },
+    "Cameroon": {
+      "name": "Kamerun"
+    },
+    "Democratic Republic of the Congo": {
+      "name": "Republik Demokratik Kongo"
+    },
+    "Republic of the Congo": {
+      "name": "Republik Kongo"
+    },
+    "Cook Islands": {
+      "name": "Kepulauan Cook"
+    },
+    "Colombia": {
+      "name": "Kolombia"
+    },
+    "Comoros": {
+      "name": "Komoro"
+    },
+    "Cabo Verde": {
+      "name": "Tanjung Verde"
+    },
+    "Costa Rica": {
+      "name": "Kosta Rika"
+    },
+    "Cuba": {
+      "name": "Kuba"
+    },
+    "Cayman Islands": {
+      "name": "Kepulauan Cayman"
+    },
+    "Northern Cyprus": {
+      "name": "Siprus Utara",
+      "capital": "Nikosia Utara"
+    },
+    "Cyprus": {
+      "name": "Siprus",
+      "capital": "Nikosia"
+    },
+    "Czechia": {
+      "name": "Ceko",
+      "capital": "Praha"
+    },
+    "Germany": {
+      "name": "Jerman"
+    },
+    "Djibouti": {
+      "name": "Jibuti"
+    },
+    "Denmark": {
+      "capital": "Kopenhagen"
+    },
+    "Dominican Republic": {
+      "name": "Republik Dominika"
+    },
+    "Algeria": {
+      "name": "Aljazair",
+      "capital": "Aljir"
+    },
+    "Ecuador": {
+      "name": "Ekuador"
+    },
+    "Egypt": {
+      "name": "Mesir",
+      "capital": "Kairo"
+    },
+    "Spain": {
+      "name": "Spanyol"
+    },
+    "Ethiopia": {
+      "name": "Etiopia"
+    },
+    "Finland": {
+      "name": "Finlandia"
+    },
+    "Falkland Islands": {
+      "name": "Kepulauan Falkland"
+    },
+    "France": {
+      "name": "Prancis"
+    },
+    "Faroe Islands": {
+      "name": "Kepulauan Faroe"
+    },
+    "Micronesia": {
+      "name": "Mikronesia"
+    },
+    "United Kingdom": {
+      "name": "Britania Raya"
+    },
+    "The Gambia": {
+      "name": "Gambia"
+    },
+    "Equatorial Guinea": {
+      "name": "Guinea Khatulistiwa"
+    },
+    "Greece": {
+      "name": "Yunani",
+      "capital": "Athena"
+    },
+    "Guatemala": {
+      "capital": "Kota Guatemala"
+    },
+    "Croatia": {
+      "name": "Kroasia"
+    },
+    "Hungary": {
+      "name": "Hongaria"
+    },
+    "Isle of Man": {
+      "name": "Pulau Man"
+    },
+    "Ireland": {
+      "name": "Irlandia"
+    },
+    "Iran": {
+      "capital": "Teheran"
+    },
+    "Iraq": {
+      "name": "Irak",
+      "capital": "Bagdad"
+    },
+    "Iceland": {
+      "name": "Islandia",
+      "capital": "Reykjavik"
+    },
+    "Israel": {
+      "capital": "Yerusalem Barat"
+    },
+    "Italy": {
+      "name": "Italia",
+      "capital": "Roma"
+    },
+    "Jamaica": {
+      "name": "Jamaika"
+    },
+    "Jordan": {
+      "name": "Yordania"
+    },
+    "Japan": {
+      "name": "Jepang"
+    },
+    "Kyrgyzstan": {
+      "name": "Kirgizstan"
+    },
+    "Cambodia": {
+      "name": "Kamboja"
+    },
+    "Saint Kitts and Nevis": {
+      "name": "Saint Kitts dan Nevis"
+    },
+    "South Korea": {
+      "name": "Korea Selatan"
+    },
+    "Kuwait": {
+      "capital": "Kota Kuwait"
+    },
+    "Lithuania": {
+      "name": "Lituania"
+    },
+    "Luxembourg": {
+      "name": "Luksemburg",
+      "capital": "Luksemburg"
+    },
+    "Macau": {
+      "name": "Makau"
+    },
+    "Saint Martin": {
+      "name": "Saint-Martin"
+    },
+    "Morocco": {
+      "name": "Maroko"
+    },
+    "Monaco": {
+      "name": "Monako",
+      "capital": "Monako"
+    },
+    "Madagascar": {
+      "name": "Madagaskar"
+    },
+    "Maldives": {
+      "name": "Maladewa"
+    },
+    "Mexico": {
+      "name": "Meksiko",
+      "capital": "Kota Meksiko"
+    },
+    "Marshall Islands": {
+      "name": "Kepulauan Marshall"
+    },
+    "North Macedonia": {
+      "name": "Makedonia Utara"
+    },
+    "Northern Mariana Islands": {
+      "name": "Kepulauan Mariana Utara"
+    },
+    "Mozambique": {
+      "name": "Mozambik"
+    },
+    "New Caledonia": {
+      "name": "Kaledonia Baru"
+    },
+    "Norfolk Island": {
+      "name": "Pulau Norfolk"
+    },
+    "Nicaragua": {
+      "name": "Nikaragua"
+    },
+    "Netherlands": {
+      "name": "Belanda"
+    },
+    "Norway": {
+      "name": "Norwegia"
+    },
+    "New Zealand": {
+      "name": "Selandia Baru"
+    },
+    "Oman": {
+      "capital": "Muskat"
+    },
+    "Panama": {
+      "capital": "Kota Panama"
+    },
+    "Pitcairn Islands": {
+      "name": "Kepulauan Pitcairn"
+    },
+    "Philippines": {
+      "name": "Filipina"
+    },
+    "Papua New Guinea": {
+      "name": "Papua Nugini"
+    },
+    "Poland": {
+      "name": "Polandia",
+      "capital": "Warsawa"
+    },
+    "North Korea": {
+      "name": "Korea Utara"
+    },
+    "Portugal": {
+      "capital": "Lisboa"
+    },
+    "Palestine": {
+      "name": "Palestina"
+    },
+    "French Polynesia": {
+      "name": "Polinesia Prancis"
+    },
+    "Romania": {
+      "name": "Rumania",
+      "capital": "Bukares"
+    },
+    "Russia": {
+      "name": "Rusia",
+      "capital": "Moskwa"
+    },
+    "Western Sahara": {
+      "name": "Sahara Barat"
+    },
+    "Saudi Arabia": {
+      "name": "Arab Saudi"
+    },
+    "South Sudan": {
+      "name": "Sudan Selatan"
+    },
+    "Singapore": {
+      "name": "Singapura",
+      "capital": "Singapura"
+    },
+    "Solomon Islands": {
+      "name": "Kepulauan Solomon"
+    },
+    "Saint Pierre and Miquelon": {
+      "name": "Saint-Pierre dan Miquelon"
+    },
+    "Serbia": {
+      "capital": "Beograd"
+    },
+    "São Tomé and Príncipe": {
+      "name": "Sao Tome dan Principe"
+    },
+    "Slovakia": {
+      "name": "Slowakia"
+    },
+    "Sweden": {
+      "name": "Swedia"
+    },
+    "Syria": {
+      "name": "Suriah",
+      "capital": "Damaskus"
+    },
+    "Turks and Caicos Islands": {
+      "name": "Kepulauan Turks dan Caicos"
+    },
+    "Timor-Leste": {
+      "name": "Timor Leste"
+    },
+    "Trinidad and Tobago": {
+      "name": "Trinidad dan Tobago"
+    },
+    "Türkiye": {
+      "name": "Turki"
+    },
+    "Ukraine": {
+      "name": "Ukraina"
+    },
+    "United States": {
+      "name": "Amerika Serikat"
+    },
+    "Vatican City": {
+      "name": "Vatikan",
+      "capital": "Vatikan"
+    },
+    "Saint Vincent and the Grenadines": {
+      "name": "Saint Vincent dan Grenadine"
+    },
+    "British Virgin Islands": {
+      "name": "Kepulauan Virgin Britania Raya"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Kepulauan Virgin Amerika Serikat"
+    },
+    "Wallis and Futuna": {
+      "name": "Wallis dan Futuna"
+    },
+    "Yemen": {
+      "name": "Yaman"
+    },
+    "South Africa": {
+      "name": "Afrika Selatan"
+    },
+    "French Guiana": {
+      "name": "Guyana Prancis"
+    },
+    "Christmas Island": {
+      "name": "Pulau Natal"
+    },
+    "Cocos (Keeling) Islands": {
+      "name": "Kepulauan Cocos (Keeling)"
+    },
+    "Canary Islands": {
+      "name": "Kepulauan Canaria"
+    },
+    "Crimea": {
+      "name": "Krimea"
+    },
+    "South Ossetia": {
+      "name": "Ossetia Selatan"
+    },
+    "Okinawa Islands": {
+      "name": "Kepulauan Okinawa"
+    },
+    "Easter Island/Rapa Nui": {
+      "name": "Pulau Paskah/Rapa Nui"
+    },
+    "Sakhalin and the Kuril Islands": {
+      "name": "Sakhalin dan Kepulauan Kuril"
+    },
+    "Sicily": {
+      "name": "Sisilia"
+    },
+    "Corsica": {
+      "name": "Korsika"
+    },
+    "Balearic Islands": {
+      "name": "Kepulauan Balears"
+    },
+    "Outer Hebrides": {
+      "name": "Hebrides Luar"
+    },
+    "Orkney Islands": {
+      "name": "Kepulauan Orkney"
+    },
+    "Shetland Islands": {
+      "name": "Kepulauan Shetland"
+    },
+    "Golan Heights": {
+      "name": "Dataran Tinggi Golan"
+    },
+    "San Andrés and Providencia": {
+      "name": "San Andrés dan Providencia"
+    },
+    "Andaman and Nicobar Islands": {
+      "name": "Kepulauan Andaman dan Nikobar"
+    },
+    "Ogasawara/Bonin Islands": {
+      "name": "Kepulauan Ogasawara/Bonin"
+    },
+    "Crete": {
+      "name": "Kreta"
+    },
+    "Galápagos Islands": {
+      "name": "Kepulauan Galápagos"
+    }
+  }
+}

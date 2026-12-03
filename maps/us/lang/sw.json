@@ -1,0 +1,40 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Marekani",
+  "blurb": "Tafuta majimbo 50, D.C. na maeneo 5",
+  "regions": {
+    "North Carolina": {
+      "name": "Carolina Kaskazini"
+    },
+    "West Virginia": {
+      "name": "Virginia Magharibi"
+    },
+    "South Dakota": {
+      "name": "Dakota Kusini"
+    },
+    "California": {
+      "name": "Kalifornia"
+    },
+    "American Samoa": {
+      "name": "Samoa ya Marekani"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Visiwa vya Virgin vya Marekani"
+    },
+    "Northern Mariana Islands": {
+      "name": "Visiwa vya Mariana ya Kaskazini"
+    },
+    "South Carolina": {
+      "name": "Carolina Kusini"
+    },
+    "North Dakota": {
+      "name": "Dakota Kaskazini"
+    },
+    "Puerto Rico": {
+      "name": "Puerto Riko"
+    },
+    "District of Columbia": {
+      "name": "Wilaya ya Columbia"
+    }
+  }
+}

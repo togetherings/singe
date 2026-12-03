@@ -1,0 +1,39 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Europa",
+  "blurb": "Encuentra los países de Europa",
+  "variants": {
+    "europe_north": {
+      "name": "Europa del Norte",
+      "blurb": "Encuentra los 8 países de Europa del Norte: los países nórdicos y bálticos"
+    },
+    "europe_west": {
+      "name": "Europa Occidental",
+      "blurb": "Encuentra los 6 países de Europa Occidental"
+    },
+    "europe_central": {
+      "name": "Europa Central",
+      "blurb": "Encuentra los 8 países de Europa Central"
+    },
+    "europe_south": {
+      "name": "Europa del Sur",
+      "blurb": "Encuentra los 11 países de Europa del Sur"
+    },
+    "europe_southeast": {
+      "name": "Europa del Sudeste",
+      "blurb": "Encuentra los 8 países de Europa del Sudeste: los Balcanes"
+    },
+    "europe_east": {
+      "name": "Europa del Este",
+      "blurb": "Encuentra los 9 países de Europa del Este"
+    },
+    "europe": {
+      "name": "Europa: países de la ONU",
+      "blurb": "Encuentra los 50 países de Europa (49 miembros de la ONU y la Ciudad del Vaticano)"
+    },
+    "europe_all": {
+      "name": "Europa: todos los países y territorios",
+      "blurb": "Encuentra cada país y territorio de Europa"
+    }
+  }
+}

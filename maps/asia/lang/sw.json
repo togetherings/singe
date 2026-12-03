@@ -1,0 +1,35 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Asia",
+  "blurb": "Tafuta nchi za Asia",
+  "variants": {
+    "asia_north_central": {
+      "name": "Asia ya Kaskazini na Kati",
+      "blurb": "Tafuta nchi 9 za Asia ya Kaskazini na Kati"
+    },
+    "asia_east": {
+      "name": "Asia Mashariki",
+      "blurb": "Tafuta nchi 5 za Asia Mashariki"
+    },
+    "asia_southeast": {
+      "name": "Asia ya Kusini-Mashariki",
+      "blurb": "Tafuta nchi 11 za Asia ya Kusini-Mashariki"
+    },
+    "asia_south": {
+      "name": "Asia Kusini",
+      "blurb": "Tafuta nchi 8 za Asia Kusini"
+    },
+    "asia_west": {
+      "name": "Asia Magharibi",
+      "blurb": "Tafuta nchi 17 za Asia Magharibi (Mashariki ya Kati)"
+    },
+    "asia": {
+      "name": "Asia: nchi za UN",
+      "blurb": "Tafuta nchi 50 za Asia (wanachama 49 wa UN na Palestina)"
+    },
+    "asia_all": {
+      "name": "Asia: nchi na maeneo yote",
+      "blurb": "Tafuta kila nchi na eneo la Asia"
+    }
+  }
+}

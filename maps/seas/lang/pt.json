@@ -1,0 +1,112 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Mares",
+  "blurb": "Os 20 grandes mares do mundo, oceano a oceano, no globo.",
+  "regions": {
+    "Atlantic Ocean": {
+      "name": "Oceano Atlântico"
+    },
+    "Pacific Ocean": {
+      "name": "Oceano Pacífico"
+    },
+    "Indian Ocean": {
+      "name": "Oceano Índico"
+    },
+    "Arctic Ocean": {
+      "name": "Oceano Ártico"
+    },
+    "Southern Ocean": {
+      "name": "Oceano Antártico"
+    },
+    "Mediterranean Sea": {
+      "name": "Mar Mediterrâneo"
+    },
+    "Black Sea": {
+      "name": "Mar Negro"
+    },
+    "Baltic Sea": {
+      "name": "Mar Báltico"
+    },
+    "North Sea": {
+      "name": "Mar do Norte"
+    },
+    "Caribbean Sea": {
+      "name": "Mar das Caraíbas"
+    },
+    "Gulf of Mexico": {
+      "name": "Golfo do México"
+    },
+    "Hudson Bay": {
+      "name": "Baía de Hudson"
+    },
+    "Gulf of Guinea": {
+      "name": "Golfo da Guiné"
+    },
+    "Red Sea": {
+      "name": "Mar Vermelho"
+    },
+    "Persian Gulf/Arabian Gulf": {
+      "name": "Golfo Pérsico/Golfo Arábico"
+    },
+    "Arabian Sea": {
+      "name": "Mar Arábico"
+    },
+    "Bay of Bengal": {
+      "name": "Golfo de Bengala"
+    },
+    "South China Sea": {
+      "name": "Mar da China Meridional"
+    },
+    "East China Sea": {
+      "name": "Mar da China Oriental"
+    },
+    "Sea of Japan/East Sea": {
+      "name": "Mar do Japão/Mar do Leste"
+    },
+    "Philippine Sea": {
+      "name": "Mar das Filipinas"
+    },
+    "Bering Sea": {
+      "name": "Mar de Bering"
+    },
+    "Sea of Okhotsk": {
+      "name": "Mar de Okhotsk"
+    },
+    "Coral Sea": {
+      "name": "Mar de Coral"
+    },
+    "Tasman Sea": {
+      "name": "Mar da Tasmânia"
+    }
+  },
+  "learn": {
+    "heading": "Escolhe os mares",
+    "headings": {
+      "a": "Onde fica",
+      "b": "Sobre ele",
+      "c": "O seu oceano"
+    }
+  },
+  "models": {
+    "atlantic": {
+      "title": "Mares do Atlântico",
+      "short": "mares do Atlântico",
+      "add": "Os mares do Atlântico"
+    },
+    "pacific": {
+      "title": "Mares do Pacífico",
+      "short": "mares do Pacífico",
+      "add": "Os mares do Pacífico"
+    },
+    "indian": {
+      "title": "Mares do Índico",
+      "short": "mares do Índico",
+      "add": "Os mares do oceano Índico"
+    },
+    "all": {
+      "title": "Todos os oceanos e os grandes mares",
+      "short": "todos os oceanos e os grandes mares",
+      "add": "Os oceanos e os grandes mares"
+    }
+  }
+}

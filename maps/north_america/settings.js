@@ -34,9 +34,9 @@
    Places in two continents (also on the South America maps): Trinidad and Tobago, Bonaire, Aruba and Curaçao (the
    Lesser Antilles off Venezuela), and San Andrés and Providencia (Colombia's islands off Nicaragua). Their notes
    say so.
-   Region settings: every place of any of the six maps, with its capital, info and flag: the World map's
-   (maps/world/settings.js), with the notes about continents added. The flags are the World map's
-   (maps/world/flags/), so the package lists each one it uses.
+   Region settings: the places' capitals, notes, and flags are in the place catalogue (maps/places/places.js), shared
+   with the World map; here only what these maps change: the notes about continents, written for these maps.
+   The flags are the World map's (maps/world/flags/), so the package lists each one it uses (and maps/places/*).
    ========================================================================== */
 
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
@@ -139,220 +139,20 @@
   },
 
   regions: {
-    'Prince Edward Island': {
-      info: 'Canada\'s smallest province, an island in the Gulf of Saint Lawrence. The Confederation Bridge, about 13 km long, joins it to the mainland.',
-      flag: ''
-    },
-    'Alaska': {
-      info: 'A state of the United States.',
-      flag: 'maps/us/flags/alaska.svg'
-    },
-    'Anguilla': {
-      info: '',
-      flag: 'maps/world/flags/ai.svg'
-    },
-    'Antigua and Barbuda': {
-      capital: { name: 'Saint John\'s', lat: 17.118, lon: -61.85, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ag.svg'
-    },
     'Aruba': {
-      info: 'A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too.',
-      flag: 'maps/world/flags/aw.svg'
-    },
-    'Arctic Archipelago': {
-      info: 'The islands of northern Canada, north of the mainland: Baffin Island, Ellesmere Island, Victoria Island, and thousands more. Most are in Nunavut, some in the Northwest Territories. Few people live there, most of them Inuit.',
-      flag: ''
-    },
-    'Barbados': {
-      capital: { name: 'Bridgetown', lat: 13.102, lon: -59.6165, info: '' },
-      info: '',
-      flag: 'maps/world/flags/bb.svg'
-    },
-    'Belize': {
-      capital: { name: 'Belmopan', lat: 17.252, lon: -88.7671, info: '' },
-      info: 'Formerly called British Honduras (until 1973).',
-      flag: 'maps/world/flags/bz.svg'
-    },
-    'Bermuda': {
-      info: '',
-      flag: 'maps/world/flags/bm.svg'
+      info: 'A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too.'
     },
     'Bonaire': {
-      info: 'A Dutch special municipality off the coast of Venezuela; it is on the South America maps too.',
-      flag: 'maps/world/flags/bq.svg'
-    },
-    'British Virgin Islands': {
-      info: '',
-      flag: 'maps/world/flags/vg.svg'
-    },
-    'Canada': {
-      capital: { name: 'Ottawa', lat: 45.4186, lon: -75.702, info: '' },
-      info: 'The Arctic Archipelago, Newfoundland, and Prince Edward Island are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/ca.svg'
-    },
-    'Cayman Islands': {
-      info: '',
-      flag: 'maps/world/flags/ky.svg'
-    },
-    'Costa Rica': {
-      capital: { name: 'San José', lat: 9.9304, lon: -84.0788, info: '' },
-      info: '',
-      flag: 'maps/world/flags/cr.svg'
-    },
-    'Cuba': {
-      capital: { name: 'Havana', lat: 23.1339, lon: -82.3661, info: '' },
-      info: '',
-      flag: 'maps/world/flags/cu.svg'
+      info: 'A Dutch special municipality off the coast of Venezuela; it is on the South America maps too.'
     },
     'Curaçao': {
-      info: 'A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too.',
-      flag: 'maps/world/flags/cw.svg'
-    },
-    'Dominica': {
-      capital: { name: 'Roseau', lat: 15.301, lon: -61.387, info: '' },
-      info: '',
-      flag: 'maps/world/flags/dm.svg'
-    },
-    'Dominican Republic': {
-      capital: { name: 'Santo Domingo', lat: 18.4707, lon: -69.9297, info: '' },
-      info: '',
-      flag: 'maps/world/flags/do.svg'
-    },
-    'El Salvador': {
-      capital: { name: 'San Salvador', lat: 13.7033, lon: -89.2156, info: '' },
-      info: '',
-      flag: 'maps/world/flags/sv.svg'
-    },
-    'Greenland': {
-      info: 'An autonomous territory of Denmark. Geographically it is part of North America.',
-      flag: 'maps/world/flags/gl.svg'
-    },
-    'Grenada': {
-      capital: { name: 'Saint George\'s', lat: 12.0526, lon: -61.7416, info: '' },
-      info: '',
-      flag: 'maps/world/flags/gd.svg'
-    },
-    'Guadeloupe': {
-      info: 'An overseas department and region of France.',
-      flag: 'maps/world/flags/gp.svg'
-    },
-    'Guatemala': {
-      capital: { name: 'Guatemala City', lat: 14.6231, lon: -90.5289, info: '' },
-      info: '',
-      flag: 'maps/world/flags/gt.svg'
-    },
-    'Haiti': {
-      capital: { name: 'Port-au-Prince', lat: 18.543, lon: -72.338, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ht.svg'
-    },
-    'Honduras': {
-      capital: { name: 'Tegucigalpa', lat: 14.104, lon: -87.2195, info: '' },
-      info: '',
-      flag: 'maps/world/flags/hn.svg'
-    },
-    'Jamaica': {
-      capital: { name: 'Kingston', lat: 17.9771, lon: -76.7674, info: '' },
-      info: '',
-      flag: 'maps/world/flags/jm.svg'
-    },
-    'Martinique': {
-      info: 'An overseas department and region of France.',
-      flag: 'maps/world/flags/mq.svg'
-    },
-    'Mexico': {
-      capital: { name: 'Mexico City', lat: 19.4444, lon: -99.1329, info: '' },
-      info: '',
-      flag: 'maps/world/flags/mx.svg'
-    },
-    'Montserrat': {
-      info: '',
-      flag: 'maps/world/flags/ms.svg'
-    },
-    'Newfoundland': {
-      info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland. Newfoundland was a dominion of its own, like Canada, until it joined Canada in 1949.',
-      flag: 'maps/world/flags/ca-nl.svg'
-    },
-    'Nicaragua': {
-      capital: { name: 'Managua', lat: 12.155, lon: -86.2704, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ni.svg'
-    },
-    'Panama': {
-      capital: { name: 'Panama City', lat: 8.97, lon: -79.535, info: '' },
-      info: '',
-      flag: 'maps/world/flags/pa.svg'
-    },
-    'Puerto Rico': {
-      info: '',
-      flag: 'maps/world/flags/pr.svg'
-    },
-    'Saba': {
-      info: 'A Dutch special municipality in the Caribbean, north-west of Sint Eustatius.',
-      flag: 'maps/world/flags/bq-sa.svg'
-    },
-    'Saint Barthélemy': {
-      info: '',
-      flag: 'maps/world/flags/bl.svg'
-    },
-    'Saint Kitts and Nevis': {
-      capital: { name: 'Basseterre', lat: 17.302, lon: -62.717, info: '' },
-      info: '',
-      flag: 'maps/world/flags/kn.svg'
-    },
-    'Saint Lucia': {
-      capital: { name: 'Castries', lat: 14.0079, lon: -60.9929, info: '' },
-      info: '',
-      flag: 'maps/world/flags/lc.svg'
-    },
-    'Saint Martin': {
-      info: 'The northern part of the island of Saint Martin, a French overseas collectivity. The island is shared with Sint Maarten, in the south, which is part of the Kingdom of the Netherlands.',
-      flag: ''
-    },
-    'Saint Pierre and Miquelon': {
-      info: '',
-      flag: 'maps/world/flags/pm.svg'
-    },
-    'Saint Vincent and the Grenadines': {
-      capital: { name: 'Kingstown', lat: 13.1558, lon: -61.2202, info: '' },
-      info: '',
-      flag: 'maps/world/flags/vc.svg'
+      info: 'A country within the Kingdom of the Netherlands, off the coast of Venezuela; it is on the South America maps too.'
     },
     'San Andrés and Providencia': {
-      info: 'Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia. It is on the South America map of all countries and territories too.',
-      flag: 'maps/world/flags/co-sap.svg'
-    },
-    'Sint Eustatius': {
-      info: 'A Dutch special municipality in the Caribbean, south-east of Saba and next to Saint Kitts.',
-      flag: 'maps/world/flags/bq-se.svg'
-    },
-    'Sint Maarten': {
-      info: 'The southern part of the island of Saint Martin, a country within the Kingdom of the Netherlands. The island is shared with Saint Martin, in the north, which is French.',
-      flag: 'maps/world/flags/sx.svg'
-    },
-    'The Bahamas': {
-      capital: { name: 'Nassau', lat: 25.0834, lon: -77.35, info: '' },
-      info: '',
-      flag: 'maps/world/flags/bs.svg'
+      info: 'Islands in the Caribbean Sea, off the coast of Nicaragua: a department of Colombia. It is on the South America map of all countries and territories too.'
     },
     'Trinidad and Tobago': {
-      capital: { name: 'Port-of-Spain', lat: 10.652, lon: -61.517, info: '' },
-      info: 'Its islands lie just off South America, so it is on the South America maps too.',
-      flag: 'maps/world/flags/tt.svg'
-    },
-    'Turks and Caicos Islands': {
-      info: '',
-      flag: 'maps/world/flags/tc.svg'
-    },
-    'U.S. Virgin Islands': {
-      info: '',
-      flag: 'maps/world/flags/vi.svg'
-    },
-    'United States': {
-      capital: { name: 'Washington, D.C.', lat: 38.9015, lon: -77.0114, info: '' },
-      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/us.svg'
+      info: 'Its islands lie just off South America, so it is on the South America maps too.'
     }
   }
 });

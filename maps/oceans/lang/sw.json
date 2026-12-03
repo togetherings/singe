@@ -1,0 +1,56 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Bahari kuu",
+  "blurb": "Bahari moja, au tatu, nne, au tano? Jifunze njia za kugawa maji ya dunia, kisha utafute bahari kuu kwenye tufe.",
+  "regions": {
+    "World Ocean": {
+      "name": "Bahari ya dunia"
+    },
+    "Pacific Ocean": {
+      "name": "Bahari ya Pasifiki"
+    },
+    "Atlantic Ocean": {
+      "name": "Bahari ya Atlantiki"
+    },
+    "Indian Ocean": {
+      "name": "Bahari ya Hindi"
+    },
+    "Arctic Ocean": {
+      "name": "Bahari ya Aktiki"
+    },
+    "Southern Ocean": {
+      "name": "Bahari ya Kusini"
+    }
+  },
+  "learn": {
+    "heading": "Chagua bahari kuu",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu bahari hii",
+      "c": "Kwa nini wengine wanaihesabu na wengine hawaihesabu"
+    },
+    "others_title": "Mawazo mengine ya bahari kuu na bahari, na kwa nini hayapo hapa"
+  },
+  "models": {
+    "1": {
+      "title": "Bahari moja ya dunia",
+      "short": "bahari moja ya dunia",
+      "add": "Bahari moja ya dunia"
+    },
+    "3": {
+      "title": "Bahari kuu tatu",
+      "short": "bahari kuu tatu",
+      "add": "Mpya: bahari za Pasifiki, Atlantiki, na Hindi"
+    },
+    "4": {
+      "title": "Bahari kuu nne",
+      "short": "bahari kuu nne",
+      "add": "Mpya: Bahari ya Aktiki"
+    },
+    "5": {
+      "title": "Bahari kuu tano",
+      "short": "bahari kuu tano",
+      "add": "Mpya: Bahari ya Kusini"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Afrika",
+  "blurb": "Tafuta nchi za Afrika",
+  "variants": {
+    "africa_north": {
+      "name": "Afrika Kaskazini",
+      "blurb": "Tafuta nchi 6 za Afrika Kaskazini, na mahali 4 panapomilikiwa na Hispania na Ureno"
+    },
+    "africa_west": {
+      "name": "Afrika Magharibi",
+      "blurb": "Tafuta nchi 15 za Afrika Magharibi"
+    },
+    "africa_central": {
+      "name": "Afrika ya Kati",
+      "blurb": "Tafuta nchi 9 za Afrika ya Kati"
+    },
+    "africa_east": {
+      "name": "Afrika Mashariki",
+      "blurb": "Tafuta nchi 14 za Afrika Mashariki, na mahali 2 panapomilikiwa na Ufaransa"
+    },
+    "africa_southern": {
+      "name": "Kusini mwa Afrika",
+      "blurb": "Tafuta nchi 10 za Kusini mwa Afrika"
+    },
+    "africa": {
+      "name": "Afrika: nchi za UN",
+      "blurb": "Tafuta nchi 54 za Afrika, na mahali 6 panapomilikiwa na Hispania, Ureno, na Ufaransa"
+    },
+    "africa_all": {
+      "name": "Afrika: nchi na maeneo yote",
+      "blurb": "Tafuta kila nchi na eneo la Afrika"
+    }
+  }
+}

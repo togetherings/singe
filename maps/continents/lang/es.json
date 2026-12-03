@@ -1,0 +1,132 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Continentes",
+  "blurb": "¿Siete continentes, o seis, u ocho? Aprende las formas de contarlos y luego encuéntralos en el globo.",
+  "regions": {
+    "Afro-Eurasia": {
+      "name": "Afroeurasia"
+    },
+    "Africa": {
+      "name": "África"
+    },
+    "Europe": {
+      "name": "Europa"
+    },
+    "America": {
+      "name": "América"
+    },
+    "North America": {
+      "name": "América del Norte"
+    },
+    "South America": {
+      "name": "América del Sur"
+    },
+    "Oceania": {
+      "name": "Oceanía"
+    },
+    "Antarctica": {
+      "name": "Antártida"
+    },
+    "Indian subcontinent": {
+      "name": "Subcontinente indio"
+    },
+    "Southeast Asia": {
+      "name": "Sudeste Asiático"
+    },
+    "Central America": {
+      "name": "América Central"
+    },
+    "Caribbean": {
+      "name": "Caribe"
+    },
+    "Greenland": {
+      "name": "Groenlandia"
+    }
+  },
+  "learn": {
+    "heading": "Elige los continentes",
+    "headings": {
+      "a": "La tierra",
+      "b": "La gente",
+      "c": "Por qué unos lo cuentan y otros no"
+    },
+    "others_title": "Otras ideas de continentes, y por qué no están aquí",
+    "lane_names": [
+      "Eurasia",
+      "Europa y Asia",
+      "Subcontinentes"
+    ]
+  },
+  "models": {
+    "4": {
+      "title": "Cuatro continentes",
+      "short": "cuatro continentes",
+      "add": "Tierra que se puede cruzar a pie"
+    },
+    "5e": {
+      "title": "Cinco continentes, con Eurasia",
+      "short": "cinco continentes (Eurasia)",
+      "add": "Nuevo: África"
+    },
+    "6e": {
+      "title": "Seis continentes, con Eurasia",
+      "short": "seis continentes (Eurasia)",
+      "add": "Nuevo: América del Norte y del Sur"
+    },
+    "5o": {
+      "title": "Cinco continentes, al modo olímpico",
+      "short": "cinco continentes (olímpico)",
+      "add": "Nuevo: Europa y Asia"
+    },
+    "6o": {
+      "title": "Seis continentes, con una sola América",
+      "short": "seis continentes (una América)",
+      "add": "Nuevo: Antártida"
+    },
+    "7": {
+      "title": "Siete continentes",
+      "short": "siete continentes",
+      "add": "Los dos caminos se encuentran"
+    },
+    "8": {
+      "title": "Ocho continentes",
+      "short": "ocho continentes",
+      "add": "Nuevo: Zealandia"
+    },
+    "9": {
+      "title": "Ocho continentes y un subcontinente",
+      "short": "ocho continentes y un subcontinente",
+      "add": "Nuevo: subcontinente indio"
+    },
+    "10": {
+      "title": "Ocho continentes y dos subcontinentes",
+      "short": "ocho continentes y dos subcontinentes",
+      "add": "Nuevo: Arabia"
+    },
+    "11": {
+      "title": "Ocho continentes y tres subcontinentes",
+      "short": "ocho continentes y tres subcontinentes",
+      "add": "Nuevo: Sudeste Asiático"
+    },
+    "12": {
+      "title": "Ocho continentes y cuatro subcontinentes",
+      "short": "ocho continentes y cuatro subcontinentes",
+      "add": "Nuevo: América Central"
+    },
+    "13": {
+      "title": "Ocho continentes y cinco subcontinentes",
+      "short": "ocho continentes y cinco subcontinentes",
+      "add": "Nuevo: Caribe"
+    },
+    "14": {
+      "title": "Ocho continentes y seis subcontinentes",
+      "short": "ocho continentes y seis subcontinentes",
+      "add": "Nuevo: Groenlandia"
+    },
+    "15": {
+      "title": "Ocho continentes y siete subcontinentes",
+      "short": "ocho continentes y siete subcontinentes",
+      "add": "Nuevo: Madagascar"
+    }
+  }
+}

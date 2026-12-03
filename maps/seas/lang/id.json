@@ -1,0 +1,112 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Laut",
+  "blurb": "20 laut besar di dunia, samudra demi samudra, di bola dunia.",
+  "regions": {
+    "Atlantic Ocean": {
+      "name": "Samudra Atlantik"
+    },
+    "Pacific Ocean": {
+      "name": "Samudra Pasifik"
+    },
+    "Indian Ocean": {
+      "name": "Samudra Hindia"
+    },
+    "Arctic Ocean": {
+      "name": "Samudra Arktik"
+    },
+    "Southern Ocean": {
+      "name": "Samudra Selatan"
+    },
+    "Mediterranean Sea": {
+      "name": "Laut Tengah"
+    },
+    "Black Sea": {
+      "name": "Laut Hitam"
+    },
+    "Baltic Sea": {
+      "name": "Laut Baltik"
+    },
+    "North Sea": {
+      "name": "Laut Utara"
+    },
+    "Caribbean Sea": {
+      "name": "Laut Karibia"
+    },
+    "Gulf of Mexico": {
+      "name": "Teluk Meksiko"
+    },
+    "Hudson Bay": {
+      "name": "Teluk Hudson"
+    },
+    "Gulf of Guinea": {
+      "name": "Teluk Guinea"
+    },
+    "Red Sea": {
+      "name": "Laut Merah"
+    },
+    "Persian Gulf/Arabian Gulf": {
+      "name": "Teluk Persia/Teluk Arab"
+    },
+    "Arabian Sea": {
+      "name": "Laut Arab"
+    },
+    "Bay of Bengal": {
+      "name": "Teluk Benggala"
+    },
+    "South China Sea": {
+      "name": "Laut Cina Selatan"
+    },
+    "East China Sea": {
+      "name": "Laut Cina Timur"
+    },
+    "Sea of Japan/East Sea": {
+      "name": "Laut Jepang/Laut Timur"
+    },
+    "Philippine Sea": {
+      "name": "Laut Filipina"
+    },
+    "Bering Sea": {
+      "name": "Laut Bering"
+    },
+    "Sea of Okhotsk": {
+      "name": "Laut Okhotsk"
+    },
+    "Coral Sea": {
+      "name": "Laut Koral"
+    },
+    "Tasman Sea": {
+      "name": "Laut Tasman"
+    }
+  },
+  "learn": {
+    "heading": "Pilih laut",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya",
+      "c": "Samudranya"
+    }
+  },
+  "models": {
+    "atlantic": {
+      "title": "Laut Atlantik",
+      "short": "laut Atlantik",
+      "add": "Laut-laut di Atlantik"
+    },
+    "pacific": {
+      "title": "Laut Pasifik",
+      "short": "laut Pasifik",
+      "add": "Laut-laut di Pasifik"
+    },
+    "indian": {
+      "title": "Laut Hindia",
+      "short": "laut Hindia",
+      "add": "Laut-laut di Samudra Hindia"
+    },
+    "all": {
+      "title": "Semua samudra dan laut besar",
+      "short": "semua samudra dan laut besar",
+      "add": "Samudra dan laut-laut besar"
+    }
+  }
+}

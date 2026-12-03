@@ -2,6 +2,7 @@
 """Make the data of Sierra Leone's physical maps: data/sierra_leone/physical/*.geojson.
 
     python3 tools/sierra_leone_physical.py BOUNDARIES DEM HYDRORIVERS HYDROLAKES
+    python3 tools/sierra_leone_physical.py --rivers BOUNDARIES HYDRORIVERS     (only rivers.geojson)
 
   BOUNDARIES   the unzipped data/sierra_leone/sle_admin_boundaries_unofficial.geojson.zip (sle_admin0 and 1 .geojson)
   DEM          a folder with the 14 Copernicus GLO-90 tiles that cover Sierra Leone (Copernicus_DSM_COG_30_N06_00_W011_00_DEM.tif
@@ -18,7 +19,8 @@ Needs numpy, scipy, shapely, and matplotlib (for its contour lines). It writes f
   peaks.geojson         the three peaks: where the elevation data is highest, with the official heights
   lakes.geojson         Lake Sonfon and the Bumbuna reservoir (from the elevation data) and Lake Mape and Lake Mabesi
                         (HydroLAKES)
-  rivers.geojson        the eight main rivers and the main tributaries: HydroRIVERS' main stems, simplified
+  rivers.geojson        the ten main rivers and the main tributaries: HydroRIVERS' main stems, simplified; the Waanje
+                        with the short channels from Lake Mape and Lake Mabesi
 
 The seed points of the ranges were placed by hand, looking at the protected areas named after each range (the World
 Database on Protected Areas, used only as a reference: none of its data is used here or shared) and at the GMBA
@@ -89,8 +91,12 @@ MAIN_RIVERS = [
     ('Waanje River', 10750192, None),
     ('Moa River/Makona River', 10765964, None),
     ('Mano River', 10768177, None),
+    ('Meli River', 10706179, None),                                 # border rivers: the Meli with Guinea,
+    ('Morro River', 10745138, None),                                # the Morro with Liberia (2026-12-03)
 ]
-TRIBUTARIES = [10686640, 10706179, 10672859, 10649177, 10701251, 10691746, 10728451]   # (the Bagbe is the Sewa's stem
+LAKE_OUTLETS = {'Lake Mape': 10756603, 'Lake Mabesi': 10755375}   # the reaches that leave the two lakes: drawn with the
+                                                                    # Waanje, down to where they join it, so they connect
+TRIBUTARIES = [10686640, 10672859, 10649177, 10701251, 10691746, 10728451]   # (the Bagbe is the Sewa's stem
                                                                                          # above the meeting point)
 
 
@@ -190,6 +196,11 @@ def rounded(g, nd=4):
 
 
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == '--rivers':
+        bfolder, rivers_base = sys.argv[2:]
+        load = lambda n: json.load(open(os.path.join(bfolder, n + '.geojson'), encoding='utf-8'))['features']
+        make_rivers(unary_union([shape(f['geometry']).buffer(0) for f in load('sle_admin0')]), rivers_base)
+        return
     if len(sys.argv) != 5:
         sys.exit(__doc__)
     bfolder, demdir, rivers_base, lakes_path = sys.argv[1:]
@@ -315,8 +326,10 @@ def main():
         feats.append({'type': 'Feature', 'properties': {'name': name, 'source': 'HydroLAKES v1.0', 'km2': round(g.area * KM2, 1)},
                       'geometry': rounded(g, 5)})
     write('lakes', feats)
+    make_rivers(country, rivers_base)
 
-    # ---- rivers ----
+
+def make_rivers(country, rivers_base):
     reaches = read_shapefile(rivers_base, lambda x0, y0, x1, y1: x1 >= -13.6 and x0 <= -10.0 and y1 >= 6.7 and y0 <= 10.3)
     R = {int(rec['HYRIV_ID']): (rec, line) for rec, line in reaches}
     up = {}
@@ -335,6 +348,13 @@ def main():
     feats = []
     for name, outlet, top in MAIN_RIVERS:
         path = stem(outlet)
+        if name == 'Waanje River':                     # with the channels from the lakes, down to the Waanje
+            on = set(path)
+            for start in LAKE_OUTLETS.values():
+                k = start
+                while k not in on and k in R:
+                    path.append(k)
+                    k = int(R[k][0]['NEXT_DOWN'])
         tributary = None
         if top:                                        # cut where the river starts (the rest is a tributary)
             k = min(range(len(path)), key=lambda j: R[path[j]][1].distance(Point(*top)))

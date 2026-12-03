@@ -1,0 +1,56 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Oceanos",
+  "blurb": "Um oceano, ou três, quatro ou cinco? Aprende as formas de dividir as águas do mundo e depois encontra os oceanos no globo.",
+  "regions": {
+    "World Ocean": {
+      "name": "Oceano mundial"
+    },
+    "Pacific Ocean": {
+      "name": "Oceano Pacífico"
+    },
+    "Atlantic Ocean": {
+      "name": "Oceano Atlântico"
+    },
+    "Indian Ocean": {
+      "name": "Oceano Índico"
+    },
+    "Arctic Ocean": {
+      "name": "Oceano Ártico"
+    },
+    "Southern Ocean": {
+      "name": "Oceano Antártico"
+    }
+  },
+  "learn": {
+    "heading": "Escolhe os oceanos",
+    "headings": {
+      "a": "Onde fica",
+      "b": "Sobre ele",
+      "c": "Porque uns o contam e outros não"
+    },
+    "others_title": "Outras ideias de oceanos e mares, e porque não estão aqui"
+  },
+  "models": {
+    "1": {
+      "title": "Um só oceano mundial",
+      "short": "um só oceano mundial",
+      "add": "Um só oceano mundial"
+    },
+    "3": {
+      "title": "Três oceanos",
+      "short": "três oceanos",
+      "add": "Novo: os oceanos Pacífico, Atlântico e Índico"
+    },
+    "4": {
+      "title": "Quatro oceanos",
+      "short": "quatro oceanos",
+      "add": "Novo: o oceano Ártico"
+    },
+    "5": {
+      "title": "Cinco oceanos",
+      "short": "cinco oceanos",
+      "add": "Novo: o oceano Antártico"
+    }
+  }
+}

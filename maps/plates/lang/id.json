@@ -1,0 +1,78 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Lempeng tektonik",
+  "blurb": "Pelajari lempeng-lempeng yang membentuk kulit luar Bumi, lalu temukan di bola dunia.",
+  "regions": {
+    "African Plate": {
+      "name": "Lempeng Afrika"
+    },
+    "Antarctic Plate": {
+      "name": "Lempeng Antarktika"
+    },
+    "Australian Plate": {
+      "name": "Lempeng Australia"
+    },
+    "Eurasian Plate": {
+      "name": "Lempeng Eurasia"
+    },
+    "Indian Plate": {
+      "name": "Lempeng India"
+    },
+    "North American Plate": {
+      "name": "Lempeng Amerika Utara"
+    },
+    "Pacific Plate": {
+      "name": "Lempeng Pasifik"
+    },
+    "South American Plate": {
+      "name": "Lempeng Amerika Selatan"
+    },
+    "Arabian Plate": {
+      "name": "Lempeng Arab"
+    },
+    "Caribbean Plate": {
+      "name": "Lempeng Karibia"
+    },
+    "Cocos Plate": {
+      "name": "Lempeng Cocos"
+    },
+    "Juan de Fuca Plate": {
+      "name": "Lempeng Juan de Fuca"
+    },
+    "Nazca Plate": {
+      "name": "Lempeng Nazca"
+    },
+    "Philippine Sea Plate": {
+      "name": "Lempeng Laut Filipina"
+    },
+    "Scotia Plate": {
+      "name": "Lempeng Scotia"
+    },
+    "Somali Plate": {
+      "name": "Lempeng Somalia"
+    },
+    "Sunda Plate": {
+      "name": "Lempeng Sunda"
+    }
+  },
+  "learn": {
+    "heading": "Pilih lempeng",
+    "headings": {
+      "a": "Yang dibawanya",
+      "b": "Cara bergeraknya",
+      "c": "Besar atau kecil"
+    }
+  },
+  "models": {
+    "major": {
+      "title": "Lempeng besar",
+      "short": "lempeng besar",
+      "add": "Lempeng-lempeng besar"
+    },
+    "all": {
+      "title": "Lempeng besar dan kecil",
+      "short": "lempeng besar dan kecil",
+      "add": "Lempeng besar dan kecil"
+    }
+  }
+}

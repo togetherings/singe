@@ -1,0 +1,13 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Serra Leoa: distritos",
+  "blurb": "Encontra os 18 distritos",
+  "regions": {
+    "Western Area Rural": {
+      "name": "Área Ocidental Rural"
+    },
+    "Western Area Urban": {
+      "name": "Área Ocidental Urbana"
+    }
+  }
+}

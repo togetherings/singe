@@ -41,7 +41,7 @@
     },
     "Waanje River": {
       "name": "Waanje",
-      "info": "Elle prend sa source près de Kenema et coule vers le sud-ouest pour rejoindre la Sewa près de la côte. Le lac Mape et le lac Mabesi s'y déversent."
+      "info": "Elle prend sa source près de Kenema et coule vers le sud, puis vers l'ouest le long de la côte, pour rejoindre la Sewa. De courts chenaux la relient au lac Mape et au lac Mabesi. Avec la Kittam, elle forme le côté intérieur de la péninsule de Turner."
     },
     "Moa River/Makona River": {
       "name": "Moa/Makona",
@@ -50,6 +50,14 @@
     "Mano River": {
       "name": "Mano",
       "info": "Elle forme une partie de la frontière entre la Sierra Leone et le Liberia. L'Union du fleuve Mano, qui réunit la Sierra Leone, le Liberia, la Guinée et la Côte d'Ivoire, porte son nom."
+    },
+    "Meli River": {
+      "name": "Meli",
+      "info": "Un affluent de la Moa, dans l'extrême est. Elle forme une partie de la frontière avec la Guinée, jusqu'à sa rencontre avec la Moa (la Makona)."
+    },
+    "Morro River": {
+      "name": "Morro",
+      "info": "Un affluent de la Mano, dans le sud-est, aussi écrit Moro. Elle forme une partie de la frontière avec le Liberia ; avec la Mano, elle en forme plus de 145 km."
     },
     "Lake Sonfon": {
       "name": "Lac Sonfon",
@@ -81,7 +89,7 @@
     },
     "Turner's Peninsula": {
       "name": "Péninsule de Turner",
-      "info": "Une longue et étroite bande de sable entre la mer et les lagunes derrière elle, de l'île Sherbro à Sulima, près de la frontière avec le Liberia. Elle est dessinée ici large d'environ 4 km."
+      "info": "Une longue et étroite bande de terre entre la mer et la Kittam, la Waanje et les lacs Mape et Mabesi, longue d'environ 110 km, de l'estuaire de la rivière Sherbro à la Moa, à Sulima, près de la frontière avec le Liberia. Son extrémité est est dessinée à la main ici : les sources donnent sa longueur, mais pas où elle se termine."
     },
     "Sherbro Island": {
       "name": "Île Sherbro",

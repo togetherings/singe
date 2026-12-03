@@ -2,7 +2,7 @@
    MAP SETTINGS: Sierra Leone: coast, rivers, and lakes   (hand-edited; the shapes are made by tools/sierra_leone_coast.py)
    --------------------------------------------------------------------------
    A flat map like the districts map (maps/sierra_leone/settings.js explains the settings). Its places are estuaries and
-   a bay (water), shores and peninsulas, islands, three capes (circles), the eight main rivers, and four lakes. The
+   a bay (water), shores and peninsulas, islands, three capes (circles), the ten main rivers, and four lakes. The
    districts are grey behind them, and the main tributaries faint. Small islands, the capes, Lake Sonfon, and the
    Bumbuna reservoir have a circle while they are small on screen (as on the World map). The owner's choices: no beaches
    (places to visit, all on the Peninsula); Tiwai Island with the other islands, where it is (2026-11-30); the estuaries
@@ -14,7 +14,6 @@
   id: 'sierra_leone_coast',
   name: 'Sierra Leone: coast, rivers, and lakes',
   blurb: 'Find the estuaries and bays, shores and peninsulas, islands and capes, and rivers and lakes',
-  image: 'maps/sierra_leone/flag.svg',
   credit: 'Coast and islands: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange. License: CC BY-IGO. Rivers: HydroRIVERS (Lehner and Grill, 2013; www.hydrosheds.org), simplified. Lake Mape and Lake Mabesi: HydroLAKES (Messager et al., 2016; CC BY 4.0). Lake Sonfon and the Bumbuna reservoir: drawn from the Copernicus GLO-90 elevation model (Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved). Modified by SINGE: the estuaries\' mouths, Turner\'s Peninsula, and Tiwai Island are drawn by hand and are approximate, and Lake Sonfon and the Bumbuna reservoir are drawn wider than they are.',
   orientation: 'vertical',
   zoom_levels: 5,
@@ -33,9 +32,11 @@
     'Rokel River/Seli River': { info: 'One of Sierra Leone\'s largest rivers. It rises in the Loma Mountains, where it is called the Seli, and fills the Bumbuna reservoir before it reaches the Sierra Leone River Estuary.' },
     'Jong River/Pampana River': { info: 'It starts at Lake Sonfon in the Sula Mountains, where it is called the Pampana; it is also called the Taia. It reaches the Sherbro River Estuary near Mattru Jong.' },
     'Sewa River/Kittam River': { info: 'It starts where the Bagbe and the Bafi meet, among the diamond fields of Kono District, and flows south-west, east of Bo. Near the coast it joins the Waanje and becomes the Kittam, which runs behind Turner\'s Peninsula to the Sherbro River Estuary.' },
-    'Waanje River': { info: 'It rises near Kenema and flows south-west to join the Sewa near the coast. Lake Mape and Lake Mabesi drain into it.' },
+    'Waanje River': { info: 'It rises near Kenema and flows south, then west along the coast, to join the Sewa. Short channels join it to Lake Mape and Lake Mabesi. With the Kittam, it forms the inland side of Turner\'s Peninsula.' },
     'Moa River/Makona River': { info: 'It rises in Guinea, where it is called the Makona, and forms part of Sierra Leone\'s border with Guinea. It flows past Tiwai Island and reaches the sea at Sulima.' },
     'Mano River': { info: 'It forms part of the border between Sierra Leone and Liberia. The Mano River Union of Sierra Leone, Liberia, Guinea, and Côte d\'Ivoire is named after it.' },
+    'Meli River': { info: 'A tributary of the Moa in the far east. It forms part of the border with Guinea, down to where it meets the Moa (the Makona).' },
+    'Morro River': { info: 'A tributary of the Mano in the south-east, also spelled Moro. It forms part of the border with Liberia; with the Mano, it makes up more than 145 km of that border.' },
     'Lake Sonfon': { info: 'A mountain lake in the Sula Mountains, about 550 m high, where the Pampana/Jong begins. In the dry season plants cover it. It is drawn a little larger here, so it shows.' },
     'Bumbuna reservoir': { info: 'The lake behind the Bumbuna Dam on the Seli/Rokel, Sierra Leone\'s first hydroelectric dam, finished in 2009. It is drawn a little wider here, so it shows.' },
     'Lake Mape': { info: 'A large, shallow lake near the coast in Pujehun District, in Lake Mape/Mabesi National Park. Its fish feed the villages around it.' },
@@ -43,7 +44,7 @@
     'Freetown Peninsula': { info: 'Also called the Sierra Leone Peninsula. Its mountains, the Lion Mountains (Serra Leoa), gave the country its name. Freetown is at its northern tip.' },
     'Bullom Shore': { info: 'The low northern shore of the Sierra Leone River, opposite Freetown, where Lungi and the international airport are. It is named after the Bullom (Sherbro) people. On this map it is Kaffu Bullom chiefdom.' },
     'Shenge Peninsula': { info: 'A narrow peninsula at the south side of Yawri Bay, with the fishing town of Shenge at its tip.' },
-    "Turner's Peninsula": { info: 'A long, narrow strip of sand between the sea and the lagoons behind it, from Sherbro Island to Sulima near the border with Liberia. It is drawn here about 4 km wide.' },
+    "Turner's Peninsula": { info: 'A long, narrow strip of land between the sea and the Kittam, the Waanje, and Lakes Mape and Mabesi, about 110 km from the Sherbro River Estuary to the Moa at Sulima, near the border with Liberia. Its east end is drawn by hand here: sources give its length but not where it ends.' },
     'Sherbro Island': { info: 'The largest island of Sierra Leone, about 600 km2. Bonthe, on its east side, was once an important port.' },
     'Banana Islands': { info: 'Three small islands off the south end of the Freetown Peninsula: Dublin, Ricketts, and Mes-Meheux.' },
     'Turtle Islands': { info: 'A group of small, low islands west of Sherbro Island, home to fishing communities.' },

@@ -43,7 +43,7 @@
    ========================================================================== */
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
   id: 'sierra_leone',
-  name: 'Sierra Leone',
+  name: 'Sierra Leone: districts',
   blurb: 'Find the 18 districts',
   image: 'maps/sierra_leone/flag.svg',
   credit: 'Boundaries: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). License: CC BY-IGO. UNOFFICIAL, modified by SINGE from the best public data available: Karene, Bombali, Falaba, and Koinadugu districts redrawn for the split of Gbanti Kamaranka and Nieni chiefdoms; new Bandajuma and Kpanguima districts (with the new Jahn Chiefdom) added.',

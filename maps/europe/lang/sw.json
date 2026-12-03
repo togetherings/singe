@@ -1,0 +1,39 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Ulaya",
+  "blurb": "Tafuta nchi za Ulaya",
+  "variants": {
+    "europe_north": {
+      "name": "Ulaya ya Kaskazini",
+      "blurb": "Tafuta nchi 8 za Ulaya ya Kaskazini: nchi za Nordiki na Baltiki"
+    },
+    "europe_west": {
+      "name": "Ulaya ya Magharibi",
+      "blurb": "Tafuta nchi 6 za Ulaya ya Magharibi"
+    },
+    "europe_central": {
+      "name": "Ulaya ya Kati",
+      "blurb": "Tafuta nchi 8 za Ulaya ya Kati"
+    },
+    "europe_south": {
+      "name": "Ulaya ya Kusini",
+      "blurb": "Tafuta nchi 11 za Ulaya ya Kusini"
+    },
+    "europe_southeast": {
+      "name": "Ulaya ya Kusini-Mashariki",
+      "blurb": "Tafuta nchi 8 za Ulaya ya Kusini-Mashariki: Balkani"
+    },
+    "europe_east": {
+      "name": "Ulaya ya Mashariki",
+      "blurb": "Tafuta nchi 9 za Ulaya ya Mashariki"
+    },
+    "europe": {
+      "name": "Ulaya: nchi za UN",
+      "blurb": "Tafuta nchi 50 za Ulaya (wanachama 49 wa UN na Vatikani)"
+    },
+    "europe_all": {
+      "name": "Ulaya: nchi na maeneo yote",
+      "blurb": "Tafuta kila nchi na eneo la Ulaya"
+    }
+  }
+}
