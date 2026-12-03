@@ -26,7 +26,9 @@
    these maps and its note says so. They can be on the Europe, Africa or Oceania maps too. Christmas Island and the
    Cocos (Keeling) Islands (Australian, but on the Asian side of the Wallace Line) are on the Asia "all" map, and so are
    the Golan Heights, the Andaman and Nicobar Islands and the Ogasawara/Bonin Islands (Japan's: also on the Oceania
-   maps, as is Timor-Leste).
+   maps, as is Timor-Leste). The "all" map also has Kashmir (one place: India's, Pakistan's, and China's parts), the
+   autonomous regions (the Kurdistan Region, Karakalpakstan, Bangsamoro), Sakhalin and the Kuril Islands, and the
+   islands Hainan, Jeju, Lakshadweep, and the Socotra Archipelago (docs/PLACES.md has the rules).
    Region settings: every place of any of the seven maps, with its capital, info and flag: the World map's
    (maps/world/settings.js), with the notes about continents added. The flags are the World map's (maps/world/flags/),
    so the package lists each one it uses.
@@ -35,7 +37,7 @@
   id: 'asia',
   name: 'Asia',
   blurb: 'Find the countries of Asia',
-  credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles.',
+  credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles.',
   insets: false,
   infinite_scroll: false,
   view_pad: 0.04,
@@ -55,7 +57,7 @@
       name: 'North and Central Asia',
       blurb: 'Find the 9 countries of North and Central Asia',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, 30, 92, 62],
       in_game: [
         'Armenia', 'Azerbaijan', 'Georgia', 'Kazakhstan', 'Kyrgyzstan', 'Russia', 'Tajikistan', 'Turkmenistan',
@@ -100,7 +102,7 @@
       name: 'Asia: UN countries',
       blurb: 'Find the 50 countries of Asia (49 UN members and Palestine)',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, -13.5, 150, 62],
       in_game: [
         'Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia', 'China',
@@ -115,22 +117,56 @@
       name: 'Asia: all countries and territories',
       blurb: 'Find every country and territory of Asia',
       orientation: 'horizontal',
-      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
+      credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Regions: ESCAP\'s North and Central Asia, ASEAN, SAARC, and the UN\'s M49. Small countries and islands are marked with circles. Russia is cut off in the north and east.',
       view: [26, -13.5, 150, 62],
       in_game: [
         'Abkhazia', 'Afghanistan', 'Andaman and Nicobar Islands', 'Armenia', 'Azerbaijan', 'Bahrain', 'Bangladesh',
-        'Bhutan', 'Brunei', 'Cambodia', 'China', 'Christmas Island', 'Cocos (Keeling) Islands', 'Cyprus', 'Egypt',
-        'Georgia', 'Golan Heights', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel', 'Japan', 'Jordan',
-        'Kazakhstan', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia',
-        'Myanmar', 'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Ogasawara/Bonin Islands',
-        'Okinawa Islands', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin',
-        'Saudi Arabia', 'Singapore', 'South Korea', 'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan', 'Tajikistan',
-        'Thailand', 'Timor-Leste', 'Turkmenistan', 'Türkiye', 'United Arab Emirates', 'Uzbekistan', 'Vietnam', 'Yemen'
+        'Bangsamoro', 'Bhutan', 'Brunei', 'Cambodia', 'China', 'Christmas Island', 'Cocos (Keeling) Islands', 'Cyprus',
+        'Egypt', 'Georgia', 'Golan Heights', 'Hainan', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel',
+        'Japan', 'Jeju', 'Jordan', 'Karakalpakstan', 'Kashmir', 'Kazakhstan', 'Kurdistan Region', 'Kuwait',
+        'Kyrgyzstan', 'Lakshadweep', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar',
+        'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Ogasawara/Bonin Islands', 'Okinawa Islands', 'Oman',
+        'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin and the Kuril Islands', 'Saudi Arabia',
+        'Singapore', 'Socotra Archipelago', 'South Korea', 'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan',
+        'Tajikistan', 'Thailand', 'Timor-Leste', 'Türkiye', 'Turkmenistan', 'United Arab Emirates', 'Uzbekistan',
+        'Vietnam', 'Yemen'
       ]
     }
   },
 
   regions: {
+    'Jeju': {
+      info: 'An island province of South Korea, south of the Korean Peninsula, with Hallasan, the country\'s highest mountain. It has a special self-governing status.',
+      flag: ''
+    },
+    'Hainan': {
+      info: 'An island province of China in the South China Sea: China\'s most southern province.',
+      flag: ''
+    },
+    'Lakshadweep': {
+      info: 'India\'s smallest union territory: coral islands in the Arabian Sea, off the south-west coast of India.',
+      flag: ''
+    },
+    'Socotra Archipelago': {
+      info: 'Islands of Yemen in the Arabian Sea, off the Horn of Africa. Many of its plants and animals live nowhere else, like the dragon\'s blood tree.',
+      flag: ''
+    },
+    'Bangsamoro': {
+      info: 'The Bangsamoro Autonomous Region in Muslim Mindanao, in the south of the Philippines, set up in 2019 after a peace agreement with the Moro Islamic Liberation Front. It elected its first parliament in September 2026. Its capital is Cotabato City. Sulu left the region in 2024 after a Supreme Court ruling.',
+      flag: 'maps/world/flags/ph-14.svg'
+    },
+    'Karakalpakstan': {
+      info: 'An autonomous republic in western Uzbekistan, home of the Karakalpak people, with its own parliament and constitution. Its capital is Nukus, and its land reaches the shrinking Aral Sea.',
+      flag: 'maps/world/flags/uz-qr.svg'
+    },
+    'Kurdistan Region': {
+      info: 'The autonomous region of Iraq\'s Kurds, with its own parliament and president, recognised in Iraq\'s constitution of 2005. Its capital is Erbil. Kirkuk and other areas that both the Kurdistan Region and Iraq\'s government claim are not part of it here.',
+      flag: 'maps/world/flags/iq-kr.svg'
+    },
+    'Kashmir': {
+      info: 'A region in the Himalayas and the Karakoram that India, Pakistan, and China claim, in whole or in part. India holds the largest part, in the south and east (Jammu and Kashmir, and Ladakh), Pakistan the north-west (Azad Kashmir and Gilgit-Baltistan), and China the far east (Aksai Chin) and a valley in the north (the Shaksgam Valley). On the maps of UN countries, each part is with the country that holds it.',
+      flag: ''
+    },
     'Abkhazia': {
       capital: { name: 'Sukhumi', lat: 43.02, lon: 41.02, info: '' },
       info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
@@ -179,7 +215,7 @@
     },
     'China': {
       capital: { name: 'Beijing', lat: 39.9017, lon: 116.3942, info: '' },
-      info: 'Hong Kong and Macau are separate places on the maps of all countries and territories.',
+      info: 'Hong Kong, Macau, and Hainan are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold. Tibet, in the south-west, is one of China\'s five autonomous regions.',
       flag: 'maps/world/flags/cn.svg'
     },
     'Christmas Island': {
@@ -211,7 +247,7 @@
     },
     'India': {
       capital: { name: 'New Delhi', lat: 28.6, lon: 77.2, info: '' },
-      info: 'The Andaman and Nicobar Islands are a separate place on the maps of all countries and territories.',
+      info: 'The Andaman and Nicobar Islands and Lakshadweep are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold.',
       flag: 'maps/world/flags/in.svg'
     },
     'Indonesia': {
@@ -226,7 +262,7 @@
     },
     'Iraq': {
       capital: { name: 'Baghdad', lat: 33.3406, lon: 44.3919, info: '' },
-      info: '',
+      info: 'The Kurdistan Region is a separate place on the maps of all countries and territories. Kirkuk and some other areas are claimed by both the Kurdistan Region and Iraq\'s government; on these maps they are part of Iraq.',
       flag: 'maps/world/flags/iq.svg'
     },
     'Israel': {
@@ -236,7 +272,7 @@
     },
     'Japan': {
       capital: { name: 'Tokyo', lat: 35.687, lon: 139.7495, info: '' },
-      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps.',
+      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.',
       flag: 'maps/world/flags/jp.svg'
     },
     'Jordan': {
@@ -324,7 +360,7 @@
     },
     'Pakistan': {
       capital: { name: 'Islamabad', lat: 33.6894, lon: 73.0806, info: '' },
-      info: '',
+      info: 'On the maps of all countries and territories, Kashmir is one place, with the parts that India, Pakistan, and China hold.',
       flag: 'maps/world/flags/pk.svg'
     },
     'Palestine': {
@@ -334,7 +370,7 @@
     },
     'Philippines': {
       capital: { name: 'Manila', lat: 14.6061, lon: 120.9803, info: '' },
-      info: '',
+      info: 'Bangsamoro is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ph.svg'
     },
     'Qatar': {
@@ -344,11 +380,11 @@
     },
     'Russia': {
       capital: { name: 'Moscow', lat: 55.7541, lon: 37.6136, info: '' },
-      info: 'Russia is in both Europe and Asia. Its Asian part, Siberia, east of the Ural Mountains, is about three-quarters of its land, but most Russians live in its European part, west of the Urals, where Moscow is. This map is cut off in the north and east, so northern Siberia, Kamchatka and Chukotka don\'t show. Kaliningrad and Sakhalin are separate places on the maps of all countries and territories.',
+      info: 'Russia is in both Europe and Asia. Its Asian part, Siberia, east of the Ural Mountains, is about three-quarters of its land, but most Russians live in its European part, west of the Urals, where Moscow is. This map is cut off in the north and east, so northern Siberia, Kamchatka, and Chukotka don\'t show. Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/ru.svg'
     },
-    'Sakhalin': {
-      info: '',
+    'Sakhalin and the Kuril Islands': {
+      info: 'Russia\'s Sakhalin Oblast: the island of Sakhalin and the Kuril Islands, a chain that runs to Japan\'s Hokkaido. Japan claims the four southern Kurils (its Northern Territories), which the Soviet Union took in 1945. The flag is the Sakhalin Oblast\'s.',
       flag: 'maps/world/flags/ru-sak.svg'
     },
     'Saudi Arabia': {
@@ -363,7 +399,7 @@
     },
     'South Korea': {
       capital: { name: 'Seoul', lat: 37.5683, lon: 126.9978, info: '' },
-      info: 'Seoul is the capital. Many government ministries have moved to Sejong, a city built to be the administrative capital.',
+      info: 'Seoul is the capital. Many government ministries have moved to Sejong, a city built to be the administrative capital. Jeju is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/kr.svg'
     },
     'South Ossetia': {
@@ -420,7 +456,7 @@
     },
     'Uzbekistan': {
       capital: { name: 'Tashkent', lat: 41.3038, lon: 69.2688, info: '' },
-      info: '',
+      info: 'Karakalpakstan is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/uz.svg'
     },
     'Vietnam': {
@@ -430,7 +466,7 @@
     },
     'Yemen': {
       capital: { name: 'Sanaa', lat: 15.3567, lon: 44.2046, info: '' },
-      info: '',
+      info: 'The Socotra Archipelago is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ye.svg'
     },
     'Golan Heights': {

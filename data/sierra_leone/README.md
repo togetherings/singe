@@ -14,8 +14,25 @@ Licence: **CC BY-IGO** (<https://creativecommons.org/licenses/by/3.0/igo/>). The
 data; the original publishers do not endorse them. Please keep this attribution and the list of changes below.
 
 ## Used by
-`tools/sierra_leone.py` (the districts map) and `tools/sierra_leone_coast.py` (the coast and islands map:
-`python3 tools/sierra_leone_coast.py FOLDER`, with this zip unzipped into FOLDER).
+`tools/sierra_leone.py` (the districts map), `tools/sierra_leone_coast.py` (the coast, rivers, and lakes map), and
+`tools/sierra_leone_physical.py` (the data in `physical/`), with this zip unzipped into FOLDER:
+
+    python3 tools/sierra_leone_physical.py FOLDER DEM HYDRORIVERS HYDROLAKES   # (only to remake physical/: see the tool)
+    python3 tools/sierra_leone_coast.py FOLDER
+    python3 tools/sierra_leone_land.py
+
+## physical/: SINGE's own data for the physical maps
+Made by `tools/sierra_leone_physical.py` from the Copernicus GLO-90 elevation model, HydroRIVERS, and HydroLAKES (which
+are not in this repository: the tool says where to get them) and the boundaries here; `docs/SIERRA_LEONE_PHYSICAL.md`
+explains every line. CREDITS.md has the credits.
+
+| File | Contents |
+|---|---|
+| `physical/land_regions.geojson` | The four land regions: coastal swamps, interior plains, interior plateau, Sierra Leone Peninsula Mountains. |
+| `physical/ranges.geojson` | The nine mountain ranges. |
+| `physical/peaks.geojson` | Bintumani, Sankanbiriwa, and Picket Hill: where the elevation data is highest, with the official heights. |
+| `physical/lakes.geojson` | Lake Sonfon and the Bumbuna reservoir (from the elevation data), Lake Mape and Lake Mabesi (HydroLAKES). |
+| `physical/rivers.geojson` | The eight main rivers (named) and the main tributaries (unnamed): HydroRIVERS' main stems, simplified. |
 
 ## What is here
 | File | Contents |
@@ -23,13 +40,13 @@ data; the original publishers do not endorse them. Please keep this attribution 
 | `sle_admin_boundaries_unofficial.geojson.zip` | The full package, with the same 14 files and fields as the original HDX download (`sle_admin0` to `sle_admin4`, their `_em` edge-matched versions, `sle_adminlines`, `sle_adminlines_em`, `sle_adminpoints`, `sle_admincapitals`). |
 | `sle_admin2.geojson` | Districts (18), unzipped for easy viewing on GitHub. |
 | `sle_admin3.geojson` | Chiefdoms (176 chiefdoms), unzipped. |
-| `sle_admincapitals.geojson` | National, provincial and **district capitals**, unzipped. |
+| `sle_admincapitals.geojson` | National, provincial, and **district capitals**, unzipped. |
 
 Every feature that was changed has an extra last field, `unofficial_change`, saying what changed (empty for untouched
 features). The files are the same as the original in every other way (WGS84 longitude/latitude, same field order).
 
 ## Changes from the original (v02)
-1. **New Bandajuma District** (Southern Province), made from chiefdoms of Bo, Pujehun and Kenema Districts:
+1. **New Bandajuma District** (Southern Province), made from chiefdoms of Bo, Pujehun, and Kenema Districts:
    Wonde (Bo); Sowa, Pejeh (Futa Peje), Barri, Makpele, Soro Gbema (Pujehun); Langrama, Niawa, Tunkia (Kenema).
    Capital: Bandajuma (7.572, -11.651).
 2. **New Kpanguima District** (Eastern Province; also spelled Kpanguma or Panguma), made from chiefdoms of Kenema and
@@ -50,7 +67,7 @@ features). The files are the same as the original in every other way (WGS84 long
    Chiefdoms that continue an old name (Mongo, Neya, Nieni, Njaluahun) keep their original P-code; all new chiefdoms have none.
    **Other chiefdom splits around the country are not covered by this release.**
 8. District and province outlines (`admin2`, `admin1`) are re-drawn by merging chiefdom pieces; Kenema, Kailahun, Bo,
-   Pujehun, Bombali, Koinadugu, Falaba and Karene Districts and the Eastern, Southern, Northern and North Western
+   Pujehun, Bombali, Koinadugu, Falaba, and Karene Districts and the Eastern, Southern, Northern, and North Western
    Provinces therefore differ from the original. Districts and provinces that did not change are copied unchanged.
 9. `area_sqkm` of re-drawn features is the sum of the `area_sqkm` of their sections. `center_lat` / `center_lon` of
    re-drawn features were recalculated.

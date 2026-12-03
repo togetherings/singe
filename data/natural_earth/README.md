@@ -9,11 +9,11 @@ game's zips (`data/*` is in `exclude` in edugame.json). Unzip them before use.
 | File | Used by |
 |---|---|
 | `ne_10m_admin_0_countries.geojson.zip` | `tools/world.py`: every border and island of `maps/world/shapes.js` (the World and Africa maps) |
-| `ne_10m_admin_0_disputed_areas.geojson.zip` | `tools/world.py --disputed`: *Admin 0 – Disputed Areas* (the whole file): the lines inside Moldova and Georgia along which Transnistria, Abkhazia and South Ossetia are cut out (`BREAKAWAY_CUT`), the line along which Western Sahara is cut off Morocco, the outlines that pick Crimea, Ceuta, Melilla and Isla del Perejil out of Russia and Spain, and the Golan Heights' outline, cut out of Israel with shapely (`AREA_CUT`) |
+| `ne_10m_admin_0_disputed_areas.geojson.zip` | `tools/world.py --disputed`: *Admin 0 – Disputed Areas* (the whole file): the lines inside Moldova and Georgia along which Transnistria, Abkhazia, and South Ossetia are cut out (`BREAKAWAY_CUT`), the line along which Western Sahara is cut off Morocco, the outlines that pick Crimea, Ceuta, Melilla, and Isla del Perejil out of Russia and Spain, and the Golan Heights' outline, cut out of Israel with shapely (`AREA_CUT`) |
 | (the same file) | `tools/globe.py`: the land of the Continents and Tectonic plates maps (`maps/continents/`, `maps/plates/`; see `data/pb2002/README.md`) |
-| `ne_10m_geography_marine_polys.geojson.zip` | `tools/globe.py`: the oceans and seas of the Oceans and Seas maps (`maps/oceans/shapes.js`) |
+| `ne_10m_admin_1_autonomous_regions.geojson.zip` | `tools/world.py --admin1`: Natural Earth's *Admin 1 – States, Provinces* (5.1.2), cut down to Iraq, Uzbekistan, Moldova, and the Philippines (their provinces' names and codes only): the province lines along which the Kurdistan Region, Karakalpakstan, Gagauzia, and Bangsamoro are cut out of their countries (`AREA_SPLITS`) |
 | `ne_10m_lakes.geojson.zip` | `tools/world.py --lakes`: the lakes that cross borders, and the Great Lakes |
-| `ne_10m_admin_0_map_units_british_isles.geojson.zip` | `tools/british_isles.py`: Natural Earth's *Admin 0 – Map Units* (the UK as England, Scotland, Wales and N. Ireland), only the 17 units that reach the British Isles map's area |
+| `ne_10m_admin_0_map_units_british_isles.geojson.zip` | `tools/british_isles.py`: Natural Earth's *Admin 0 – Map Units* (the UK as England, Scotland, Wales, and N. Ireland), only the 17 units that reach the British Isles map's area |
 | `ne_10m_admin_1_cornwall.geojson.zip` | `tools/british_isles.py`: Cornwall alone, from *Admin 1 – States, Provinces* |
 | `ne_10m_admin_1_france_area.geojson.zip` | `tools/france.py`: *Admin 1 – States, Provinces* for France (all 101 departments, overseas included) and its neighbours' provinces near the map (and Suriname's and Brazil's near French Guiana) |
 | `ne_10m_populated_places_simple.zip` | `tools/world_settings.py`: the capitals in the first version of `maps/world/settings.js` (hand-edited since) |
@@ -21,6 +21,7 @@ game's zips (`data/*` is in `exclude` in edugame.json). Unzip them before use.
 Rebuild the World map's shapes (from the repository's top folder, after unzipping into `/tmp/ne`):
 
     python3 tools/world.py /tmp/ne/ne_10m_admin_0_countries.geojson --lakes /tmp/ne/ne_10m_lakes.geojson \
+        --admin1 /tmp/ne/ne_10m_admin_1_autonomous_regions.geojson \
         --disputed /tmp/ne/ne_10m_admin_0_disputed_areas.geojson --out maps/world/shapes.js
 
 Rebuild the British Isles map's shapes (needs `pip install shapely`):

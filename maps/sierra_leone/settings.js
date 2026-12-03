@@ -46,7 +46,7 @@
   name: 'Sierra Leone',
   blurb: 'Find the 18 districts',
   image: 'maps/sierra_leone/flag.svg',
-  credit: 'Boundaries: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). License: CC BY-IGO. UNOFFICIAL, modified by SINGE from the best public data available: Karene, Bombali, Falaba and Koinadugu districts redrawn for the split of Gbanti Kamaranka and Nieni chiefdoms; new Bandajuma and Kpanguima districts (with the new Jahn Chiefdom) added.',
+  credit: 'Boundaries: Sierra Leone - Subnational Administrative Boundaries (COD-AB), Government of Sierra Leone / OCHA / ITOS, via the Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). License: CC BY-IGO. UNOFFICIAL, modified by SINGE from the best public data available: Karene, Bombali, Falaba, and Koinadugu districts redrawn for the split of Gbanti Kamaranka and Nieni chiefdoms; new Bandajuma and Kpanguima districts (with the new Jahn Chiefdom) added.',
   orientation: 'vertical',
   zoom_levels: 4,
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
@@ -147,7 +147,7 @@
     'Bandajuma': {
       province: 'Southern',
       capital: { name: 'Bandajuma', lat: 7.572, lon: -11.651, info: '' },
-      info: 'A new district, established in 2026, made from the Wonde (Bo), Sowa, Pejeh (Futa Peje), Barri, Makpele and Soro Gbema (Pujehun), and Langrama, Niawa and Tunkia (Kenema) chiefdoms. Its boundary here is unofficial and drawn from the best public data available.',
+      info: 'A new district, established in 2026, made from the Wonde (Bo), Sowa, Pejeh (Futa Peje), Barri, Makpele, and Soro Gbema (Pujehun), and Langrama, Niawa, and Tunkia (Kenema) chiefdoms. Its boundary here is unofficial and drawn from the best public data available.',
       flag: ''
     },
     'Western Area Rural': {

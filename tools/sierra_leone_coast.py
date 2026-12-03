@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Make the shapes of Sierra Leone's coast map: maps/sierra_leone_coast/shapes.js.
+"""Make the shapes of Sierra Leone's coast, rivers, and lakes map: maps/sierra_leone_coast/shapes.js.
 
     python3 tools/sierra_leone_coast.py FOLDER
 
   FOLDER   the unzipped data/sierra_leone/sle_admin_boundaries_unofficial.geojson.zip (sle_admin0, 2, 3 .geojson)
 
-Needs shapely. Everything comes from SINGE's own Sierra Leone boundary data (CC BY-IGO, see data/sierra_leone/README.md),
-with lines drawn here by hand where the data has none (the owner's choices, 2026-11-30):
+It also reads the rivers and lakes in data/sierra_leone/physical/ (made by tools/sierra_leone_physical.py). Needs shapely.
+The coast comes from SINGE's own Sierra Leone boundary data (CC BY-IGO, see data/sierra_leone/README.md), with lines
+drawn here where the data has none (the owner's choices, 2026-11-30 and 2026-12-03; docs/SIERRA_LEONE_PHYSICAL.md):
 
-  Water (bays and estuaries): an outline drawn by hand round each, with the land cut out of it, so the coast is the
-    data's. The Sierra Leone River runs from the line between Cape Sierra Leone and Tagrin Point up to where the Rokel and
-    Port Loko Creek meet; the Scarcies estuary is where the Great and Little Scarcies meet the sea; Yawri Bay runs from
-    the Peninsula's south tip to the Shenge Peninsula; the Sherbro River is the water behind Sherbro Island.
+  Estuaries and bays: the water behind a straight mouth line between two headlands (ESTUARIES: the first edges of each
+    outline are its mouths; the rest of the outline lies on land), with the land cut out, so the coast and every creek
+    joined to the water are the data's own. The Sherbro River Estuary's outline follows Sherbro Island's south shore.
+  Rivers: the eight main rivers, as bands about 1.3 km wide (wider for more water), cut where they reach an estuary or a
+    lake (a river's end near a lake is joined to its edge). The main tributaries are drawn faint, not in the game. The
+    Moa River runs round Tiwai Island.
+  Lakes: Lake Sonfon and the Bumbuna reservoir are drawn about 450 m wider on every side than they are (LAKE_WIDER), so
+    they show beside their rivers, and have a circle while small on screen; Lake Mape and Lake Mabesi as they are.
   Shores and peninsulas: the Freetown Peninsula is the Western Area west of 12.97 W (its neck at Waterloo); the Bullom
     Shore is Kaffu Bullom chiefdom; the Shenge Peninsula is the land west of 12.78 W at Shenge; Turner's Peninsula is
     the land within about 4 km of the open sea from Sherbro Island to Sulima (the data has no lagoons to divide it).
@@ -33,18 +38,26 @@ from shapely.affinity import scale as shp_scale
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BOUNDS = [-13.40, 6.85, -11.15, 9.15]       # west, south, east, north
+BOUNDS = [-13.45, 6.85, -10.20, 10.05]      # west, south, east, north: the whole country
 K = 500                                     # map units per degree (as the districts map)
 
-WATER = {
-    'Sierra Leone River': [(-13.300, 8.488), (-13.163, 8.512), (-13.12, 8.56), (-13.05, 8.60), (-12.97, 8.62),
-                           (-12.90, 8.60), (-12.88, 8.53), (-12.95, 8.44), (-13.05, 8.39), (-13.13, 8.44), (-13.22, 8.48)],
-    'Scarcies estuary': [(-13.285, 8.84), (-13.285, 8.96), (-13.15, 8.975), (-13.05, 8.93), (-13.05, 8.86), (-13.16, 8.84)],
-    'Yawri Bay': [(-13.155, 8.163), (-13.07, 8.262), (-12.97, 8.255), (-12.89, 8.15), (-12.87, 8.0), (-12.92, 7.93),
-                  (-12.975, 7.915)],
-    'Sherbro River': [(-12.975, 7.905), (-12.945, 7.62), (-12.85, 7.665), (-12.6, 7.665), (-12.5, 7.62), (-12.45, 7.5),
-                      (-12.41, 7.40), (-12.33, 7.42), (-12.30, 7.6), (-12.4, 7.75), (-12.6, 7.82), (-12.8, 7.88)],
-}
+# ESTUARIES: (outline, number of mouth lines at its start). The outline's first points are the mouths' ends (headlands);
+# the rest lies on land, far enough inland to take in every creek. 'SHERBRO_SOUTH' stands for Sherbro Island's south
+# shore, from Cape St Ann to the island's south-east tip, so the open sea south of the island is not in the estuary.
+ESTUARIES = {
+    'Sierra Leone River Estuary': [(-13.300, 8.497), (-13.156, 8.513), (-13.16, 8.72), (-12.80, 8.72), (-12.80, 8.33),
+                                   (-13.20, 8.33), (-13.22, 8.46)],                     # Cape Sierra Leone - Tagrin Point
+    'Scarcies River Estuary': [(-13.262, 8.950), (-13.236, 8.905), (-13.205, 8.857), (-13.10, 8.80), (-12.95, 8.80),
+                               (-12.95, 9.10), (-13.27, 9.10)],                         # across Kortimaw Island
+    'Yawri Bay': [(-13.166, 8.170), (-12.956, 7.921), (-12.85, 7.905), (-12.70, 7.85), (-12.65, 8.0), (-12.82, 8.10),
+                  (-12.90, 8.30), (-13.10, 8.30)],                                       # Cape Shilling - Shenge Point
+    'Sherbro River Estuary': [(-12.956, 7.921), 'SHERBRO_SOUTH', (-12.50, 7.376), (-12.45, 7.382), (-12.30, 7.36),
+                              (-12.25, 7.85), (-12.70, 7.85), (-12.85, 7.905)],          # Shenge Point - Cape St Ann, and
+}                                                                                         # the gap by Turner's Peninsula
+LAKE_WIDER = {'Lake Sonfon': 0.004, 'Bumbuna reservoir': 0.004}     # degrees added on every side (about 450 m)
+RIVER_HALF = 0.0055                         # half the width of a river band (degrees), plus up to RIVER_MORE for more water
+RIVER_MORE = 0.003
+TRIBUTARY_HALF = 0.0025
 TIWAI = (-11.35, 7.55)                      # its middle: an oval along the river (to the south-west)
 
 
@@ -98,8 +111,47 @@ def main():
         return unary_union([p for p in islands[2:] if p.within(b) or p.intersection(b).area > 0.5 * p.area])
 
     places = []      # (name, kind, geometry, point or None for a circle)
-    for name, ring in WATER.items():
-        places.append((name, 'water', Polygon(ring).buffer(0).difference(land), None))
+    waters = {}
+    for name, ring in ESTUARIES.items():
+        if 'SHERBRO_SOUTH' in ring:
+            cs = list(sherbro.exterior.coords)[:-1]
+            iw = min(range(len(cs)), key=lambda i: cs[i][0])                                   # Cape St Ann
+            ie = min(range(len(cs)), key=lambda i: (cs[i][0] + 12.578) ** 2 + (cs[i][1] - 7.383) ** 2)   # south-east tip
+            arcs = [cs[iw:ie + 1] if iw <= ie else cs[iw:] + cs[:ie + 1], (cs[ie:iw + 1] if ie <= iw else cs[ie:] + cs[:iw + 1])[::-1]]
+            south = min(arcs, key=lambda r: sum(y for x, y in r) / len(r))
+            k = ring.index('SHERBRO_SOUTH')
+            ring = ring[:k] + south + ring[k + 1:]
+        water = Polygon(ring).buffer(0).difference(land)
+        main = max(parts(water), key=lambda p: p.area)
+        waters[name] = main
+        places.append((name, 'water', main, None))
+    # lakes and rivers (data/sierra_leone/physical/)
+    phys = os.path.join(ROOT, 'data', 'sierra_leone', 'physical')
+    lakes = []
+    for f in load(phys, 'lakes'):
+        n = f['properties']['name']
+        g = shape(f['geometry']).buffer(LAKE_WIDER.get(n, 0))
+        lakes.append((n, g))
+    lake_all = unary_union([g for n, g in lakes])
+    est_all = unary_union(list(waters.values()))
+    rivers, tributaries = [], []
+    for f in load(phys, 'rivers'):
+        line = shape(f['geometry']).difference(est_all).difference(lake_all.buffer(0.006))
+        segs = []
+        for l in [q for q in getattr(line, 'geoms', [line]) if q.geom_type == 'LineString' and q.length > 0.03]:
+            cs = list(l.coords)
+            for end in (0, -1):                                      # a river's end near a lake: joined to its edge
+                pt = Point(cs[end])
+                if 0 < lake_all.distance(pt) < 0.012:
+                    q = lake_all.boundary.interpolate(lake_all.boundary.project(pt))
+                    cs.insert(0, (q.x, q.y)) if end == 0 else cs.append((q.x, q.y))
+            segs.append(LineString(cs))
+        if f['properties']['kind'] == 'main':
+            flow = f['properties']['flow_m3s']
+            band = unary_union([q.buffer(RIVER_HALF + RIVER_MORE * min(flow, 900) / 900, cap_style='round') for q in segs])
+            rivers.append((f['properties']['name'], band))
+        else:
+            tributaries.append(unary_union([q.buffer(TRIBUTARY_HALF) for q in segs]))
     west = [g for n, g in districts if n.startswith('Western Area')]
     peninsula = max(parts(unary_union(west).intersection(box(-13.4, 8.1, -12.97, 8.55))), key=lambda p: p.area)
     places.append(('Freetown Peninsula', 'land', peninsula, None))
@@ -125,6 +177,12 @@ def main():
     oval = shp_scale(Point(TIWAI).buffer(1, 32), 0.024, 0.014)
     oval = Polygon([((x - TIWAI[0]) * math.cos(0.6) - (y - TIWAI[1]) * math.sin(0.6) + TIWAI[0],
                      (x - TIWAI[0]) * math.sin(0.6) + (y - TIWAI[1]) * math.cos(0.6) + TIWAI[1]) for x, y in oval.exterior.coords])
+    for i, (n, g) in enumerate(rivers):                  # the Moa River runs round Tiwai Island
+        if n.startswith('Moa River'):
+            rivers[i] = (n, unary_union([g, oval.buffer(RIVER_HALF + RIVER_MORE)]).difference(oval))
+    places += [(n, 'river', g, None) for n, g in rivers]
+    for n, g in lakes:
+        places.append((n, 'lake', g, g.representative_point() if n in LAKE_WIDER else None))
     places.append(('Tiwai Island', 'land', oval, Point(TIWAI)))
     # capes: the coastline's own points
     pen_pts = [Point(c) for c in peninsula.exterior.coords if c[1] > 8.47]
@@ -139,16 +197,19 @@ def main():
         rest = g.intersection(land).difference(taken)
         if not rest.is_empty:
             regions.append({'name': name + ' District', 'd': path(rest, 0.002), 'off': 1})
-    river = oval.buffer(0.004).difference(oval)      # the Moa round Tiwai Island
-    regions.append({'name': 'Moa River', 'd': path(river, 0.0005), 'off': 1, 'kind': 'water'})
+    for i, g in enumerate(tributaries):               # the main tributaries: faint, not in the game
+        regions.append({'name': 'Tributary %d' % (i + 1), 'd': path(g, 0.001), 'off': 1, 'kind': 'river'})
     for name, kind, g, pt in places:
         r = {'name': name}
-        if kind == 'water':
-            r['kind'] = 'water'
+        if kind in ('water', 'river', 'lake'):
+            r['kind'] = kind
         if g is not None:
-            r['d'] = path(g, 0.0008 if size(g) < 40 else 0.002)
+            r['d'] = path(g, 0.0008 if size(g) < 40 or kind in ('water', 'river', 'lake') else 0.002)
             r['sz'] = size(g)
-            if r['sz'] < 40:
+            if kind == 'lake' and name in LAKE_WIDER:      # its circle shows while the lake is narrow on screen
+                b = g.bounds
+                r['sz'] = round(min(b[2] - b[0], b[3] - b[1]) * K, 1)
+            if r['sz'] < 40 or kind == 'river':          # (a river: a wide invisible edge, so it is easy to tap)
                 r['small'] = 1
         else:
             r['d'] = ''
@@ -160,10 +221,11 @@ def main():
     dest = os.path.join(ROOT, 'maps', 'sierra_leone_coast', 'shapes.js')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, 'w', encoding='utf-8') as f:
-        f.write('/* Map SHAPES file for Sierra Leone\'s coast, generated by tools/sierra_leone_coast.py - do not edit by hand.\n'
-                '   From SINGE\'s Sierra Leone boundary data (data/sierra_leone/, CC BY-IGO), with lines drawn by hand: the tool\n'
-                '   says where. Fields as in maps/sierra_leone/shapes.js, and: kind "water" (a bay or estuary), off (grey, not in\n'
-                '   the game), mk (where a small place\'s circle goes, in map units) and sz (its size in map units). A cape is a\n'
+        f.write('/* Map SHAPES file for Sierra Leone\'s coast, rivers, and lakes, generated by tools/sierra_leone_coast.py - do not\n'
+                '   edit by hand. From SINGE\'s Sierra Leone boundary data (data/sierra_leone/, CC BY-IGO), HydroRIVERS, HydroLAKES\n'
+                '   and Copernicus GLO-90 (data/sierra_leone/physical/), with lines drawn by hand: the tool says where. Fields as in\n'
+                '   maps/sierra_leone/shapes.js, and: kind "water" (a bay or estuary), "river" or "lake", off (grey or faint, not\n'
+                '   in the game), mk (where a small place\'s circle goes, in map units) and sz (its size in map units). A cape is a\n'
                 '   circle only (no outline). */\n')
         f.write('(window.GeoMapShapes = window.GeoMapShapes || []).push(' + json.dumps(out, separators=(',', ':'), ensure_ascii=False) + ');\n')
     print(dest, os.path.getsize(dest) // 1024, 'KB')

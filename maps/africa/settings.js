@@ -92,7 +92,7 @@
     },
     africa: {
       name: 'Africa: UN countries',
-      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal and France',
+      blurb: 'Find the 54 countries of Africa, and 6 places that belong to Spain, Portugal, and France',
       orientation: 'vertical',
       in_game: [
         'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon',
@@ -110,20 +110,28 @@
       blurb: 'Find every country and territory of Africa',
       orientation: 'vertical',
       in_game: [
-        'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cameroon',
+        'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabinda', 'Cabo Verde', 'Cameroon',
         'Canary Islands', 'Central African Republic', 'Ceuta', 'Chad', 'Comoros', 'Côte d\'Ivoire',
         'Democratic Republic of the Congo', 'Djibouti', 'Egypt', 'Equatorial Guinea', 'Eritrea', 'Eswatini',
         'Ethiopia', 'Gabon', 'Ghana', 'Guinea', 'Guinea-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Libya', 'Madagascar',
         'Madeira', 'Malawi', 'Mali', 'Mauritania', 'Mauritius', 'Mayotte', 'Melilla', 'Morocco', 'Mozambique',
-        'Namibia', 'Niger', 'Nigeria', 'Republic of the Congo', 'Rwanda', 'Réunion', 'Saint Helena', 'Senegal',
+        'Namibia', 'Niger', 'Nigeria', 'Republic of the Congo', 'Réunion', 'Rwanda', 'Saint Helena', 'Senegal',
         'Seychelles', 'Sierra Leone', 'Somalia', 'Somaliland', 'South Africa', 'South Sudan', 'Sudan',
         'São Tomé and Príncipe', 'Tanzania', 'The Gambia', 'Togo', 'Tristan da Cunha', 'Tunisia', 'Uganda',
-        'Western Sahara', 'Zambia', 'Zimbabwe'
+        'Western Sahara', 'Zambia', 'Zanzibar', 'Zimbabwe'
       ]
     }
   },
 
   regions: {
+    'Cabinda': {
+      info: 'An exclave of Angola, between the Republic of the Congo and the Democratic Republic of the Congo, rich in oil. A separatist movement wants it to be independent. It has no flag of its own other than the separatists\'.',
+      flag: ''
+    },
+    'Zanzibar': {
+      info: 'The islands of Unguja (often itself called Zanzibar) and Pemba. Zanzibar united with Tanganyika in 1964 to form Tanzania, and it has its own president and parliament for its own affairs.',
+      flag: 'maps/world/flags/tz-zanzibar.svg'
+    },
     'Algeria': {
       capital: { name: 'Algiers', lat: 36.765, lon: 3.0486, info: '' },
       info: '',
@@ -131,7 +139,7 @@
     },
     'Angola': {
       capital: { name: 'Luanda', lat: -8.8363, lon: 13.2325, info: '' },
-      info: '',
+      info: 'Cabinda, its exclave, is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ao.svg'
     },
     'Benin': {
@@ -403,7 +411,7 @@
     },
     'Tanzania': {
       capital: { name: 'Dodoma', lat: -6.1630, lon: 35.7516, info: '' },
-      info: 'Formed in 1964, when Tanganyika and Zanzibar united. Dodoma is the capital; Dar es Salaam, the former capital, is the largest city.',
+      info: 'Formed in 1964, when Tanganyika and Zanzibar united. Dodoma is the capital; Dar es Salaam, the former capital, is the largest city. Zanzibar is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/tz.svg'
     },
     'The Gambia': {

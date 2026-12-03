@@ -12,7 +12,7 @@
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
   id: 'british_isles',
   name: 'British Isles',
-  blurb: 'Find the nations, islands and Crown Dependencies of Great Britain and Ireland',
+  blurb: 'Find the nations, islands, and Crown Dependencies of Great Britain and Ireland',
   credit: 'Boundaries: Natural Earth 5.1.2 (public domain, naturalearthdata.com); Cornwall from its admin-1 border. Flags: Wikipedia (public domain).',
   image: 'maps/british_isles/flag.svg',   // the UK's and Ireland's flags, split diagonally (made from maps/world/flags/gb.svg and ie.svg)
   orientation: 'vertical',
@@ -86,7 +86,7 @@
     },
     'Hebrides': {
       capital: { name: 'Stornoway', lat: 58.209, lon: -6.387, info: '' },
-      info: 'Islands off the west coast of Scotland: the Outer Hebrides (Na h-Eileanan Siar) and the Inner Hebrides (Skye, Mull, Islay and others). The flag is the Western Isles Council\'s, of the Outer Hebrides.',
+      info: 'Islands off the west coast of Scotland: the Outer Hebrides (Na h-Eileanan Siar) and the Inner Hebrides (Skye, Mull, Islay, and others). The flag is the Western Isles Council\'s, of the Outer Hebrides.',
       flag: 'maps/world/flags/gb-els.svg'
     },
     'Orkney Islands': {

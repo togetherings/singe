@@ -41,9 +41,11 @@ PACKAGES = {
                       ["Amérique du Nord", "Amérique centrale"]),
     "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
-    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories and islands"],
+    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories, and islands",
+               "World: territories and other places"],
               ["Continents", "Plaques tectoniques"]),
-    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast and islands"], ["Sierra Leone", "Sierra Leone : côte et îles"]),
+    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
+                     ["Sierra Leone", "Sierra Leone : côte, rivières et lacs"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
@@ -56,29 +58,29 @@ TITLES = {"europe": ("Europe", "Europe"), "asia": ("Asia", "Asie"), "africa": ("
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
-               (50, [-24.8, 34, 59, 71.5], ["svalbard", "azores"]), (74, [-24.8, 34, 59, 71.5], ["svalbard", "azores"])]
+               (50, [-24.8, 34, 59, 71.5], ["svalbard", "azores"]), (75, [-24.8, 34, 59, 71.5], ["svalbard", "azores"])]
 # The Africa maps (windows on the World map): how many places each asks about (with the Canary Islands, Madeira,
 # Ceuta, Melilla, Réunion and Mayotte on the UN maps, named with their country).
-AFRICA_TOTALS = [10, 15, 9, 16, 10, 60, 64]
+AFRICA_TOTALS = [10, 15, 9, 16, 10, 60, 66]
 # The North America and South America maps: how many places each asks about, the box set by hand, the cut-out boxes,
 # and places of other countries asked about on the UN maps (named with their country).
 NA_MAPS = [(3, [-158, 14, -50, 70], [], []), (8, [-93.5, 6.5, -77, 18.6], [], ["San Andrés and Providencia"]),
            (5, [-85.5, 17, -65.1, 27.5], [], []),
            (13, [-70.5, 9.8, -59.2, 18.9], [], ["Guadeloupe", "Martinique", "Saba", "Sint Eustatius", "Bonaire"]),
            (29, [-158, 6, -10, 70], ["lesser_antilles"], ["Guadeloupe", "San Andrés and Providencia"]),
-           (47, [-158, 6, -10, 70], ["lesser_antilles"], [])]
+           (48, [-158, 6, -10, 70], ["lesser_antilles"], [])]
 # The Oceania maps cross 180 deg (east of it written as 180 + degrees): places asked about, the box, the cut-out boxes,
 # and places of other countries asked about on the UN maps.
 OC_MAPS = [(7, [112, -44.5, 182.5, 3.5], [], []), (6, [128, -12.5, 211, 29], [], ["Ogasawara/Bonin Islands"]),
            (6, [165, -48.5, 236, 29], ["easter_island"], ["Hawaii", "Easter Island/Rapa Nui"]),
            (19, [112, -48.5, 236, 30], ["easter_island"], ["Hawaii", "Easter Island/Rapa Nui", "Ogasawara/Bonin Islands"]),
-           (31, [112, -48.5, 236, 30], ["easter_island"], [])]
+           (32, [112, -48.5, 236, 30], ["easter_island"], [])]
 SA_MAPS = [(7, [-80, -4.5, -51, 13.5], [], ["French Guiana", "Bonaire"]), (4, [-86, -34.5, -34, 5.8], ["galapagos"], []),
            (4, [-81.5, -56.5, -52.5, -17], [], []), (15, [-86, -56.5, -34, 13.5], ["galapagos"], ["French Guiana"]),
            (21, [-86, -56.5, -34, 13.5], ["galapagos"], [])]
 # The Asia maps: how many places each asks about, and the box set by hand ("view": west, south, east, north) if any.
 ASIA_MAPS = [(9, [26, 30, 92, 62]), (5, None), (11, None), (8, None), (17, None), (50, [26, -13.5, 150, 62]),
-             (64, [26, -13.5, 150, 62])]
+             (72, [26, -13.5, 150, 62])]
 
 
 def check(browser, package, shots):
@@ -103,7 +105,7 @@ def check(browser, package, shots):
         game.locator("#menu h2:has-text('%s')" % TITLES[package][1]).wait_for()
         game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
         if package == "world":
-            assert game.locator(".langNote").count() == 2               # the World maps aren't translated yet: they say so
+            assert game.locator(".langNote").count() == 3               # the World maps aren't translated yet: they say so
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
         game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
@@ -127,14 +129,37 @@ def check(browser, package, shots):
             check_claimed(game)
         if package == "sierra-leone":
             check_coast(game, page, shots)
+        if package == "world":
+            check_world_other(game, page, shots)
         page.close()
     finally:
         server.shutdown()
 
 
+def check_world_other(game, page, shots):
+    """World: territories and other places: the UN countries are grey; the territories, the parts shown on their own
+    (Kashmir, Alaska), and the disputed places (Taiwan) are the game."""
+    card = game.locator(".mapCard").nth(6)
+    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    for name in ("France", "India", "Palestine"):
+        el = game.locator('.region[data-name="%s"]' % name).first
+        assert "inactive" in el.get_attribute("class"), name
+    for name in ("Kashmir", "Alaska", "Taiwan", "Greenland", "Zanzibar"):
+        el = game.locator('.region[data-name="%s"]' % name).first
+        assert "inactive" not in el.get_attribute("class"), name
+    total = int(game.locator("#total").inner_text())
+    assert 90 < total < 140, total
+    if shots:
+        page.screenshot(path=os.path.join(shots, "world-other.png"))
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+
+
 def check_asia(game):
     """Each Asia map asks about the right number of places; the maps with a "view" show that box (Russia cut off);
-    the "all" map asks about the parts and territories (Sakhalin, Christmas Island) that the UN map leaves grey."""
+    the "all" map asks about the parts and territories (Sakhalin and the Kuril Islands, Christmas Island, Kashmir) that the
+    UN map leaves grey or puts in their countries."""
     for i, (total, view) in enumerate(ASIA_MAPS):
         game.locator("#menu .mapCard").nth(i).locator(".modeBtn").nth(1).click()
         game.locator("#prompt:not(:empty)").wait_for()
@@ -143,11 +168,11 @@ def check_asia(game):
             box = [float(x) for x in game.locator("#mapBox svg").first.get_attribute("viewBox").split()]
             k = 20.0                                                     # the World map's units per degree
             assert abs(box[0] - (view[0] + 180) * k) < 1 and abs(box[2] - (view[2] - view[0]) * k) < 1, (i, box)
-        for name in ("Sakhalin", "Christmas Island", "Taiwan"):
+        for name in ("Sakhalin and the Kuril Islands", "Christmas Island", "Taiwan", "Kashmir", "Kurdistan Region"):
             el = game.locator('.region[data-name="%s"]' % name)
             if i == 6:
                 assert el.count() == 1 and "inactive" not in el.get_attribute("class"), name
-            elif name != "Sakhalin":                                     # (in UN scope Sakhalin is part of Russia)
+            elif name in ("Christmas Island", "Taiwan"):                 # (in UN scope the parts are in their countries)
                 assert el.count() == 0 or "inactive" in el.get_attribute("class"), (i, name)
         game.locator("#backBtn").click()
         game.locator("#menu .mapCard").first.wait_for()
@@ -298,7 +323,8 @@ PLAY_GLOBE = """async ([mapId, modelId]) => {
 
 
 def check_globe(game, page, shots):
-    """The globe maps (Continents, Tectonic plates): Learn first, the Learn page, a round, then the slider on the menu."""
+    """The globe maps (Continents, then Tectonic plates as boxes): Learn first, the Learn page, a round, then the slider
+    on the menu."""
     cont = game.locator(".mapCard").nth(0)
     assert cont.locator(".gBtn").count() == 1 and cont.locator(".gslider").count() == 0     # not played: only Play
     cont.locator(".gBtn").click()                                                            # ... which opens Learn
@@ -335,7 +361,7 @@ def check_globe(game, page, shots):
     assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
     assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
     assert "Played 1 time" in cont.locator(".gStatus").inner_text()
-    assert game.locator("#menuDone").inner_text() == "1 of 10 done"                          # 100%: the Continents goal
+    assert game.locator("#menuDone").inner_text() == "1 of 11 done"                          # 100%: the Continents goal
     if shots:
         page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
     cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
@@ -343,12 +369,14 @@ def check_globe(game, page, shots):
     assert game.locator("#total").inner_text() == "5"
     assert game.locator("#mapBox .region.off").count() > 0                                   # Antarctica: grey
     game.locator("#backBtn").click()
-    # Tectonic plates: two boards, one per model
+    # Tectonic plates: two boxes, each with its own board
     plates = game.locator(".mapCard").nth(1)
-    plates.locator(".gBtn").click()
+    assert plates.locator(".gBox").count() == 2 and plates.locator(".gslider").count() == 0
+    assert plates.locator(".gBox").nth(0).locator("b").inner_text() == "Major plates"
+    plates.locator(".gBox").nth(1).locator(".modeBtn").click()                               # not played: opens Learn
     game.locator("#learnTitle:has-text('Choose the plates')").wait_for()
-    assert game.locator("#learnSliderBox .gnode").count() == 2
-    game.locator("#learnSliderBox .gnode[data-model='all']").click()
+    assert game.locator("#learnSliderBox .gChoice").count() == 2
+    assert game.locator("#learnSliderBox .gChoice.cur").get_attribute("data-model") == "all"
     assert game.locator("#learnKey .keyItem").count() == 17
     game.locator("#learnPlay").click()
     game.locator("#prompt:not(:empty)").wait_for()
@@ -393,7 +421,9 @@ def check_oceans_seas(game, page, shots):
     game.locator("#learnPlay").click()
     game.locator("#prompt:not(:empty)").wait_for()
     assert game.locator("#total").inner_text() == "4"
-    assert game.locator("#mapBox .gcover").count() == 1                                      # the land over the water
+    assert game.locator("#mapBox .gcover:not(.glake)").count() == 1                          # the land over the water
+    assert game.locator("#mapBox .gcover.glake").count() == 1                                # and the Caspian Sea, a lake
+    assert game.locator("#mapBox .region.water.off.other").count() >= 1                      # the other seas (the Yellow Sea)
     assert page.frames[1].evaluate(PLAY_GLOBE, ["seas", "indian"]) == 4
     game.locator("#results:not(.hidden)").wait_for()
     game.locator("#menuBtn").click()
@@ -401,7 +431,7 @@ def check_oceans_seas(game, page, shots):
     box = seas.locator(".gBox").nth(2)
     assert box.locator(".gBoxLearn").count() == 1 and "met" in box.locator(".modeBtn").get_attribute("class")
     assert seas.locator(".gBoxLearn").count() == 1                                           # only the box that was played
-    assert game.locator("#menuDone").inner_text() == "3 of 10 done"
+    assert game.locator("#menuDone").inner_text() == "3 of 11 done"
     if shots:
         page.screenshot(path=os.path.join(shots, "world-seas-menu.png"))
     box.locator(".gBoxLearn").click()                                                        # its Learn button
@@ -411,12 +441,17 @@ def check_oceans_seas(game, page, shots):
 
 
 def check_coast(game, page, shots):
-    """Sierra Leone's coast: bays and estuaries (water), shores, islands and capes (circles)."""
+    """Sierra Leone's coast, rivers, and lakes: estuaries and a bay, rivers, and lakes (water), shores, islands, and capes
+    (circles); and its land and mountains: regions, ranges, and peaks (circles)."""
     card = game.locator(".mapCard").nth(1)
     card.locator(".modeBtn").nth(0).click()                                                  # Learn
     game.locator("#mapBox svg").wait_for()
-    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 4
-    assert game.locator("#mapBox .mk").count() >= 3                                          # the capes, at least
+    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 16              # 4 estuaries, 8 rivers, 4 lakes
+    assert game.locator("#mapBox .region.river:not(.inactive)").count() == 8
+    assert game.locator("#mapBox .region.lakeplace").count() == 4
+    assert game.locator("#mapBox .region.river.off").count() >= 7                           # the tributaries: faint
+    assert game.locator("#mapBox .mk").count() >= 5                                          # the capes and two lakes, at least
+    assert game.locator("#mapBox .mk[data-name='Bumbuna reservoir']").count() == 1
     game.locator("#mapBox .mk[data-name='Cape Sierra Leone']").dispatch_event("click")
     game.locator("#infoBack:not(.hidden)").wait_for()
     assert game.locator("#infoTitle").inner_text() == "Cap Sierra Leone"                    # (in French by now)
@@ -426,7 +461,24 @@ def check_coast(game, page, shots):
     game.locator("#backBtn").click()
     card.locator(".modeBtn").nth(1).click()                                                  # Regions
     game.locator("#prompt:not(:empty)").wait_for()
-    assert game.locator("#total").inner_text() == "18"
+    assert game.locator("#total").inner_text() == "30"
+    game.locator("#backBtn").click()
+    game.locator("#menu .mapCard").first.wait_for()
+    # the land and mountains map: 4 regions, 9 ranges, 3 peaks (circles)
+    card = game.locator(".mapCard").nth(2)
+    card.locator(".modeBtn").nth(0).click()                                                  # Learn
+    game.locator("#mapBox svg").wait_for()
+    assert game.locator("#mapBox .mk").count() == 3
+    game.locator("#mapBox .mk[data-name='Bintumani']").dispatch_event("click")
+    game.locator("#infoBack:not(.hidden)").wait_for()
+    assert "1 945 m" in game.locator("#infoText").inner_text() or "1,945 m" in game.locator("#infoText").inner_text()
+    game.locator("#infoClose").click()
+    if shots:
+        page.screenshot(path=os.path.join(shots, "sierra-leone-land.png"))
+    game.locator("#backBtn").click()
+    card.locator(".modeBtn").nth(1).click()                                                  # Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "16"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
 

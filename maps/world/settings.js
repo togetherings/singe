@@ -26,8 +26,12 @@
      insets            the fixed boxes under the map, which do not scroll or zoom: title of each box
      merge             in 'un' scope, more parts put into a country, with no border between them (Somaliland into
                        Somalia, as on the Africa maps). In 'all' scope they are places of their own.
-     variants          the map is listed twice in edugame.json's packages ("world" and "world_all"), with a
-                       different scope; each variant's name and blurb (translations: maps/world/lang/<code>.json)
+     variants          the map is listed three times in edugame.json's packages ("world" and "world_all", with a
+                       different scope, and "world_other"); each variant's name and blurb (translations:
+                       maps/world/lang/<code>.json)
+     not_un            (world_other) only the places that are NOT UN countries are in the game: the territories, the
+                       parts shown on their own (Alaska, Kashmir...) and the disputed places. The UN countries, Vatican
+                       City, and Palestine are grey. It uses 'all' scope.
    Region settings: only regions with a capital are listed. A capital is { name, lat, lon, info }.
    Capitals are Natural Earth populated places. Where a country has several capitals, the most populated
    city was used, except where it was wrong or the capital moved (South Africa -> Pretoria, not Johannesburg); a
@@ -68,8 +72,11 @@
   zoom_levels: 5,
   variants: {
     world: { name: 'World: UN countries', blurb: 'Find the 193 UN member countries, plus Vatican City and Palestine' },
-    world_all: { name: 'World: all countries, territories and islands',
-                 blurb: 'Find every country, territory and island of the world' }
+    world_all: { name: 'World: all countries, territories, and islands',
+                 blurb: 'Find every country, territory, and island of the world' },
+    world_other: { name: 'World: territories and other places',
+                   blurb: 'Find the places on the map of all countries and territories that are not UN countries',
+                   not_un: true }
   },
   insets: { caribbean: { title: 'Caribbean Islands' }, pacific: { title: 'Pacific Islands' } },
   pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
@@ -78,6 +85,62 @@
   modes: { practice: true, regions: true, capitals: true, flags: true },
 
   regions: {
+    'Prince Edward Island': {
+      info: 'Canada\'s smallest province, an island in the Gulf of Saint Lawrence. The Confederation Bridge, about 13 km long, joins it to the mainland.',
+      flag: ''
+    },
+    'Jeju': {
+      info: 'An island province of South Korea, south of the Korean Peninsula, with Hallasan, the country\'s highest mountain. It has a special self-governing status.',
+      flag: ''
+    },
+    'Hainan': {
+      info: 'An island province of China in the South China Sea: China\'s most southern province.',
+      flag: ''
+    },
+    'Lakshadweep': {
+      info: 'India\'s smallest union territory: coral islands in the Arabian Sea, off the south-west coast of India.',
+      flag: ''
+    },
+    'Socotra Archipelago': {
+      info: 'Islands of Yemen in the Arabian Sea, off the Horn of Africa. Many of its plants and animals live nowhere else, like the dragon\'s blood tree.',
+      flag: ''
+    },
+    'Cabinda': {
+      info: 'An exclave of Angola, between the Republic of the Congo and the Democratic Republic of the Congo, rich in oil. A separatist movement wants it to be independent. It has no flag of its own other than the separatists\'.',
+      flag: ''
+    },
+    'Bougainville': {
+      info: 'Bougainville and Buka islands, an autonomous region of Papua New Guinea since a peace agreement in 2001 ended a war there. In a referendum in 2019, almost 98% voted for independence; talks with Papua New Guinea\'s government continue.',
+      flag: 'maps/world/flags/pg-nsb.svg'
+    },
+    'Zanzibar': {
+      info: 'The islands of Unguja (often itself called Zanzibar) and Pemba. Zanzibar united with Tanganyika in 1964 to form Tanzania, and it has its own president and parliament for its own affairs.',
+      flag: 'maps/world/flags/tz-zanzibar.svg'
+    },
+    'Bangsamoro': {
+      info: 'The Bangsamoro Autonomous Region in Muslim Mindanao, in the south of the Philippines, set up in 2019 after a peace agreement with the Moro Islamic Liberation Front. It elected its first parliament in September 2026. Its capital is Cotabato City. Sulu left the region in 2024 after a Supreme Court ruling.',
+      flag: 'maps/world/flags/ph-14.svg'
+    },
+    'Gagauzia': {
+      info: 'An autonomous region in southern Moldova, home of the Gagauz, a Turkic-speaking Christian people, with its own assembly and an elected leader, the Bașkan. Its capital is Comrat, and its land is in several pieces.',
+      flag: 'maps/world/flags/md-ga.svg'
+    },
+    'Karakalpakstan': {
+      info: 'An autonomous republic in western Uzbekistan, home of the Karakalpak people, with its own parliament and constitution. Its capital is Nukus, and its land reaches the shrinking Aral Sea.',
+      flag: 'maps/world/flags/uz-qr.svg'
+    },
+    'Kurdistan Region': {
+      info: 'The autonomous region of Iraq\'s Kurds, with its own parliament and president, recognised in Iraq\'s constitution of 2005. Its capital is Erbil. Kirkuk and other areas that both the Kurdistan Region and Iraq\'s government claim are not part of it here.',
+      flag: 'maps/world/flags/iq-kr.svg'
+    },
+    'Kashmir': {
+      info: 'A region in the Himalayas and the Karakoram that India, Pakistan, and China claim, in whole or in part. India holds the largest part, in the south and east (Jammu and Kashmir, and Ladakh), Pakistan the north-west (Azad Kashmir and Gilgit-Baltistan), and China the far east (Aksai Chin) and a valley in the north (the Shaksgam Valley). On the maps of UN countries, each part is with the country that holds it.',
+      flag: ''
+    },
+    'Arctic Archipelago': {
+      info: 'The islands of northern Canada, north of the mainland: Baffin Island, Ellesmere Island, Victoria Island, and thousands more. Most are in Nunavut, some in the Northwest Territories. Few people live there, most of them Inuit.',
+      flag: ''
+    },
     'Aruba': {
       info: '',
       flag: 'maps/world/flags/aw.svg'
@@ -89,7 +152,7 @@
     },
     'Angola': {
       capital: { name: 'Luanda', lat: -8.8363, lon: 13.2325, info: '' },
-      info: '',
+      info: 'Cabinda, its exclave, is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ao.svg'
     },
     'Anguilla': {
@@ -136,7 +199,7 @@
     },
     'Australia': {
       capital: { name: 'Canberra', lat: -35.283, lon: 149.129, info: '' },
-      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island and Tasmania are separate places on the maps of all countries and territories.',
+      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/au.svg'
     },
     'Austria': {
@@ -249,7 +312,7 @@
     },
     'Canada': {
       capital: { name: 'Ottawa', lat: 45.4186, lon: -75.702, info: '' },
-      info: 'Baffin Island and Newfoundland are separate places on the maps of all countries and territories.',
+      info: 'The Arctic Archipelago, Newfoundland, and Prince Edward Island are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/ca.svg'
     },
     'Switzerland': {
@@ -264,7 +327,7 @@
     },
     'China': {
       capital: { name: 'Beijing', lat: 39.9017, lon: 116.3942, info: '' },
-      info: 'Hong Kong and Macau are separate places on the maps of all countries and territories.',
+      info: 'Hong Kong, Macau, and Hainan are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold. Tibet, in the south-west, is one of China\'s five autonomous regions.',
       flag: 'maps/world/flags/cn.svg'
     },
     'Côte d\'Ivoire': {
@@ -387,7 +450,7 @@
     },
     'Spain': {
       capital: { name: 'Madrid', lat: 40.402, lon: -3.6853, info: '' },
-      info: 'The Balearic Islands, the Canary Islands, Ceuta and Melilla are separate places on the maps of all countries and territories.',
+      info: 'The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/es.svg'
     },
     'Estonia': {
@@ -417,7 +480,7 @@
     },
     'France': {
       capital: { name: 'Paris', lat: 48.8581, lon: 2.353, info: '' },
-      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon and Wallis and Futuna are separate places on the maps of all countries and territories.',
+      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon, and Wallis and Futuna are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/fr.svg'
     },
     'Faroe Islands': {
@@ -436,7 +499,7 @@
     },
     'United Kingdom': {
       capital: { name: 'London', lat: 51.5019, lon: -0.1187, info: '' },
-      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
+      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Outer Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/gb.svg'
     },
     'Georgia': {
@@ -541,7 +604,7 @@
     },
     'India': {
       capital: { name: 'New Delhi', lat: 28.6, lon: 77.2, info: '' },
-      info: 'The Andaman and Nicobar Islands are a separate place on the maps of all countries and territories.',
+      info: 'The Andaman and Nicobar Islands and Lakshadweep are separate places on the maps of all countries and territories. There, Kashmir is one place, with the parts that India, Pakistan, and China hold.',
       flag: 'maps/world/flags/in.svg'
     },
     'Ireland': {
@@ -556,7 +619,7 @@
     },
     'Iraq': {
       capital: { name: 'Baghdad', lat: 33.3406, lon: 44.3919, info: '' },
-      info: '',
+      info: 'The Kurdistan Region is a separate place on the maps of all countries and territories. Kirkuk and some other areas are claimed by both the Kurdistan Region and Iraq\'s government; on these maps they are part of Iraq.',
       flag: 'maps/world/flags/iq.svg'
     },
     'Iceland': {
@@ -590,7 +653,7 @@
     },
     'Japan': {
       capital: { name: 'Tokyo', lat: 35.687, lon: 139.7495, info: '' },
-      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps.',
+      info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.',
       flag: 'maps/world/flags/jp.svg'
     },
     'Kazakhstan': {
@@ -625,7 +688,7 @@
     },
     'South Korea': {
       capital: { name: 'Seoul', lat: 37.5683, lon: 126.9978, info: '' },
-      info: 'Seoul is the capital. Many government ministries have moved to Sejong, a city built to be the administrative capital.',
+      info: 'Seoul is the capital. Many government ministries have moved to Sejong, a city built to be the administrative capital. Jeju is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/kr.svg'
     },
     'Kosovo': {
@@ -714,7 +777,7 @@
     },
     'Moldova': {
       capital: { name: 'Chișinău', lat: 47.005, lon: 28.8577, info: '' },
-      info: 'Formerly called Moldavia (until 1991). On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
+      info: 'Formerly called Moldavia (until 1991). Gagauzia is a separate place on the maps of all countries and territories. On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
       flag: 'maps/world/flags/md.svg'
     },
     'Madagascar': {
@@ -834,7 +897,7 @@
     },
     'Netherlands': {
       capital: { name: 'Amsterdam', lat: 52.3676, lon: 4.9041, info: '' },
-      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius and Sint Maarten are separate places on the maps of all countries and territories.',
+      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament, and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius, and Sint Maarten are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/nl.svg'
     },
     'Norway': {
@@ -854,7 +917,7 @@
     },
     'New Zealand': {
       capital: { name: 'Wellington', lat: -41.2921, lon: 174.7772, info: '' },
-      info: 'The Cook Islands, Niue and Tokelau are separate places on the maps of all countries and territories.',
+      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/nz.svg'
     },
     'Oman': {
@@ -864,7 +927,7 @@
     },
     'Pakistan': {
       capital: { name: 'Islamabad', lat: 33.6894, lon: 73.0806, info: '' },
-      info: '',
+      info: 'On the maps of all countries and territories, Kashmir is one place, with the parts that India, Pakistan, and China hold.',
       flag: 'maps/world/flags/pk.svg'
     },
     'Panama': {
@@ -883,7 +946,7 @@
     },
     'Philippines': {
       capital: { name: 'Manila', lat: 14.6061, lon: 120.9803, info: '' },
-      info: '',
+      info: 'Bangsamoro is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ph.svg'
     },
     'Palau': {
@@ -893,7 +956,7 @@
     },
     'Papua New Guinea': {
       capital: { name: 'Port Moresby', lat: -9.4647, lon: 147.1925, info: '' },
-      info: '',
+      info: 'Bougainville is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/pg.svg'
     },
     'Poland': {
@@ -941,7 +1004,7 @@
     },
     'Russia': {
       capital: { name: 'Moscow', lat: 55.7541, lon: 37.6136, info: '' },
-      info: 'Kaliningrad and Sakhalin are separate places on the maps of all countries and territories.',
+      info: 'Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/ru.svg'
     },
     'Rwanda': {
@@ -1121,7 +1184,7 @@
     },
     'Tanzania': {
       capital: { name: 'Dodoma', lat: -6.1630, lon: 35.7516, info: '' },
-      info: 'Formed in 1964, when Tanganyika and Zanzibar united. Dodoma is the capital; Dar es Salaam, the former capital, is the largest city.',
+      info: 'Formed in 1964, when Tanganyika and Zanzibar united. Dodoma is the capital; Dar es Salaam, the former capital, is the largest city. Zanzibar is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/tz.svg'
     },
     'Uganda': {
@@ -1141,12 +1204,12 @@
     },
     'United States': {
       capital: { name: 'Washington, D.C.', lat: 38.9015, lon: -77.0114, info: '' },
-      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
+      info: 'Alaska, American Samoa, Guam, Hawaii, the Northern Mariana Islands, Puerto Rico, and the U.S. Virgin Islands are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/us.svg'
     },
     'Uzbekistan': {
       capital: { name: 'Tashkent', lat: 41.3038, lon: 69.2688, info: '' },
-      info: '',
+      info: 'Karakalpakstan is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/uz.svg'
     },
     'Vatican City': {
@@ -1193,7 +1256,7 @@
     },
     'Yemen': {
       capital: { name: 'Sanaa', lat: 15.3567, lon: 44.2046, info: '' },
-      info: '',
+      info: 'The Socotra Archipelago is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/ye.svg'
     },
     'South Africa': {
@@ -1312,7 +1375,7 @@
       flag: 'maps/world/flags/ru-kgd.svg'
     },
     'Newfoundland': {
-      info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland.',
+      info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland. Newfoundland was a dominion of its own, like Canada, until it joined Canada in 1949.',
       flag: 'maps/world/flags/ca-nl.svg'
     },
     'Okinawa Islands': {
@@ -1323,8 +1386,8 @@
       info: 'An island of Chile in the Pacific, 3,500 km off its coast, famous for its stone statues (moai). On the Oceania maps it is shown in a box at the east edge, at about its real latitude.',
       flag: 'maps/world/flags/cl-rapa-nui.svg'
     },
-    'Sakhalin': {
-      info: '',
+    'Sakhalin and the Kuril Islands': {
+      info: 'Russia\'s Sakhalin Oblast: the island of Sakhalin and the Kuril Islands, a chain that runs to Japan\'s Hokkaido. Japan claims the four southern Kurils (its Northern Territories), which the Soviet Union took in 1945. The flag is the Sakhalin Oblast\'s.',
       flag: 'maps/world/flags/ru-sak.svg'
     },
     'Nakhchivan': {
@@ -1363,8 +1426,8 @@
       info: 'A state of the United States.',
       flag: 'maps/us/flags/hawaii.svg'
     },
-    'Hebrides': {
-      info: '',
+    'Outer Hebrides': {
+      info: 'The Western Isles (Na h-Eileanan Siar), from Lewis and Harris to Barra, with St Kilda. The Inner Hebrides, such as Skye and Mull, stay part of the United Kingdom on these maps. The flag is the Western Isles Council\'s.',
       flag: 'maps/world/flags/gb-els.svg'
     },
     'Orkney Islands': {

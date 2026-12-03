@@ -5,7 +5,8 @@
    projection of d3-geo (js/vendor/, version 1: plain ES5 like the rest of SINGE). js/game.js uses it for the globe
    maps' Learn page and their games.
 
-     var geo = SingeGlobe.geo(shapes)        the shapes file as GeoJSON: geo.pieces[id], geo.borders, geo.lines, geo.land
+     var geo = SingeGlobe.geo(shapes)        the shapes file as GeoJSON: geo.pieces[id], geo.borders, geo.lines, geo.land,
+                                             geo.lakes, geo.other[id] (the Oceans map's other seas)
      var v = SingeGlobe.view(opts)           a new globe: an <svg> 600 units square (v.svg) with the sea, a grid of
                                              lines every 10 degrees and the globe's edge
        v.add(geometry, cls, parent)          a <path> drawn from a GeoJSON geometry (drawn again whenever the globe
@@ -53,6 +54,9 @@
     });
     if (shapes.lines) out.lines = { type: 'MultiLineString', coordinates: shapes.lines.map(line) };
     if (shapes.land) out.land = polygons(shapes.land);
+    if (shapes.lakes && shapes.lakes.length) out.lakes = polygons(shapes.lakes);
+    out.other = {};
+    (shapes.other || []).forEach(function (id) { out.other[id] = true; });
     shapes._geo = out;
     return out;
   }

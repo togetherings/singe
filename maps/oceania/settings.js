@@ -22,7 +22,8 @@
                    Hawaii, Easter Island/Rapa Nui and the Ogasawara/Bonin Islands are "stand-ins" on the maps of UN
                    countries: named with their country, with no capital or flag. The "all" map adds Tasmania, Norfolk
                    Island, New Caledonia, Guam, the Northern Mariana Islands, American Samoa, French Polynesia, Wallis
-                   and Futuna, the Pitcairn Islands, the Cook Islands, Niue and Tokelau. Christmas Island and the Cocos
+                   and Futuna, the Pitcairn Islands, the Cook Islands, Niue, Tokelau, and Bougainville (Papua New Guinea's
+                   autonomous region). Christmas Island and the Cocos
                    (Keeling) Islands are on the Asia maps only.
                    (translations: maps/oceania/lang/<code>.json)
    Places in two continents (also on the Asia maps): Indonesia, Timor-Leste and the Ogasawara/Bonin Islands. Their notes
@@ -84,7 +85,7 @@
     },
     oceania: {
       name: 'Oceania: UN countries',
-      blurb: 'Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and 3 places that belong to the United States, Chile and Japan',
+      blurb: 'Find the 16 countries of Oceania (with Indonesia and Timor-Leste), and 3 places that belong to the United States, Chile, and Japan',
       orientation: 'horizontal',
       credit: 'Boundaries and capitals: Natural Earth (public domain, naturalearthdata.com), as on the World map. Borders follow Natural Earth\'s de facto lines. Small countries and islands are marked with circles, and a dashed outline goes round each group of islands: a click anywhere inside it counts. The map crosses the 180th meridian; Easter Island/Rapa Nui is shown in a box at its east edge.',
       view: [112, -48.5, 236, 30],
@@ -107,23 +108,27 @@
         { id: 'easter_island', regions: ['Easter Island/Rapa Nui', 'Chile'], area: [-109.5, -27.25, -109.15, -27.0], at: [232.85, -26.75], scale: 9 }
       ],
       in_game: [
-        'American Samoa', 'Australia', 'Cook Islands', 'Easter Island/Rapa Nui', 'Fiji', 'French Polynesia', 'Guam',
-        'Hawaii', 'Indonesia', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru', 'New Caledonia', 'New Zealand',
-        'Niue', 'Norfolk Island', 'Northern Mariana Islands', 'Ogasawara/Bonin Islands', 'Palau', 'Papua New Guinea',
-        'Pitcairn Islands', 'Samoa', 'Solomon Islands', 'Tasmania', 'Timor-Leste', 'Tokelau', 'Tonga', 'Tuvalu',
-        'Vanuatu', 'Wallis and Futuna'
+        'American Samoa', 'Australia', 'Bougainville', 'Cook Islands', 'Easter Island/Rapa Nui', 'Fiji',
+        'French Polynesia', 'Guam', 'Hawaii', 'Indonesia', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru',
+        'New Caledonia', 'New Zealand', 'Niue', 'Norfolk Island', 'Northern Mariana Islands',
+        'Ogasawara/Bonin Islands', 'Palau', 'Papua New Guinea', 'Pitcairn Islands', 'Samoa', 'Solomon Islands',
+        'Tasmania', 'Timor-Leste', 'Tokelau', 'Tonga', 'Tuvalu', 'Vanuatu', 'Wallis and Futuna'
       ]
     }
   },
 
   regions: {
+    'Bougainville': {
+      info: 'Bougainville and Buka islands, an autonomous region of Papua New Guinea since a peace agreement in 2001 ended a war there. In a referendum in 2019, almost 98% voted for independence; talks with Papua New Guinea\'s government continue.',
+      flag: 'maps/world/flags/pg-nsb.svg'
+    },
     'American Samoa': {
       info: 'A territory of the United States.',
       flag: 'maps/world/flags/as.svg'
     },
     'Australia': {
       capital: { name: 'Canberra', lat: -35.283, lon: 149.129, info: '' },
-      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island and Tasmania are separate places on the maps of all countries and territories.',
+      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories.',
       flag: 'maps/world/flags/au.svg'
     },
     'Cook Islands': {
@@ -158,7 +163,7 @@
     },
     'Kiribati': {
       capital: { name: 'Tarawa', lat: 1.3382, lon: 173.0176, info: '' },
-      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands and the Line Islands.',
+      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands, and the Line Islands.',
       flag: 'maps/world/flags/ki.svg'
     },
     'Marshall Islands': {
@@ -182,7 +187,7 @@
     },
     'New Zealand': {
       capital: { name: 'Wellington', lat: -41.2921, lon: 174.7772, info: '' },
-      info: 'The Cook Islands, Niue and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand and Easter Island): the Māori are a Polynesian people.',
+      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand, and Easter Island): the Māori are a Polynesian people.',
       flag: 'maps/world/flags/nz.svg'
     },
     'Niue': {
@@ -208,7 +213,7 @@
     },
     'Papua New Guinea': {
       capital: { name: 'Port Moresby', lat: -9.4647, lon: 147.1925, info: '' },
-      info: '',
+      info: 'Bougainville is a separate place on the maps of all countries and territories.',
       flag: 'maps/world/flags/pg.svg'
     },
     'Pitcairn Islands': {

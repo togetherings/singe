@@ -1,8 +1,8 @@
 # SINGE – Studies In Geography
 
-A map game where you click the correct location of countries, capitals and flags. It is plain HTML, CSS and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [EduGame Kit](https://github.com/togetherings/edugame-kit), so it works with the [Kolibri Games](https://github.com/togetherings/kolibri-games) plugin's scoreboards. Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
+A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [EduGame Kit](https://github.com/togetherings/edugame-kit), so it works with the [Kolibri Games](https://github.com/togetherings/kolibri-games) plugin's scoreboards. Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
 
-**Maps:** Sierra Leone (18 districts, including the new Bandajuma and Kpanguima, and the coast and islands), United States, British Isles (the UK's four nations, Ireland, the Crown Dependencies, Cornwall, the Isle of Wight, and Scotland's three island groups), France (18 regions, the overseas ones in boxes), Africa (seven maps: the African Union's five regions, the whole continent, and every country and territory), Asia (seven maps: North and Central, East, Southeast, South and West Asia, the whole continent, and every country and territory), Europe (eight maps: Northern, Western, Central, Southern, Southeast and Eastern Europe, the whole continent, and every country and territory), Oceania (five maps), North America (six maps), South America (five maps), and World: the continents, the tectonic plates, the oceans and the major seas on a globe that turns, and the countries (UN members only, or every country, territory and island).
+**Maps:** Sierra Leone (18 districts, including the new Bandajuma and Kpanguima; the coast, rivers, and lakes; and the land and mountains), United States, British Isles (the UK's four nations, Ireland, the Crown Dependencies, Cornwall, the Isle of Wight, and Scotland's three island groups), France (18 regions, the overseas ones in boxes), Africa (seven maps: the African Union's five regions, the whole continent, and every country and territory), Asia (seven maps: North and Central, East, Southeast, South, and West Asia, the whole continent, and every country and territory), Europe (eight maps: Northern, Western, Central, Southern, Southeast, and Eastern Europe, the whole continent, and every country and territory), Oceania (five maps), North America (six maps), South America (five maps), and World: the continents, the tectonic plates, the oceans, and the major seas on a globe that turns, and the countries (UN members only, every country, territory, and island, or only the places that aren't UN countries).
 **Modes:** Learn, Regions, Capitals, Flags (each can be turned on or off per map).
 
 **Current version: 0.6.0** (see [CHANGELOG.md](CHANGELOG.md)).
@@ -22,14 +22,14 @@ SINGE comes in separate zipped packages of maps. Download them from the [Release
 
 | Package | Maps |
 |---|---|
-| `singe-europe-<version>.zip` | Northern, Western, Central, Southern, Southeast and Eastern Europe, Europe (UN countries) and Europe (all countries and territories) |
-| `singe-asia-<version>.zip` | North and Central, East, Southeast, South and West Asia, Asia (UN countries) and Asia (all countries and territories) |
-| `singe-africa-<version>.zip` | North, West, Central, East and Southern Africa, Africa (UN countries) and Africa (all countries and territories) |
-| `singe-oceania-<version>.zip` | Australia and Melanesia, Micronesia, Polynesia, Oceania (UN countries) and Oceania (all countries and territories) |
-| `singe-north-america-<version>.zip` | North America, Central America, Caribbean: Greater Antilles and Lucayan Archipelago, Caribbean: Lesser Antilles, North America (UN countries) and North America (all countries and territories) |
-| `singe-south-america-<version>.zip` | Coastal Caribbean, Amazonia, Southern Cone, South America (UN countries) and South America (all countries and territories) |
-| `singe-world-<version>.zip` | Continents, Tectonic plates, Oceans, Seas (all on a globe), World (UN countries) and World (all countries, territories and islands) |
-| `singe-sierra-leone-<version>.zip` | Sierra Leone, and its coast and islands |
+| `singe-europe-<version>.zip` | Northern, Western, Central, Southern, Southeast, and Eastern Europe, Europe (UN countries), and Europe (all countries and territories) |
+| `singe-asia-<version>.zip` | North and Central, East, Southeast, South, and West Asia, Asia (UN countries), and Asia (all countries and territories) |
+| `singe-africa-<version>.zip` | North, West, Central, East, and Southern Africa, Africa (UN countries), and Africa (all countries and territories) |
+| `singe-oceania-<version>.zip` | Australia and Melanesia, Micronesia, Polynesia, Oceania (UN countries), and Oceania (all countries and territories) |
+| `singe-north-america-<version>.zip` | North America, Central America, Caribbean: Greater Antilles and Lucayan Archipelago, Caribbean: Lesser Antilles, North America (UN countries), and North America (all countries and territories) |
+| `singe-south-america-<version>.zip` | Coastal Caribbean, Amazonia, Southern Cone, South America (UN countries), and South America (all countries and territories) |
+| `singe-world-<version>.zip` | Continents, Tectonic plates, Oceans, Seas (all on a globe), World (UN countries), World (all countries, territories, and islands), and World (territories and other places) |
+| `singe-sierra-leone-<version>.zip` | Sierra Leone; its coast, rivers, and lakes; and its land and mountains |
 | `singe-us-<version>.zip` | United States |
 | `singe-british-isles-<version>.zip` | British Isles |
 | `singe-france-<version>.zip` | France |
@@ -41,7 +41,7 @@ Versions are numbered `major.minor.patch` (for example `0.4.0`); the version is 
 
 1. Merge your changes into `main` and update the version and `CHANGELOG.md`.
 2. Publish a release on GitHub with a new tag such as `v0.4.0` (it must match `version` in `edugame.json`).
-3. The `Build` workflow builds the package zips with EduGame Kit (game files at the root) and attaches the bundles of them (`release-bundles`), the offline copy of the website and the Sierra Leone data zip to the release.
+3. The `Build` workflow builds the package zips with EduGame Kit (game files at the root) and attaches the bundles of them (`release-bundles`), the offline copy of the website, and the Sierra Leone data zip to the release.
 
 Every push builds the zips too: they're in the run's Artifacts (Actions tab > the run > game-zips).
 
@@ -52,7 +52,9 @@ To play the packages in Kolibri on your own computer: `pip install kolibri playw
 
 ## Documentation
 - [data/sierra_leone/](data/sierra_leone/README.md): an **unofficial** updated set of Sierra Leone boundary GeoJSON files (new districts, district capitals), free to reuse with attribution.
-- [docs/GUIDE.md](docs/GUIDE.md): folder layout, settings, languages, adding maps, world-map notes and rebuild commands.
+- [docs/GUIDE.md](docs/GUIDE.md): folder layout, settings, languages, adding maps, world-map notes, and rebuild commands.
+- [docs/PLACES.md](docs/PLACES.md): which places are on the UN and All maps, and the rules behind each choice.
+- [docs/SIERRA_LEONE_PHYSICAL.md](docs/SIERRA_LEONE_PHYSICAL.md): how Sierra Leone's land, mountains, coast, rivers, and lakes are drawn, and where their names come from.
 - [CREDITS.md](CREDITS.md): data and flag sources.
 
 ## Licence
