@@ -1,0 +1,112 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Bahari",
+  "blurb": "Bahari 20 kubwa za dunia, bahari kuu moja baada ya nyingine, kwenye tufe.",
+  "regions": {
+    "Atlantic Ocean": {
+      "name": "Bahari ya Atlantiki"
+    },
+    "Pacific Ocean": {
+      "name": "Bahari ya Pasifiki"
+    },
+    "Indian Ocean": {
+      "name": "Bahari ya Hindi"
+    },
+    "Arctic Ocean": {
+      "name": "Bahari ya Aktiki"
+    },
+    "Southern Ocean": {
+      "name": "Bahari ya Kusini"
+    },
+    "Mediterranean Sea": {
+      "name": "Bahari ya Mediterania"
+    },
+    "Black Sea": {
+      "name": "Bahari Nyeusi"
+    },
+    "Baltic Sea": {
+      "name": "Bahari ya Baltiki"
+    },
+    "North Sea": {
+      "name": "Bahari ya Kaskazini"
+    },
+    "Caribbean Sea": {
+      "name": "Bahari ya Karibi"
+    },
+    "Gulf of Mexico": {
+      "name": "Ghuba ya Meksiko"
+    },
+    "Hudson Bay": {
+      "name": "Ghuba ya Hudson"
+    },
+    "Gulf of Guinea": {
+      "name": "Ghuba ya Gine"
+    },
+    "Red Sea": {
+      "name": "Bahari ya Shamu"
+    },
+    "Persian Gulf/Arabian Gulf": {
+      "name": "Ghuba ya Uajemi/Ghuba ya Uarabuni"
+    },
+    "Arabian Sea": {
+      "name": "Bahari ya Arabia"
+    },
+    "Bay of Bengal": {
+      "name": "Ghuba ya Bengali"
+    },
+    "South China Sea": {
+      "name": "Bahari ya Kusini ya China"
+    },
+    "East China Sea": {
+      "name": "Bahari ya Mashariki ya China"
+    },
+    "Sea of Japan/East Sea": {
+      "name": "Bahari ya Japani/Bahari ya Mashariki"
+    },
+    "Philippine Sea": {
+      "name": "Bahari ya Ufilipino"
+    },
+    "Bering Sea": {
+      "name": "Bahari ya Bering"
+    },
+    "Sea of Okhotsk": {
+      "name": "Bahari ya Okhotsk"
+    },
+    "Coral Sea": {
+      "name": "Bahari ya Matumbawe"
+    },
+    "Tasman Sea": {
+      "name": "Bahari ya Tasman"
+    }
+  },
+  "learn": {
+    "heading": "Chagua bahari",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu bahari hii",
+      "c": "Bahari kuu yake"
+    }
+  },
+  "models": {
+    "atlantic": {
+      "title": "Bahari za Atlantiki",
+      "short": "bahari za Atlantiki",
+      "add": "Bahari za Atlantiki"
+    },
+    "pacific": {
+      "title": "Bahari za Pasifiki",
+      "short": "bahari za Pasifiki",
+      "add": "Bahari za Pasifiki"
+    },
+    "indian": {
+      "title": "Bahari za Hindi",
+      "short": "bahari za Hindi",
+      "add": "Bahari za Bahari ya Hindi"
+    },
+    "all": {
+      "title": "Bahari kuu zote na bahari kubwa",
+      "short": "bahari kuu zote na bahari kubwa",
+      "add": "Bahari kuu na bahari kubwa"
+    }
+  }
+}

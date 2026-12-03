@@ -1,0 +1,13 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leone: wilaya",
+  "blurb": "Tafuta wilaya 18",
+  "regions": {
+    "Western Area Rural": {
+      "name": "Eneo la Magharibi Vijijini"
+    },
+    "Western Area Urban": {
+      "name": "Eneo la Magharibi Mjini"
+    }
+  }
+}

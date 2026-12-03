@@ -1,0 +1,23 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Mundo",
+  "blurb": "Encontra os países do mundo",
+  "variants": {
+    "world": {
+      "name": "Mundo: países da ONU",
+      "blurb": "Encontra os 193 países membros da ONU, mais a Cidade do Vaticano e a Palestina"
+    },
+    "world_all": {
+      "name": "Mundo: todos os países, territórios e ilhas",
+      "blurb": "Encontra cada país, território e ilha do mundo"
+    },
+    "world_other": {
+      "name": "Mundo: territórios e outros lugares",
+      "blurb": "Encontra os lugares do mapa de todos os países e territórios que não são países da ONU"
+    }
+  },
+  "insets": {
+    "caribbean": "Ilhas das Caraíbas",
+    "pacific": "Ilhas do Pacífico"
+  }
+}

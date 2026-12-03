@@ -1,0 +1,35 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Asia",
+  "blurb": "Temukan negara-negara Asia",
+  "variants": {
+    "asia_north_central": {
+      "name": "Asia Utara dan Tengah",
+      "blurb": "Temukan 9 negara Asia Utara dan Tengah"
+    },
+    "asia_east": {
+      "name": "Asia Timur",
+      "blurb": "Temukan 5 negara Asia Timur"
+    },
+    "asia_southeast": {
+      "name": "Asia Tenggara",
+      "blurb": "Temukan 11 negara Asia Tenggara"
+    },
+    "asia_south": {
+      "name": "Asia Selatan",
+      "blurb": "Temukan 8 negara Asia Selatan"
+    },
+    "asia_west": {
+      "name": "Asia Barat",
+      "blurb": "Temukan 17 negara Asia Barat (Timur Tengah)"
+    },
+    "asia": {
+      "name": "Asia: negara-negara PBB",
+      "blurb": "Temukan 50 negara Asia (49 anggota PBB dan Palestina)"
+    },
+    "asia_all": {
+      "name": "Asia: semua negara dan wilayah",
+      "blurb": "Temukan setiap negara dan wilayah Asia"
+    }
+  }
+}

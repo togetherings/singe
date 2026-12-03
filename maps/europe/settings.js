@@ -37,9 +37,9 @@
    Places in two continents (also on the Asia maps): Russia, Türkiye and Kazakhstan, Georgia, Azerbaijan and Armenia,
    Cyprus and Northern Cyprus, Abkhazia, South Ossetia and Nakhchivan; Spain and Portugal have places in Africa. Their
    notes say so.
-   Region settings: every place of any of the eight maps, with its capital, info and flag: the World map's
-   (maps/world/settings.js), with the notes about continents and boxes added. The flags are the World map's
-   (maps/world/flags/), so the package lists each one it uses.
+   Region settings: the places' capitals, notes, and flags are in the place catalogue (maps/places/places.js), shared
+   with the World map; here only what these maps change: the notes about continents and boxes, written for these maps.
+   The flags are the World map's (maps/world/flags/), so the package lists each one it uses (and maps/places/*).
    ========================================================================== */
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
   id: 'europe',
@@ -166,367 +166,54 @@
   },
 
   regions: {
-    'Gagauzia': {
-      info: 'An autonomous region in southern Moldova, home of the Gagauz, a Turkic-speaking Christian people, with its own assembly and an elected leader, the Bașkan. Its capital is Comrat, and its land is in several pieces.',
-      flag: 'maps/world/flags/md-ga.svg'
-    },
     'Abkhazia': {
-      capital: { name: 'Sukhumi', lat: 43.02, lon: 41.02, info: '' },
-      info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
-      claimed_by: ['Georgia'],
-      flag: 'maps/world/flags/abkhazia.svg'
-    },
-    'Albania': {
-      capital: { name: 'Tirana', lat: 41.3275, lon: 19.8189, info: '' },
-      info: '',
-      flag: 'maps/world/flags/al.svg'
-    },
-    'Andorra': {
-      capital: { name: 'Andorra la Vella', lat: 42.5108, lon: 1.5266, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ad.svg'
-    },
-    'Armenia': {
-      capital: { name: 'Yerevan', lat: 40.1831, lon: 44.5116, info: '' },
-      info: 'All of Armenia lies south of the Caucasus mountains, so it is in Asia, but it is a member of the Council of Europe and is often counted in Europe too.',
-      flag: 'maps/world/flags/am.svg'
-    },
-    'Austria': {
-      capital: { name: 'Vienna', lat: 48.202, lon: 16.3647, info: '' },
-      info: '',
-      flag: 'maps/world/flags/at.svg'
+      info: 'On the Black Sea coast, part of Georgia. It broke away after a war in 1992-1993 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.'
     },
     'Azerbaijan': {
-      capital: { name: 'Baku', lat: 40.3972, lon: 49.8603, info: '' },
-      info: 'Nakhchivan is a separate place on the maps of all countries and territories. Azerbaijan is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little of the north lies beyond it. It is a member of the Council of Europe and is often counted in Europe too.',
-      flag: 'maps/world/flags/az.svg'
+      info: 'Nakhchivan is a separate place on the maps of all countries and territories. Azerbaijan is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little of the north lies beyond it. It is a member of the Council of Europe and is often counted in Europe too.'
     },
     'Azores': {
-      info: 'Islands far out in the Atlantic, an autonomous region of Portugal. They are shown in a box, moved east from their real place.',
-      flag: 'maps/world/flags/pt-20.svg'
-    },
-    'Balearic Islands': {
-      info: '',
-      flag: 'maps/world/flags/es-ib.svg'
-    },
-    'Belarus': {
-      capital: { name: 'Minsk', lat: 53.9019, lon: 27.5647, info: '' },
-      info: 'Formerly called Byelorussia (until 1991).',
-      flag: 'maps/world/flags/by.svg'
-    },
-    'Belgium': {
-      capital: { name: 'Brussels', lat: 50.8353, lon: 4.3314, info: '' },
-      info: '',
-      flag: 'maps/world/flags/be.svg'
-    },
-    'Bosnia and Herzegovina': {
-      capital: { name: 'Sarajevo', lat: 43.85, lon: 18.383, info: '' },
-      info: 'The country is made of two parts (entities), each with its own government: the Federation of Bosnia and Herzegovina and Republika Srpska. The Brčko District belongs to both and governs itself.',
-      flag: 'maps/world/flags/ba.svg'
-    },
-    'Bulgaria': {
-      capital: { name: 'Sofia', lat: 42.6853, lon: 23.3147, info: '' },
-      info: '',
-      flag: 'maps/world/flags/bg.svg'
-    },
-    'Corsica': {
-      info: '',
-      flag: 'maps/world/flags/fr-20r.svg'
-    },
-    'Crete': {
-      info: '',
-      flag: ''
-    },
-    'Crimea': {
-      info: 'A peninsula on the Black Sea, part of Ukraine; Russia has occupied it since 2014 and claims it. Its flag is used under both claims.',
-      claimed_by: ['Russia', 'Ukraine'],
-      flag: 'maps/world/flags/ua-43.svg'
-    },
-    'Croatia': {
-      capital: { name: 'Zagreb', lat: 45.8, lon: 16, info: '' },
-      info: '',
-      flag: 'maps/world/flags/hr.svg'
+      info: 'Islands far out in the Atlantic, an autonomous region of Portugal. They are shown in a box, moved east from their real place.'
     },
     'Cyprus': {
-      capital: { name: 'Nicosia', lat: 35.1667, lon: 33.3666, info: '', nudge: [34.97, 33.37] },
-      info: 'The island of Cyprus is in Asia, south of Türkiye, but Cyprus is a member of the European Union and is usually counted in Europe too.',
-      flag: 'maps/world/flags/cy.svg'
-    },
-    'Czechia': {
-      capital: { name: 'Prague', lat: 50.087, lon: 14.4229, info: '' },
-      info: 'Also called the Czech Republic.',
-      flag: 'maps/world/flags/cz.svg'
-    },
-    'Denmark': {
-      capital: { name: 'Copenhagen', lat: 55.6805, lon: 12.5615, info: '' },
-      info: 'The Faroe Islands and Greenland are separate places on the maps of all countries and territories. Greenland, the largest island in the world, is part of the Kingdom of Denmark but governs itself; geographically it is part of North America. The Faroe Islands govern themselves too.',
-      flag: 'maps/world/flags/dk.svg'
-    },
-    'Estonia': {
-      capital: { name: 'Tallinn', lat: 59.4339, lon: 24.728, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ee.svg'
-    },
-    'Faroe Islands': {
-      info: '',
-      flag: 'maps/world/flags/fo.svg'
-    },
-    'Finland': {
-      capital: { name: 'Helsinki', lat: 60.1638, lon: 24.9325, info: '' },
-      info: 'The Åland Islands are a separate place on the maps of all countries and territories.',
-      flag: 'maps/world/flags/fi.svg'
-    },
-    'France': {
-      capital: { name: 'Paris', lat: 48.8581, lon: 2.353, info: '' },
-      info: 'Corsica, French Guiana, French Polynesia, Guadeloupe, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin, Saint Pierre and Miquelon, and Wallis and Futuna are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/fr.svg'
+      capital: { nudge: [34.97, 33.37] }
     },
     'Georgia': {
-      capital: { name: 'Tbilisi', lat: 41.727, lon: 44.7888, info: '' },
-      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.',
-      flag: 'maps/world/flags/ge.svg'
-    },
-    'Germany': {
-      capital: { name: 'Berlin', lat: 52.5238, lon: 13.3996, info: '' },
-      info: '',
-      flag: 'maps/world/flags/de.svg'
-    },
-    'Gibraltar': {
-      info: 'A British overseas territory at the southern tip of Spain. Spain claims it.',
-      claimed_by: ['United Kingdom', 'Spain'],
-      flag: 'maps/world/flags/gi.svg'
-    },
-    'Greece': {
-      capital: { name: 'Athens', lat: 37.9853, lon: 23.7314, info: '' },
-      info: 'Crete is a separate place on the maps of all countries and territories.',
-      flag: 'maps/world/flags/gr.svg'
-    },
-    'Guernsey': {
-      info: '',
-      flag: 'maps/world/flags/gg.svg'
-    },
-    'Outer Hebrides': {
-      info: 'The Western Isles (Na h-Eileanan Siar), from Lewis and Harris to Barra, with St Kilda. The Inner Hebrides, such as Skye and Mull, stay part of the United Kingdom on these maps. The flag is the Western Isles Council\'s.',
-      flag: 'maps/world/flags/gb-els.svg'
-    },
-    'Hungary': {
-      capital: { name: 'Budapest', lat: 47.502, lon: 19.0814, info: '' },
-      info: '',
-      flag: 'maps/world/flags/hu.svg'
-    },
-    'Iceland': {
-      capital: { name: 'Reykjavík', lat: 64.1435, lon: -21.9365, info: '' },
-      info: '',
-      flag: 'maps/world/flags/is.svg'
-    },
-    'Ireland': {
-      capital: { name: 'Dublin', lat: 53.3467, lon: -6.257, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ie.svg'
-    },
-    'Isle of Man': {
-      info: '',
-      flag: 'maps/world/flags/im.svg'
+      info: 'Georgia is between Europe and Asia. Most of it lies south of the main ridge of the Caucasus mountains, which is often taken as the line between them, so it is usually counted in Asia; a little lies north of it. It is a member of the Council of Europe and is often counted in Europe too. On the maps of UN countries, Abkhazia and South Ossetia are part of Georgia; on the maps of all countries and territories they are separate places.'
     },
     'Italy': {
-      capital: { name: 'Rome', lat: 41.8979, lon: 12.4813, info: '' },
-      info: 'Sardinia and Sicily are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/it.svg'
-    },
-    'Jersey': {
-      info: '',
-      flag: 'maps/world/flags/je.svg'
-    },
-    'Kaliningrad': {
-      info: 'Russia\'s exclave on the Baltic Sea, between Poland and Lithuania.',
-      flag: 'maps/world/flags/ru-kgd.svg'
+      capital: { with: '' }
     },
     'Kazakhstan': {
-      capital: { name: 'Astana', lat: 51.1694, lon: 71.4491, info: '' },
-      info: 'Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022. Kazakhstan is in both Asia and Europe: a small part, west of the Ural River, is counted as Europe. This map is cut off at 59° E.',
-      flag: 'maps/world/flags/kz.svg'
-    },
-    'Kosovo': {
-      capital: { name: 'Pristina', lat: 42.6667, lon: 21.166, info: '' },
-      info: 'It declared independence from Serbia in 2008. Many countries recognise it; Serbia does not, and claims it.',
-      claimed_by: ['Serbia'],
-      flag: 'maps/world/flags/xk.svg'
-    },
-    'Latvia': {
-      capital: { name: 'Riga', lat: 56.95, lon: 24.1, info: '' },
-      info: '',
-      flag: 'maps/world/flags/lv.svg'
-    },
-    'Liechtenstein': {
-      capital: { name: 'Vaduz', lat: 47.1337, lon: 9.5167, info: '' },
-      info: '',
-      flag: 'maps/world/flags/li.svg'
-    },
-    'Lithuania': {
-      capital: { name: 'Vilnius', lat: 54.6834, lon: 25.3166, info: '' },
-      info: '',
-      flag: 'maps/world/flags/lt.svg'
-    },
-    'Luxembourg': {
-      capital: { name: 'Luxembourg', lat: 49.6117, lon: 6.13, info: '' },
-      info: '',
-      flag: 'maps/world/flags/lu.svg'
-    },
-    'Malta': {
-      capital: { name: 'Valletta', lat: 35.8997, lon: 14.5147, info: '' },
-      info: '',
-      flag: 'maps/world/flags/mt.svg'
-    },
-    'Moldova': {
-      capital: { name: 'Chișinău', lat: 47.005, lon: 28.8577, info: '' },
-      info: 'Formerly called Moldavia (until 1991). Gagauzia is a separate place on the maps of all countries and territories. On the maps of UN countries, Transnistria is part of Moldova; on the maps of all countries and territories it is a separate place.',
-      flag: 'maps/world/flags/md.svg'
-    },
-    'Monaco': {
-      capital: { name: 'Monaco', lat: 43.7396, lon: 7.4069, info: '' },
-      info: '',
-      flag: 'maps/world/flags/mc.svg'
-    },
-    'Montenegro': {
-      capital: { name: 'Podgorica', lat: 42.466, lon: 19.2663, info: '' },
-      info: 'Podgorica is the capital; Cetinje, the old royal capital, still has the president\'s official residence.',
-      flag: 'maps/world/flags/me.svg'
+      info: 'Astana has been the capital since 1997 (before that it was Almaty); it was called Nur-Sultan from 2019 to 2022. Kazakhstan is in both Asia and Europe: a small part, west of the Ural River, is counted as Europe. This map is cut off at 59° E.'
     },
     'Nakhchivan': {
-      info: 'An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own. Like Azerbaijan, it is usually counted in Asia, and often in Europe too.',
-      flag: ''
-    },
-    'Netherlands': {
-      capital: { name: 'Amsterdam', lat: 52.3676, lon: 4.9041, info: '' },
-      info: 'Often called Holland, which is really the name of two of its provinces; since 2020 the government uses only "the Netherlands" for the whole country. Amsterdam is the capital; the government, the parliament, and the king work in The Hague. Aruba, Bonaire, Curaçao, Saba, Sint Eustatius, and Sint Maarten are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/nl.svg'
-    },
-    'North Macedonia': {
-      capital: { name: 'Skopje', lat: 42, lon: 21.4335, info: '' },
-      info: 'Called Macedonia until 2019.',
-      flag: 'maps/world/flags/mk.svg'
+      info: 'An exclave of Azerbaijan: an autonomous republic, cut off from the rest of the country by Armenia. It has no official flag of its own. Like Azerbaijan, it is usually counted in Asia, and often in Europe too.'
     },
     'Northern Cyprus': {
-      capital: { name: 'North Nicosia', lat: 35.1856, lon: 33.3823, info: '', nudge: [35.3, 33.55] },
-      info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.',
-      claimed_by: ['Cyprus'],
-      flag: 'maps/world/flags/northern-cyprus.svg'
+      capital: { nudge: [35.3, 33.55] },
+      info: 'The north of the island of Cyprus, which declared itself independent in 1983. Only Türkiye recognises it, and Cyprus claims it. The island of Cyprus is in Asia, south of Türkiye, but it is usually counted in Europe too.'
     },
     'Norway': {
-      capital: { name: 'Oslo', lat: 59.9186, lon: 10.748, info: '' },
-      info: 'Svalbard is a separate place on the maps of all countries and territories. Svalbard, far to the north, is shown in a box on these maps.',
-      flag: 'maps/world/flags/no.svg'
-    },
-    'Orkney Islands': {
-      info: '',
-      flag: 'maps/world/flags/gb-ork.svg'
-    },
-    'Poland': {
-      capital: { name: 'Warsaw', lat: 52.2309, lon: 21.0053, info: '' },
-      info: '',
-      flag: 'maps/world/flags/pl.svg'
+      info: 'Svalbard is a separate place on the maps of all countries and territories. Svalbard, far to the north, is shown in a box on these maps.'
     },
     'Portugal': {
-      capital: { name: 'Lisbon', lat: 38.7247, lon: -9.1468, info: '' },
-      info: 'The Azores and Madeira are separate places on the maps of all countries and territories. Madeira, off the coast of Africa, is usually counted in Africa (it is on the Africa maps). The Azores, far out in the Atlantic, are shown in a box on these maps.',
-      flag: 'maps/world/flags/pt.svg'
-    },
-    'Romania': {
-      capital: { name: 'Bucharest', lat: 44.4353, lon: 26.098, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ro.svg'
+      info: 'The Azores and Madeira are separate places on the maps of all countries and territories. Madeira, off the coast of Africa, is usually counted in Africa (it is on the Africa maps). The Azores, far out in the Atlantic, are shown in a box on these maps.'
     },
     'Russia': {
-      capital: { name: 'Moscow', lat: 55.7541, lon: 37.6136, info: '' },
-      info: 'Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories. Russia is in both Europe and Asia. Most Russians live in its European part, west of the Ural Mountains, where Moscow is; its Asian part, Siberia, is about three-quarters of its land. This map is cut off at 59° E, near the Urals.',
-      flag: 'maps/world/flags/ru.svg'
-    },
-    'San Marino': {
-      capital: { name: 'San Marino', lat: 43.9361, lon: 12.4418, info: '' },
-      info: '',
-      flag: 'maps/world/flags/sm.svg'
-    },
-    'Sardinia': {
-      info: '',
-      flag: 'maps/world/flags/it-88.svg'
-    },
-    'Serbia': {
-      capital: { name: 'Belgrade', lat: 44.8206, lon: 20.466, info: '' },
-      info: '',
-      flag: 'maps/world/flags/rs.svg'
-    },
-    'Shetland Islands': {
-      info: '',
-      flag: 'maps/world/flags/gb-zet.svg'
-    },
-    'Sicily': {
-      info: '',
-      flag: 'maps/world/flags/it-82.svg'
-    },
-    'Slovakia': {
-      capital: { name: 'Bratislava', lat: 48.15, lon: 17.117, info: '' },
-      info: '',
-      flag: 'maps/world/flags/sk.svg'
-    },
-    'Slovenia': {
-      capital: { name: 'Ljubljana', lat: 46.0553, lon: 14.515, info: '' },
-      info: '',
-      flag: 'maps/world/flags/si.svg'
+      info: 'Kaliningrad, and Sakhalin and the Kuril Islands, are separate places on the maps of all countries and territories. Russia is in both Europe and Asia. Most Russians live in its European part, west of the Ural Mountains, where Moscow is; its Asian part, Siberia, is about three-quarters of its land. This map is cut off at 59° E, near the Urals.'
     },
     'South Ossetia': {
-      capital: { name: 'Tskhinvali', lat: 42.2325, lon: 43.975, info: '' },
-      info: 'In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.',
-      claimed_by: ['Georgia'],
-      flag: 'maps/world/flags/south-ossetia.svg'
+      info: 'In the Caucasus mountains, part of Georgia. It broke away in 1991-1992 and governs itself with Russia\'s support. Russia and a few other countries have recognised it as independent since 2008; most countries count it as part of Georgia. Like Georgia, it is usually counted in Asia, and often in Europe too.'
     },
     'Spain': {
-      capital: { name: 'Madrid', lat: 40.402, lon: -3.6853, info: '' },
-      info: 'The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories. Spain is mostly in Europe; the Canary Islands, Ceuta, and Melilla are in Africa (they are on the Africa maps).',
-      flag: 'maps/world/flags/es.svg'
+      info: 'The Balearic Islands, the Canary Islands, Ceuta, and Melilla are separate places on the maps of all countries and territories. Spain is mostly in Europe; the Canary Islands, Ceuta, and Melilla are in Africa (they are on the Africa maps).'
     },
     'Svalbard': {
-      info: 'Arctic islands, part of Norway. They are shown in a box, moved south from their real place far north of Norway.',
-      flag: ''
-    },
-    'Sweden': {
-      capital: { name: 'Stockholm', lat: 59.3241, lon: 18.0663, info: '' },
-      info: '',
-      flag: 'maps/world/flags/se.svg'
-    },
-    'Switzerland': {
-      capital: { name: 'Bern', lat: 46.9167, lon: 7.467, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ch.svg'
-    },
-    'Transnistria': {
-      capital: { name: 'Tiraspol', lat: 46.8531, lon: 29.64, info: '' },
-      info: 'A strip of land along the Dniester river, part of Moldova. It broke away in 1990-1992 and has governed itself since, with Russian troops based there. No UN member recognises it; most countries count it as part of Moldova.',
-      claimed_by: ['Moldova'],
-      flag: 'maps/world/flags/transnistria.svg'
+      info: 'Arctic islands, part of Norway. They are shown in a box, moved south from their real place far north of Norway.'
     },
     'Türkiye': {
-      capital: { name: 'Ankara', lat: 39.9292, lon: 32.8624, info: '' },
-      info: 'Formerly called Turkey in English: the country asked to be called Türkiye in 2022. Türkiye is in both Asia and Europe. Most of it is Anatolia, in Asia; the small part west of the Bosporus, with part of Istanbul, is in Europe.',
-      flag: 'maps/world/flags/tr.svg'
-    },
-    'Ukraine': {
-      capital: { name: 'Kyiv', lat: 50.4353, lon: 30.5147, info: '' },
-      info: '',
-      flag: 'maps/world/flags/ua.svg'
-    },
-    'United Kingdom': {
-      capital: { name: 'London', lat: 51.5019, lon: -0.1187, info: '' },
-      info: 'Anguilla, Bermuda, the British Virgin Islands, the Cayman Islands, the Falkland Islands, Gibraltar, Guernsey, the Outer Hebrides, the Isle of Man, Jersey, Montserrat, the Orkney Islands, the Pitcairn Islands, Saint Helena, the Shetland Islands, Tristan da Cunha, and the Turks and Caicos Islands are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/gb.svg'
-    },
-    'Vatican City': {
-      capital: { name: 'Vatican City', lat: 41.9029, lon: 12.4534, info: '', twin: 'Italy', hide_in_practice: true },
-      info: 'A city-state inside Rome, the smallest country in the world. Its capital is Vatican City itself: in the Capitals game it shares Rome\'s circle, which stands for both capitals.',
-      flag: 'maps/world/flags/va.svg'
-    },
-    'Åland Islands': {
-      info: '',
-      flag: 'maps/world/flags/ax.svg'
+      info: 'Formerly called Turkey in English: the country asked to be called Türkiye in 2022. Türkiye is in both Asia and Europe. Most of it is Anatolia, in Asia; the small part west of the Bosporus, with part of Istanbul, is in Europe.'
     }
   }
 });

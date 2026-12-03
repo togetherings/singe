@@ -1,0 +1,43 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Islas Británicas",
+  "blurb": "Encuentra las naciones, islas y dependencias de la Corona de Gran Bretaña e Irlanda",
+  "regions": {
+    "England": {
+      "name": "Inglaterra"
+    },
+    "Scotland": {
+      "name": "Escocia"
+    },
+    "Wales": {
+      "name": "Gales"
+    },
+    "Northern Ireland": {
+      "name": "Irlanda del Norte"
+    },
+    "Ireland": {
+      "name": "Irlanda"
+    },
+    "Isle of Man": {
+      "name": "Isla de Man"
+    },
+    "Guernsey": {
+      "name": "Guernesey"
+    },
+    "Cornwall": {
+      "name": "Cornualles"
+    },
+    "Isle of Wight": {
+      "name": "Isla de Wight"
+    },
+    "Hebrides": {
+      "name": "Hébridas"
+    },
+    "Orkney Islands": {
+      "name": "Islas Orcadas"
+    },
+    "Shetland Islands": {
+      "name": "Islas Shetland"
+    }
+  }
+}

@@ -1,0 +1,1408 @@
+{
+ "format": 1,
+ "about": "Ways to group the places of places.json: see README.md",
+ "singe_regions": {
+  "africa_north": {
+   "name": {
+    "en": "North Africa",
+    "fr": "Afrique du Nord"
+   },
+   "places": [
+    "DZA",
+    "EGY",
+    "ESP-canary-islands",
+    "ESP-ceuta",
+    "ESP-melilla",
+    "LBY",
+    "MAR",
+    "MRT",
+    "PRT-madeira",
+    "TUN"
+   ]
+  },
+  "africa_west": {
+   "name": {
+    "en": "West Africa",
+    "fr": "Afrique de l'Ouest"
+   },
+   "places": [
+    "BEN",
+    "BFA",
+    "CIV",
+    "CPV",
+    "GHA",
+    "GIN",
+    "GMB",
+    "GNB",
+    "LBR",
+    "MLI",
+    "NER",
+    "NGA",
+    "SEN",
+    "SLE",
+    "TGO"
+   ]
+  },
+  "africa_central": {
+   "name": {
+    "en": "Central Africa",
+    "fr": "Afrique centrale"
+   },
+   "places": [
+    "BDI",
+    "CAF",
+    "CMR",
+    "COD",
+    "COG",
+    "GAB",
+    "GNQ",
+    "STP",
+    "TCD"
+   ]
+  },
+  "africa_east": {
+   "name": {
+    "en": "East Africa",
+    "fr": "Afrique de l'Est"
+   },
+   "places": [
+    "COM",
+    "DJI",
+    "ERI",
+    "ETH",
+    "FRA-mayotte",
+    "FRA-reunion",
+    "KEN",
+    "MDG",
+    "MUS",
+    "RWA",
+    "SDN",
+    "SDS",
+    "SOM",
+    "SYC",
+    "TZA",
+    "UGA"
+   ]
+  },
+  "africa_southern": {
+   "name": {
+    "en": "Southern Africa",
+    "fr": "Afrique australe"
+   },
+   "places": [
+    "AGO",
+    "BWA",
+    "LSO",
+    "MOZ",
+    "MWI",
+    "NAM",
+    "SWZ",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+   ]
+  },
+  "africa": {
+   "name": {
+    "en": "Africa: UN countries",
+    "fr": "Afrique : pays de l'ONU"
+   },
+   "places": [
+    "AGO",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "DJI",
+    "DZA",
+    "EGY",
+    "ERI",
+    "ESP-canary-islands",
+    "ESP-ceuta",
+    "ESP-melilla",
+    "ETH",
+    "FRA-mayotte",
+    "FRA-reunion",
+    "GAB",
+    "GHA",
+    "GIN",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "KEN",
+    "LBR",
+    "LBY",
+    "LSO",
+    "MAR",
+    "MDG",
+    "MLI",
+    "MOZ",
+    "MRT",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NGA",
+    "PRT-madeira",
+    "RWA",
+    "SDN",
+    "SDS",
+    "SEN",
+    "SLE",
+    "SOM",
+    "STP",
+    "SWZ",
+    "SYC",
+    "TCD",
+    "TGO",
+    "TUN",
+    "TZA",
+    "UGA",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+   ]
+  },
+  "africa_all": {
+   "name": {
+    "en": "Africa: all countries and territories",
+    "fr": "Afrique : tous les pays et territoires"
+   },
+   "places": [
+    "AGO",
+    "AGO-cabinda",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BWA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COM",
+    "CPV",
+    "DJI",
+    "DZA",
+    "EGY",
+    "ERI",
+    "ESP-canary-islands",
+    "ESP-ceuta",
+    "ESP-melilla",
+    "ETH",
+    "FRA-mayotte",
+    "FRA-reunion",
+    "GAB",
+    "GHA",
+    "GIN",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "KEN",
+    "LBR",
+    "LBY",
+    "LSO",
+    "MAR",
+    "MDG",
+    "MLI",
+    "MOZ",
+    "MRT",
+    "MUS",
+    "MWI",
+    "NAM",
+    "NER",
+    "NGA",
+    "PRT-madeira",
+    "RWA",
+    "SAH",
+    "SDN",
+    "SDS",
+    "SEN",
+    "SHN-saint-helena",
+    "SHN-tristan-da-cunha",
+    "SLE",
+    "SOL",
+    "SOM",
+    "STP",
+    "SWZ",
+    "SYC",
+    "TCD",
+    "TGO",
+    "TUN",
+    "TZA",
+    "TZA-zanzibar",
+    "UGA",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+   ]
+  },
+  "asia_north_central": {
+   "name": {
+    "en": "North and Central Asia",
+    "fr": "Asie du Nord et centrale"
+   },
+   "places": [
+    "ARM",
+    "AZE",
+    "GEO",
+    "KAZ",
+    "KGZ",
+    "RUS",
+    "TJK",
+    "TKM",
+    "UZB"
+   ]
+  },
+  "asia_east": {
+   "name": {
+    "en": "East Asia",
+    "fr": "Asie de l'Est"
+   },
+   "places": [
+    "CHN",
+    "JPN",
+    "KOR",
+    "MNG",
+    "PRK"
+   ]
+  },
+  "asia_southeast": {
+   "name": {
+    "en": "Southeast Asia",
+    "fr": "Asie du Sud-Est"
+   },
+   "places": [
+    "BRN",
+    "IDN",
+    "KHM",
+    "LAO",
+    "MMR",
+    "MYS",
+    "PHL",
+    "SGP",
+    "THA",
+    "TLS",
+    "VNM"
+   ]
+  },
+  "asia_south": {
+   "name": {
+    "en": "South Asia",
+    "fr": "Asie du Sud"
+   },
+   "places": [
+    "AFG",
+    "BGD",
+    "BTN",
+    "IND",
+    "LKA",
+    "MDV",
+    "NPL",
+    "PAK"
+   ]
+  },
+  "asia_west": {
+   "name": {
+    "en": "West Asia",
+    "fr": "Asie de l'Ouest"
+   },
+   "places": [
+    "ARE",
+    "BHR",
+    "CYP",
+    "EGY",
+    "IRN",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KWT",
+    "LBN",
+    "OMN",
+    "PSX",
+    "QAT",
+    "SAU",
+    "SYR",
+    "TUR",
+    "YEM"
+   ]
+  },
+  "asia": {
+   "name": {
+    "en": "Asia: UN countries",
+    "fr": "Asie : pays de l'ONU"
+   },
+   "places": [
+    "AFG",
+    "ARE",
+    "ARM",
+    "AZE",
+    "BGD",
+    "BHR",
+    "BRN",
+    "BTN",
+    "CHN",
+    "CYP",
+    "EGY",
+    "GEO",
+    "IDN",
+    "IND",
+    "IRN",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "JPN",
+    "KAZ",
+    "KGZ",
+    "KHM",
+    "KOR",
+    "KWT",
+    "LAO",
+    "LBN",
+    "LKA",
+    "MDV",
+    "MMR",
+    "MNG",
+    "MYS",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PHL",
+    "PRK",
+    "PSX",
+    "QAT",
+    "RUS",
+    "SAU",
+    "SGP",
+    "SYR",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TUR",
+    "UZB",
+    "VNM",
+    "YEM"
+   ]
+  },
+  "asia_all": {
+   "name": {
+    "en": "Asia: all countries and territories",
+    "fr": "Asie : tous les pays et territoires"
+   },
+   "places": [
+    "AFG",
+    "ARE",
+    "ARM",
+    "AZE",
+    "AZE-nakhchivan",
+    "BGD",
+    "BHR",
+    "BRN",
+    "BTN",
+    "CHN",
+    "CHN-hainan",
+    "CYN",
+    "CYP",
+    "EGY",
+    "GEO",
+    "HKG",
+    "IDN",
+    "IND",
+    "IND-andaman-and-nicobar-islands",
+    "IND-lakshadweep",
+    "IOA-christmas-island",
+    "IOA-cocos-keeling-islands",
+    "IRN",
+    "IRQ",
+    "IRQ-kurdistan-region",
+    "ISR",
+    "JOR",
+    "JPN",
+    "JPN-ogasawara",
+    "JPN-okinawa-islands",
+    "KAZ",
+    "KGZ",
+    "KHM",
+    "KOR",
+    "KOR-jeju",
+    "KWT",
+    "LAO",
+    "LBN",
+    "LKA",
+    "MAC",
+    "MDV",
+    "MMR",
+    "MNG",
+    "MYS",
+    "NPL",
+    "OMN",
+    "PAK",
+    "PHL",
+    "PHL-bangsamoro",
+    "PRK",
+    "PSX",
+    "QAT",
+    "RUS",
+    "RUS-sakhalin-and-the-kuril-islands",
+    "SAU",
+    "SGP",
+    "SYR",
+    "THA",
+    "TJK",
+    "TKM",
+    "TLS",
+    "TUR",
+    "TWN",
+    "UZB",
+    "UZB-karakalpakstan",
+    "VNM",
+    "XAB",
+    "XGO",
+    "XSO",
+    "YEM",
+    "YEM-socotra-archipelago"
+   ]
+  },
+  "europe_north": {
+   "name": {
+    "en": "Northern Europe",
+    "fr": "Europe du Nord"
+   },
+   "places": [
+    "DNK",
+    "EST",
+    "FIN",
+    "ISL",
+    "LTU",
+    "LVA",
+    "NOR",
+    "SWE"
+   ]
+  },
+  "europe_west": {
+   "name": {
+    "en": "Western Europe",
+    "fr": "Europe de l'Ouest"
+   },
+   "places": [
+    "BEL",
+    "FRA",
+    "GBR",
+    "IRL",
+    "LUX",
+    "NLD"
+   ]
+  },
+  "europe_central": {
+   "name": {
+    "en": "Central Europe",
+    "fr": "Europe centrale"
+   },
+   "places": [
+    "AUT",
+    "CHE",
+    "CZE",
+    "DEU",
+    "HUN",
+    "LIE",
+    "POL",
+    "SVK"
+   ]
+  },
+  "europe_south": {
+   "name": {
+    "en": "Southern Europe",
+    "fr": "Europe du Sud"
+   },
+   "places": [
+    "AND",
+    "CYP",
+    "ESP",
+    "GRC",
+    "ITA",
+    "MCO",
+    "MLT",
+    "PRT",
+    "SMR",
+    "TUR",
+    "VAT"
+   ]
+  },
+  "europe_southeast": {
+   "name": {
+    "en": "Southeast Europe",
+    "fr": "Europe du Sud-Est"
+   },
+   "places": [
+    "ALB",
+    "BGR",
+    "BIH",
+    "HRV",
+    "MKD",
+    "MNE",
+    "SRB",
+    "SVN"
+   ]
+  },
+  "europe_east": {
+   "name": {
+    "en": "Eastern Europe",
+    "fr": "Europe de l'Est"
+   },
+   "places": [
+    "ARM",
+    "AZE",
+    "BLR",
+    "GEO",
+    "KAZ",
+    "MDA",
+    "ROU",
+    "RUS",
+    "UKR"
+   ]
+  },
+  "europe": {
+   "name": {
+    "en": "Europe: UN countries",
+    "fr": "Europe : pays de l'ONU"
+   },
+   "places": [
+    "ALB",
+    "AND",
+    "ARM",
+    "AUT",
+    "AZE",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GEO",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "KAZ",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUR",
+    "UKR",
+    "VAT"
+   ]
+  },
+  "europe_all": {
+   "name": {
+    "en": "Europe: all countries and territories",
+    "fr": "Europe : tous les pays et territoires"
+   },
+   "places": [
+    "ALB",
+    "ALD",
+    "AND",
+    "ARM",
+    "AUT",
+    "AZE",
+    "AZE-nakhchivan",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYN",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "ESP-balearic-islands",
+    "EST",
+    "FIN",
+    "FRA",
+    "FRA-corsica",
+    "FRO",
+    "GBR",
+    "GBR-orkney-islands",
+    "GBR-outer-hebrides",
+    "GBR-shetland-islands",
+    "GEO",
+    "GGY",
+    "GIB",
+    "GRC",
+    "GRC-crete",
+    "HRV",
+    "HUN",
+    "IMN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "ITA-sardinia",
+    "ITA-sicily",
+    "JEY",
+    "KAZ",
+    "KOS",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MDA-gagauzia",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "NOR",
+    "NOR-svalbard",
+    "POL",
+    "PRT",
+    "PRT-azores",
+    "ROU",
+    "RUS",
+    "RUS-kaliningrad",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUR",
+    "UKR",
+    "VAT",
+    "XAB",
+    "XCR",
+    "XSO",
+    "XTR"
+   ]
+  },
+  "north_america_north": {
+   "name": {
+    "en": "North America",
+    "fr": "Amérique du Nord"
+   },
+   "places": [
+    "CAN",
+    "MEX",
+    "USA"
+   ]
+  },
+  "north_america_central": {
+   "name": {
+    "en": "Central America",
+    "fr": "Amérique centrale"
+   },
+   "places": [
+    "BLZ",
+    "COL-san-andres-and-providencia",
+    "CRI",
+    "GTM",
+    "HND",
+    "NIC",
+    "PAN",
+    "SLV"
+   ]
+  },
+  "north_america_greater_antilles": {
+   "name": {
+    "en": "Caribbean: Greater Antilles and Lucayan Archipelago",
+    "fr": "Caraïbes : Grandes Antilles et archipel des Lucayes"
+   },
+   "places": [
+    "BHS",
+    "CUB",
+    "DOM",
+    "HTI",
+    "JAM"
+   ]
+  },
+  "north_america_lesser_antilles": {
+   "name": {
+    "en": "Caribbean: Lesser Antilles",
+    "fr": "Caraïbes : Petites Antilles"
+   },
+   "places": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "FRA-guadeloupe",
+    "FRA-martinique",
+    "GRD",
+    "KNA",
+    "LCA",
+    "NLD-bonaire",
+    "NLD-saba",
+    "NLD-sint-eustatius",
+    "TTO",
+    "VCT"
+   ]
+  },
+  "north_america": {
+   "name": {
+    "en": "North America: UN countries",
+    "fr": "Amérique du Nord : pays de l'ONU"
+   },
+   "places": [
+    "ATG",
+    "BHS",
+    "BLZ",
+    "BRB",
+    "CAN",
+    "COL-san-andres-and-providencia",
+    "CRI",
+    "CUB",
+    "DMA",
+    "DOM",
+    "FRA-guadeloupe",
+    "FRA-martinique",
+    "GRD",
+    "GTM",
+    "HND",
+    "HTI",
+    "JAM",
+    "KNA",
+    "LCA",
+    "MEX",
+    "NIC",
+    "NLD-bonaire",
+    "NLD-saba",
+    "NLD-sint-eustatius",
+    "PAN",
+    "SLV",
+    "TTO",
+    "USA",
+    "VCT"
+   ]
+  },
+  "north_america_all": {
+   "name": {
+    "en": "North America: all countries and territories",
+    "fr": "Amérique du Nord : tous les pays et territoires"
+   },
+   "places": [
+    "ABW",
+    "AIA",
+    "ATG",
+    "BHS",
+    "BLM",
+    "BLZ",
+    "BMU",
+    "BRB",
+    "CAN",
+    "CAN-arctic-archipelago",
+    "CAN-newfoundland",
+    "CAN-prince-edward-island",
+    "COL-san-andres-and-providencia",
+    "CRI",
+    "CUB",
+    "CUW",
+    "CYM",
+    "DMA",
+    "DOM",
+    "FRA-guadeloupe",
+    "FRA-martinique",
+    "GRD",
+    "GRL",
+    "GTM",
+    "HND",
+    "HTI",
+    "JAM",
+    "KNA",
+    "LCA",
+    "MAF",
+    "MEX",
+    "MSR",
+    "NIC",
+    "NLD-bonaire",
+    "NLD-saba",
+    "NLD-sint-eustatius",
+    "PAN",
+    "PRI",
+    "SLV",
+    "SPM",
+    "SXM",
+    "TCA",
+    "TTO",
+    "USA",
+    "USA-alaska",
+    "VCT",
+    "VGB",
+    "VIR"
+   ]
+  },
+  "south_america_coastal": {
+   "name": {
+    "en": "Coastal Caribbean",
+    "fr": "Côte caraïbe"
+   },
+   "places": [
+    "COL",
+    "FRA-french-guiana",
+    "GUY",
+    "NLD-bonaire",
+    "SUR",
+    "TTO",
+    "VEN"
+   ]
+  },
+  "south_america_amazonia": {
+   "name": {
+    "en": "Amazonia",
+    "fr": "Amazonie"
+   },
+   "places": [
+    "BOL",
+    "BRA",
+    "ECU",
+    "PER"
+   ]
+  },
+  "south_america_southern_cone": {
+   "name": {
+    "en": "Southern Cone",
+    "fr": "Cône Sud"
+   },
+   "places": [
+    "ARG",
+    "CHL",
+    "PRY",
+    "URY"
+   ]
+  },
+  "south_america": {
+   "name": {
+    "en": "South America: UN countries",
+    "fr": "Amérique du Sud : pays de l'ONU"
+   },
+   "places": [
+    "ARG",
+    "BOL",
+    "BRA",
+    "CHL",
+    "COL",
+    "ECU",
+    "FRA-french-guiana",
+    "GUY",
+    "NLD-bonaire",
+    "PER",
+    "PRY",
+    "SUR",
+    "TTO",
+    "URY",
+    "VEN"
+   ]
+  },
+  "south_america_all": {
+   "name": {
+    "en": "South America: all countries and territories",
+    "fr": "Amérique du Sud : tous les pays et territoires"
+   },
+   "places": [
+    "ABW",
+    "ARG",
+    "BOL",
+    "BRA",
+    "CHL",
+    "COL",
+    "COL-san-andres-and-providencia",
+    "CUW",
+    "ECU",
+    "ECU-galapagos-islands",
+    "FLK",
+    "FRA-french-guiana",
+    "GUY",
+    "NLD-bonaire",
+    "PER",
+    "PRY",
+    "SUR",
+    "TTO",
+    "URY",
+    "VEN"
+   ]
+  },
+  "oceania_melanesia": {
+   "name": {
+    "en": "Australia and Melanesia",
+    "fr": "Australie et Mélanésie"
+   },
+   "places": [
+    "AUS",
+    "FJI",
+    "IDN",
+    "PNG",
+    "SLB",
+    "TLS",
+    "VUT"
+   ]
+  },
+  "oceania_micronesia": {
+   "name": {
+    "en": "Micronesia",
+    "fr": "Micronésie"
+   },
+   "places": [
+    "FSM",
+    "JPN-ogasawara",
+    "KIR",
+    "MHL",
+    "NRU",
+    "PLW"
+   ]
+  },
+  "oceania_polynesia": {
+   "name": {
+    "en": "Polynesia",
+    "fr": "Polynésie"
+   },
+   "places": [
+    "CHL-easter-island",
+    "NZL",
+    "TON",
+    "TUV",
+    "USA-hawaii",
+    "WSM"
+   ]
+  },
+  "oceania": {
+   "name": {
+    "en": "Oceania: UN countries",
+    "fr": "Océanie : pays de l'ONU"
+   },
+   "places": [
+    "AUS",
+    "CHL-easter-island",
+    "FJI",
+    "FSM",
+    "IDN",
+    "JPN-ogasawara",
+    "KIR",
+    "MHL",
+    "NRU",
+    "NZL",
+    "PLW",
+    "PNG",
+    "SLB",
+    "TLS",
+    "TON",
+    "TUV",
+    "USA-hawaii",
+    "VUT",
+    "WSM"
+   ]
+  },
+  "oceania_all": {
+   "name": {
+    "en": "Oceania: all countries and territories",
+    "fr": "Océanie : tous les pays et territoires"
+   },
+   "places": [
+    "ASM",
+    "AUS",
+    "AUS-tasmania",
+    "CHL-easter-island",
+    "COK",
+    "FJI",
+    "FSM",
+    "GUM",
+    "IDN",
+    "JPN-ogasawara",
+    "KIR",
+    "MHL",
+    "MNP",
+    "NCL",
+    "NFK",
+    "NIU",
+    "NRU",
+    "NZL",
+    "NZL-tokelau",
+    "PCN",
+    "PLW",
+    "PNG",
+    "PNG-bougainville",
+    "PYF",
+    "SLB",
+    "TLS",
+    "TON",
+    "TUV",
+    "USA-hawaii",
+    "VUT",
+    "WLF",
+    "WSM"
+   ]
+  }
+ },
+ "subregions_ne": [
+  "Australia and New Zealand",
+  "Caribbean",
+  "Central America",
+  "Central Asia",
+  "Eastern Africa",
+  "Eastern Asia",
+  "Eastern Europe",
+  "Melanesia",
+  "Micronesia",
+  "Middle Africa",
+  "Northern Africa",
+  "Northern America",
+  "Northern Europe",
+  "Polynesia",
+  "Seven seas (open ocean)",
+  "South America",
+  "South-Eastern Asia",
+  "Southern Africa",
+  "Southern Asia",
+  "Southern Europe",
+  "Western Africa",
+  "Western Asia",
+  "Western Europe"
+ ],
+ "continents": {
+  "pieces": [
+   "AFR",
+   "ANT",
+   "ARA",
+   "ASIA",
+   "AUS",
+   "CAM",
+   "CAR",
+   "EUR",
+   "GRL",
+   "IND",
+   "MAD",
+   "NAM",
+   "SAM",
+   "SEA",
+   "ZEA"
+  ],
+  "models": [
+   {
+    "id": "4",
+    "title": "Four continents",
+    "pieces": {
+     "AFR": "Afro-Eurasia",
+     "MAD": "Afro-Eurasia",
+     "EUR": "Afro-Eurasia",
+     "ASIA": "Afro-Eurasia",
+     "IND": "Afro-Eurasia",
+     "ARA": "Afro-Eurasia",
+     "SEA": "Afro-Eurasia",
+     "NAM": "America",
+     "CAM": "America",
+     "CAR": "America",
+     "GRL": "America",
+     "SAM": "America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "5e",
+    "title": "Five continents, with Eurasia",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Eurasia",
+     "ASIA": "Eurasia",
+     "IND": "Eurasia",
+     "ARA": "Eurasia",
+     "SEA": "Eurasia",
+     "NAM": "America",
+     "CAM": "America",
+     "CAR": "America",
+     "GRL": "America",
+     "SAM": "America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "6e",
+    "title": "Six continents, with Eurasia",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Eurasia",
+     "ASIA": "Eurasia",
+     "IND": "Eurasia",
+     "ARA": "Eurasia",
+     "SEA": "Eurasia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "5o",
+    "title": "Five continents, the Olympic way",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Asia",
+     "ARA": "Asia",
+     "SEA": "Asia",
+     "NAM": "America",
+     "CAM": "America",
+     "CAR": "America",
+     "GRL": "America",
+     "SAM": "America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": ""
+    }
+   },
+   {
+    "id": "6o",
+    "title": "Six continents, with one America",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Asia",
+     "ARA": "Asia",
+     "SEA": "Asia",
+     "NAM": "America",
+     "CAM": "America",
+     "CAR": "America",
+     "GRL": "America",
+     "SAM": "America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "7",
+    "title": "Seven continents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Asia",
+     "ARA": "Asia",
+     "SEA": "Asia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Oceania",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "8",
+    "title": "Eight continents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Asia",
+     "ARA": "Asia",
+     "SEA": "Asia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "9",
+    "title": "Eight continents and one subcontinent",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Asia",
+     "SEA": "Asia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "10",
+    "title": "Eight continents and two subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Asia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "11",
+    "title": "Eight continents and three subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Southeast Asia",
+     "NAM": "North America",
+     "CAM": "North America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "12",
+    "title": "Eight continents and four subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Southeast Asia",
+     "NAM": "North America",
+     "CAM": "Central America",
+     "CAR": "North America",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "13",
+    "title": "Eight continents and five subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Southeast Asia",
+     "NAM": "North America",
+     "CAM": "Central America",
+     "CAR": "Caribbean",
+     "GRL": "North America",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "14",
+    "title": "Eight continents and six subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Africa",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Southeast Asia",
+     "NAM": "North America",
+     "CAM": "Central America",
+     "CAR": "Caribbean",
+     "GRL": "Greenland",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   },
+   {
+    "id": "15",
+    "title": "Eight continents and seven subcontinents",
+    "pieces": {
+     "AFR": "Africa",
+     "MAD": "Madagascar",
+     "EUR": "Europe",
+     "ASIA": "Asia",
+     "IND": "Indian subcontinent",
+     "ARA": "Arabia",
+     "SEA": "Southeast Asia",
+     "NAM": "North America",
+     "CAM": "Central America",
+     "CAR": "Caribbean",
+     "GRL": "Greenland",
+     "SAM": "South America",
+     "AUS": "Oceania",
+     "ZEA": "Zealandia",
+     "ANT": "Antarctica"
+    }
+   }
+  ]
+ }
+}

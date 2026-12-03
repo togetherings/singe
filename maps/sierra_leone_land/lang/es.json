@@ -1,0 +1,46 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leona: relieve y montañas",
+  "blurb": "Encuentra las regiones naturales, las cordilleras y las cumbres más altas",
+  "regions": {
+    "Coastal swamps": {
+      "name": "Pantanos costeros"
+    },
+    "Interior plains": {
+      "name": "Llanuras interiores"
+    },
+    "Interior plateau": {
+      "name": "Meseta interior"
+    },
+    "Sierra Leone Peninsula Mountains": {
+      "name": "Montañas de la península de Sierra Leona"
+    },
+    "Loma Mountains": {
+      "name": "Montes Loma"
+    },
+    "Tingi Hills": {
+      "name": "Colinas Tingi"
+    },
+    "Wara Wara Mountains": {
+      "name": "Montes Wara Wara"
+    },
+    "Sula Mountains": {
+      "name": "Montes Sula"
+    },
+    "Kangari Hills": {
+      "name": "Colinas Kangari"
+    },
+    "Kambui Hills": {
+      "name": "Colinas Kambui"
+    },
+    "Nimini Hills": {
+      "name": "Colinas Nimini"
+    },
+    "Gori Hills": {
+      "name": "Colinas Gori"
+    },
+    "Kuru Hills": {
+      "name": "Colinas Kuru"
+    }
+  }
+}

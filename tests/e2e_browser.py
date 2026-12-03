@@ -44,8 +44,8 @@ PACKAGES = {
     "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories, and islands",
                "World: territories and other places"],
               ["Continents", "Plaques tectoniques"]),
-    "sierra-leone": (["Sierra Leone", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
-                     ["Sierra Leone", "Sierra Leone : côte, rivières et lacs"]),
+    "sierra-leone": (["Sierra Leone: districts", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
+                     ["Sierra Leone : districts", "Sierra Leone : côte, rivières et lacs"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
@@ -105,7 +105,7 @@ def check(browser, package, shots):
         game.locator("#menu h2:has-text('%s')" % TITLES[package][1]).wait_for()
         game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
         if package == "world":
-            assert game.locator(".langNote").count() == 3               # the World maps aren't translated yet: they say so
+            assert game.locator(".langNote").count() == 0               # the World maps are translated now (the place catalogue)
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
         game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
@@ -443,11 +443,15 @@ def check_oceans_seas(game, page, shots):
 def check_coast(game, page, shots):
     """Sierra Leone's coast, rivers, and lakes: estuaries and a bay, rivers, and lakes (water), shores, islands, and capes
     (circles); and its land and mountains: regions, ranges, and peaks (circles)."""
+    cards = game.locator(".mapCard")
+    assert [cards.nth(i).locator("img").count() > 0 for i in range(3)] == [True, False, False]   # only the districts have the flag
     card = game.locator(".mapCard").nth(1)
     card.locator(".modeBtn").nth(0).click()                                                  # Learn
     game.locator("#mapBox svg").wait_for()
-    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 16              # 4 estuaries, 8 rivers, 4 lakes
-    assert game.locator("#mapBox .region.river:not(.inactive)").count() == 8
+    assert game.locator("#mapBox .region.water:not(.inactive)").count() == 18              # 4 estuaries, 10 rivers, 4 lakes
+    assert game.locator("#mapBox .region.river:not(.inactive)").count() == 10
+    assert game.locator("#mapBox .region.river[data-name='Meli River']").count() == 1     # the border rivers
+    assert game.locator("#mapBox .region.river[data-name='Morro River']").count() == 1
     assert game.locator("#mapBox .region.lakeplace").count() == 4
     assert game.locator("#mapBox .region.river.off").count() >= 7                           # the tributaries: faint
     assert game.locator("#mapBox .mk").count() >= 5                                          # the capes and two lakes, at least
@@ -461,7 +465,7 @@ def check_coast(game, page, shots):
     game.locator("#backBtn").click()
     card.locator(".modeBtn").nth(1).click()                                                  # Regions
     game.locator("#prompt:not(:empty)").wait_for()
-    assert game.locator("#total").inner_text() == "30"
+    assert game.locator("#total").inner_text() == "32"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
     # the land and mountains map: 4 regions, 9 ranges, 3 peaks (circles)
@@ -469,6 +473,12 @@ def check_coast(game, page, shots):
     card.locator(".modeBtn").nth(0).click()                                                  # Learn
     game.locator("#mapBox svg").wait_for()
     assert game.locator("#mapBox .mk").count() == 3
+    for name, tone in [("Coastal swamps", "coast"), ("Interior plateau", "plateau"), ("Loma Mountains", "mountains"),
+                       ("Kangari Hills", "hills")]:                                         # land colours until answered
+        assert "tone-" + tone in game.locator("#mapBox .region[data-name='%s']" % name).get_attribute("class")
+    fills = {game.locator("#mapBox .region[data-name='%s']" % n).evaluate("e => getComputedStyle(e).fill")
+             for n in ("Coastal swamps", "Interior plains", "Interior plateau", "Loma Mountains")}
+    assert len(fills) == 4
     game.locator("#mapBox .mk[data-name='Bintumani']").dispatch_event("click")
     game.locator("#infoBack:not(.hidden)").wait_for()
     assert "1 945 m" in game.locator("#infoText").inner_text() or "1,945 m" in game.locator("#infoText").inner_text()
@@ -481,6 +491,30 @@ def check_coast(game, page, shots):
     assert game.locator("#total").inner_text() == "16"
     game.locator("#backBtn").click()
     game.locator("#menu .mapCard").first.wait_for()
+
+
+def check_drafts(context):
+    """The draft languages (docs/LANGUAGES.md): each can be chosen, names the maps, and plays."""
+    server = cli.make_preview_server(ROOT, 0, package="sierra-leone")
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/" % server.server_address[1]
+    try:
+        for code, first, back in [("es", "Sierra Leona: distritos", "Volver"), ("pt", "Serra Leoa: distritos", "Voltar"),
+                                  ("sw", "Sierra Leone: wilaya", "Rudi"), ("id", "Sierra Leone: distrik", "Kembali")]:
+            page = context.new_page()
+            page.goto(base)
+            page.select_option("#mode", "local")
+            game = page.frame_locator("#game")
+            game.locator(".mapCard").first.wait_for()
+            game.locator(".eg-options-button").click()
+            game.locator(".eg-card label[lang=%s]" % code).click()
+            game.locator(".eg-card .eg-primary").click()
+            game.locator(".mapCard h3", has_text=first).wait_for()
+            game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()
+            game.locator("#backBtn:has-text('%s')" % back).wait_for()
+            page.close()
+    finally:
+        server.shutdown()
 
 
 def check_tries_and_label(browser, errors):
@@ -704,6 +738,7 @@ def main():
                                        pg.on("console", lambda m: m.type == "error" and errors.append(m.text))))
         for package in PACKAGES:
             check(context, package, args.screenshots)
+        check_drafts(context)
         check_tries_and_label(browser, errors)
         check_keyboard(browser, errors, args.screenshots)
         check_site(context, args.screenshots)

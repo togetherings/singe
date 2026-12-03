@@ -1,0 +1,39 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Eropa",
+  "blurb": "Temukan negara-negara Eropa",
+  "variants": {
+    "europe_north": {
+      "name": "Eropa Utara",
+      "blurb": "Temukan 8 negara Eropa Utara: negara-negara Nordik dan Baltik"
+    },
+    "europe_west": {
+      "name": "Eropa Barat",
+      "blurb": "Temukan 6 negara Eropa Barat"
+    },
+    "europe_central": {
+      "name": "Eropa Tengah",
+      "blurb": "Temukan 8 negara Eropa Tengah"
+    },
+    "europe_south": {
+      "name": "Eropa Selatan",
+      "blurb": "Temukan 11 negara Eropa Selatan"
+    },
+    "europe_southeast": {
+      "name": "Eropa Tenggara",
+      "blurb": "Temukan 8 negara Eropa Tenggara: Balkan"
+    },
+    "europe_east": {
+      "name": "Eropa Timur",
+      "blurb": "Temukan 9 negara Eropa Timur"
+    },
+    "europe": {
+      "name": "Eropa: negara-negara PBB",
+      "blurb": "Temukan 50 negara Eropa (49 anggota PBB dan Vatikan)"
+    },
+    "europe_all": {
+      "name": "Eropa: semua negara dan wilayah",
+      "blurb": "Temukan setiap negara dan wilayah Eropa"
+    }
+  }
+}

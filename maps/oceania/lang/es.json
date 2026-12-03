@@ -1,0 +1,27 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Oceanía",
+  "blurb": "Encuentra los países de Oceanía",
+  "variants": {
+    "oceania_melanesia": {
+      "name": "Australia y Melanesia",
+      "blurb": "Encuentra los 7 países de Australia y Melanesia, con Indonesia y Timor Oriental"
+    },
+    "oceania_micronesia": {
+      "name": "Micronesia",
+      "blurb": "Encuentra los 5 países de Micronesia y 1 lugar que pertenece a Japón"
+    },
+    "oceania_polynesia": {
+      "name": "Polinesia",
+      "blurb": "Encuentra los 4 países de Polinesia y 2 lugares que pertenecen a los Estados Unidos y Chile"
+    },
+    "oceania": {
+      "name": "Oceanía: países de la ONU",
+      "blurb": "Encuentra los 16 países de Oceanía (con Indonesia y Timor Oriental) y 3 lugares que pertenecen a los Estados Unidos, Chile y Japón"
+    },
+    "oceania_all": {
+      "name": "Oceanía: todos los países y territorios",
+      "blurb": "Encuentra cada país y territorio de Oceanía"
+    }
+  }
+}

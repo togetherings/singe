@@ -1,0 +1,103 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Serra Leoa: costa, rios e lagos",
+  "blurb": "Encontra os estuários e baías, costas e penínsulas, ilhas e cabos, e rios e lagos",
+  "regions": {
+    "Sierra Leone River Estuary": {
+      "name": "Estuário do rio Serra Leoa"
+    },
+    "Scarcies River Estuary": {
+      "name": "Estuário do rio Scarcies"
+    },
+    "Yawri Bay": {
+      "name": "Baía de Yawri"
+    },
+    "Sherbro River Estuary": {
+      "name": "Estuário do rio Sherbro"
+    },
+    "Freetown Peninsula": {
+      "name": "Península de Freetown"
+    },
+    "Bullom Shore": {
+      "name": "Costa Bullom"
+    },
+    "Shenge Peninsula": {
+      "name": "Península de Shenge"
+    },
+    "Turner's Peninsula": {
+      "name": "Península de Turner"
+    },
+    "Sherbro Island": {
+      "name": "Ilha Sherbro"
+    },
+    "Banana Islands": {
+      "name": "Ilhas Banana"
+    },
+    "Turtle Islands": {
+      "name": "Ilhas Turtle"
+    },
+    "Plantain Island": {
+      "name": "Ilha Plantain"
+    },
+    "Bunce Island": {
+      "name": "Ilha Bunce"
+    },
+    "Tasso Island": {
+      "name": "Ilha Tasso"
+    },
+    "Great Scarcies River/Kolenté River": {
+      "name": "Rio Grande Scarcies/Kolenté"
+    },
+    "Little Scarcies River/Kaba River": {
+      "name": "Rio Pequeno Scarcies/Kaba"
+    },
+    "Rokel River/Seli River": {
+      "name": "Rio Rokel/Seli"
+    },
+    "Jong River/Pampana River": {
+      "name": "Rio Jong/Pampana"
+    },
+    "Sewa River/Kittam River": {
+      "name": "Rio Sewa/Kittam"
+    },
+    "Waanje River": {
+      "name": "Rio Waanje"
+    },
+    "Moa River/Makona River": {
+      "name": "Rio Moa/Makona"
+    },
+    "Mano River": {
+      "name": "Rio Mano"
+    },
+    "Meli River": {
+      "name": "Rio Meli"
+    },
+    "Morro River": {
+      "name": "Rio Morro"
+    },
+    "Lake Sonfon": {
+      "name": "Lago Sonfon"
+    },
+    "Bumbuna reservoir": {
+      "name": "Albufeira de Bumbuna"
+    },
+    "Lake Mape": {
+      "name": "Lago Mape"
+    },
+    "Lake Mabesi": {
+      "name": "Lago Mabesi"
+    },
+    "Tiwai Island": {
+      "name": "Ilha Tiwai"
+    },
+    "Cape Sierra Leone": {
+      "name": "Cabo Serra Leoa"
+    },
+    "Tagrin Point": {
+      "name": "Ponta Tagrin"
+    },
+    "Cape St Ann": {
+      "name": "Cabo de Santa Ana"
+    }
+  }
+}

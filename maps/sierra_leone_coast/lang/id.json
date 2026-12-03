@@ -1,0 +1,103 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leone: pantai, sungai, dan danau",
+  "blurb": "Temukan muara dan teluk, pantai dan semenanjung, pulau dan tanjung, serta sungai dan danau",
+  "regions": {
+    "Sierra Leone River Estuary": {
+      "name": "Muara Sungai Sierra Leone"
+    },
+    "Scarcies River Estuary": {
+      "name": "Muara Sungai Scarcies"
+    },
+    "Yawri Bay": {
+      "name": "Teluk Yawri"
+    },
+    "Sherbro River Estuary": {
+      "name": "Muara Sungai Sherbro"
+    },
+    "Freetown Peninsula": {
+      "name": "Semenanjung Freetown"
+    },
+    "Bullom Shore": {
+      "name": "Pantai Bullom"
+    },
+    "Shenge Peninsula": {
+      "name": "Semenanjung Shenge"
+    },
+    "Turner's Peninsula": {
+      "name": "Semenanjung Turner"
+    },
+    "Sherbro Island": {
+      "name": "Pulau Sherbro"
+    },
+    "Banana Islands": {
+      "name": "Kepulauan Banana"
+    },
+    "Turtle Islands": {
+      "name": "Kepulauan Turtle"
+    },
+    "Plantain Island": {
+      "name": "Pulau Plantain"
+    },
+    "Bunce Island": {
+      "name": "Pulau Bunce"
+    },
+    "Tasso Island": {
+      "name": "Pulau Tasso"
+    },
+    "Great Scarcies River/Kolenté River": {
+      "name": "Sungai Great Scarcies/Kolenté"
+    },
+    "Little Scarcies River/Kaba River": {
+      "name": "Sungai Little Scarcies/Kaba"
+    },
+    "Rokel River/Seli River": {
+      "name": "Sungai Rokel/Seli"
+    },
+    "Jong River/Pampana River": {
+      "name": "Sungai Jong/Pampana"
+    },
+    "Sewa River/Kittam River": {
+      "name": "Sungai Sewa/Kittam"
+    },
+    "Waanje River": {
+      "name": "Sungai Waanje"
+    },
+    "Moa River/Makona River": {
+      "name": "Sungai Moa/Makona"
+    },
+    "Mano River": {
+      "name": "Sungai Mano"
+    },
+    "Meli River": {
+      "name": "Sungai Meli"
+    },
+    "Morro River": {
+      "name": "Sungai Morro"
+    },
+    "Lake Sonfon": {
+      "name": "Danau Sonfon"
+    },
+    "Bumbuna reservoir": {
+      "name": "Waduk Bumbuna"
+    },
+    "Lake Mape": {
+      "name": "Danau Mape"
+    },
+    "Lake Mabesi": {
+      "name": "Danau Mabesi"
+    },
+    "Tiwai Island": {
+      "name": "Pulau Tiwai"
+    },
+    "Cape Sierra Leone": {
+      "name": "Tanjung Sierra Leone"
+    },
+    "Tagrin Point": {
+      "name": "Tanjung Tagrin"
+    },
+    "Cape St Ann": {
+      "name": "Tanjung St Ann"
+    }
+  }
+}

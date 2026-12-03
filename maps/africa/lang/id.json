@@ -1,0 +1,35 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Afrika",
+  "blurb": "Temukan negara-negara Afrika",
+  "variants": {
+    "africa_north": {
+      "name": "Afrika Utara",
+      "blurb": "Temukan 6 negara Afrika Utara, dan 4 tempat milik Spanyol dan Portugal"
+    },
+    "africa_west": {
+      "name": "Afrika Barat",
+      "blurb": "Temukan 15 negara Afrika Barat"
+    },
+    "africa_central": {
+      "name": "Afrika Tengah",
+      "blurb": "Temukan 9 negara Afrika Tengah"
+    },
+    "africa_east": {
+      "name": "Afrika Timur",
+      "blurb": "Temukan 14 negara Afrika Timur, dan 2 tempat milik Prancis"
+    },
+    "africa_southern": {
+      "name": "Afrika Bagian Selatan",
+      "blurb": "Temukan 10 negara Afrika bagian selatan"
+    },
+    "africa": {
+      "name": "Afrika: negara-negara PBB",
+      "blurb": "Temukan 54 negara Afrika, dan 6 tempat milik Spanyol, Portugal, dan Prancis"
+    },
+    "africa_all": {
+      "name": "Afrika: semua negara dan wilayah",
+      "blurb": "Temukan setiap negara dan wilayah Afrika"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Benua",
+  "blurb": "Tujuh benua, atau enam, atau delapan? Pelajari cara-cara menghitungnya, lalu temukan di bola dunia.",
+  "regions": {
+    "Africa": {
+      "name": "Afrika"
+    },
+    "Europe": {
+      "name": "Eropa"
+    },
+    "America": {
+      "name": "Amerika"
+    },
+    "North America": {
+      "name": "Amerika Utara"
+    },
+    "South America": {
+      "name": "Amerika Selatan"
+    },
+    "Oceania": {
+      "name": "Oseania"
+    },
+    "Antarctica": {
+      "name": "Antarktika"
+    },
+    "Indian subcontinent": {
+      "name": "Anak benua India"
+    },
+    "Arabia": {
+      "name": "Arab"
+    },
+    "Southeast Asia": {
+      "name": "Asia Tenggara"
+    },
+    "Central America": {
+      "name": "Amerika Tengah"
+    },
+    "Caribbean": {
+      "name": "Karibia"
+    },
+    "Madagascar": {
+      "name": "Madagaskar"
+    }
+  },
+  "learn": {
+    "heading": "Pilih benua",
+    "headings": {
+      "a": "Daratan",
+      "b": "Penduduk",
+      "c": "Mengapa ada yang menghitungnya dan ada yang tidak"
+    },
+    "others_title": "Gagasan benua lainnya, dan mengapa tidak ada di sini",
+    "lane_names": [
+      "Eurasia",
+      "Eropa dan Asia",
+      "Anak benua"
+    ]
+  },
+  "models": {
+    "4": {
+      "title": "Empat benua",
+      "short": "empat benua",
+      "add": "Daratan yang bisa dilintasi dengan berjalan kaki"
+    },
+    "5e": {
+      "title": "Lima benua, dengan Eurasia",
+      "short": "lima benua (Eurasia)",
+      "add": "Baru: Afrika"
+    },
+    "6e": {
+      "title": "Enam benua, dengan Eurasia",
+      "short": "enam benua (Eurasia)",
+      "add": "Baru: Amerika Utara dan Selatan"
+    },
+    "5o": {
+      "title": "Lima benua, cara Olimpiade",
+      "short": "lima benua (Olimpiade)",
+      "add": "Baru: Eropa dan Asia"
+    },
+    "6o": {
+      "title": "Enam benua, dengan satu Amerika",
+      "short": "enam benua (satu Amerika)",
+      "add": "Baru: Antarktika"
+    },
+    "7": {
+      "title": "Tujuh benua",
+      "short": "tujuh benua",
+      "add": "Kedua jalur bertemu"
+    },
+    "8": {
+      "title": "Delapan benua",
+      "short": "delapan benua",
+      "add": "Baru: Zealandia"
+    },
+    "9": {
+      "title": "Delapan benua dan satu anak benua",
+      "short": "delapan benua dan satu anak benua",
+      "add": "Baru: anak benua India"
+    },
+    "10": {
+      "title": "Delapan benua dan dua anak benua",
+      "short": "delapan benua dan dua anak benua",
+      "add": "Baru: Arab"
+    },
+    "11": {
+      "title": "Delapan benua dan tiga anak benua",
+      "short": "delapan benua dan tiga anak benua",
+      "add": "Baru: Asia Tenggara"
+    },
+    "12": {
+      "title": "Delapan benua dan empat anak benua",
+      "short": "delapan benua dan empat anak benua",
+      "add": "Baru: Amerika Tengah"
+    },
+    "13": {
+      "title": "Delapan benua dan lima anak benua",
+      "short": "delapan benua dan lima anak benua",
+      "add": "Baru: Karibia"
+    },
+    "14": {
+      "title": "Delapan benua dan enam anak benua",
+      "short": "delapan benua dan enam anak benua",
+      "add": "Baru: Greenland"
+    },
+    "15": {
+      "title": "Delapan benua dan tujuh anak benua",
+      "short": "delapan benua dan tujuh anak benua",
+      "add": "Baru: Madagaskar"
+    }
+  }
+}

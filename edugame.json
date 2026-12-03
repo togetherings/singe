@@ -5,7 +5,11 @@
   "version": "0.6.0",
   "languages": [
     "en",
-    "fr"
+    "fr",
+    "es",
+    "pt",
+    "sw",
+    "id"
   ],
   "icon": "icon.svg",
   "color": "#2d5d8a",
@@ -221,6 +225,7 @@
       "description": "package.europe_about",
       "files": [
         "maps/europe/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/world/flags/abkhazia.svg",
         "maps/world/flags/ad.svg",
@@ -354,6 +359,7 @@
       "description": "package.asia_about",
       "files": [
         "maps/asia/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/world/flags/abkhazia.svg",
         "maps/world/flags/ae.svg",
@@ -471,6 +477,7 @@
       "description": "package.africa_about",
       "files": [
         "maps/africa/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/world/flags/ao.svg",
         "maps/world/flags/bf.svg",
@@ -591,6 +598,7 @@
       "description": "package.oceania_about",
       "files": [
         "maps/oceania/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/us/flags/hawaii.svg",
         "maps/world/flags/as.svg",
@@ -666,6 +674,7 @@
       "description": "package.north_america_about",
       "files": [
         "maps/north_america/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/us/flags/alaska.svg",
         "maps/world/flags/ag.svg",
@@ -761,6 +770,7 @@
       "description": "package.south_america_about",
       "files": [
         "maps/south_america/*",
+        "maps/places/*",
         "maps/world/shapes.js",
         "maps/world/flags/ar-v.svg",
         "maps/world/flags/ar.svg",
@@ -828,6 +838,7 @@
         "maps/plates/*",
         "maps/oceans/*",
         "maps/seas/*",
+        "maps/places/*",
         "maps/world/*",
         "maps/us/flags/alaska.svg",
         "maps/us/flags/hawaii.svg"

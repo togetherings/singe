@@ -1,0 +1,27 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Amerika Kusini",
+  "blurb": "Tafuta nchi za Amerika Kusini",
+  "variants": {
+    "south_america_coastal": {
+      "name": "Pwani ya Karibi",
+      "blurb": "Tafuta nchi 5 za pwani ya Karibi ya Amerika Kusini, na mahali 2 panapomilikiwa na Ufaransa na Uholanzi"
+    },
+    "south_america_amazonia": {
+      "name": "Amazonia",
+      "blurb": "Tafuta nchi 4 za Amazonia"
+    },
+    "south_america_southern_cone": {
+      "name": "Koni ya Kusini",
+      "blurb": "Tafuta nchi 4 za Koni ya Kusini"
+    },
+    "south_america": {
+      "name": "Amerika Kusini: nchi za UN",
+      "blurb": "Tafuta nchi 13 za Amerika Kusini, na mahali 2 panapomilikiwa na Ufaransa na Uholanzi"
+    },
+    "south_america_all": {
+      "name": "Amerika Kusini: nchi na maeneo yote",
+      "blurb": "Tafuta kila nchi na eneo la Amerika Kusini"
+    }
+  }
+}

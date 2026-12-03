@@ -1,0 +1,46 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leone: daratan dan pegunungan",
+  "blurb": "Temukan wilayah daratan, pegunungan, dan puncak tertinggi",
+  "regions": {
+    "Coastal swamps": {
+      "name": "Rawa pesisir"
+    },
+    "Interior plains": {
+      "name": "Dataran pedalaman"
+    },
+    "Interior plateau": {
+      "name": "Dataran tinggi pedalaman"
+    },
+    "Sierra Leone Peninsula Mountains": {
+      "name": "Pegunungan Semenanjung Sierra Leone"
+    },
+    "Loma Mountains": {
+      "name": "Pegunungan Loma"
+    },
+    "Tingi Hills": {
+      "name": "Perbukitan Tingi"
+    },
+    "Wara Wara Mountains": {
+      "name": "Pegunungan Wara Wara"
+    },
+    "Sula Mountains": {
+      "name": "Pegunungan Sula"
+    },
+    "Kangari Hills": {
+      "name": "Perbukitan Kangari"
+    },
+    "Kambui Hills": {
+      "name": "Perbukitan Kambui"
+    },
+    "Nimini Hills": {
+      "name": "Perbukitan Nimini"
+    },
+    "Gori Hills": {
+      "name": "Perbukitan Gori"
+    },
+    "Kuru Hills": {
+      "name": "Perbukitan Kuru"
+    }
+  }
+}

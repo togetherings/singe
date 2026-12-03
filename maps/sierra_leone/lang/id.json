@@ -1,0 +1,13 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leone: distrik",
+  "blurb": "Temukan 18 distrik",
+  "regions": {
+    "Western Area Rural": {
+      "name": "Wilayah Barat Pedesaan"
+    },
+    "Western Area Urban": {
+      "name": "Wilayah Barat Perkotaan"
+    }
+  }
+}

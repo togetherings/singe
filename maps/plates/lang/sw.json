@@ -1,0 +1,78 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Mabamba ya dunia",
+  "blurb": "Jifunze mabamba ambayo ganda la nje la Dunia limevunjika kuwa, kisha uyatafute kwenye tufe.",
+  "regions": {
+    "African Plate": {
+      "name": "Bamba la Afrika"
+    },
+    "Antarctic Plate": {
+      "name": "Bamba la Antaktika"
+    },
+    "Australian Plate": {
+      "name": "Bamba la Australia"
+    },
+    "Eurasian Plate": {
+      "name": "Bamba la Eurasia"
+    },
+    "Indian Plate": {
+      "name": "Bamba la Hindi"
+    },
+    "North American Plate": {
+      "name": "Bamba la Amerika Kaskazini"
+    },
+    "Pacific Plate": {
+      "name": "Bamba la Pasifiki"
+    },
+    "South American Plate": {
+      "name": "Bamba la Amerika Kusini"
+    },
+    "Arabian Plate": {
+      "name": "Bamba la Uarabuni"
+    },
+    "Caribbean Plate": {
+      "name": "Bamba la Karibi"
+    },
+    "Cocos Plate": {
+      "name": "Bamba la Cocos"
+    },
+    "Juan de Fuca Plate": {
+      "name": "Bamba la Juan de Fuca"
+    },
+    "Nazca Plate": {
+      "name": "Bamba la Nazca"
+    },
+    "Philippine Sea Plate": {
+      "name": "Bamba la Bahari ya Ufilipino"
+    },
+    "Scotia Plate": {
+      "name": "Bamba la Scotia"
+    },
+    "Somali Plate": {
+      "name": "Bamba la Somalia"
+    },
+    "Sunda Plate": {
+      "name": "Bamba la Sunda"
+    }
+  },
+  "learn": {
+    "heading": "Chagua mabamba",
+    "headings": {
+      "a": "Inachobeba",
+      "b": "Jinsi linavyosogea",
+      "c": "Kubwa au dogo"
+    }
+  },
+  "models": {
+    "major": {
+      "title": "Mabamba makubwa",
+      "short": "mabamba makubwa",
+      "add": "Mabamba makubwa"
+    },
+    "all": {
+      "title": "Mabamba makubwa na madogo",
+      "short": "mabamba makubwa na madogo",
+      "add": "Mabamba makubwa na madogo"
+    }
+  }
+}

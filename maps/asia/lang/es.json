@@ -1,0 +1,35 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Asia",
+  "blurb": "Encuentra los países de Asia",
+  "variants": {
+    "asia_north_central": {
+      "name": "Asia del Norte y Central",
+      "blurb": "Encuentra los 9 países de Asia del Norte y Central"
+    },
+    "asia_east": {
+      "name": "Asia Oriental",
+      "blurb": "Encuentra los 5 países de Asia Oriental"
+    },
+    "asia_southeast": {
+      "name": "Sudeste Asiático",
+      "blurb": "Encuentra los 11 países del Sudeste Asiático"
+    },
+    "asia_south": {
+      "name": "Asia del Sur",
+      "blurb": "Encuentra los 8 países de Asia del Sur"
+    },
+    "asia_west": {
+      "name": "Asia Occidental",
+      "blurb": "Encuentra los 17 países de Asia Occidental (Oriente Medio)"
+    },
+    "asia": {
+      "name": "Asia: países de la ONU",
+      "blurb": "Encuentra los 50 países de Asia (49 miembros de la ONU y Palestina)"
+    },
+    "asia_all": {
+      "name": "Asia: todos los países y territorios",
+      "blurb": "Encuentra cada país y territorio de Asia"
+    }
+  }
+}

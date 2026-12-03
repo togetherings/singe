@@ -37,276 +37,40 @@
   },
   "regions": {
     "Abkhazia": {
-      "name": "Abkhazie",
-      "capital": "Soukhoumi",
       "info": "Sur la côte de la mer Noire, une partie de la Géorgie. Elle a fait sécession après une guerre en 1992-1993 et se gouverne elle-même avec le soutien de la Russie. La Russie et quelques autres pays la reconnaissent comme indépendante depuis 2008 ; la plupart des pays la considèrent comme une partie de la Géorgie. Comme la Géorgie, elle est généralement comptée en Asie, et souvent aussi en Europe."
     },
-    "Afghanistan": {
-      "capital": "Kaboul"
-    },
-    "Armenia": {
-      "name": "Arménie",
-      "capital": "Erevan",
-      "info": "Toute l'Arménie se trouve au sud des montagnes du Caucase, donc en Asie, mais elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe."
-    },
     "Azerbaijan": {
-      "name": "Azerbaïdjan",
-      "capital": "Bakou",
       "info": "L'Azerbaïdjan est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc il est généralement compté en Asie ; un peu du nord se trouve au-delà. Il est membre du Conseil de l'Europe et souvent compté aussi en Europe. Le Nakhitchevan est un lieu à part sur les cartes de tous les pays et territoires."
     },
-    "Bahrain": {
-      "name": "Bahreïn"
-    },
-    "Bangladesh": {
-      "capital": "Dacca",
-      "info": "Anciennement le Pakistan oriental (jusqu'en 1971)."
-    },
-    "Bhutan": {
-      "name": "Bhoutan",
-      "capital": "Thimphou"
-    },
-    "Cambodia": {
-      "name": "Cambodge",
-      "info": "Appelé Kampuchéa de 1975 à 1989."
-    },
-    "China": {
-      "name": "Chine",
-      "capital": "Pékin",
-      "info": "Hong Kong, Macao et Hainan sont des lieux à part sur les cartes de tous les pays et territoires. Le Cachemire y est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine. Le Tibet, au sud-ouest, est l'une des cinq régions autonomes de la Chine."
-    },
-    "Christmas Island": {
-      "name": "Île Christmas",
-      "info": "Un territoire australien dans l'océan Indien, au sud de Java. Elle est du côté asiatique de la ligne Wallace (entre Bali et Lombok), donc elle est sur les cartes de l'Asie, bien qu'elle soit souvent rangée avec l'Australie en Océanie."
-    },
-    "Cocos (Keeling) Islands": {
-      "name": "Îles Cocos (Keeling)",
-      "info": "Un territoire australien dans l'océan Indien, au sud-ouest de Sumatra. Elles sont du côté asiatique de la ligne Wallace (entre Bali et Lombok), donc elles sont sur les cartes de l'Asie, bien qu'elles soient souvent rangées avec l'Australie en Océanie."
-    },
-    "Cyprus": {
-      "name": "Chypre",
-      "capital": "Nicosie",
-      "info": "L'île de Chypre est en Asie, au sud de la Turquie, mais Chypre est membre de l'Union européenne et généralement comptée aussi en Europe."
-    },
     "Egypt": {
-      "name": "Égypte",
-      "capital": "Le Caire",
       "info": "Le Caire est la capitale. Une Nouvelle Capitale est en construction à l'est du Caire, et une grande partie du gouvernement s'y est installée. L'Égypte est à la fois en Afrique et en Asie : la plus grande partie est en Afrique, mais la péninsule du Sinaï, à l'est du canal de Suez, est en Asie."
     },
     "Georgia": {
-      "name": "Géorgie",
-      "capital": "Tbilissi",
       "info": "La Géorgie est entre l'Europe et l'Asie. La plus grande partie se trouve au sud de la ligne de crête du Caucase, souvent prise comme limite entre les deux, donc elle est généralement comptée en Asie ; un peu se trouve au nord. Elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe. Sur les cartes des pays de l'ONU, l'Abkhazie et l'Ossétie du Sud font partie de la Géorgie ; sur les cartes de tous les pays et territoires, ce sont des lieux à part."
     },
-    "India": {
-      "name": "Inde",
-      "info": "Les îles Andaman-et-Nicobar et Lakshadweep sont des lieux à part sur les cartes de tous les pays et territoires. Le Cachemire y est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine."
-    },
     "Indonesia": {
-      "name": "Indonésie",
       "info": "Jakarta est la capitale. Une nouvelle capitale, Nusantara, est en construction à Bornéo ; le transfert est prévu mais n'a pas encore eu lieu. L'Indonésie est à la fois en Asie et en Océanie : la Nouvelle-Guinée occidentale (ses provinces de Papouasie), sur l'île de Nouvelle-Guinée, est généralement comptée en Océanie."
-    },
-    "Iran": {
-      "capital": "Téhéran",
-      "info": "Appelé Perse en anglais jusqu'en 1935. Téhéran est la capitale ; le gouvernement a proposé de la déplacer sur la côte du Makran, dans le sud, mais rien n'a commencé."
-    },
-    "Iraq": {
-      "name": "Irak",
-      "capital": "Bagdad",
-      "info": "La région du Kurdistan est un lieu à part sur les cartes de tous les pays et territoires. Kirkouk et d'autres zones sont revendiquées à la fois par la région du Kurdistan et par le gouvernement irakien ; sur ces cartes, elles font partie de l'Irak."
-    },
-    "Israel": {
-      "name": "Israël",
-      "info": "Israël considère tout Jérusalem comme sa capitale ; son gouvernement et son parlement siègent à Jérusalem-Ouest. Israël occupe Jérusalem-Est depuis 1967, et son annexion n'est pas reconnue internationalement ; la plupart des pays ont leur ambassade à Tel Aviv. Le plateau du Golan, qu'Israël contrôle et que la Syrie revendique, est un lieu à part sur les cartes de tous les pays et territoires.",
-      "capital": "Jérusalem-Ouest"
-    },
-    "Japan": {
-      "name": "Japon",
-      "info": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
-    },
-    "Jordan": {
-      "name": "Jordanie"
     },
     "Kazakhstan": {
       "info": "Astana est la capitale depuis 1997 (avant, c'était Almaty) ; elle s'est appelée Noursoultan de 2019 à 2022. Le Kazakhstan est à la fois en Asie et en Europe : une petite partie, à l'ouest du fleuve Oural, est comptée en Europe."
     },
-    "Kuwait": {
-      "name": "Koweït",
-      "capital": "Koweït"
-    },
-    "Kyrgyzstan": {
-      "name": "Kirghizistan",
-      "capital": "Bichkek",
-      "info": "Anciennement appelé Kirghizie (jusqu'en 1991)."
-    },
-    "Lebanon": {
-      "name": "Liban",
-      "capital": "Beyrouth"
-    },
-    "Macau": {
-      "name": "Macao"
-    },
-    "Malaysia": {
-      "name": "Malaisie",
-      "info": "Kuala Lumpur est la capitale ; la plus grande partie du gouvernement s'est installée à Putrajaya, tout près."
-    },
-    "Mongolia": {
-      "name": "Mongolie",
-      "capital": "Oulan-Bator"
-    },
-    "Myanmar": {
-      "info": "Anciennement appelé Birmanie (le nom a changé en 1989, et certains pays l'utilisent encore). Naypyidaw est la capitale depuis 2005 ; avant, c'était Yangon (Rangoun), la plus grande ville."
-    },
     "Nakhchivan": {
-      "name": "Nakhitchevan",
       "info": "Une exclave de l'Azerbaïdjan : une république autonome, séparée du reste du pays par l'Arménie. Elle n'a pas de drapeau officiel. Comme l'Azerbaïdjan, elle est généralement comptée en Asie, et souvent aussi en Europe."
     },
-    "Nepal": {
-      "name": "Népal",
-      "capital": "Katmandou"
-    },
-    "North Korea": {
-      "name": "Corée du Nord"
-    },
     "Northern Cyprus": {
-      "name": "Chypre du Nord",
-      "capital": "Nicosie-Nord",
       "info": "Le nord de l'île de Chypre, qui s'est déclaré indépendant en 1983. Seule la Turquie le reconnaît, et Chypre le revendique. L'île de Chypre est en Asie, au sud de la Turquie, mais elle est généralement comptée aussi en Europe."
     },
-    "Okinawa Islands": {
-      "name": "Îles d'Okinawa"
-    },
-    "Oman": {
-      "capital": "Mascate"
-    },
-    "Palestine": {
-      "info": "La Palestine proclame Jérusalem-Est comme sa capitale ; le gouvernement de l'Autorité palestinienne travaille à Ramallah.",
-      "capital": "Ramallah"
-    },
-    "Philippines": {
-      "capital": "Manille",
-      "info": "Le Bangsamoro est un lieu à part sur les cartes de tous les pays et territoires."
-    },
     "Russia": {
-      "name": "Russie",
-      "capital": "Moscou",
       "info": "La Russie est à la fois en Europe et en Asie. Sa partie asiatique, la Sibérie, à l'est de l'Oural, fait environ les trois quarts de son territoire, mais la plupart des Russes vivent dans sa partie européenne, à l'ouest de l'Oural, où se trouve Moscou. Cette carte est coupée au nord et à l'est : le nord de la Sibérie, le Kamtchatka et la Tchoukotka n'y figurent pas. Kaliningrad, ainsi que Sakhaline et les Kouriles, sont des lieux à part sur les cartes de tous les pays et territoires."
     },
-    "Saudi Arabia": {
-      "name": "Arabie saoudite",
-      "capital": "Riyad"
-    },
-    "Singapore": {
-      "name": "Singapour",
-      "capital": "Singapour"
-    },
-    "South Korea": {
-      "name": "Corée du Sud",
-      "capital": "Séoul",
-      "info": "Séoul est la capitale. De nombreux ministères se sont installés à Sejong, une ville construite pour être la capitale administrative. Jeju est un lieu à part sur les cartes de tous les pays et territoires."
-    },
     "South Ossetia": {
-      "name": "Ossétie du Sud",
       "info": "Dans les montagnes du Caucase, une partie de la Géorgie. Elle a fait sécession en 1991-1992 et se gouverne elle-même avec le soutien de la Russie. La Russie et quelques autres pays la reconnaissent comme indépendante depuis 2008 ; la plupart des pays la considèrent comme une partie de la Géorgie. Comme la Géorgie, elle est généralement comptée en Asie, et souvent aussi en Europe."
     },
-    "Sri Lanka": {
-      "info": "Anciennement appelé Ceylan (jusqu'en 1972). Sri Jayawardenepura Kotte est la capitale officielle, où siège le parlement ; Colombo, juste à côté, est la plus grande ville et le siège de la plupart des services du gouvernement."
-    },
-    "Syria": {
-      "name": "Syrie",
-      "capital": "Damas",
-      "info": "Le plateau du Golan, qu'Israël contrôle depuis 1967 et que la Syrie revendique, est en gris sur les cartes des pays de l'ONU et un lieu à part sur les cartes de tous les pays et territoires."
-    },
-    "Taiwan": {
-      "name": "Taïwan",
-      "info": "Gouverné par la République de Chine depuis 1949. La République populaire de Chine le revendique."
-    },
-    "Tajikistan": {
-      "name": "Tadjikistan",
-      "capital": "Douchanbé"
-    },
-    "Thailand": {
-      "name": "Thaïlande",
-      "info": "Anciennement appelée Siam (jusqu'en 1939)."
-    },
     "Timor-Leste": {
-      "name": "Timor oriental",
       "info": "Aussi appelé Timor-Leste. Il est proche de l'Australie et figure aussi sur les cartes de l'Océanie."
     },
-    "Turkmenistan": {
-      "name": "Turkménistan",
-      "capital": "Achgabat"
-    },
     "Türkiye": {
-      "name": "Turquie",
       "info": "Aussi appelée Türkiye, le nom que le pays a demandé en 2022 et que l'ONU utilise. La Turquie est à la fois en Asie et en Europe : la plus grande partie est l'Anatolie, en Asie ; la petite partie à l'ouest du Bosphore, avec une partie d'Istanbul, est en Europe."
-    },
-    "United Arab Emirates": {
-      "name": "Émirats arabes unis",
-      "capital": "Abou Dabi"
-    },
-    "Uzbekistan": {
-      "name": "Ouzbékistan",
-      "capital": "Tachkent",
-      "info": "Le Karakalpakstan est un lieu à part sur les cartes de tous les pays et territoires."
-    },
-    "Vietnam": {
-      "name": "Viêt Nam",
-      "capital": "Hanoï"
-    },
-    "Yemen": {
-      "name": "Yémen",
-      "info": "L'archipel de Socotra est un lieu à part sur les cartes de tous les pays et territoires."
-    },
-    "Golan Heights": {
-      "name": "Plateau du Golan",
-      "info": "Un plateau au sud-ouest de la Syrie. Israël l'a conquis en 1967 et y applique sa propre loi depuis 1981 ; la Syrie le revendique, et la plupart des pays le considèrent comme un territoire syrien occupé par Israël. Sur les cartes des pays de l'ONU, il est en gris."
-    },
-    "Andaman and Nicobar Islands": {
-      "name": "Îles Andaman-et-Nicobar",
-      "info": "Des îles du golfe du Bengale, entre la Birmanie et l'Indonésie : un territoire de l'Union indienne."
-    },
-    "Ogasawara/Bonin Islands": {
-      "name": "Îles Ogasawara/Bonin",
-      "info": "Des îles du Japon dans le Pacifique, à environ 1 000 km au sud de Tokyo, dont elles font partie : les îles Bonin, les îles Volcano (avec Iwo Jima) et Minami-Torishima. Elles sont aussi sur les cartes de l'Océanie (en Micronésie) ; sur les autres cartes de l'Asie, elles font partie du Japon."
-    },
-    "Sakhalin and the Kuril Islands": {
-      "name": "Sakhaline et les Kouriles",
-      "info": "L'oblast de Sakhaline, en Russie : l'île de Sakhaline et les îles Kouriles, une chaîne qui va jusqu'à Hokkaidō, au Japon. Le Japon revendique les quatre Kouriles du sud (ses « Territoires du Nord »), prises par l'Union soviétique en 1945. Le drapeau est celui de l'oblast de Sakhaline."
-    },
-    "Kashmir": {
-      "name": "Cachemire",
-      "info": "Une région de l'Himalaya et du Karakoram que l'Inde, le Pakistan et la Chine revendiquent, en tout ou en partie. L'Inde en tient la plus grande partie, au sud et à l'est (le Jammu-et-Cachemire et le Ladakh), le Pakistan le nord-ouest (l'Azad Cachemire et le Gilgit-Baltistan), et la Chine l'extrême est (l'Aksai Chin) et une vallée au nord (la vallée de Shaksgam). Sur les cartes des pays de l'ONU, chaque partie est avec le pays qui la tient."
-    },
-    "Kurdistan Region": {
-      "name": "Région du Kurdistan",
-      "info": "La région autonome des Kurdes d'Irak, avec son propre parlement et son propre président, reconnue par la constitution irakienne de 2005. Sa capitale est Erbil. Kirkouk et d'autres zones que la région du Kurdistan et le gouvernement irakien revendiquent tous deux n'en font pas partie ici."
-    },
-    "Karakalpakstan": {
-      "name": "Karakalpakstan",
-      "info": "Une république autonome de l'ouest de l'Ouzbékistan, terre du peuple karakalpak, avec son propre parlement et sa propre constitution. Sa capitale est Noukous, et son territoire s'étend jusqu'à la mer d'Aral, qui rétrécit."
-    },
-    "Bangsamoro": {
-      "name": "Bangsamoro",
-      "info": "La région autonome bangsamoro en Mindanao musulman, dans le sud des Philippines, créée en 2019 après un accord de paix avec le Front Moro islamique de libération. Elle a élu son premier parlement en septembre 2026. Sa capitale est Cotabato. Sulu a quitté la région en 2024 après une décision de la Cour suprême."
-    },
-    "Socotra Archipelago": {
-      "name": "Archipel de Socotra",
-      "info": "Des îles du Yémen dans la mer d'Arabie, au large de la Corne de l'Afrique. Beaucoup de ses plantes et de ses animaux ne vivent nulle part ailleurs, comme le dragonnier de Socotra."
-    },
-    "Lakshadweep": {
-      "name": "Lakshadweep",
-      "info": "Le plus petit territoire de l'Union indienne : des îles de corail dans la mer d'Arabie, au large de la côte sud-ouest de l'Inde."
-    },
-    "Hainan": {
-      "name": "Hainan",
-      "info": "Une île formant une province de la Chine, dans la mer de Chine méridionale : la province la plus au sud du pays."
-    },
-    "Jeju": {
-      "name": "Jeju",
-      "info": "Une île formant une province de la Corée du Sud, au sud de la péninsule coréenne, avec le Hallasan, la plus haute montagne du pays. Elle a un statut spécial d'autonomie."
-    },
-    "Pakistan": {
-      "info": "Sur les cartes de tous les pays et territoires, le Cachemire est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine."
     }
   }
 }

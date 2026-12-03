@@ -1,0 +1,31 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Kepulauan Britania",
+  "blurb": "Temukan bangsa, pulau, dan Dependensi Mahkota di Britania Raya dan Irlandia",
+  "regions": {
+    "England": {
+      "name": "Inggris"
+    },
+    "Scotland": {
+      "name": "Skotlandia"
+    },
+    "Northern Ireland": {
+      "name": "Irlandia Utara"
+    },
+    "Ireland": {
+      "name": "Irlandia"
+    },
+    "Isle of Man": {
+      "name": "Pulau Man"
+    },
+    "Isle of Wight": {
+      "name": "Pulau Wight"
+    },
+    "Orkney Islands": {
+      "name": "Kepulauan Orkney"
+    },
+    "Shetland Islands": {
+      "name": "Kepulauan Shetland"
+    }
+  }
+}

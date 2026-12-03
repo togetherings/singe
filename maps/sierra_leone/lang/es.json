@@ -1,0 +1,13 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Sierra Leona: distritos",
+  "blurb": "Encuentra los 18 distritos",
+  "regions": {
+    "Western Area Rural": {
+      "name": "Área Occidental Rural"
+    },
+    "Western Area Urban": {
+      "name": "Área Occidental Urbana"
+    }
+  }
+}

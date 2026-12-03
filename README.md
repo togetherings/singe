@@ -4,6 +4,7 @@ A map game where you click the correct location of countries, capitals, and flag
 
 **Maps:** Sierra Leone (18 districts, including the new Bandajuma and Kpanguima; the coast, rivers, and lakes; and the land and mountains), United States, British Isles (the UK's four nations, Ireland, the Crown Dependencies, Cornwall, the Isle of Wight, and Scotland's three island groups), France (18 regions, the overseas ones in boxes), Africa (seven maps: the African Union's five regions, the whole continent, and every country and territory), Asia (seven maps: North and Central, East, Southeast, South, and West Asia, the whole continent, and every country and territory), Europe (eight maps: Northern, Western, Central, Southern, Southeast, and Eastern Europe, the whole continent, and every country and territory), Oceania (five maps), North America (six maps), South America (five maps), and World: the continents, the tectonic plates, the oceans, and the major seas on a globe that turns, and the countries (UN members only, every country, territory, and island, or only the places that aren't UN countries).
 **Modes:** Learn, Regions, Capitals, Flags (each can be turned on or off per map).
+**Languages:** English and French; drafts in Spanish, Portuguese, Swahili, and Indonesian, waiting for a review ([docs/LANGUAGES.md](docs/LANGUAGES.md)).
 
 **Current version: 0.6.0** (see [CHANGELOG.md](CHANGELOG.md)).
 
@@ -36,12 +37,20 @@ SINGE comes in separate zipped packages of maps. Download them from the [Release
 
 All packages are the same game (same id), so a learner's scores from every package appear together on the scoreboards. Each zip has every language (English and French); learners choose theirs with the Options button, and get Kolibri's language until they do. To make your own package, add it to `packages` in `edugame.json` and run `edugame build . -o dist` (see [docs/GUIDE.md](docs/GUIDE.md)).
 
+## Geodata for other programs
+SINGE publishes the places of its World and continent maps so other programs can use them: a quiz, a game like Beacon
+Hunt, a lesson. [data/geodata/](data/geodata/README.md) has `places.json` (about 300 countries, territories, parts,
+and disputed places, each with a stable id, its names in English and French, kind, country, claims, capital, note,
+flag, and a point on it) and `groupings.json` (SINGE's regions, Natural Earth's sub-regions, and the Continents
+map's 14 ways of counting continents). Each release also has a geodata zip with the shapes as GeoJSON. It is the same
+data the game shows, and SINGE's own work in it is public domain (CC0).
+
 ## Make a release
 Versions are numbered `major.minor.patch` (for example `0.4.0`); the version is set in `edugame.json` and described in `CHANGELOG.md`.
 
 1. Merge your changes into `main` and update the version and `CHANGELOG.md`.
 2. Publish a release on GitHub with a new tag such as `v0.4.0` (it must match `version` in `edugame.json`).
-3. The `Build` workflow builds the package zips with EduGame Kit (game files at the root) and attaches the bundles of them (`release-bundles`), the offline copy of the website, and the Sierra Leone data zip to the release.
+3. The `Build` workflow builds the package zips with EduGame Kit (game files at the root) and attaches the bundles of them (`release-bundles`), the offline copy of the website, the Sierra Leone data zip, and the geodata zip to the release.
 
 Every push builds the zips too: they're in the run's Artifacts (Actions tab > the run > game-zips).
 
@@ -55,7 +64,9 @@ To play the packages in Kolibri on your own computer: `pip install kolibri playw
 - [docs/GUIDE.md](docs/GUIDE.md): folder layout, settings, languages, adding maps, world-map notes, and rebuild commands.
 - [docs/PLACES.md](docs/PLACES.md): which places are on the UN and All maps, and the rules behind each choice.
 - [docs/SIERRA_LEONE_PHYSICAL.md](docs/SIERRA_LEONE_PHYSICAL.md): how Sierra Leone's land, mountains, coast, rivers, and lakes are drawn, and where their names come from.
+- [data/geodata/](data/geodata/README.md): the places of the World maps as data for other programs (CC0).
+- [docs/LANGUAGES.md](docs/LANGUAGES.md): the languages SINGE has, the drafts waiting for review, and the ones planned.
 - [CREDITS.md](CREDITS.md): data and flag sources.
 
 ## Licence
-Code: MIT (see [LICENSE](LICENSE)). Map data and flags have their own terms; see [CREDITS.md](CREDITS.md).
+Code: MIT (see [LICENSE](LICENSE)). Map data and flags have their own terms; see [CREDITS.md](CREDITS.md). The published geodata (`data/geodata/`) is CC0.

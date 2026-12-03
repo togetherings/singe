@@ -32,153 +32,20 @@
     }
   },
   "regions": {
-    "Alaska": {
-      "info": "Un État des États-Unis."
-    },
-    "Antigua and Barbuda": {
-      "name": "Antigua-et-Barbuda"
-    },
     "Aruba": {
       "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela ; elle est aussi sur les cartes de l'Amérique du Sud."
-    },
-    "Barbados": {
-      "name": "Barbade"
-    },
-    "Belize": {
-      "info": "Anciennement appelé Honduras britannique (jusqu'en 1973)."
-    },
-    "Bermuda": {
-      "name": "Bermudes"
     },
     "Bonaire": {
       "info": "Une commune à statut particulier des Pays-Bas au large du Venezuela ; elle est aussi sur les cartes de l'Amérique du Sud."
     },
-    "British Virgin Islands": {
-      "name": "Îles Vierges britanniques"
-    },
-    "Canada": {
-      "info": "L'archipel arctique, Terre-Neuve et l'Île-du-Prince-Édouard sont des lieux à part sur les cartes de tous les pays et territoires."
-    },
-    "Cayman Islands": {
-      "name": "Îles Caïmans"
-    },
-    "Cuba": {
-      "capital": "La Havane"
-    },
     "Curaçao": {
       "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela ; elle est aussi sur les cartes de l'Amérique du Sud."
     },
-    "Dominica": {
-      "name": "Dominique"
-    },
-    "Dominican Republic": {
-      "name": "République dominicaine",
-      "capital": "Saint-Domingue"
-    },
-    "El Salvador": {
-      "name": "Salvador"
-    },
-    "Greenland": {
-      "name": "Groenland",
-      "info": "Un territoire autonome du Danemark. Géographiquement, il fait partie de l'Amérique du Nord."
-    },
-    "Grenada": {
-      "name": "Grenade"
-    },
-    "Guadeloupe": {
-      "info": "Un département et région d'outre-mer de la France."
-    },
-    "Guatemala": {
-      "capital": "Guatemala"
-    },
-    "Haiti": {
-      "name": "Haïti"
-    },
-    "Jamaica": {
-      "name": "Jamaïque"
-    },
-    "Martinique": {
-      "info": "Un département et région d'outre-mer de la France."
-    },
-    "Mexico": {
-      "name": "Mexique",
-      "capital": "Mexico"
-    },
-    "Newfoundland": {
-      "name": "Terre-Neuve",
-      "info": "Le drapeau est celui de la province de Terre-Neuve-et-Labrador, qui comprend aussi le Labrador sur le continent. Terre-Neuve était un dominion à part entière, comme le Canada, jusqu'à ce qu'elle rejoigne le Canada en 1949."
-    },
-    "Panama": {
-      "capital": "Panama"
-    },
-    "Puerto Rico": {
-      "name": "Porto Rico"
-    },
-    "Saba": {
-      "info": "Une commune à statut particulier des Pays-Bas dans les Caraïbes, au nord-ouest de Saint-Eustache."
-    },
-    "Saint Barthélemy": {
-      "name": "Saint-Barthélemy"
-    },
-    "Saint Kitts and Nevis": {
-      "name": "Saint-Christophe-et-Niévès"
-    },
-    "Saint Lucia": {
-      "name": "Sainte-Lucie"
-    },
-    "Saint Martin": {
-      "name": "Saint-Martin",
-      "info": "La partie nord de l'île de Saint-Martin, une collectivité d'outre-mer française. L'île est partagée avec Sint Maarten, au sud, qui fait partie du royaume des Pays-Bas."
-    },
-    "Saint Pierre and Miquelon": {
-      "name": "Saint-Pierre-et-Miquelon"
-    },
-    "Saint Vincent and the Grenadines": {
-      "name": "Saint-Vincent-et-les-Grenadines"
-    },
     "San Andrés and Providencia": {
-      "name": "San Andrés et Providencia",
       "info": "Des îles de la mer des Caraïbes, au large du Nicaragua : un département de la Colombie. Elles sont aussi sur la carte de tous les pays et territoires de l'Amérique du Sud."
     },
-    "Sint Eustatius": {
-      "name": "Saint-Eustache",
-      "info": "Une commune à statut particulier des Pays-Bas dans les Caraïbes, au sud-est de Saba et près de Saint-Christophe."
-    },
-    "Sint Maarten": {
-      "info": "La partie sud de l'île de Saint-Martin, un pays constitutif du royaume des Pays-Bas. L'île est partagée avec Saint-Martin, au nord, qui est française."
-    },
-    "The Bahamas": {
-      "name": "Bahamas"
-    },
     "Trinidad and Tobago": {
-      "name": "Trinité-et-Tobago",
-      "capital": "Port-d'Espagne",
       "info": "Ses îles sont tout près de l'Amérique du Sud : ce pays est donc aussi sur les cartes de l'Amérique du Sud."
-    },
-    "Turks and Caicos Islands": {
-      "name": "Îles Turques-et-Caïques"
-    },
-    "U.S. Virgin Islands": {
-      "name": "Îles Vierges des États-Unis"
-    },
-    "United States": {
-      "name": "États-Unis",
-      "capital": "Washington",
-      "info": "L'Alaska, les Samoa américaines, Guam, Hawaï, les îles Mariannes du Nord, Porto Rico et les îles Vierges des États-Unis sont des lieux à part sur les cartes de tous les pays et territoires."
-    },
-    "Netherlands": {
-      "name": "Pays-Bas"
-    },
-    "Colombia": {
-      "name": "Colombie"
-    },
-    "Arctic Archipelago": {
-      "name": "Archipel arctique",
-      "info": "Les îles du nord du Canada, au nord du continent : l'île de Baffin, l'île d'Ellesmere, l'île Victoria et des milliers d'autres. La plupart sont au Nunavut, quelques-unes dans les Territoires du Nord-Ouest. Peu de gens y vivent, surtout des Inuits."
-    },
-    "Prince Edward Island": {
-      "name": "Île-du-Prince-Édouard",
-      "info": "La plus petite province du Canada, une île du golfe du Saint-Laurent. Le pont de la Confédération, long d'environ 13 km, la relie au continent."
     }
   }
 }

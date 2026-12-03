@@ -28,8 +28,9 @@
                    (translations: maps/oceania/lang/<code>.json)
    Places in two continents (also on the Asia maps): Indonesia, Timor-Leste and the Ogasawara/Bonin Islands. Their notes
    say so; New Zealand's says why it is in Polynesia.
-   Region settings: every place of any of the five maps, with its capital, info and flag: the World map's
-   (maps/world/settings.js), with the notes about continents added.
+   Region settings: the places' capitals, notes, and flags are in the place catalogue (maps/places/places.js), shared
+   with the World map; here only what these maps change: the notes about continents, written for these maps.
+   The flags are the World map's (maps/world/flags/), so the package lists each one it uses (and maps/places/*).
    ========================================================================== */
 
 (window.GeoMapSettings = window.GeoMapSettings || []).push({
@@ -118,149 +119,23 @@
   },
 
   regions: {
-    'Bougainville': {
-      info: 'Bougainville and Buka islands, an autonomous region of Papua New Guinea since a peace agreement in 2001 ended a war there. In a referendum in 2019, almost 98% voted for independence; talks with Papua New Guinea\'s government continue.',
-      flag: 'maps/world/flags/pg-nsb.svg'
-    },
-    'American Samoa': {
-      info: 'A territory of the United States.',
-      flag: 'maps/world/flags/as.svg'
-    },
-    'Australia': {
-      capital: { name: 'Canberra', lat: -35.283, lon: 149.129, info: '' },
-      info: 'Christmas Island, Cocos (Keeling) Islands, Norfolk Island, and Tasmania are separate places on the maps of all countries and territories.',
-      flag: 'maps/world/flags/au.svg'
-    },
-    'Cook Islands': {
-      info: 'Self-governing in free association with New Zealand.',
-      flag: 'maps/world/flags/ck.svg'
-    },
-    'Easter Island/Rapa Nui': {
-      info: 'An island of Chile in the Pacific, 3,500 km off its coast, famous for its stone statues (moai). On the Oceania maps it is shown in a box at the east edge, at about its real latitude.',
-      flag: 'maps/world/flags/cl-rapa-nui.svg'
-    },
-    'Fiji': {
-      capital: { name: 'Suva', lat: -18.133, lon: 178.4417, info: '' },
-      info: '',
-      flag: 'maps/world/flags/fj.svg'
-    },
-    'French Polynesia': {
-      info: 'A French overseas collectivity.',
-      flag: 'maps/world/flags/pf.svg'
-    },
-    'Guam': {
-      info: 'A territory of the United States.',
-      flag: 'maps/world/flags/gu.svg'
-    },
     'Hawaii': {
-      info: 'A state of the United States. Geographically in Polynesia, at the northern corner of the Polynesian Triangle.',
-      flag: 'maps/us/flags/hawaii.svg'
+      info: 'A state of the United States. Geographically in Polynesia, at the northern corner of the Polynesian Triangle.'
     },
     'Indonesia': {
-      capital: { name: 'Jakarta', lat: -6.1725, lon: 106.8275, info: '' },
-      info: 'Jakarta is the capital. A new capital, Nusantara, is being built on Borneo; the move is planned but hasn\'t happened yet. Indonesia is in both Asia and Oceania: most of it is in Asia, but Western New Guinea (its Papua provinces), on the island of New Guinea, is usually counted in Oceania. These maps are cut off west of Bali.',
-      flag: 'maps/world/flags/id.svg'
+      info: 'Jakarta is the capital. A new capital, Nusantara, is being built on Borneo; the move is planned but hasn\'t happened yet. Indonesia is in both Asia and Oceania: most of it is in Asia, but Western New Guinea (its Papua provinces), on the island of New Guinea, is usually counted in Oceania. These maps are cut off west of Bali.'
     },
     'Kiribati': {
-      capital: { name: 'Tarawa', lat: 1.3382, lon: 173.0176, info: '' },
-      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands, and the Line Islands.',
-      flag: 'maps/world/flags/ki.svg'
-    },
-    'Marshall Islands': {
-      capital: { name: 'Majuro', lat: 7.103, lon: 171.38, info: '' },
-      info: '',
-      flag: 'maps/world/flags/mh.svg'
-    },
-    'Micronesia': {
-      capital: { name: 'Palikir', lat: 6.9166, lon: 158.15, info: '' },
-      info: '',
-      flag: 'maps/world/flags/fm.svg'
-    },
-    'Nauru': {
-      capital: { name: 'Yaren', lat: -0.5477, lon: 166.9209, info: '' },
-      info: '',
-      flag: 'maps/world/flags/nr.svg'
-    },
-    'New Caledonia': {
-      info: 'A French overseas collectivity.',
-      flag: 'maps/world/flags/nc.svg'
+      info: 'Formerly the Gilbert Islands (until 1979). Its islands are spread over about 4,000 km of ocean, on both sides of 180°: the Gilbert Islands (with Tarawa), the Phoenix Islands, and the Line Islands.'
     },
     'New Zealand': {
-      capital: { name: 'Wellington', lat: -41.2921, lon: 174.7772, info: '' },
-      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand, and Easter Island): the Māori are a Polynesian people.',
-      flag: 'maps/world/flags/nz.svg'
-    },
-    'Niue': {
-      info: 'Self-governing in free association with New Zealand.',
-      flag: 'maps/world/flags/nu.svg'
-    },
-    'Norfolk Island': {
-      info: 'An external territory of Australia.',
-      flag: 'maps/world/flags/nf.svg'
-    },
-    'Northern Mariana Islands': {
-      info: 'A territory of the United States.',
-      flag: 'maps/world/flags/mp.svg'
-    },
-    'Ogasawara/Bonin Islands': {
-      info: 'Islands of Japan in the Pacific, about 1,000 km south of Tokyo, of which they are a part: the Bonin Islands, the Volcano Islands (with Iwo Jima) and Minami-Torishima. They are on the Oceania maps too (in Micronesia); on the other Asia maps they are part of Japan.',
-      flag: 'maps/world/flags/jp-13-ogasawara.svg'
-    },
-    'Palau': {
-      capital: { name: 'Ngerulmud', lat: 7.5006, lon: 134.6242, info: '' },
-      info: 'Ngerulmud, in Melekeok State, has been the capital since 2006; before that it was Koror.',
-      flag: 'maps/world/flags/pw.svg'
-    },
-    'Papua New Guinea': {
-      capital: { name: 'Port Moresby', lat: -9.4647, lon: 147.1925, info: '' },
-      info: 'Bougainville is a separate place on the maps of all countries and territories.',
-      flag: 'maps/world/flags/pg.svg'
-    },
-    'Pitcairn Islands': {
-      info: 'A British overseas territory.',
-      flag: 'maps/world/flags/pn.svg'
+      info: 'The Cook Islands, Niue, and Tokelau are separate places on the maps of all countries and territories. Usually counted with Australia, as Australasia; on these maps it is in Polynesia, at the south-west corner of the Polynesian Triangle (Hawaii, New Zealand, and Easter Island): the Māori are a Polynesian people.'
     },
     'Samoa': {
-      capital: { name: 'Apia', lat: -13.8357, lon: -171.7686, info: '', nudge: [-13.336, -173.069] },
-      info: 'Called Western Samoa until 1997.',
-      flag: 'maps/world/flags/ws.svg'
-    },
-    'Solomon Islands': {
-      capital: { name: 'Honiara', lat: -9.438, lon: 159.9498, info: '' },
-      info: '',
-      flag: 'maps/world/flags/sb.svg'
-    },
-    'Tasmania': {
-      info: 'An island state of Australia.',
-      flag: 'maps/world/flags/au-tas.svg'
+      capital: { nudge: [-13.336, -173.069] }
     },
     'Timor-Leste': {
-      capital: { name: 'Dili', lat: -8.5594, lon: 125.5795, info: '' },
-      info: 'Also known as East Timor. Timor-Leste is usually counted in Asia (it is a member of ASEAN), but it lies close to Australia and is sometimes counted in Oceania.',
-      flag: 'maps/world/flags/tl.svg'
-    },
-    'Tokelau': {
-      info: 'A territory of New Zealand.',
-      flag: 'maps/world/flags/tk.svg'
-    },
-    'Tonga': {
-      capital: { name: 'Nuku\'alofa', lat: -21.1385, lon: -175.2206, info: '' },
-      info: '',
-      flag: 'maps/world/flags/to.svg'
-    },
-    'Tuvalu': {
-      capital: { name: 'Funafuti', lat: -8.5167, lon: 179.2166, info: '' },
-      info: 'Formerly the Ellice Islands (until 1978).',
-      flag: 'maps/world/flags/tv.svg'
-    },
-    'Vanuatu': {
-      capital: { name: 'Port Vila', lat: -17.7334, lon: 168.3166, info: '' },
-      info: 'Formerly the New Hebrides (until 1980).',
-      flag: 'maps/world/flags/vu.svg'
-    },
-    'Wallis and Futuna': {
-      info: 'A French overseas collectivity.',
-      flag: 'maps/world/flags/wf.svg'
+      info: 'Also known as East Timor. Timor-Leste is usually counted in Asia (it is a member of ASEAN), but it lies close to Australia and is sometimes counted in Oceania.'
     }
   }
 });

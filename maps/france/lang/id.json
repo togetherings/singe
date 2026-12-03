@@ -1,0 +1,22 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Prancis",
+  "blurb": "Temukan 18 region Prancis, termasuk region seberang laut",
+  "regions": {
+    "Brittany": {
+      "name": "Bretagne"
+    },
+    "Corsica": {
+      "name": "Korsika"
+    },
+    "French Guiana": {
+      "name": "Guyana Prancis"
+    },
+    "Normandy": {
+      "name": "Normandia"
+    },
+    "Occitania": {
+      "name": "Okitania"
+    }
+  }
+}

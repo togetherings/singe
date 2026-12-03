@@ -1,0 +1,976 @@
+{
+  "_notes": "The place catalogue in French: each place's name, note (info), capital, and capital_info. The maps' own lang/fr.json files only add to these or change them for one map.",
+  "regions": {
+    "Prince Edward Island": {
+      "name": "Île-du-Prince-Édouard",
+      "info": "La plus petite province du Canada, une île du golfe du Saint-Laurent. Le pont de la Confédération, long d'environ 13 km, la relie au continent."
+    },
+    "Jeju": {
+      "name": "Jeju",
+      "info": "Une île formant une province de la Corée du Sud, au sud de la péninsule coréenne, avec le Hallasan, la plus haute montagne du pays. Elle a un statut spécial d'autonomie."
+    },
+    "Hainan": {
+      "name": "Hainan",
+      "info": "Une île formant une province de la Chine, dans la mer de Chine méridionale : la province la plus au sud du pays."
+    },
+    "Lakshadweep": {
+      "name": "Lakshadweep",
+      "info": "Le plus petit territoire de l'Union indienne : des îles de corail dans la mer d'Arabie, au large de la côte sud-ouest de l'Inde."
+    },
+    "Socotra Archipelago": {
+      "name": "Archipel de Socotra",
+      "info": "Des îles du Yémen dans la mer d'Arabie, au large de la Corne de l'Afrique. Beaucoup de ses plantes et de ses animaux ne vivent nulle part ailleurs, comme le dragonnier de Socotra."
+    },
+    "Cabinda": {
+      "name": "Cabinda",
+      "info": "Une exclave de l'Angola, entre la république du Congo et la république démocratique du Congo, riche en pétrole. Un mouvement séparatiste veut son indépendance. Elle n'a pas de drapeau à elle, sauf celui des séparatistes."
+    },
+    "Bougainville": {
+      "name": "Bougainville",
+      "info": "Les îles de Bougainville et de Buka, une région autonome de la Papouasie-Nouvelle-Guinée depuis qu'un accord de paix a mis fin à une guerre en 2001. Lors d'un référendum en 2019, près de 98 % des votants ont choisi l'indépendance ; les discussions avec le gouvernement de Papouasie-Nouvelle-Guinée continuent."
+    },
+    "Zanzibar": {
+      "name": "Zanzibar",
+      "info": "Les îles d'Unguja (souvent appelée Zanzibar elle-même) et de Pemba. Zanzibar s'est unie au Tanganyika en 1964 pour former la Tanzanie, et elle a son propre président et son propre parlement pour ses affaires."
+    },
+    "Bangsamoro": {
+      "name": "Bangsamoro",
+      "info": "La région autonome bangsamoro en Mindanao musulman, dans le sud des Philippines, créée en 2019 après un accord de paix avec le Front Moro islamique de libération. Elle a élu son premier parlement en septembre 2026. Sa capitale est Cotabato. Sulu a quitté la région en 2024 après une décision de la Cour suprême."
+    },
+    "Gagauzia": {
+      "name": "Gagaouzie",
+      "info": "Une région autonome du sud de la Moldavie, terre des Gagaouzes, un peuple chrétien de langue turque, avec sa propre assemblée et un chef élu, le Bașkan. Sa capitale est Comrat, et son territoire est en plusieurs morceaux."
+    },
+    "Karakalpakstan": {
+      "name": "Karakalpakstan",
+      "info": "Une république autonome de l'ouest de l'Ouzbékistan, terre du peuple karakalpak, avec son propre parlement et sa propre constitution. Sa capitale est Noukous, et son territoire s'étend jusqu'à la mer d'Aral, qui rétrécit."
+    },
+    "Kurdistan Region": {
+      "name": "Région du Kurdistan",
+      "info": "La région autonome des Kurdes d'Irak, avec son propre parlement et son propre président, reconnue par la constitution irakienne de 2005. Sa capitale est Erbil. Kirkouk et d'autres zones que la région du Kurdistan et le gouvernement irakien revendiquent tous deux n'en font pas partie ici."
+    },
+    "Kashmir": {
+      "name": "Cachemire",
+      "info": "Une région de l'Himalaya et du Karakoram que l'Inde, le Pakistan et la Chine revendiquent, en tout ou en partie. L'Inde en tient la plus grande partie, au sud et à l'est (le Jammu-et-Cachemire et le Ladakh), le Pakistan le nord-ouest (l'Azad Cachemire et le Gilgit-Baltistan), et la Chine l'extrême est (l'Aksai Chin) et une vallée au nord (la vallée de Shaksgam). Sur les cartes des pays de l'ONU, chaque partie est avec le pays qui la tient."
+    },
+    "Arctic Archipelago": {
+      "name": "Archipel arctique",
+      "info": "Les îles du nord du Canada, au nord du continent : l'île de Baffin, l'île d'Ellesmere, l'île Victoria et des milliers d'autres. La plupart sont au Nunavut, quelques-unes dans les Territoires du Nord-Ouest. Peu de gens y vivent, surtout des Inuits."
+    },
+    "Aruba": {
+      "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela, l'une des Petites Antilles."
+    },
+    "Afghanistan": {
+      "capital": "Kaboul"
+    },
+    "Angola": {
+      "info": "Le Cabinda, son exclave, est un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Albania": {
+      "name": "Albanie"
+    },
+    "Åland Islands": {
+      "name": "Îles Åland"
+    },
+    "Andorra": {
+      "name": "Andorre",
+      "capital": "Andorre-la-Vieille"
+    },
+    "United Arab Emirates": {
+      "name": "Émirats arabes unis",
+      "capital": "Abou Dabi"
+    },
+    "Argentina": {
+      "name": "Argentine",
+      "info": "Sa partie de la Terre de Feu est, avec celle du Chili, un lieu à part sur les cartes de tous les pays et territoires. L'Argentine revendique les îles Malouines, qu'elle appelle Islas Malvinas."
+    },
+    "Armenia": {
+      "name": "Arménie",
+      "info": "Toute l'Arménie se trouve au sud des montagnes du Caucase, donc en Asie, mais elle est membre du Conseil de l'Europe et souvent comptée aussi en Europe.",
+      "capital": "Erevan"
+    },
+    "American Samoa": {
+      "name": "Samoa américaines",
+      "info": "Un territoire des États-Unis."
+    },
+    "Antigua and Barbuda": {
+      "name": "Antigua-et-Barbuda"
+    },
+    "Australia": {
+      "name": "Australie",
+      "info": "L'île Christmas, les îles Cocos (Keeling), l'île Norfolk et la Tasmanie sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Austria": {
+      "name": "Autriche",
+      "capital": "Vienne"
+    },
+    "Azerbaijan": {
+      "name": "Azerbaïdjan",
+      "capital": "Bakou",
+      "info": "Le Nakhitchevan est un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Burundi": {
+      "info": "Gitega est la capitale depuis 2019 ; Bujumbura, l'ancienne capitale, est la plus grande ville."
+    },
+    "Belgium": {
+      "name": "Belgique",
+      "capital": "Bruxelles"
+    },
+    "Benin": {
+      "name": "Bénin",
+      "info": "Anciennement le Dahomey (jusqu'en 1975). Porto-Novo est la capitale officielle ; Cotonou, la plus grande ville, est le siège du gouvernement."
+    },
+    "Burkina Faso": {
+      "info": "Anciennement la Haute-Volta (jusqu'en 1984)."
+    },
+    "Bangladesh": {
+      "info": "Anciennement le Pakistan oriental (jusqu'en 1971).",
+      "capital": "Dacca"
+    },
+    "Bulgaria": {
+      "name": "Bulgarie"
+    },
+    "Bahrain": {
+      "name": "Bahreïn"
+    },
+    "The Bahamas": {
+      "name": "Bahamas"
+    },
+    "Bosnia and Herzegovina": {
+      "name": "Bosnie-Herzégovine",
+      "info": "Le pays est formé de deux parties (entités), chacune avec son propre gouvernement : la Fédération de Bosnie-et-Herzégovine et la République serbe de Bosnie (Republika Srpska). Le district de Brčko appartient aux deux et se gouverne lui-même."
+    },
+    "Saint Barthélemy": {
+      "name": "Saint-Barthélemy"
+    },
+    "Belarus": {
+      "name": "Biélorussie",
+      "info": "Aussi appelée Bélarus."
+    },
+    "Belize": {
+      "info": "Anciennement appelé Honduras britannique (jusqu'en 1973)."
+    },
+    "Bermuda": {
+      "name": "Bermudes"
+    },
+    "Bolivia": {
+      "name": "Bolivie",
+      "info": "La Paz est le siège du gouvernement ; Sucre est la capitale constitutionnelle."
+    },
+    "Brazil": {
+      "name": "Brésil",
+      "capital": "Brasilia"
+    },
+    "Barbados": {
+      "name": "Barbade"
+    },
+    "Bhutan": {
+      "name": "Bhoutan",
+      "capital": "Thimphou"
+    },
+    "Botswana": {
+      "info": "Anciennement le Bechuanaland (jusqu'en 1966)."
+    },
+    "Central African Republic": {
+      "name": "République centrafricaine",
+      "info": "Anciennement l'Oubangui-Chari (jusqu'en 1958)."
+    },
+    "Canada": {
+      "info": "L'archipel arctique, Terre-Neuve et l'Île-du-Prince-Édouard sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Switzerland": {
+      "name": "Suisse",
+      "capital": "Berne"
+    },
+    "Chile": {
+      "name": "Chili",
+      "info": "L'île de Pâques/Rapa Nui et sa partie de la Terre de Feu (avec celle de l'Argentine) sont des lieux à part sur les cartes de tous les pays et territoires. L'île de Pâques/Rapa Nui est sur les cartes de l'Océanie."
+    },
+    "China": {
+      "name": "Chine",
+      "info": "Hong Kong, Macao et Hainan sont des lieux à part sur les cartes de tous les pays et territoires. Le Cachemire y est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine. Le Tibet, au sud-ouest, est l'une des cinq régions autonomes de la Chine.",
+      "capital": "Pékin"
+    },
+    "Côte d'Ivoire": {
+      "info": "Yamoussoukro est la capitale officielle depuis 1983 ; Abidjan, la plus grande ville, accueille encore la plus grande partie du gouvernement."
+    },
+    "Cameroon": {
+      "name": "Cameroun"
+    },
+    "Democratic Republic of the Congo": {
+      "name": "République démocratique du Congo",
+      "info": "Appelée Zaïre de 1971 à 1997."
+    },
+    "Republic of the Congo": {
+      "name": "République du Congo"
+    },
+    "Cook Islands": {
+      "name": "Îles Cook",
+      "info": "Autonomes, en libre association avec la Nouvelle-Zélande."
+    },
+    "Colombia": {
+      "name": "Colombie",
+      "info": "San Andrés et Providencia, des îles au large du Nicaragua, sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Amérique du Nord.",
+      "capital": "Bogota"
+    },
+    "Comoros": {
+      "name": "Comores",
+      "info": "Les Comores revendiquent Mayotte, qui est française."
+    },
+    "Cabo Verde": {
+      "name": "Cap-Vert",
+      "info": "Aussi appelé Cabo Verde."
+    },
+    "Cuba": {
+      "capital": "La Havane"
+    },
+    "Curaçao": {
+      "info": "Un pays constitutif du royaume des Pays-Bas, au large du Venezuela, l'une des Petites Antilles."
+    },
+    "Cayman Islands": {
+      "name": "Îles Caïmans"
+    },
+    "Northern Cyprus": {
+      "name": "Chypre du Nord",
+      "capital": "Nicosie-Nord",
+      "info": "Le nord de l'île de Chypre, qui s'est déclaré indépendant en 1983. Seule la Turquie le reconnaît, et Chypre le revendique."
+    },
+    "Cyprus": {
+      "name": "Chypre",
+      "info": "L'île de Chypre est en Asie, au sud de la Turquie, mais Chypre est membre de l'Union européenne et généralement comptée aussi en Europe.",
+      "capital": "Nicosie"
+    },
+    "Czechia": {
+      "name": "Tchéquie",
+      "info": "Aussi appelée République tchèque."
+    },
+    "Germany": {
+      "name": "Allemagne"
+    },
+    "Djibouti": {
+      "info": "Anciennement la Côte française des Somalis, puis le Territoire français des Afars et des Issas (jusqu'en 1977)."
+    },
+    "Dominica": {
+      "name": "Dominique"
+    },
+    "Denmark": {
+      "name": "Danemark",
+      "info": "Les îles Féroé et le Groenland sont des lieux à part sur les cartes de tous les pays et territoires. Le Groenland, la plus grande île du monde, fait partie du royaume de Danemark mais se gouverne lui-même ; géographiquement, il fait partie de l'Amérique du Nord. Les îles Féroé se gouvernent elles-mêmes aussi.",
+      "capital": "Copenhague"
+    },
+    "Dominican Republic": {
+      "name": "République dominicaine",
+      "capital": "Saint-Domingue"
+    },
+    "Algeria": {
+      "name": "Algérie",
+      "capital": "Alger"
+    },
+    "Ecuador": {
+      "name": "Équateur",
+      "info": "Les îles Galápagos sont un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Egypt": {
+      "name": "Égypte",
+      "info": "Le Caire est la capitale. Une Nouvelle Capitale est en construction à l'est du Caire, et une grande partie du gouvernement s'y est installée.",
+      "capital": "Le Caire"
+    },
+    "Eritrea": {
+      "name": "Érythrée"
+    },
+    "Spain": {
+      "name": "Espagne",
+      "info": "Les îles Baléares, les îles Canaries, Ceuta et Melilla sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Estonia": {
+      "name": "Estonie"
+    },
+    "Ethiopia": {
+      "name": "Éthiopie",
+      "capital": "Addis-Abeba"
+    },
+    "Finland": {
+      "name": "Finlande",
+      "info": "Les îles Åland forment un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Fiji": {
+      "name": "Fidji"
+    },
+    "Falkland Islands": {
+      "name": "Îles Malouines",
+      "info": "Un territoire britannique d'outre-mer dans l'Atlantique Sud. L'Argentine revendique ces îles, qu'elle appelle Islas Malvinas ; les deux pays se sont fait la guerre pour elles en 1982."
+    },
+    "France": {
+      "name": "France",
+      "info": "La Corse, la Guyane, la Polynésie française, la Guadeloupe, la Martinique, Mayotte, la Nouvelle-Calédonie, La Réunion, Saint-Barthélemy, Saint-Martin, Saint-Pierre-et-Miquelon et Wallis-et-Futuna sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Faroe Islands": {
+      "name": "Îles Féroé"
+    },
+    "Micronesia": {
+      "name": "Micronésie"
+    },
+    "United Kingdom": {
+      "name": "Royaume-Uni",
+      "info": "Anguilla, les Bermudes, les îles Vierges britanniques, les îles Caïmans, les îles Malouines, Gibraltar, Guernesey, les Hébrides extérieures, l'île de Man, Jersey, Montserrat, les Orcades, les îles Pitcairn, Sainte-Hélène, les Shetland, Tristan da Cunha et les îles Turques-et-Caïques sont des lieux à part sur les cartes de tous les pays et territoires.",
+      "capital": "Londres"
+    },
+    "Georgia": {
+      "name": "Géorgie",
+      "capital": "Tbilissi",
+      "info": "Sur les cartes des pays de l'ONU, l'Abkhazie et l'Ossétie du Sud font partie de la Géorgie ; sur les cartes de tous les pays et territoires, ce sont des lieux à part."
+    },
+    "Guernsey": {
+      "name": "Guernesey"
+    },
+    "Ghana": {
+      "info": "Anciennement la Côte-de-l'Or (jusqu'en 1957)."
+    },
+    "Gibraltar": {
+      "info": "Un territoire britannique d'outre-mer à la pointe sud de l'Espagne. L'Espagne le revendique."
+    },
+    "Guinea": {
+      "name": "Guinée"
+    },
+    "The Gambia": {
+      "name": "Gambie"
+    },
+    "Guinea-Bissau": {
+      "name": "Guinée-Bissau"
+    },
+    "Equatorial Guinea": {
+      "name": "Guinée équatoriale",
+      "info": "Anciennement la Guinée espagnole (jusqu'en 1968). Ciudad de la Paz, aussi appelée Djibloho ou Oyala, est devenue la capitale en janvier 2026 et est encore en construction ; l'ancienne capitale était Malabo."
+    },
+    "Greece": {
+      "name": "Grèce",
+      "info": "La Crète est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Athènes"
+    },
+    "Grenada": {
+      "name": "Grenade"
+    },
+    "Greenland": {
+      "name": "Groenland",
+      "info": "Un territoire autonome du Danemark. Géographiquement, il fait partie de l'Amérique du Nord."
+    },
+    "Guatemala": {
+      "capital": "Guatemala"
+    },
+    "Guam": {
+      "info": "Un territoire des États-Unis."
+    },
+    "Guyana": {
+      "info": "Anciennement appelé Guyane britannique (jusqu'en 1966)."
+    },
+    "Croatia": {
+      "name": "Croatie"
+    },
+    "Haiti": {
+      "name": "Haïti"
+    },
+    "Hungary": {
+      "name": "Hongrie"
+    },
+    "Indonesia": {
+      "name": "Indonésie",
+      "info": "Jakarta est la capitale. Une nouvelle capitale, Nusantara, est en construction à Bornéo ; le transfert est prévu mais n'a pas encore eu lieu."
+    },
+    "Isle of Man": {
+      "name": "Île de Man"
+    },
+    "India": {
+      "name": "Inde",
+      "info": "Les îles Andaman-et-Nicobar et Lakshadweep sont des lieux à part sur les cartes de tous les pays et territoires. Le Cachemire y est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine."
+    },
+    "Ireland": {
+      "name": "Irlande"
+    },
+    "Iran": {
+      "info": "Appelé Perse en anglais jusqu'en 1935. Téhéran est la capitale ; le gouvernement a proposé de la déplacer sur la côte du Makran, dans le sud, mais rien n'a commencé.",
+      "capital": "Téhéran"
+    },
+    "Iraq": {
+      "name": "Irak",
+      "info": "La région du Kurdistan est un lieu à part sur les cartes de tous les pays et territoires. Kirkouk et d'autres zones sont revendiquées à la fois par la région du Kurdistan et par le gouvernement irakien ; sur ces cartes, elles font partie de l'Irak.",
+      "capital": "Bagdad"
+    },
+    "Iceland": {
+      "name": "Islande",
+      "capital": "Reykjavik"
+    },
+    "Israel": {
+      "name": "Israël",
+      "info": "Israël considère tout Jérusalem comme sa capitale ; son gouvernement et son parlement siègent à Jérusalem-Ouest. Israël occupe Jérusalem-Est depuis 1967, et son annexion n'est pas reconnue internationalement ; la plupart des pays ont leur ambassade à Tel Aviv. Le plateau du Golan, qu'Israël contrôle et que la Syrie revendique, est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Jérusalem-Ouest"
+    },
+    "Italy": {
+      "name": "Italie",
+      "info": "La Sardaigne et la Sicile sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Jamaica": {
+      "name": "Jamaïque"
+    },
+    "Jordan": {
+      "name": "Jordanie"
+    },
+    "Japan": {
+      "name": "Japon",
+      "info": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
+    },
+    "Kyrgyzstan": {
+      "name": "Kirghizistan",
+      "info": "Anciennement appelé Kirghizie (jusqu'en 1991).",
+      "capital": "Bichkek"
+    },
+    "Cambodia": {
+      "name": "Cambodge",
+      "info": "Appelé Kampuchéa de 1975 à 1989."
+    },
+    "Saint Kitts and Nevis": {
+      "name": "Saint-Christophe-et-Niévès"
+    },
+    "South Korea": {
+      "name": "Corée du Sud",
+      "info": "Séoul est la capitale. De nombreux ministères se sont installés à Sejong, une ville construite pour être la capitale administrative. Jeju est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Séoul"
+    },
+    "Kosovo": {
+      "info": "Il a déclaré son indépendance de la Serbie en 2008. De nombreux pays le reconnaissent ; la Serbie ne le reconnaît pas et le revendique."
+    },
+    "Kuwait": {
+      "name": "Koweït",
+      "capital": "Koweït"
+    },
+    "Lebanon": {
+      "name": "Liban",
+      "capital": "Beyrouth"
+    },
+    "Libya": {
+      "name": "Libye"
+    },
+    "Saint Lucia": {
+      "name": "Sainte-Lucie"
+    },
+    "Sri Lanka": {
+      "info": "Anciennement appelé Ceylan (jusqu'en 1972). Sri Jayawardenepura Kotte est la capitale officielle, où siège le parlement ; Colombo, juste à côté, est la plus grande ville et le siège de la plupart des services du gouvernement."
+    },
+    "Lesotho": {
+      "info": "Anciennement le Basutoland (jusqu'en 1966)."
+    },
+    "Lithuania": {
+      "name": "Lituanie"
+    },
+    "Latvia": {
+      "name": "Lettonie"
+    },
+    "Macau": {
+      "name": "Macao"
+    },
+    "Saint Martin": {
+      "name": "Saint-Martin",
+      "info": "La partie nord de l'île de Saint-Martin, une collectivité d'outre-mer française. L'île est partagée avec Sint Maarten, au sud, qui fait partie du royaume des Pays-Bas."
+    },
+    "Morocco": {
+      "name": "Maroc"
+    },
+    "Moldova": {
+      "name": "Moldavie",
+      "info": "Aussi appelée Moldova. La Gagaouzie est un lieu à part sur les cartes de tous les pays et territoires. Sur les cartes des pays de l'ONU, la Transnistrie fait partie de la Moldavie ; sur les cartes de tous les pays et territoires, c'est un lieu à part.",
+      "capital": "Chisinau"
+    },
+    "Madagascar": {
+      "info": "Appelée République malgache de 1958 à 1975."
+    },
+    "Mexico": {
+      "name": "Mexique",
+      "capital": "Mexico"
+    },
+    "Marshall Islands": {
+      "name": "Îles Marshall"
+    },
+    "North Macedonia": {
+      "name": "Macédoine du Nord",
+      "info": "Appelée Macédoine jusqu'en 2019."
+    },
+    "Mali": {
+      "info": "Anciennement le Soudan français (jusqu'en 1960)."
+    },
+    "Malta": {
+      "name": "Malte",
+      "capital": "La Valette"
+    },
+    "Myanmar": {
+      "info": "Anciennement appelé Birmanie (le nom a changé en 1989, et certains pays l'utilisent encore). Naypyidaw est la capitale depuis 2005 ; avant, c'était Yangon (Rangoun), la plus grande ville."
+    },
+    "Montenegro": {
+      "name": "Monténégro",
+      "info": "Podgorica est la capitale ; Cetinje, l'ancienne capitale royale, a toujours la résidence officielle du président."
+    },
+    "Mongolia": {
+      "name": "Mongolie",
+      "capital": "Oulan-Bator"
+    },
+    "Northern Mariana Islands": {
+      "name": "Îles Mariannes du Nord",
+      "info": "Un territoire des États-Unis."
+    },
+    "Mauritania": {
+      "name": "Mauritanie"
+    },
+    "Mauritius": {
+      "name": "Maurice",
+      "capital": "Port-Louis"
+    },
+    "Malawi": {
+      "info": "Anciennement le Nyassaland (jusqu'en 1964)."
+    },
+    "Malaysia": {
+      "name": "Malaisie",
+      "info": "Kuala Lumpur est la capitale ; la plus grande partie du gouvernement s'est installée à Putrajaya, tout près."
+    },
+    "Namibia": {
+      "name": "Namibie",
+      "info": "Anciennement le Sud-Ouest africain (jusqu'en 1990)."
+    },
+    "New Caledonia": {
+      "name": "Nouvelle-Calédonie",
+      "info": "Une collectivité d'outre-mer française."
+    },
+    "Norfolk Island": {
+      "name": "Île Norfolk",
+      "info": "Un territoire extérieur de l'Australie."
+    },
+    "Niue": {
+      "info": "Autonome, en libre association avec la Nouvelle-Zélande."
+    },
+    "Netherlands": {
+      "name": "Pays-Bas",
+      "info": "Souvent appelés Hollande, qui est en fait le nom de deux de ses provinces ; depuis 2020, le gouvernement n'utilise que « Pays-Bas » pour tout le pays. Amsterdam est la capitale ; le gouvernement, le parlement et le roi travaillent à La Haye. Aruba, Bonaire, Curaçao, Saba, Saint-Eustache et Saint-Martin (partie néerlandaise) sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Norway": {
+      "name": "Norvège",
+      "info": "Le Svalbard est un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Nepal": {
+      "name": "Népal",
+      "capital": "Katmandou"
+    },
+    "New Zealand": {
+      "name": "Nouvelle-Zélande",
+      "info": "Les îles Cook, Niue et Tokelau sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Oman": {
+      "capital": "Mascate"
+    },
+    "Pakistan": {
+      "info": "Sur les cartes de tous les pays et territoires, le Cachemire est un seul lieu, avec les parties que tiennent l'Inde, le Pakistan et la Chine."
+    },
+    "Panama": {
+      "capital": "Panama"
+    },
+    "Pitcairn Islands": {
+      "name": "Îles Pitcairn",
+      "info": "Un territoire britannique d'outre-mer."
+    },
+    "Peru": {
+      "name": "Pérou"
+    },
+    "Philippines": {
+      "info": "Le Bangsamoro est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Manille"
+    },
+    "Palau": {
+      "name": "Palaos",
+      "info": "Ngerulmud, dans l'État de Melekeok, est la capitale depuis 2006 ; avant, c'était Koror."
+    },
+    "Papua New Guinea": {
+      "name": "Papouasie-Nouvelle-Guinée",
+      "info": "Bougainville est un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "Poland": {
+      "name": "Pologne",
+      "capital": "Varsovie"
+    },
+    "Puerto Rico": {
+      "name": "Porto Rico"
+    },
+    "North Korea": {
+      "name": "Corée du Nord"
+    },
+    "Portugal": {
+      "name": "Portugal",
+      "capital": "Lisbonne",
+      "info": "Les Açores et Madère sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Paraguay": {
+      "capital": "Asuncion"
+    },
+    "Palestine": {
+      "info": "La Palestine proclame Jérusalem-Est comme sa capitale ; le gouvernement de l'Autorité palestinienne travaille à Ramallah.",
+      "capital": "Ramallah"
+    },
+    "French Polynesia": {
+      "name": "Polynésie française",
+      "info": "Une collectivité d'outre-mer française."
+    },
+    "Romania": {
+      "name": "Roumanie",
+      "capital": "Bucarest"
+    },
+    "Russia": {
+      "name": "Russie",
+      "capital": "Moscou",
+      "info": "Kaliningrad, ainsi que Sakhaline et les Kouriles, sont des lieux à part sur les cartes de tous les pays et territoires."
+    },
+    "Western Sahara": {
+      "name": "Sahara occidental",
+      "info": "Un territoire disputé. Le Maroc en contrôle la plus grande partie. La République arabe sahraouie démocratique, membre de l'Union africaine, le revendique tout entier et contrôle une bande à l'est. Sur les cartes des pays de l'ONU, il est en gris. La République sahraouie revendique Laâyoune (El Aaiún), contrôlée par le Maroc, comme capitale ; sa capitale provisoire est Tifariti (Bir Lehlou jusqu'en 2008)."
+    },
+    "Saudi Arabia": {
+      "name": "Arabie saoudite",
+      "capital": "Riyad"
+    },
+    "Sudan": {
+      "name": "Soudan"
+    },
+    "South Sudan": {
+      "name": "Soudan du Sud"
+    },
+    "Senegal": {
+      "name": "Sénégal"
+    },
+    "Singapore": {
+      "name": "Singapour",
+      "capital": "Singapour"
+    },
+    "Solomon Islands": {
+      "name": "Îles Salomon"
+    },
+    "El Salvador": {
+      "name": "Salvador"
+    },
+    "San Marino": {
+      "name": "Saint-Marin",
+      "capital": "Saint-Marin"
+    },
+    "Somalia": {
+      "name": "Somalie",
+      "capital": "Mogadiscio"
+    },
+    "Saint Pierre and Miquelon": {
+      "name": "Saint-Pierre-et-Miquelon"
+    },
+    "Serbia": {
+      "name": "Serbie"
+    },
+    "São Tomé and Príncipe": {
+      "name": "Sao Tomé-et-Principe",
+      "capital": "Sao Tomé"
+    },
+    "Suriname": {
+      "info": "Anciennement appelé Guyane néerlandaise (jusqu'en 1975)."
+    },
+    "Slovakia": {
+      "name": "Slovaquie"
+    },
+    "Slovenia": {
+      "name": "Slovénie"
+    },
+    "Sweden": {
+      "name": "Suède"
+    },
+    "Eswatini": {
+      "info": "Anciennement le Swaziland (jusqu'en 2018). Mbabane est le siège du gouvernement ; Lobamba est la capitale royale et législative."
+    },
+    "Syria": {
+      "name": "Syrie",
+      "info": "Le plateau du Golan, qu'Israël contrôle depuis 1967 et que la Syrie revendique, est en gris sur les cartes des pays de l'ONU et un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Damas"
+    },
+    "Turks and Caicos Islands": {
+      "name": "Îles Turques-et-Caïques"
+    },
+    "Chad": {
+      "name": "Tchad",
+      "capital": "N'Djaména"
+    },
+    "Thailand": {
+      "name": "Thaïlande",
+      "info": "Anciennement appelée Siam (jusqu'en 1939)."
+    },
+    "Tajikistan": {
+      "name": "Tadjikistan",
+      "capital": "Douchanbé"
+    },
+    "Turkmenistan": {
+      "name": "Turkménistan",
+      "capital": "Achgabat"
+    },
+    "Timor-Leste": {
+      "name": "Timor oriental",
+      "info": "Aussi appelé Timor-Leste."
+    },
+    "Trinidad and Tobago": {
+      "name": "Trinité-et-Tobago",
+      "capital": "Port-d'Espagne",
+      "info": "L'une des Petites Antilles, tout près de la côte de l'Amérique du Sud."
+    },
+    "Tunisia": {
+      "name": "Tunisie"
+    },
+    "Türkiye": {
+      "name": "Turquie",
+      "info": "Aussi appelée Türkiye, le nom que le pays a demandé en 2022 et que l'ONU utilise."
+    },
+    "Tuvalu": {
+      "info": "Anciennement les îles Ellice (jusqu'en 1978)."
+    },
+    "Taiwan": {
+      "name": "Taïwan",
+      "info": "Gouverné par la République de Chine depuis 1949. La République populaire de Chine le revendique."
+    },
+    "Tanzania": {
+      "name": "Tanzanie",
+      "info": "Née en 1964 de l'union du Tanganyika et de Zanzibar. Dodoma est la capitale ; Dar es Salam, l'ancienne capitale, est la plus grande ville. Zanzibar est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Dodoma"
+    },
+    "Uganda": {
+      "name": "Ouganda"
+    },
+    "Ukraine": {
+      "capital": "Kyiv"
+    },
+    "United States": {
+      "name": "États-Unis",
+      "info": "L'Alaska, les Samoa américaines, Guam, Hawaï, les îles Mariannes du Nord, Porto Rico et les îles Vierges des États-Unis sont des lieux à part sur les cartes de tous les pays et territoires.",
+      "capital": "Washington"
+    },
+    "Uzbekistan": {
+      "name": "Ouzbékistan",
+      "info": "Le Karakalpakstan est un lieu à part sur les cartes de tous les pays et territoires.",
+      "capital": "Tachkent"
+    },
+    "Vatican City": {
+      "name": "Cité du Vatican",
+      "info": "Une cité-État à l'intérieur de Rome, le plus petit pays du monde. Sa capitale est la Cité du Vatican elle-même : dans le jeu des capitales, elle partage le cercle de Rome, qui vaut pour les deux capitales.",
+      "capital": "Cité du Vatican"
+    },
+    "Saint Vincent and the Grenadines": {
+      "name": "Saint-Vincent-et-les-Grenadines"
+    },
+    "British Virgin Islands": {
+      "name": "Îles Vierges britanniques"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Îles Vierges des États-Unis"
+    },
+    "Vietnam": {
+      "name": "Viêt Nam",
+      "capital": "Hanoï"
+    },
+    "Vanuatu": {
+      "info": "Anciennement les Nouvelles-Hébrides (jusqu'en 1980)."
+    },
+    "Wallis and Futuna": {
+      "name": "Wallis-et-Futuna",
+      "info": "Une collectivité d'outre-mer française."
+    },
+    "Samoa": {
+      "info": "Appelé Samoa occidentales jusqu'en 1997."
+    },
+    "Yemen": {
+      "name": "Yémen",
+      "info": "L'archipel de Socotra est un lieu à part sur les cartes de tous les pays et territoires."
+    },
+    "South Africa": {
+      "name": "Afrique du Sud",
+      "info": "L'Afrique du Sud a trois capitales : Pretoria (le gouvernement), Le Cap (le parlement) et Bloemfontein (la capitale judiciaire). Johannesburg, la plus grande ville, n'en fait pas partie."
+    },
+    "Zambia": {
+      "name": "Zambie",
+      "info": "Anciennement la Rhodésie du Nord (jusqu'en 1964)."
+    },
+    "Zimbabwe": {
+      "info": "Anciennement la Rhodésie (jusqu'en 1980)."
+    },
+    "French Guiana": {
+      "name": "Guyane",
+      "info": "Un département et région d'outre-mer de la France, sur la côte nord de l'Amérique du Sud."
+    },
+    "Guadeloupe": {
+      "info": "Un département et région d'outre-mer de la France."
+    },
+    "Martinique": {
+      "info": "Un département et région d'outre-mer de la France."
+    },
+    "Réunion": {
+      "name": "La Réunion",
+      "info": "Un département et région d'outre-mer de la France."
+    },
+    "Mayotte": {
+      "info": "Un département et région d'outre-mer de la France. C'est l'une des îles des Comores, et les Comores la revendiquent."
+    },
+    "Svalbard": {
+      "info": "Des îles arctiques, une partie de la Norvège."
+    },
+    "Bonaire": {
+      "info": "Une commune à statut particulier des Pays-Bas au large du Venezuela, l'une des Petites Antilles."
+    },
+    "Sint Eustatius": {
+      "name": "Saint-Eustache",
+      "info": "Une commune à statut particulier des Pays-Bas dans les Caraïbes, au sud-est de Saba et près de Saint-Christophe."
+    },
+    "Christmas Island": {
+      "name": "Île Christmas",
+      "info": "Un territoire australien dans l'océan Indien, au sud de Java. Elle est du côté asiatique de la ligne Wallace (entre Bali et Lombok), donc elle est sur les cartes de l'Asie, bien qu'elle soit souvent rangée avec l'Australie en Océanie."
+    },
+    "Cocos (Keeling) Islands": {
+      "name": "Îles Cocos (Keeling)",
+      "info": "Un territoire australien dans l'océan Indien, au sud-ouest de Sumatra. Elles sont du côté asiatique de la ligne Wallace (entre Bali et Lombok), donc elles sont sur les cartes de l'Asie, bien qu'elles soient souvent rangées avec l'Australie en Océanie."
+    },
+    "Tokelau": {
+      "info": "Un territoire de la Nouvelle-Zélande."
+    },
+    "Ceuta": {
+      "info": "Une ville autonome de l'Espagne sur la côte nord de l'Afrique. Le Maroc la revendique."
+    },
+    "Melilla": {
+      "info": "Une ville autonome de l'Espagne sur la côte nord de l'Afrique. Le Maroc la revendique."
+    },
+    "Canary Islands": {
+      "name": "Îles Canaries",
+      "info": "Une communauté autonome de l'Espagne.",
+      "capital_info": "Les îles Canaries ont deux capitales, Las Palmas de Gran Canaria et Santa Cruz de Tenerife ; la plus grande est utilisée ici."
+    },
+    "Madeira": {
+      "name": "Madère",
+      "info": "Une région autonome du Portugal."
+    },
+    "Tristan da Cunha": {
+      "info": "Fait partie du territoire britannique d'outre-mer de Sainte-Hélène, Ascension et Tristan da Cunha : l'île habitée la plus isolée du monde."
+    },
+    "Crimea": {
+      "name": "Crimée",
+      "info": "Une péninsule sur la mer Noire, une partie de l'Ukraine ; la Russie l'occupe depuis 2014 et la revendique. Son drapeau est utilisé par les deux."
+    },
+    "Transnistria": {
+      "name": "Transnistrie",
+      "info": "Une bande de terre le long du Dniestr, une partie de la Moldavie. Elle a fait sécession en 1990-1992 et se gouverne elle-même depuis, avec des troupes russes sur place. Aucun membre de l'ONU ne la reconnaît ; la plupart des pays la considèrent comme une partie de la Moldavie."
+    },
+    "Abkhazia": {
+      "name": "Abkhazie",
+      "capital": "Soukhoumi",
+      "info": "Sur la côte de la mer Noire, une partie de la Géorgie. Elle a fait sécession après une guerre en 1992-1993 et se gouverne elle-même avec le soutien de la Russie. La Russie et quelques autres pays la reconnaissent comme indépendante depuis 2008 ; la plupart des pays la considèrent comme une partie de la Géorgie."
+    },
+    "South Ossetia": {
+      "name": "Ossétie du Sud",
+      "info": "Dans les montagnes du Caucase, une partie de la Géorgie. Elle a fait sécession en 1991-1992 et se gouverne elle-même avec le soutien de la Russie. La Russie et quelques autres pays la reconnaissent comme indépendante depuis 2008 ; la plupart des pays la considèrent comme une partie de la Géorgie."
+    },
+    "Kaliningrad": {
+      "info": "L'exclave de la Russie sur la mer Baltique, entre la Pologne et la Lituanie."
+    },
+    "Newfoundland": {
+      "name": "Terre-Neuve",
+      "info": "Le drapeau est celui de la province de Terre-Neuve-et-Labrador, qui comprend aussi le Labrador sur le continent. Terre-Neuve était un dominion à part entière, comme le Canada, jusqu'à ce qu'elle rejoigne le Canada en 1949."
+    },
+    "Okinawa Islands": {
+      "name": "Îles d'Okinawa"
+    },
+    "Easter Island/Rapa Nui": {
+      "name": "Île de Pâques/Rapa Nui",
+      "info": "Une île du Chili dans le Pacifique, à 3 500 km de ses côtes, célèbre pour ses statues de pierre (moaï). Sur les cartes de l'Océanie, elle est montrée dans un cadre au bord est, à peu près à sa vraie latitude."
+    },
+    "Sakhalin and the Kuril Islands": {
+      "name": "Sakhaline et les Kouriles",
+      "info": "L'oblast de Sakhaline, en Russie : l'île de Sakhaline et les îles Kouriles, une chaîne qui va jusqu'à Hokkaidō, au Japon. Le Japon revendique les quatre Kouriles du sud (ses « Territoires du Nord »), prises par l'Union soviétique en 1945. Le drapeau est celui de l'oblast de Sakhaline."
+    },
+    "Nakhchivan": {
+      "name": "Nakhitchevan",
+      "info": "Une exclave de l'Azerbaïdjan : une république autonome, séparée du reste du pays par l'Arménie. Elle n'a pas de drapeau officiel."
+    },
+    "Sardinia": {
+      "name": "Sardaigne"
+    },
+    "Sicily": {
+      "name": "Sicile"
+    },
+    "Corsica": {
+      "name": "Corse"
+    },
+    "Tasmania": {
+      "name": "Tasmanie",
+      "info": "Un État insulaire de l'Australie."
+    },
+    "Azores": {
+      "name": "Açores",
+      "info": "Des îles en plein Atlantique, une région autonome du Portugal."
+    },
+    "Balearic Islands": {
+      "name": "Îles Baléares"
+    },
+    "Alaska": {
+      "info": "Un État des États-Unis."
+    },
+    "Hawaii": {
+      "name": "Hawaï",
+      "info": "Un État des États-Unis."
+    },
+    "Outer Hebrides": {
+      "name": "Hébrides extérieures",
+      "info": "Les îles de l'Ouest (Na h-Eileanan Siar), de Lewis et Harris jusqu'à Barra, avec Saint-Kilda. Les Hébrides intérieures, comme Skye et Mull, restent avec le Royaume-Uni sur ces cartes. Le drapeau est celui du conseil des îles de l'Ouest."
+    },
+    "Orkney Islands": {
+      "name": "Orcades"
+    },
+    "Shetland Islands": {
+      "name": "Shetland"
+    },
+    "Saint Helena": {
+      "name": "Sainte-Hélène",
+      "info": "Fait partie du territoire britannique d'outre-mer de Sainte-Hélène, Ascension et Tristan da Cunha."
+    },
+    "Sint Maarten": {
+      "info": "La partie sud de l'île de Saint-Martin, un pays constitutif du royaume des Pays-Bas. L'île est partagée avec Saint-Martin, au nord, qui est française."
+    },
+    "Saba": {
+      "info": "Une commune à statut particulier des Pays-Bas dans les Caraïbes, au nord-ouest de Saint-Eustache."
+    },
+    "Golan Heights": {
+      "name": "Plateau du Golan",
+      "info": "Un plateau au sud-ouest de la Syrie. Israël l'a conquis en 1967 et y applique sa propre loi depuis 1981 ; la Syrie le revendique, et la plupart des pays le considèrent comme un territoire syrien occupé par Israël. Sur les cartes des pays de l'ONU, il est en gris."
+    },
+    "San Andrés and Providencia": {
+      "name": "San Andrés et Providencia",
+      "info": "Des îles de la mer des Caraïbes, au large du Nicaragua : un département de la Colombie."
+    },
+    "Andaman and Nicobar Islands": {
+      "name": "Îles Andaman-et-Nicobar",
+      "info": "Des îles du golfe du Bengale, entre la Birmanie et l'Indonésie : un territoire de l'Union indienne."
+    },
+    "Tierra del Fuego": {
+      "name": "Terre de Feu",
+      "info": "Un archipel à la pointe sud de l'Amérique du Sud, au sud du détroit de Magellan, partagé entre l'Argentine et le Chili. La partie argentine est sa province de Terre de Feu (le drapeau est celui de cette province) ; la partie chilienne est dans sa région de Magallanes. Il n'a pas de capitale propre : les plus grandes villes sont Ushuaïa en Argentine et Porvenir au Chili."
+    },
+    "Ogasawara/Bonin Islands": {
+      "name": "Îles Ogasawara/Bonin",
+      "info": "Des îles du Japon dans le Pacifique, à environ 1 000 km au sud de Tokyo, dont elles font partie : les îles Bonin, les îles Volcano (avec Iwo Jima) et Minami-Torishima. Elles sont aussi sur les cartes de l'Océanie (en Micronésie) ; sur les autres cartes de l'Asie, elles font partie du Japon."
+    },
+    "Crete": {
+      "name": "Crète"
+    },
+    "Galápagos Islands": {
+      "name": "Îles Galápagos",
+      "info": "Des îles loin dans le Pacifique, une province de l'Équateur."
+    },
+    "Kazakhstan": {
+      "info": "Astana est la capitale depuis 1997 (avant, c'était Almaty) ; elle s'est appelée Noursoultan de 2019 à 2022."
+    },
+    "Kiribati": {
+      "info": "Anciennement les îles Gilbert (jusqu'en 1979)."
+    },
+    "Somaliland": {
+      "info": "S'est déclaré indépendant de la Somalie en 1991. Israël l'a reconnu en décembre 2025, le premier pays à le faire ; la plupart des pays le considèrent comme une partie de la Somalie."
+    }
+  }
+}

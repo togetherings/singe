@@ -1,0 +1,16 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Ufaransa",
+  "blurb": "Tafuta mikoa 18 ya Ufaransa, pamoja na ile ya ng'ambo",
+  "regions": {
+    "Corsica": {
+      "name": "Korsika"
+    },
+    "French Guiana": {
+      "name": "Guiana ya Ufaransa"
+    },
+    "Martinique": {
+      "name": "Martiniki"
+    }
+  }
+}

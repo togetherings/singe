@@ -1,0 +1,37 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Amerika Serikat",
+  "blurb": "Temukan 50 negara bagian, D.C., dan 5 wilayah",
+  "regions": {
+    "North Carolina": {
+      "name": "Carolina Utara"
+    },
+    "West Virginia": {
+      "name": "Virginia Barat"
+    },
+    "South Dakota": {
+      "name": "Dakota Selatan"
+    },
+    "California": {
+      "name": "Kalifornia"
+    },
+    "American Samoa": {
+      "name": "Samoa Amerika"
+    },
+    "U.S. Virgin Islands": {
+      "name": "Kepulauan Virgin Amerika Serikat"
+    },
+    "Northern Mariana Islands": {
+      "name": "Kepulauan Mariana Utara"
+    },
+    "South Carolina": {
+      "name": "Carolina Selatan"
+    },
+    "North Dakota": {
+      "name": "Dakota Utara"
+    },
+    "District of Columbia": {
+      "name": "Distrik Columbia"
+    }
+  }
+}
