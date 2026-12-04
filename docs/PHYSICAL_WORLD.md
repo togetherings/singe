@@ -45,7 +45,7 @@ own.
 
 ## Seas and coasts
 
-Four boxes plus All: **Seas**, **Straits and canals**, **Islands**, **Peninsulas and capes**.
+Four boxes plus All: **Seas**, **Straits and canals**, **Islands and reefs**, **Peninsulas and capes**.
 
 ### Seas
 
@@ -103,6 +103,11 @@ Areas and populations are from Wikipedia's lists of islands by area and by popul
 thinly peopled islands (~) are estimates. Large empty islands (Baffin, Victoria, Ellesmere) and small crowded
 ones (Salsette, Long Island, Singapore) fall below the cut.
 
+### Coral reefs (6)
+
+In the Islands and reefs box: the Great Barrier Reef, the Mesoamerican Reef, the New Caledonia Barrier Reef,
+the Red Sea's reefs, the Maldives, and the Coral Triangle (a region, drawn as its outline).
+
 ### Peninsulas (8) and capes (5)
 
 - **Peninsulas:** Arabian, Indian subcontinent, Indochina, Scandinavian, Iberian, Labrador, Kamchatka,
@@ -112,10 +117,10 @@ ones (Salsette, Long Island, Singapore) fall below the cut.
 
 ## Rivers and lakes
 
-Boxes: **Rivers**, **Lakes**, **Waterfalls**, plus All. On the globe, river *systems* (Mississippi–Missouri,
+Boxes: **Rivers**, **Lakes and reservoirs**, **Waterfalls, deltas, and wetlands**, plus All. On the globe, river *systems* (Mississippi–Missouri,
 Ob–Irtysh); on the continents, single rivers.
 
-### Rivers (24)
+### Rivers (25)
 
 Ranked by √(length × average flow). After the Amazon the scores fall smoothly; the first clear break is after
 the Nelson (31st, then a drop of 1.33). From those 31:
@@ -130,12 +135,13 @@ the Nelson (31st, then a drop of 1.33). From those 31:
   - Rhine: a Roman frontier, and Europe's busiest river (33rd)
   - Colorado: the Grand Canyon (36th)
   - Murray–Darling: Oceania's only big river (37th)
+- **Added for its delta (1):** the Okavango, since its delta is on the map (every delta's river is).
 - **The first civilizations' rivers** (Nile 25th, Tigris–Euphrates 28th, Indus 23rd, Yellow River 26th) are
   all inside the cut. The Nile ranks low because it carries little water for its length.
 
 | Continent | Rivers |
 |---|---|
-| Africa (4) | Nile, Congo, Niger, Zambezi |
+| Africa (5) | Nile, Congo, Niger, Zambezi, Okavango |
 | Asia (9) | Yangtze, Yellow River, Ganges–Brahmaputra, Indus, Tigris–Euphrates, Mekong, Pearl, Ob–Irtysh, Yenisei |
 | Europe (3) | Volga, Danube, Rhine |
 | North America (4) | Mississippi–Missouri, St. Lawrence, Mackenzie, Colorado |
@@ -209,6 +215,9 @@ From those:
 | Oceania (1) | Kati Thanda–Lake Eyre |
 | Antarctica (1) | Vostok |
 
+**Shrinking lakes** (Chad, the Aral Sea, Kati Thanda–Lake Eyre) are drawn at today's size, so learners see what
+they look like now. Each one's note gives its earlier size and why it shrank.
+
 The ranking (area in km², volume in km³; from Wikipedia's lists of lakes by area and by volume):
 
 | # | Lake | Area | Volume | Score | Drop |
@@ -229,6 +238,15 @@ The ranking (area in km², volume in km³; from Wikipedia's lists of lakes by ar
 | 14 | Onega | 9,700 | 291 | 1,680 | 1.60 |
 | 15 | *Van (cut)* | 3,755 | 642 | 1,553 | **1.08** |
 
+### Reservoirs (4), deltas (7), and wetlands (5)
+
+- **Reservoirs** (with the lakes): Lake Volta (the largest by area), Lake Kariba (the largest by volume), Lake
+  Nasser, the Kuybyshev Reservoir.
+- **Deltas:** Ganges–Brahmaputra, Nile, Mekong, Mississippi, Niger, Amazon, Okavango. Each delta's river is on
+  the map too.
+- **Wetlands:** the Pantanal, the Sundarbans, the Sudd, the Everglades, the Mesopotamian Marshes.
+- **Waterfalls (4):** Angel Falls, Iguazú, Niagara, Victoria.
+
 ## Mountains and landforms
 
 Boxes: **Mountain ranges**, **Peaks and volcanoes**, **Plateaus, plains, and basins**, **Rifts, trenches,
@@ -236,8 +254,26 @@ and ridges**, plus All. The best-known places, since sizes here don't compare we
 faintly behind everything, in a style for each type (spreading, rift, subduction, collision, sliding), from
 Bird's PB2002 boundary steps (`PB2002_steps.dat`).
 
-- **Core ranges (10):** Himalayas, Andes, Rockies, Alps, Urals, Atlas, Appalachians, Great Dividing Range,
-  Ethiopian Highlands, Transantarctic Mountains.
+- **Mountain ranges (25):** Himalayas, Andes, Rockies, Alps, Urals, Atlas, Appalachians, Great Dividing Range,
+  Ethiopian Highlands, Transantarctic Mountains; Karakoram, Hindu Kush, Tian Shan, Caucasus, Zagros, Pamirs,
+  Kunlun, Scandinavian Mountains, Carpathians, Pyrenees, Drakensberg, Sierra Madre Occidental, Sierra Madre
+  Oriental, Southern Alps, Alaska Range.
+- **Peaks (11):** Everest, K2, Aconcagua, Denali, Kilimanjaro, Elbrus, Vinson, Puncak Jaya, Kosciuszko (the
+  Seven Summits in both versions), Mont Blanc, the Matterhorn.
+- **Volcanoes (12):** Fuji, Vesuvius, Etna, Krakatoa, Mount St. Helens, Mauna Loa, Pinatubo, Popocatépetl,
+  Cotopaxi, Tambora, Eyjafjallajökull, Erebus. **Kilimanjaro** is listed as both a peak and a volcano.
+- **Plateaus (7):** Tibetan, Deccan, Brazilian Highlands, Mongolian, Altiplano, Colorado, Central Siberian.
+- **Plains (8):** Great Plains, North European, West Siberian, Pampas, Llanos, Indo-Gangetic, North China,
+  Kazakh Steppe.
+- **Basins (5):** Amazon, Congo, Great Basin, Tarim, Great Artesian.
+- **Rifts (4):** the Great Rift Valley, the Baikal Rift, the Red Sea Rift, the Jordan Rift Valley and the Dead
+  Sea.
+- **Trenches (8):** Mariana, Tonga, Kuril–Kamchatka, Philippine, Peru–Chile, Java, Aleutian, Puerto Rico. Drawn
+  along PB2002's subduction edges.
+- **Ridges (2):** the Mid-Atlantic Ridge, the East Pacific Rise. Drawn along PB2002's spreading edges.
+- **The Ring of Fire,** one place: the belt of trenches and volcanoes around the Pacific.
+
+The lists can grow later.
 
 ## Deserts, forests, and biomes
 
@@ -246,7 +282,21 @@ Boxes: **Biomes**, **Deserts**, **Forests and ice**, plus All (the named places 
 - **Biomes:** the 14 RESOLVE biomes (Dinerstein et al. 2017, CC BY 4.0), no slider, kept in their colours in
   Play: Paul Tol's 14-colour discrete rainbow, which stays apart for colour-blind readers. The question is a
   type ("a tropical rainforest"), and any area of it is right.
-- **Deserts:** the best-known, polar deserts included.
+- **The answer colours stay the same as on every other map** (green, yellow, vermillion). So that an answered
+  biome still stands out, the unanswered biomes are drawn with a pattern in their colour; an answered one turns
+  solid in its answer colour. If a biome colour still clashes, the biome colour changes, never the answer colours.
+- **Deserts (16 + 2 polar):** Sahara, Arabian, Gobi, Kalahari, Namib, Atacama, Patagonian, Great Victoria,
+  Great Sandy, Thar, Taklamakan, Syrian, Karakum, Mojave, Sonoran, Chihuahuan; the Antarctic and Arctic polar
+  deserts.
+- **Forests (10):** the Amazon, Congo, Borneo, New Guinea, Madagascar, Valdivian and Pacific temperate
+  rainforests, the Atlantic Forest, the Siberian taiga, the Canadian boreal forest.
+- **Ice (5):** the Antarctic and Greenland Ice Sheets, the Southern Patagonian Ice Field, Vatnajökull, and
+  **Arctic sea ice**: frozen seawater, not an ice sheet. It's drawn as the area that lasts through the summer
+  (NSIDC's long-term September median, hatched to show it floats), with a note on its winter size and how it is
+  shrinking. Antarctic sea ice, which mostly melts each summer, is only mentioned in that note.
+- **Antarctica on All:** the Antarctic polar desert and the Antarctic Ice Sheet are almost the same shape, so on
+  the All map they are one place and one question ("Antarctic Ice Sheet and polar desert"); in their own boxes
+  they stay separate.
 
 ## Lines on the globe
 
@@ -256,11 +306,4 @@ South Poles.
 
 ## Still to decide
 
-- Reservoirs, deltas and wetlands on the World map
-- Whether Lake Chad, the Aral Sea and Kati Thanda–Lake Eyre are drawn at today's size or their historic size
-- Which extra mountain ranges, peaks, volcanoes, plateaus, plains and basins
-- Rifts, trenches and ridges: the list, and the Ring of Fire as one place
-- Which deserts, and which of the polar desert and the Antarctic Ice Sheet goes on All
-- Forests, the taiga as one place or two, the ice sheets, and Arctic sea ice
-- Coral reefs: which, and in which box
-- How an answered biome shows its result, since the biome colours stay
+- Arctic sea ice: the outline (NSIDC's Sea Ice Index median September extent) and its licence
