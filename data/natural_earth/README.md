@@ -1,4 +1,4 @@
-# Natural Earth data (World and Africa maps)
+# Natural Earth data (World, Africa, and physical World maps)
 
 The source data for the World map's tools: [Natural Earth](https://www.naturalearthdata.com/) 1:10m, **version 5.1.2**
 (May 2022, the newest release; from github.com/nvkelso/natural-earth-vector, tag v5.1.2, except the populated places,
@@ -16,7 +16,19 @@ game's zips (`data/*` is in `exclude` in edugame.json). Unzip them before use.
 | `ne_10m_admin_0_map_units_british_isles.geojson.zip` | `tools/british_isles.py`: Natural Earth's *Admin 0 – Map Units* (the UK as England, Scotland, Wales, and N. Ireland), only the 17 units that reach the British Isles map's area |
 | `ne_10m_admin_1_cornwall.geojson.zip` | `tools/british_isles.py`: Cornwall alone, from *Admin 1 – States, Provinces* |
 | `ne_10m_admin_1_france_area.geojson.zip` | `tools/france.py`: *Admin 1 – States, Provinces* for France (all 101 departments, overseas included) and its neighbours' provinces near the map (and Suriname's and Brazil's near French Guiana) |
+| `ne_10m_geography_regions_polys.geojson.zip`, `ne_10m_geography_regions_points.geojson.zip`, `ne_10m_geography_regions_elevation_points.geojson.zip` | `tools/physical.py`: the islands' outlines (to pick their land), peninsulas, mountain ranges, plateaus, plains, basins, deltas, the Pantanal, the Sundarbans, the Sudd, deserts; capes and waterfalls; peaks and volcanoes |
+| `ne_10m_rivers_lake_centerlines.geojson.zip` | `tools/physical.py`: the rivers and the Suez and Panama Canals |
+| `ne_10m_geography_marine_polys.geojson.zip` | `tools/physical.py`: the Bosporus, the Dardanelles, the Øresund, Bab-el-Mandeb, and the Strait of Magellan |
+| `ne_10m_glaciated_areas.geojson.zip` | `tools/physical.py`: the Greenland Ice Sheet, the Southern Patagonian Ice Field, and Vatnajökull |
+| `ne_10m_reefs.geojson.zip` | `tools/physical.py`: the coral reefs |
+| `ne_10m_geographic_lines.geojson.zip` | `tools/physical.py`: the International Date Line |
+| `ne_50m_admin_0_boundary_lines_land.geojson.zip` | `tools/physical.py`: the faint country borders under the physical maps |
 | `ne_10m_populated_places_simple.zip` | `tools/world_settings.py`: the capitals in the first version of `maps/world/settings.js` (hand-edited since) |
+
+Rebuild the physical World maps' shapes (reads these zips as they are; needs `pip install shapely pyshp pyproj`, and
+`maps/oceans/shapes.js` from `tools/globe.py`):
+
+    python3 tools/physical.py
 
 Rebuild the World map's shapes (from the repository's top folder, after unzipping into `/tmp/ne`):
 
