@@ -5,7 +5,8 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 ## 0.7.0
 ### Physical geography in its own set of maps
 - **Physical world:** a new set of maps (package `physical-world`) with the globe maps that were in the World set: Continents, Tectonic plates, Oceans, and Seas. The World set keeps the countries' maps. The physical maps of the continents will join this part of the menu later; a single country's set keeps all its maps, physical ones too (Sierra Leone).
-- **The site's menu** has three cards: the continents' and the World's countries, Physical geography (new: `"menu": {"group": "physical"}`), and Countries.
+- **The site's menu** has three cards: Countries of the world (the continents' and the World's sets), Physical geography (new: `"menu": {"group": "physical"}`), and Country maps (was "Countries").
+- **The country sets' short names** say what they hold: European countries, Asian countries, African countries, Oceanian countries, North American countries, South American countries, and World countries (on the website's menu and at the top of each set's map menu).
 
 ## 0.6.0
 ### Continents, tectonic plates, oceans, and seas on a globe; Sierra Leone's coast, rivers, lakes, land, and mountains; more places on the All maps; one place catalogue and published geodata; four draft languages; Learn; every round counts as played

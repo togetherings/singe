@@ -51,9 +51,9 @@ PACKAGES = {
     "france": (["France"], ["France", "France"]),
 }
 # The title of each package's map menu (its short name), in English and French.
-TITLES = {"europe": ("Europe", "Europe"), "asia": ("Asia", "Asie"), "africa": ("Africa", "Afrique"), "oceania": ("Oceania", "Océanie"),
-          "north-america": ("North America", "Amérique du Nord"), "south-america": ("South America", "Amérique du Sud"),
-          "world": ("World", "Monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
+TITLES = {"europe": ("European countries", "Pays d'Europe"), "asia": ("Asian countries", "Pays d'Asie"), "africa": ("African countries", "Pays d'Afrique"), "oceania": ("Oceanian countries", "Pays d'Océanie"),
+          "north-america": ("North American countries", "Pays d'Amérique du Nord"), "south-america": ("South American countries", "Pays d'Amérique du Sud"),
+          "world": ("World countries", "Pays du monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
           "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France")}
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
@@ -102,7 +102,7 @@ def check(browser, package, shots):
         game.locator(".eg-options-button").click()
         game.locator(".eg-card label[lang=fr]").click()
         game.locator(".eg-card .eg-primary").click()
-        game.locator("#menu h2:has-text('%s')" % TITLES[package][1]).wait_for()
+        game.locator("#menu h2", has_text=TITLES[package][1]).wait_for()
         game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
         if package in ("world", "physical-world"):
             assert game.locator(".langNote").count() == 0               # the World maps are translated now (the place catalogue)
@@ -678,18 +678,19 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("Europe") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
-        assert names[1:] == ["Asia", "Africa", "Oceania", "North America", "South America", "World",
+        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
+        assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
+                             "South American countries", "World countries",
                              "Physical world", "Sierra Leone", "United States", "British Isles", "France"], names
-        assert page.locator(".eg-menu-top h2").first.inner_text() == "Sets of maps"
-        assert page.locator("#egMenuCountries h2").inner_text() == "Countries"
+        assert page.locator(".eg-menu-top h2").first.inner_text() == "Countries of the world"
+        assert page.locator("#egMenuCountries h2").inner_text() == "Country maps"
         assert page.locator("#egMenuPhysical h2").inner_text() == "Physical geography"
         assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
         assert page.locator("#egMenuDonePhysical").inner_text() == "0 of 1 done"
         assert page.locator("#egMenuDoneCountries").inner_text() == "0 of 4 done"
         assert [t.strip() for t in page.locator("#egMenuListPhysical .eg-menu-name").all_inner_texts()] == ["Physical world"]
         world = page.locator("#egMenuList li.wide")                       # the World takes both columns
-        assert world.count() == 1 and "World" in world.inner_text()
+        assert world.count() == 1 and "World countries" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
         assert "singe-all-maps-" in page.locator(".eg-menu-get").inner_text()
         assert page.locator(".eg-menu-link").count() == 0                # no link to the menu on the menu
@@ -720,8 +721,8 @@ def check_site(browser, shots):
 
         page.goto(base + "fr/")                                           # the same save, in French
         page.locator("#egMenuDoneCountries:has-text('1 sur 4 terminées')").wait_for()
-        assert page.locator(".eg-menu-top h2").first.inner_text() == "Séries de cartes"
-        assert page.locator("#egMenuCountries h2").inner_text() == "Pays"
+        assert page.locator(".eg-menu-top h2").first.inner_text() == "Pays du monde"
+        assert page.locator("#egMenuCountries h2").inner_text() == "Cartes de pays"
         assert page.locator("#egMenuPhysical h2").inner_text() == "Géographie physique"
         page.close()
     finally:
