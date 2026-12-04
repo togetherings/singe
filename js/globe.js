@@ -22,6 +22,10 @@
 (function () {
   'use strict';
   var d3 = window.d3, SVG_NS = 'http://www.w3.org/2000/svg', SIZE = 600, R = 288, MAX_ZOOM = 4;
+  // How far the globe tips towards a pole. Never quite 90: with a pole exactly in the middle, d3-geo can't tell the
+  // inside of a shape round that pole (Antarctica) from its outside, and the land covered the whole globe.
+  var TILT = 89.5;
+  function tilt(lat) { return Math.max(-TILT, Math.min(TILT, lat)); }
 
   // A flat ring [lon, lat, lon, lat, ...] -> [[lon, lat], ...] (closed).
   function ring(flat) {
@@ -108,7 +112,7 @@
     function later() { if (!frame) frame = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(v.render); }
 
     v.rotation = function () { return proj.rotate(); };
-    v.rotate = function (r) { proj.rotate(r); later(); };
+    v.rotate = function (r) { proj.rotate([r[0], tilt(r[1]), r[2] || 0]); later(); };
     v.zoom = function () { return k; };
     v.setZoom = function (z) { k = Math.max(1, Math.min(MAX_ZOOM, z)); proj.scale(R * k); later(); };
     v.zoomBy = function (f) { v.setZoom(k * f); };
@@ -138,7 +142,7 @@
     // Turn by a step (keyboard: arrows with Shift): fx, fy in parts of the view.
     v.pan = function (fx, fy) {
       var r = proj.rotate();
-      proj.rotate([r[0] - fx * 90 / k, Math.max(-90, Math.min(90, r[1] + fy * 90 / k)), 0]);
+      proj.rotate([r[0] - fx * 90 / k, tilt(r[1] + fy * 90 / k), 0]);
       later();
     };
 
@@ -168,7 +172,7 @@
       v.moved = true;
       var deg = 180 / Math.PI / (proj.scale() * pxPerUnit());                // screen pixels -> degrees at the centre
       var r = proj.rotate();
-      proj.rotate([r[0] + dx * deg, Math.max(-90, Math.min(90, r[1] - dy * deg)), r[2]]);
+      proj.rotate([r[0] + dx * deg, tilt(r[1] - dy * deg), r[2]]);
       later();
       return true;
     };
