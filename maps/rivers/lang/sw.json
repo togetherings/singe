@@ -1,0 +1,222 @@
+{
+  "_draft": true,
+  "name": "Mito na maziwa",
+  "blurb": "Mito mikubwa, maziwa na mabwawa ya dunia, na maporomoko, delta na ardhi oevu maarufu.",
+  "learn": {
+    "heading": "Chagua mito na maziwa",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu"
+    }
+  },
+  "regions": {
+    "Amazon": {
+      "name": "Amazon"
+    },
+    "Yangtze": {
+      "name": "Yangtze"
+    },
+    "Congo": {
+      "name": "Kongo"
+    },
+    "Ganges–Brahmaputra": {
+      "name": "Ganges–Brahmaputra"
+    },
+    "Mississippi–Missouri": {
+      "name": "Mississippi–Missouri"
+    },
+    "Paraná": {
+      "name": "Paraná"
+    },
+    "Yenisei": {
+      "name": "Yenisei"
+    },
+    "Orinoco": {
+      "name": "Orinoko"
+    },
+    "Ob–Irtysh": {
+      "name": "Ob–Irtysh"
+    },
+    "Mekong": {
+      "name": "Mekong"
+    },
+    "Mackenzie": {
+      "name": "Mackenzie"
+    },
+    "St. Lawrence": {
+      "name": "Mto Mt. Lawrence"
+    },
+    "Niger": {
+      "name": "Naija"
+    },
+    "Volga": {
+      "name": "Volga"
+    },
+    "Pearl": {
+      "name": "Mto Lulu"
+    },
+    "Danube": {
+      "name": "Danube"
+    },
+    "Indus": {
+      "name": "Indus"
+    },
+    "Nile": {
+      "name": "Mto Naili"
+    },
+    "Yellow River": {
+      "name": "Mto Manjano"
+    },
+    "Zambezi": {
+      "name": "Zambezi"
+    },
+    "Tigris–Euphrates": {
+      "name": "Hidekeli–Frati"
+    },
+    "Rhine": {
+      "name": "Rhine"
+    },
+    "Colorado": {
+      "name": "Colorado"
+    },
+    "Murray–Darling": {
+      "name": "Murray–Darling"
+    },
+    "Okavango": {
+      "name": "Okavango"
+    },
+    "Paraguay": {
+      "name": "Paraguay"
+    },
+    "Volta": {
+      "name": "Volta"
+    },
+    "Caspian Sea": {
+      "name": "Bahari ya Kaspi"
+    },
+    "Great Lakes": {
+      "name": "Maziwa Makuu"
+    },
+    "Baikal": {
+      "name": "Baikal"
+    },
+    "Tanganyika": {
+      "name": "Tanganyika"
+    },
+    "Malawi": {
+      "name": "Nyasa (Malawi)"
+    },
+    "Victoria": {
+      "name": "Viktoria"
+    },
+    "Great Bear": {
+      "name": "Ziwa Great Bear"
+    },
+    "Ladoga": {
+      "name": "Ladoga"
+    },
+    "Issyk-Kul": {
+      "name": "Issyk-Kul"
+    },
+    "Titicaca": {
+      "name": "Titikaka"
+    },
+    "Chad": {
+      "name": "Chadi"
+    },
+    "Aral Sea": {
+      "name": "Bahari ya Aral"
+    },
+    "Dead Sea": {
+      "name": "Bahari ya Chumvi"
+    },
+    "Kati Thanda–Lake Eyre": {
+      "name": "Kati Thanda–Ziwa Eyre"
+    },
+    "Vostok": {
+      "name": "Vostok"
+    },
+    "Lake Volta": {
+      "name": "Ziwa Volta"
+    },
+    "Lake Kariba": {
+      "name": "Ziwa Kariba"
+    },
+    "Lake Nasser": {
+      "name": "Ziwa Nasser"
+    },
+    "Kuybyshev Reservoir": {
+      "name": "Bwawa la Kuybyshev"
+    },
+    "Iguazú Falls": {
+      "name": "Maporomoko ya Iguazú"
+    },
+    "Niagara Falls": {
+      "name": "Maporomoko ya Niagara"
+    },
+    "Angel Falls": {
+      "name": "Maporomoko ya Angel"
+    },
+    "Victoria Falls": {
+      "name": "Maporomoko ya Victoria"
+    },
+    "Ganges–Brahmaputra Delta": {
+      "name": "Delta ya Ganges–Brahmaputra"
+    },
+    "Nile Delta": {
+      "name": "Delta ya Naili"
+    },
+    "Mekong Delta": {
+      "name": "Delta ya Mekong"
+    },
+    "Mississippi Delta": {
+      "name": "Delta ya Mississippi"
+    },
+    "Niger Delta": {
+      "name": "Delta ya Naija"
+    },
+    "Amazon Delta": {
+      "name": "Delta ya Amazon"
+    },
+    "Okavango Delta": {
+      "name": "Delta ya Okavango"
+    },
+    "Pantanal": {
+      "name": "Pantanal"
+    },
+    "Sundarbans": {
+      "name": "Sundarbans"
+    },
+    "Sudd": {
+      "name": "Sudd"
+    },
+    "Everglades": {
+      "name": "Everglades"
+    },
+    "Mesopotamian Marshes": {
+      "name": "Mabwawa ya Mesopotamia"
+    }
+  },
+  "models": {
+    "rivers": {
+      "title": "Mito",
+      "short": "mito",
+      "add": "Mito mikubwa"
+    },
+    "lakes": {
+      "title": "Maziwa na mabwawa",
+      "short": "maziwa na mabwawa",
+      "add": "Maziwa makubwa na mabwawa"
+    },
+    "wet": {
+      "title": "Maporomoko, delta na ardhi oevu",
+      "short": "maporomoko, delta na ardhi oevu",
+      "add": "Maporomoko, delta na ardhi oevu"
+    },
+    "all": {
+      "title": "Mito na maziwa yote",
+      "short": "mito na maziwa yote",
+      "add": "Yote"
+    }
+  }
+}

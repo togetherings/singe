@@ -1,7 +1,7 @@
 {
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
-  "name": "Laut",
-  "blurb": "20 laut besar di dunia, samudra demi samudra, di bola dunia.",
+  "name": "Laut dan pantai",
+  "blurb": "20 laut besar per samudra, selat dan terusan yang menghubungkannya, serta pulau, terumbu, semenanjung, dan tanjung besar.",
   "regions": {
     "Atlantic Ocean": {
       "name": "Samudra Atlantik"
@@ -77,10 +77,169 @@
     },
     "Tasman Sea": {
       "name": "Laut Tasman"
+    },
+    "Bosporus and Dardanelles": {
+      "name": "Bosporus dan Dardanela"
+    },
+    "Danish Straits": {
+      "name": "Selat-selat Denmark"
+    },
+    "Strait of Gibraltar": {
+      "name": "Selat Gibraltar"
+    },
+    "Strait of Hormuz": {
+      "name": "Selat Hormuz"
+    },
+    "Bab-el-Mandeb": {
+      "name": "Bab-el-Mandeb"
+    },
+    "Strait of Malacca": {
+      "name": "Selat Malaka"
+    },
+    "Strait of Dover": {
+      "name": "Selat Dover"
+    },
+    "Bering Strait": {
+      "name": "Selat Bering"
+    },
+    "Drake Passage": {
+      "name": "Selat Drake"
+    },
+    "Strait of Magellan": {
+      "name": "Selat Magelhaens"
+    },
+    "Suez Canal": {
+      "name": "Terusan Suez"
+    },
+    "Panama Canal": {
+      "name": "Terusan Panama"
+    },
+    "Sumatra": {
+      "name": "Sumatra"
+    },
+    "Honshu": {
+      "name": "Honshu"
+    },
+    "Java": {
+      "name": "Jawa"
+    },
+    "Madagascar": {
+      "name": "Madagaskar"
+    },
+    "Borneo": {
+      "name": "Kalimantan (Borneo)"
+    },
+    "Great Britain": {
+      "name": "Britania Raya (pulau)"
+    },
+    "New Guinea": {
+      "name": "Papua (Nugini)"
+    },
+    "Luzon": {
+      "name": "Luzon"
+    },
+    "Sulawesi": {
+      "name": "Sulawesi"
+    },
+    "Mindanao": {
+      "name": "Mindanao"
+    },
+    "Hispaniola": {
+      "name": "Hispaniola"
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka"
+    },
+    "Cuba": {
+      "name": "Kuba"
+    },
+    "Taiwan": {
+      "name": "Taiwan"
+    },
+    "Ireland": {
+      "name": "Irlandia (pulau)"
+    },
+    "Kyushu": {
+      "name": "Kyushu"
+    },
+    "North Island": {
+      "name": "Pulau Utara"
+    },
+    "Hokkaido": {
+      "name": "Hokkaido"
+    },
+    "Hainan": {
+      "name": "Hainan"
+    },
+    "South Island": {
+      "name": "Pulau Selatan"
+    },
+    "Sicily": {
+      "name": "Sisilia"
+    },
+    "Greenland": {
+      "name": "Greenland"
+    },
+    "Great Barrier Reef": {
+      "name": "Karang Penghalang Besar"
+    },
+    "Mesoamerican Reef": {
+      "name": "Karang Mesoamerika"
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "Karang Penghalang Kaledonia Baru"
+    },
+    "Red Sea reefs": {
+      "name": "Terumbu Laut Merah"
+    },
+    "Maldives": {
+      "name": "Maladewa"
+    },
+    "Coral Triangle": {
+      "name": "Segitiga Terumbu Karang"
+    },
+    "Arabian Peninsula": {
+      "name": "Jazirah Arab"
+    },
+    "Indian Peninsula": {
+      "name": "Semenanjung India"
+    },
+    "Indochina Peninsula": {
+      "name": "Semenanjung Indochina"
+    },
+    "Scandinavian Peninsula": {
+      "name": "Semenanjung Skandinavia"
+    },
+    "Iberian Peninsula": {
+      "name": "Semenanjung Iberia"
+    },
+    "Labrador Peninsula": {
+      "name": "Semenanjung Labrador"
+    },
+    "Kamchatka Peninsula": {
+      "name": "Semenanjung Kamchatka"
+    },
+    "Antarctic Peninsula": {
+      "name": "Semenanjung Antarktika"
+    },
+    "Cape Horn": {
+      "name": "Tanjung Horn"
+    },
+    "Cape of Good Hope": {
+      "name": "Tanjung Harapan"
+    },
+    "Cape Agulhas": {
+      "name": "Tanjung Agulhas"
+    },
+    "North Cape": {
+      "name": "Tanjung Utara"
+    },
+    "Cape York": {
+      "name": "Tanjung York"
     }
   },
   "learn": {
-    "heading": "Pilih laut",
+    "heading": "Pilih laut dan pantai",
     "headings": {
       "a": "Letaknya",
       "b": "Tentangnya",
@@ -107,6 +266,26 @@
       "title": "Semua samudra dan laut besar",
       "short": "semua samudra dan laut besar",
       "add": "Samudra dan laut-laut besar"
+    },
+    "straits": {
+      "title": "Selat dan terusan",
+      "short": "selat dan terusan",
+      "add": "Selat dan terusan"
+    },
+    "islands": {
+      "title": "Pulau dan terumbu",
+      "short": "pulau dan terumbu",
+      "add": "Pulau dan terumbu karang"
+    },
+    "peninsulas": {
+      "title": "Semenanjung dan tanjung",
+      "short": "semenanjung dan tanjung",
+      "add": "Semenanjung dan tanjung"
+    },
+    "coasts_all": {
+      "title": "Semua laut dan pantai",
+      "short": "semua laut dan pantai",
+      "add": "Laut dan pantai"
     }
   }
 }

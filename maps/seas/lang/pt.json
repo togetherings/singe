@@ -1,7 +1,7 @@
 {
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
-  "name": "Mares",
-  "blurb": "Os 20 grandes mares do mundo, oceano a oceano, no globo.",
+  "name": "Mares e costas",
+  "blurb": "Os 20 grandes mares oceano a oceano, os estreitos e canais que os ligam, e as grandes ilhas, recifes, penínsulas e cabos.",
   "regions": {
     "Atlantic Ocean": {
       "name": "Oceano Atlântico"
@@ -77,10 +77,169 @@
     },
     "Tasman Sea": {
       "name": "Mar da Tasmânia"
+    },
+    "Bosporus and Dardanelles": {
+      "name": "Bósforo e Dardanelos"
+    },
+    "Danish Straits": {
+      "name": "Estreitos dinamarqueses"
+    },
+    "Strait of Gibraltar": {
+      "name": "Estreito de Gibraltar"
+    },
+    "Strait of Hormuz": {
+      "name": "Estreito de Ormuz"
+    },
+    "Bab-el-Mandeb": {
+      "name": "Bab-el-Mandeb"
+    },
+    "Strait of Malacca": {
+      "name": "Estreito de Malaca"
+    },
+    "Strait of Dover": {
+      "name": "Estreito de Dover"
+    },
+    "Bering Strait": {
+      "name": "Estreito de Bering"
+    },
+    "Drake Passage": {
+      "name": "Passagem de Drake"
+    },
+    "Strait of Magellan": {
+      "name": "Estreito de Magalhães"
+    },
+    "Suez Canal": {
+      "name": "Canal de Suez"
+    },
+    "Panama Canal": {
+      "name": "Canal do Panamá"
+    },
+    "Sumatra": {
+      "name": "Samatra"
+    },
+    "Honshu": {
+      "name": "Honshu"
+    },
+    "Java": {
+      "name": "Java"
+    },
+    "Madagascar": {
+      "name": "Madagáscar"
+    },
+    "Borneo": {
+      "name": "Bornéu"
+    },
+    "Great Britain": {
+      "name": "Grã-Bretanha"
+    },
+    "New Guinea": {
+      "name": "Nova Guiné"
+    },
+    "Luzon": {
+      "name": "Luzon"
+    },
+    "Sulawesi": {
+      "name": "Celebes"
+    },
+    "Mindanao": {
+      "name": "Mindanau"
+    },
+    "Hispaniola": {
+      "name": "Hispaniola"
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka"
+    },
+    "Cuba": {
+      "name": "Cuba"
+    },
+    "Taiwan": {
+      "name": "Taiwan"
+    },
+    "Ireland": {
+      "name": "Irlanda"
+    },
+    "Kyushu": {
+      "name": "Kyushu"
+    },
+    "North Island": {
+      "name": "Ilha do Norte"
+    },
+    "Hokkaido": {
+      "name": "Hokkaido"
+    },
+    "Hainan": {
+      "name": "Hainan"
+    },
+    "South Island": {
+      "name": "Ilha do Sul"
+    },
+    "Sicily": {
+      "name": "Sicília"
+    },
+    "Greenland": {
+      "name": "Gronelândia"
+    },
+    "Great Barrier Reef": {
+      "name": "Grande Barreira de Coral"
+    },
+    "Mesoamerican Reef": {
+      "name": "Recife Mesoamericano"
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "Barreira de coral da Nova Caledónia"
+    },
+    "Red Sea reefs": {
+      "name": "Recifes do mar Vermelho"
+    },
+    "Maldives": {
+      "name": "Maldivas"
+    },
+    "Coral Triangle": {
+      "name": "Triângulo de Coral"
+    },
+    "Arabian Peninsula": {
+      "name": "Península Arábica"
+    },
+    "Indian Peninsula": {
+      "name": "Península Indiana"
+    },
+    "Indochina Peninsula": {
+      "name": "Península da Indochina"
+    },
+    "Scandinavian Peninsula": {
+      "name": "Península Escandinava"
+    },
+    "Iberian Peninsula": {
+      "name": "Península Ibérica"
+    },
+    "Labrador Peninsula": {
+      "name": "Península do Labrador"
+    },
+    "Kamchatka Peninsula": {
+      "name": "Península de Kamchatka"
+    },
+    "Antarctic Peninsula": {
+      "name": "Península Antártica"
+    },
+    "Cape Horn": {
+      "name": "Cabo Horn"
+    },
+    "Cape of Good Hope": {
+      "name": "Cabo da Boa Esperança"
+    },
+    "Cape Agulhas": {
+      "name": "Cabo das Agulhas"
+    },
+    "North Cape": {
+      "name": "Cabo Norte"
+    },
+    "Cape York": {
+      "name": "Cabo York"
     }
   },
   "learn": {
-    "heading": "Escolhe os mares",
+    "heading": "Escolha os mares e as costas",
     "headings": {
       "a": "Onde fica",
       "b": "Sobre ele",
@@ -107,6 +266,26 @@
       "title": "Todos os oceanos e os grandes mares",
       "short": "todos os oceanos e os grandes mares",
       "add": "Os oceanos e os grandes mares"
+    },
+    "straits": {
+      "title": "Estreitos e canais",
+      "short": "estreitos e canais",
+      "add": "Estreitos e canais"
+    },
+    "islands": {
+      "title": "Ilhas e recifes",
+      "short": "ilhas e recifes",
+      "add": "Ilhas e recifes de coral"
+    },
+    "peninsulas": {
+      "title": "Penínsulas e cabos",
+      "short": "penínsulas e cabos",
+      "add": "Penínsulas e cabos"
+    },
+    "coasts_all": {
+      "title": "Todos os mares e costas",
+      "short": "todos os mares e costas",
+      "add": "Os mares e as costas"
     }
   }
 }

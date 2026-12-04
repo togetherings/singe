@@ -1,0 +1,222 @@
+{
+  "_draft": true,
+  "name": "Ríos y lagos",
+  "blurb": "Los grandes ríos, lagos y embalses del mundo, y sus famosas cataratas, deltas y humedales.",
+  "learn": {
+    "heading": "Elige los ríos y los lagos",
+    "headings": {
+      "a": "Dónde está",
+      "b": "Sobre él"
+    }
+  },
+  "regions": {
+    "Amazon": {
+      "name": "Amazonas"
+    },
+    "Yangtze": {
+      "name": "Yangtsé"
+    },
+    "Congo": {
+      "name": "Congo"
+    },
+    "Ganges–Brahmaputra": {
+      "name": "Ganges–Brahmaputra"
+    },
+    "Mississippi–Missouri": {
+      "name": "Misisipi–Misuri"
+    },
+    "Paraná": {
+      "name": "Paraná"
+    },
+    "Yenisei": {
+      "name": "Yeniséi"
+    },
+    "Orinoco": {
+      "name": "Orinoco"
+    },
+    "Ob–Irtysh": {
+      "name": "Obi–Irtish"
+    },
+    "Mekong": {
+      "name": "Mekong"
+    },
+    "Mackenzie": {
+      "name": "Mackenzie"
+    },
+    "St. Lawrence": {
+      "name": "San Lorenzo"
+    },
+    "Niger": {
+      "name": "Níger"
+    },
+    "Volga": {
+      "name": "Volga"
+    },
+    "Pearl": {
+      "name": "Río de las Perlas"
+    },
+    "Danube": {
+      "name": "Danubio"
+    },
+    "Indus": {
+      "name": "Indo"
+    },
+    "Nile": {
+      "name": "Nilo"
+    },
+    "Yellow River": {
+      "name": "Río Amarillo"
+    },
+    "Zambezi": {
+      "name": "Zambeze"
+    },
+    "Tigris–Euphrates": {
+      "name": "Tigris–Éufrates"
+    },
+    "Rhine": {
+      "name": "Rin"
+    },
+    "Colorado": {
+      "name": "Colorado"
+    },
+    "Murray–Darling": {
+      "name": "Murray–Darling"
+    },
+    "Okavango": {
+      "name": "Okavango"
+    },
+    "Paraguay": {
+      "name": "Paraguay"
+    },
+    "Volta": {
+      "name": "Volta"
+    },
+    "Caspian Sea": {
+      "name": "Mar Caspio"
+    },
+    "Great Lakes": {
+      "name": "Grandes Lagos"
+    },
+    "Baikal": {
+      "name": "Baikal"
+    },
+    "Tanganyika": {
+      "name": "Tanganica"
+    },
+    "Malawi": {
+      "name": "Malaui"
+    },
+    "Victoria": {
+      "name": "Victoria"
+    },
+    "Great Bear": {
+      "name": "Gran Lago del Oso"
+    },
+    "Ladoga": {
+      "name": "Ládoga"
+    },
+    "Issyk-Kul": {
+      "name": "Issyk-Kul"
+    },
+    "Titicaca": {
+      "name": "Titicaca"
+    },
+    "Chad": {
+      "name": "Chad"
+    },
+    "Aral Sea": {
+      "name": "Mar de Aral"
+    },
+    "Dead Sea": {
+      "name": "Mar Muerto"
+    },
+    "Kati Thanda–Lake Eyre": {
+      "name": "Kati Thanda–lago Eyre"
+    },
+    "Vostok": {
+      "name": "Vostok"
+    },
+    "Lake Volta": {
+      "name": "Lago Volta"
+    },
+    "Lake Kariba": {
+      "name": "Lago Kariba"
+    },
+    "Lake Nasser": {
+      "name": "Lago Nasser"
+    },
+    "Kuybyshev Reservoir": {
+      "name": "Embalse de Kúibyshev"
+    },
+    "Iguazú Falls": {
+      "name": "Cataratas del Iguazú"
+    },
+    "Niagara Falls": {
+      "name": "Cataratas del Niágara"
+    },
+    "Angel Falls": {
+      "name": "Salto Ángel"
+    },
+    "Victoria Falls": {
+      "name": "Cataratas Victoria"
+    },
+    "Ganges–Brahmaputra Delta": {
+      "name": "Delta del Ganges–Brahmaputra"
+    },
+    "Nile Delta": {
+      "name": "Delta del Nilo"
+    },
+    "Mekong Delta": {
+      "name": "Delta del Mekong"
+    },
+    "Mississippi Delta": {
+      "name": "Delta del Misisipi"
+    },
+    "Niger Delta": {
+      "name": "Delta del Níger"
+    },
+    "Amazon Delta": {
+      "name": "Delta del Amazonas"
+    },
+    "Okavango Delta": {
+      "name": "Delta del Okavango"
+    },
+    "Pantanal": {
+      "name": "Pantanal"
+    },
+    "Sundarbans": {
+      "name": "Sundarbans"
+    },
+    "Sudd": {
+      "name": "Sudd"
+    },
+    "Everglades": {
+      "name": "Everglades"
+    },
+    "Mesopotamian Marshes": {
+      "name": "Marismas de Mesopotamia"
+    }
+  },
+  "models": {
+    "rivers": {
+      "title": "Ríos",
+      "short": "ríos",
+      "add": "Los grandes ríos"
+    },
+    "lakes": {
+      "title": "Lagos y embalses",
+      "short": "lagos y embalses",
+      "add": "Los grandes lagos y embalses"
+    },
+    "wet": {
+      "title": "Cataratas, deltas y humedales",
+      "short": "cataratas, deltas y humedales",
+      "add": "Cataratas, deltas y humedales"
+    },
+    "all": {
+      "title": "Todos los ríos y lagos",
+      "short": "todos los ríos y lagos",
+      "add": "Todo"
+    }
+  }
+}

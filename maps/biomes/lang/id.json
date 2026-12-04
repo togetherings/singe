@@ -1,0 +1,180 @@
+{
+  "_draft": true,
+  "name": "Gurun, hutan, dan bioma",
+  "blurb": "14 bioma daratan, gurun-gurun besar, hutan hujan dan hutan utara, serta es.",
+  "learn": {
+    "heading": "Pilih bioma, gurun, hutan, dan es",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya"
+    }
+  },
+  "regions": {
+    "Tropical rainforest": {
+      "name": "Hutan hujan tropis"
+    },
+    "Tropical dry forest": {
+      "name": "Hutan kering tropis"
+    },
+    "Tropical conifer forest": {
+      "name": "Hutan konifer tropis"
+    },
+    "Temperate broadleaf and mixed forest": {
+      "name": "Hutan berdaun lebar dan campuran beriklim sedang"
+    },
+    "Temperate conifer forest": {
+      "name": "Hutan konifer beriklim sedang"
+    },
+    "Boreal forest (taiga)": {
+      "name": "Hutan boreal (taiga)"
+    },
+    "Tropical grassland and savanna": {
+      "name": "Padang rumput tropis dan sabana"
+    },
+    "Temperate grassland (steppe and prairie)": {
+      "name": "Padang rumput beriklim sedang (stepa dan prairi)"
+    },
+    "Flooded grassland": {
+      "name": "Padang rumput tergenang"
+    },
+    "Mountain grassland": {
+      "name": "Padang rumput pegunungan"
+    },
+    "Tundra": {
+      "name": "Tundra"
+    },
+    "Mediterranean woodland and scrub": {
+      "name": "Hutan dan semak Mediterania"
+    },
+    "Desert and dry shrubland": {
+      "name": "Gurun dan semak kering"
+    },
+    "Mangroves": {
+      "name": "Bakau"
+    },
+    "Sahara": {
+      "name": "Sahara"
+    },
+    "Arabian Desert": {
+      "name": "Gurun Arab"
+    },
+    "Gobi": {
+      "name": "Gobi"
+    },
+    "Kalahari": {
+      "name": "Kalahari"
+    },
+    "Namib": {
+      "name": "Namib"
+    },
+    "Atacama": {
+      "name": "Atacama"
+    },
+    "Patagonian Desert": {
+      "name": "Gurun Patagonia"
+    },
+    "Great Victoria Desert": {
+      "name": "Gurun Victoria Besar"
+    },
+    "Great Sandy Desert": {
+      "name": "Gurun Pasir Besar"
+    },
+    "Thar Desert": {
+      "name": "Gurun Thar"
+    },
+    "Taklamakan": {
+      "name": "Taklamakan"
+    },
+    "Syrian Desert": {
+      "name": "Gurun Suriah"
+    },
+    "Karakum": {
+      "name": "Karakum"
+    },
+    "Mojave Desert": {
+      "name": "Gurun Mojave"
+    },
+    "Sonoran Desert": {
+      "name": "Gurun Sonora"
+    },
+    "Chihuahuan Desert": {
+      "name": "Gurun Chihuahua"
+    },
+    "Arctic polar desert": {
+      "name": "Gurun kutub Arktik"
+    },
+    "Antarctic polar desert": {
+      "name": "Gurun kutub Antarktika"
+    },
+    "Amazon rainforest": {
+      "name": "Hutan hujan Amazon"
+    },
+    "Congo rainforest": {
+      "name": "Hutan hujan Kongo"
+    },
+    "Borneo rainforest": {
+      "name": "Hutan hujan Kalimantan"
+    },
+    "New Guinea rainforest": {
+      "name": "Hutan hujan Papua"
+    },
+    "Atlantic Forest": {
+      "name": "Hutan Atlantik"
+    },
+    "Madagascar rainforest": {
+      "name": "Hutan hujan Madagaskar"
+    },
+    "Valdivian rainforest": {
+      "name": "Hutan hujan Valdivia"
+    },
+    "Pacific temperate rainforest": {
+      "name": "Hutan hujan beriklim sedang Pasifik"
+    },
+    "Siberian taiga": {
+      "name": "Taiga Siberia"
+    },
+    "Canadian boreal forest": {
+      "name": "Hutan boreal Kanada"
+    },
+    "Antarctic Ice Sheet": {
+      "name": "Lapisan es Antarktika"
+    },
+    "Greenland Ice Sheet": {
+      "name": "Lapisan es Greenland"
+    },
+    "Southern Patagonian Ice Field": {
+      "name": "Padang es Patagonia Selatan"
+    },
+    "Vatnajökull": {
+      "name": "Vatnajökull"
+    },
+    "Arctic sea ice": {
+      "name": "Es laut Arktik"
+    },
+    "Antarctic Ice Sheet and polar desert": {
+      "name": "Lapisan es dan gurun kutub Antarktika"
+    }
+  },
+  "models": {
+    "biomes": {
+      "title": "Bioma",
+      "short": "bioma",
+      "add": "14 bioma"
+    },
+    "deserts": {
+      "title": "Gurun",
+      "short": "gurun",
+      "add": "Gurun-gurun besar"
+    },
+    "forests": {
+      "title": "Hutan dan es",
+      "short": "hutan dan es",
+      "add": "Hutan dan es"
+    },
+    "all": {
+      "title": "Semua gurun, hutan, dan es",
+      "short": "semua gurun, hutan, dan es",
+      "add": "Semuanya"
+    }
+  }
+}

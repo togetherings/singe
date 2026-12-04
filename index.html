@@ -55,6 +55,11 @@
        to dark brown in the hills and mountains: earth colours, each well lighter or darker than the answer colours, so an
        answered place still stands out (2.3:1 or more against green; the plain land is 3:1) */
     --tone-coast: #f4eedb; --tone-plains: #ece1c2; --tone-plateau: #e4d3ad; --tone-hills: #5e4b3c; --tone-mountains: #4d3b2f;
+    --line-q: #1f6f8b; --river-line: #2f72b4; --trench-q: #2a3f8f; --ridge-q: #2f72b4; --rift-q: #8a5a2b; --grid-q: #1f6f8b;
+    --peak-q: #8a6d52; --volcano-q: #4a3b33; --peninsula-q: #eadcbc; --reef-q: #7fd6c8; --wetland-q: #c7dfb5;
+    --landform-q: #e3ead0; --fire-q: #f6d9c8; --desert-q: #f3dcaa; --forest-q: #b5d6a8; --boreal-q: #a8c8bb;
+    --ice-q: #ffffff; --ice-dot: #8fb6d6; --ice-line: #6f9cc4;
+    --plate-ridge: #2f72b4; --plate-rift: #a0602a; --plate-sub: #7a3e9d; --plate-col: #555555; --plate-tf: #8a8a8a;
     --pageW: 760px;      /* page width; wider for horizontal maps (body.wide) */
   }
   html[data-theme="dark"] {
@@ -73,6 +78,11 @@
     --lake-q: #a9d2f2; --lake-edge: #0b1d2e;
     --range-q: #4a4036;
     --tone-coast: #34322b; --tone-plains: #3d382c; --tone-plateau: #463e2f; --tone-hills: #4e4233; --tone-mountains: #584a38;
+    --line-q: #6fc3e0; --river-line: #6aaee8; --trench-q: #9fb4f0; --ridge-q: #6aaee8; --rift-q: #d9a066; --grid-q: #6fc3e0;
+    --peak-q: #a98a6d; --volcano-q: #1e1814; --peninsula-q: #4a4232; --reef-q: #2d7f74; --wetland-q: #34482c;
+    --landform-q: #3a4230; --fire-q: #4a3027; --desert-q: #5a4a2c; --forest-q: #2c4a2a; --boreal-q: #2a443c;
+    --ice-q: #d8e6f0; --ice-dot: #6f9cc4; --ice-line: #9fc4e6;
+    --plate-ridge: #6aaee8; --plate-rift: #d9a066; --plate-sub: #c49be0; --plate-col: #bbbbbb; --plate-tf: #8a8a8a;
     --tip-bg: #ffffff; --tip-text: #000000; --backdrop: rgba(0,0,0,.65);
   }
   * { box-sizing: border-box; }
@@ -189,6 +199,72 @@
   .gcover { fill: var(--off); stroke: var(--off-line); stroke-width: .8; stroke-linejoin: round; }
   .gcover.glake { fill: var(--map-sea); }   /* a lake (the Caspian Sea): water, but not part of any ocean */
   .gland { fill: var(--line); fill-opacity: .16; stroke: none; pointer-events: none; }
+  /* The physical World maps (tools/physical.py). Places that are lines (rivers, trenches, the Equator) have a wide
+     unseen copy (.ghit) that takes the clicks; places that are points are small circles. Each kind of place has its own
+     colour until it is answered (never an answer colour); then the usual answer colours. */
+  svg.globe .gbase { fill: var(--off); stroke: var(--off-line); stroke-width: .6; stroke-linejoin: round; pointer-events: none; }
+  .gbgline { fill: none; pointer-events: none; stroke-linejoin: round; }
+  .gbgline.gcountry { stroke: var(--off-line); stroke-width: .6; }
+  .gbgline.gplate { stroke-width: 1.4; stroke-opacity: .9; }
+  .gbgline.gplate.ridge { stroke: var(--plate-ridge); stroke-dasharray: 1.5 3; stroke-linecap: round; }
+  .gbgline.gplate.rift { stroke: var(--plate-rift); stroke-dasharray: 1.5 3; stroke-linecap: round; }
+  .gbgline.gplate.subduction { stroke: var(--plate-sub); stroke-dasharray: 6 3; }
+  .gbgline.gplate.collision { stroke: var(--plate-col); stroke-dasharray: 6 3; }
+  .gbgline.gplate.transform { stroke: var(--plate-tf); stroke-dasharray: 1 4; stroke-linecap: round; }
+  .gbgline.gice-march { stroke: var(--ice-line); stroke-width: 1.4; stroke-dasharray: 5 3; }
+  svg.globe .region.gline { fill: none; stroke: var(--line-q); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg.globe .region.gline.river, svg.globe .region.gline.canal { stroke: var(--river-line); }
+  svg.globe .region.gline.trench { stroke: var(--trench-q); stroke-width: 3.2; }
+  svg.globe .region.gline.ridge { stroke: var(--ridge-q); stroke-width: 3; }
+  svg.globe .region.gline.rift { stroke: var(--rift-q); stroke-width: 3.2; }
+  svg.globe .region.gline.gridline { stroke: var(--grid-q); stroke-width: 2.4; }
+  svg.globe .region.gline.done { stroke: var(--good); stroke-width: 4; } svg.globe .region.gline.done.retry { stroke: var(--retry); }
+  svg.globe .region.gline.done.hinted, svg.globe .region.gline.wrong, svg.globe .region.gline.hint { stroke: var(--bad); stroke-width: 4; }
+  svg.globe .region.ghit, svg.globe .region.ghit.done, svg.globe .region.ghit.wrong, svg.globe .region.ghit.hint,
+  svg.globe .region.ghit.kbd, svg.globe .region.ghit.hover { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; filter: none; }
+  svg.globe .region.gpoint { stroke: var(--line); stroke-width: 1.5; }
+  svg.globe .region.gpoint:not(.done):not(.wrong):not(.hint) { fill: var(--ring-fill); }
+  svg.globe .region.gpoint.peak:not(.done):not(.wrong):not(.hint) { fill: var(--peak-q); }
+  svg.globe .region.gpoint.volcano:not(.done):not(.wrong):not(.hint) { fill: var(--volcano-q); }
+  svg.globe .region.gpoint.fall:not(.done):not(.wrong):not(.hint) { fill: var(--lake-q); }
+  svg.globe .region.gpoint.ring, svg.globe .region.gpoint.lakering, svg.globe .region.gpoint.icering { stroke-dasharray: 3 2; }
+  svg.globe .region.gpoint.ring:not(.done):not(.wrong):not(.hint), svg.globe .region.gpoint.lakering:not(.done):not(.wrong):not(.hint),
+  svg.globe .region.gpoint.icering:not(.done):not(.wrong):not(.hint) { fill: var(--water-q); fill-opacity: .35; }
+  svg.globe .region.island:not(.done):not(.wrong):not(.hint) { fill: var(--land); stroke: var(--line); stroke-width: .7; }
+  svg.globe .region.peninsula:not(.done):not(.wrong):not(.hint) { fill: var(--peninsula-q); stroke: var(--line); stroke-width: .7; }
+  svg.globe .region.water.reef:not(.done):not(.wrong):not(.hint) { fill: var(--reef-q); stroke: var(--reef-q); }
+  svg.globe .region.wetland:not(.done):not(.wrong):not(.hint) { fill: var(--wetland-q); stroke: var(--line); stroke-width: .5; }
+  svg.globe .region.lakeplace:not(.done):not(.wrong):not(.hint):not(.off) { fill: var(--lake-q); stroke: var(--lake-edge); stroke-width: 1; }
+  svg.globe .region.lakeplace.subglacial:not(.done):not(.wrong):not(.hint) { fill: var(--lake-q); fill-opacity: .45; stroke: var(--lake-q); stroke-dasharray: 3 2; }
+  svg.globe .region.range:not(.done):not(.wrong):not(.hint):not(.off) { fill: var(--range-q); stroke: var(--line); stroke-width: .6; }
+  svg.globe .region.landform:not(.done):not(.wrong):not(.hint) { fill: var(--landform-q); stroke: var(--line); stroke-width: .5; }
+  svg.globe .region.ringfire:not(.done):not(.wrong):not(.hint) { fill: var(--fire-q); stroke: none; }
+  svg.globe .region.desert:not(.done):not(.wrong):not(.hint) { fill: var(--desert-q); stroke: var(--line); stroke-width: .5; }
+  svg.globe .region.forest:not(.done):not(.wrong):not(.hint) { fill: var(--forest-q); stroke: var(--line); stroke-width: .5; }
+  svg.globe .region.forest.boreal:not(.done):not(.wrong):not(.hint) { fill: var(--boreal-q); }
+  svg.globe .region.ice:not(.done):not(.wrong):not(.hint) { fill: var(--ice-q); stroke: var(--ice-line); stroke-width: .8; }
+  svg.globe .region.seaice { stroke: none; }   /* (no outline: the shape round the pole has a seam along 180 degrees) */
+  svg.globe .region.seaice:not(.done):not(.wrong):not(.hint) { fill: url(#seaice); }
+  svg.globe .region.biome { stroke: none; }
+  /* drawn but not asked about in this box (the rivers around the lakes, the ranges around the peaks): faint */
+  svg.globe .region.off.gline.river { stroke: var(--river-off); stroke-width: 1.6; }
+  svg.globe .region.off.lakeplace { fill: var(--river-off); stroke: none; }
+  svg.globe .region.off.range { fill: var(--range-q); fill-opacity: .5; stroke: none; }
+  svg.globe .region.biome.rockice { fill: var(--off); }
+  svg.globe .region.bio-1:not(.done):not(.wrong):not(.hint) { fill: url(#bio1); }
+  svg.globe .region.bio-2:not(.done):not(.wrong):not(.hint) { fill: url(#bio2); }
+  svg.globe .region.bio-3:not(.done):not(.wrong):not(.hint) { fill: url(#bio3); }
+  svg.globe .region.bio-4:not(.done):not(.wrong):not(.hint) { fill: url(#bio4); }
+  svg.globe .region.bio-5:not(.done):not(.wrong):not(.hint) { fill: url(#bio5); }
+  svg.globe .region.bio-6:not(.done):not(.wrong):not(.hint) { fill: url(#bio6); }
+  svg.globe .region.bio-7:not(.done):not(.wrong):not(.hint) { fill: url(#bio7); }
+  svg.globe .region.bio-8:not(.done):not(.wrong):not(.hint) { fill: url(#bio8); }
+  svg.globe .region.bio-9:not(.done):not(.wrong):not(.hint) { fill: url(#bio9); }
+  svg.globe .region.bio-10:not(.done):not(.wrong):not(.hint) { fill: url(#bio10); }
+  svg.globe .region.bio-11:not(.done):not(.wrong):not(.hint) { fill: url(#bio11); }
+  svg.globe .region.bio-12:not(.done):not(.wrong):not(.hint) { fill: url(#bio12); }
+  svg.globe .region.bio-13:not(.done):not(.wrong):not(.hint) { fill: url(#bio13); }
+  svg.globe .region.bio-14:not(.done):not(.wrong):not(.hint) { fill: url(#bio14); }
   .gborder, .gedge { fill: none; stroke: var(--line); stroke-width: 1.3; stroke-linejoin: round; pointer-events: none; }
   .gedge { stroke-width: 1.6; }
   .learnGlobe .region:hover { filter: brightness(1.1); }
@@ -449,6 +525,29 @@
 </style>
 </head>
 <body class="loading">
+
+<!-- Patterns for the globe maps (svg/defs, used with fill: url(#...)): each biome is stripes of its colour on the land
+     colour until it is answered, so the answer colours (green, yellow, vermillion) always stand out (Paul Tol's
+     14-colour discrete rainbow); Arctic sea ice is dots, to show it floats. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="bio1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#4EB265"/></pattern>
+    <pattern id="bio2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#90C987"/></pattern>
+    <pattern id="bio3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#CAE0AB"/></pattern>
+    <pattern id="bio4" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#5289C7"/></pattern>
+    <pattern id="bio5" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#1965B0"/></pattern>
+    <pattern id="bio6" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#7BAFDE"/></pattern>
+    <pattern id="bio7" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#F6C141"/></pattern>
+    <pattern id="bio8" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#F7F056"/></pattern>
+    <pattern id="bio9" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#882E72"/></pattern>
+    <pattern id="bio10" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#AE76A3"/></pattern>
+    <pattern id="bio11" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#D1BBD7"/></pattern>
+    <pattern id="bio12" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#E8601C"/></pattern>
+    <pattern id="bio13" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#F1932D"/></pattern>
+    <pattern id="bio14" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--land)"/><rect width="3.5" height="7" fill="#DC050C"/></pattern>
+    <pattern id="seaice" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" style="fill: var(--ice-q)"/><circle cx="3" cy="3" r="1.1" style="fill: var(--ice-dot)"/></pattern>
+  </defs>
+</svg>
 
 <!-- The kit adds its own header above everything: the title and the Options button. This one only holds the
      Full Screen button, and is hidden unless config.js says fullscreen_button: true. -->

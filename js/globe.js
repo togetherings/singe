@@ -6,7 +6,12 @@
    maps' Learn page and their games.
 
      var geo = SingeGlobe.geo(shapes)        the shapes file as GeoJSON: geo.pieces[id], geo.borders, geo.lines, geo.land,
-                                             geo.lakes, geo.other[id] (the Oceans map's other seas)
+                                             geo.lakes, geo.other[id] (the Oceans map's other seas); for the physical
+                                             maps (tools/physical.py) also geo.kind[id] ('line' for a place that is a
+                                             line, 'point' for one drawn as a circle), geo.cls[id] (its classes),
+                                             geo.over[id] (drawn over the land of a water map), geo.order (the order
+                                             to draw the pieces in), geo.base ('land': the land is drawn first, under
+                                             the pieces) and geo.background (lines under the pieces, never clicked)
      var v = SingeGlobe.view(opts)           a new globe: an <svg> 600 units square (v.svg) with the sea, a grid of
                                              lines every 10 degrees and the globe's edge
        v.add(geometry, cls, parent)          a <path> drawn from a GeoJSON geometry (drawn again whenever the globe
@@ -22,6 +27,10 @@
 (function () {
   'use strict';
   var d3 = window.d3, SVG_NS = 'http://www.w3.org/2000/svg', SIZE = 600, R = 288, MAX_ZOOM = 4;
+  // How far the globe tips towards a pole. Never quite 90: with a pole exactly in the middle, d3-geo can't tell the
+  // inside of a shape round that pole (Antarctica) from its outside, and the land covered the whole globe.
+  var TILT = 89.5;
+  function tilt(lat) { return Math.max(-TILT, Math.min(TILT, lat)); }
 
   // A flat ring [lon, lat, lon, lat, ...] -> [[lon, lat], ...] (closed).
   function ring(flat) {
@@ -57,6 +66,21 @@
     if (shapes.lakes && shapes.lakes.length) out.lakes = polygons(shapes.lakes);
     out.other = {};
     (shapes.other || []).forEach(function (id) { out.other[id] = true; });
+    out.kind = {}; out.cls = shapes.cls || {}; out.over = {}; out.base = shapes.base || null;
+    Object.keys(shapes.linepieces || {}).forEach(function (id) {
+      out.pieces[id] = { type: 'MultiLineString', coordinates: shapes.linepieces[id].map(line) };
+      out.kind[id] = 'line';
+    });
+    Object.keys(shapes.points || {}).forEach(function (id) {     // [lon, lat, radius in degrees]: a circle on the globe
+      var p = shapes.points[id];
+      out.pieces[id] = d3.geoCircle().center([p[0], p[1]]).radius(p[2]).precision(4)();
+      out.kind[id] = 'point';
+    });
+    (shapes.over || []).forEach(function (id) { out.over[id] = true; });
+    out.order = shapes.order || Object.keys(out.pieces);
+    out.background = (shapes.background || []).map(function (b) {
+      return { cls: b.cls, geometry: { type: 'MultiLineString', coordinates: b.lines.map(line) } };
+    });
     shapes._geo = out;
     return out;
   }
@@ -108,7 +132,7 @@
     function later() { if (!frame) frame = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(v.render); }
 
     v.rotation = function () { return proj.rotate(); };
-    v.rotate = function (r) { proj.rotate(r); later(); };
+    v.rotate = function (r) { proj.rotate([r[0], tilt(r[1]), r[2] || 0]); later(); };
     v.zoom = function () { return k; };
     v.setZoom = function (z) { k = Math.max(1, Math.min(MAX_ZOOM, z)); proj.scale(R * k); later(); };
     v.zoomBy = function (f) { v.setZoom(k * f); };
@@ -138,7 +162,7 @@
     // Turn by a step (keyboard: arrows with Shift): fx, fy in parts of the view.
     v.pan = function (fx, fy) {
       var r = proj.rotate();
-      proj.rotate([r[0] - fx * 90 / k, Math.max(-90, Math.min(90, r[1] + fy * 90 / k)), 0]);
+      proj.rotate([r[0] - fx * 90 / k, tilt(r[1] + fy * 90 / k), 0]);
       later();
     };
 
@@ -168,7 +192,7 @@
       v.moved = true;
       var deg = 180 / Math.PI / (proj.scale() * pxPerUnit());                // screen pixels -> degrees at the centre
       var r = proj.rotate();
-      proj.rotate([r[0] + dx * deg, Math.max(-90, Math.min(90, r[1] - dy * deg)), r[2]]);
+      proj.rotate([r[0] + dx * deg, tilt(r[1] - dy * deg), r[2]]);
       later();
       return true;
     };

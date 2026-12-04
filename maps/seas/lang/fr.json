@@ -1,10 +1,10 @@
 {
-  "name": "Mers",
-  "blurb": "Les 20 grandes mers du monde, océan par océan, sur le globe.",
-  "credit": "Limites des mers et des océans : Organisation hydrographique internationale, Limites des océans et des mers (1953), numérisées par Rainer Sieger, PANGAEA (CC BY 3.0). Terres : Natural Earth (domaine public). Dessinés sur un globe avec d3-geo. Certaines mers comprennent les mers plus petites à côté d'elles : la partie « Son océan » de chaque mer dit lesquelles.",
+  "name": "Mers et côtes",
+  "blurb": "Les 20 grandes mers océan par océan, les détroits et canaux qui les relient, et les grandes îles, récifs, péninsules et caps.",
+  "credit": "Limites des mers et des océans : Organisation hydrographique internationale, Limites des océans et des mers (1953), numérisées par Rainer Sieger, PANGAEA (CC BY 3.0). Terres, détroits, canaux, récifs, îles, péninsules et caps : Natural Earth (domaine public). Dessinés sur un globe avec d3-geo. Certaines mers comprennent les mers plus petites à côté d'elles : la partie « Son océan » de chaque mer dit lesquelles.",
   "learn": {
-    "heading": "Choisissez les mers",
-    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, ou toutes à la fois avec les océans. D'autres mers fermées à l'océan, comme la mer Jaune, sont d'un autre bleu : elles ne sont pas dans les jeux.",
+    "heading": "Choisissez les mers et les côtes",
+    "intro": "Une mer est une partie d'un océan, souvent en partie fermée par des terres. Apprenez les grandes mers d'un océan à la fois, les détroits et canaux étroits qui relient les mers, les grandes îles et les récifs coralliens, ou les péninsules et les caps. D'autres mers fermées à l'océan, comme la mer Jaune, sont d'un autre bleu : elles ne sont pas dans les jeux.",
     "headings": {
       "a": "Où elle se trouve",
       "b": "À savoir",
@@ -161,6 +161,165 @@
       "a": "Entre l'Australie et la Nouvelle-Zélande.",
       "b": "Les Australiens et les Néo-Zélandais l'appellent « le fossé ». Elle recouvre une partie de Zealandia, le continent englouti.",
       "c": "Le Pacifique. Le détroit de Bass, entre l'Australie et la Tasmanie, est dessiné avec elle."
+    },
+    "Bosporus and Dardanelles": {
+      "name": "Bosphore et Dardanelles"
+    },
+    "Danish Straits": {
+      "name": "Détroits danois"
+    },
+    "Strait of Gibraltar": {
+      "name": "Détroit de Gibraltar"
+    },
+    "Strait of Hormuz": {
+      "name": "Détroit d'Ormuz"
+    },
+    "Bab-el-Mandeb": {
+      "name": "Bab-el-Mandeb"
+    },
+    "Strait of Malacca": {
+      "name": "Détroit de Malacca"
+    },
+    "Strait of Dover": {
+      "name": "Pas de Calais"
+    },
+    "Bering Strait": {
+      "name": "Détroit de Béring"
+    },
+    "Drake Passage": {
+      "name": "Passage de Drake"
+    },
+    "Strait of Magellan": {
+      "name": "Détroit de Magellan"
+    },
+    "Suez Canal": {
+      "name": "Canal de Suez"
+    },
+    "Panama Canal": {
+      "name": "Canal de Panama"
+    },
+    "Sumatra": {
+      "name": "Sumatra"
+    },
+    "Honshu": {
+      "name": "Honshū"
+    },
+    "Java": {
+      "name": "Java"
+    },
+    "Madagascar": {
+      "name": "Madagascar"
+    },
+    "Borneo": {
+      "name": "Bornéo"
+    },
+    "Great Britain": {
+      "name": "Grande-Bretagne"
+    },
+    "New Guinea": {
+      "name": "Nouvelle-Guinée"
+    },
+    "Luzon": {
+      "name": "Luçon"
+    },
+    "Sulawesi": {
+      "name": "Célèbes"
+    },
+    "Mindanao": {
+      "name": "Mindanao"
+    },
+    "Hispaniola": {
+      "name": "Hispaniola"
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka"
+    },
+    "Cuba": {
+      "name": "Cuba"
+    },
+    "Taiwan": {
+      "name": "Taïwan"
+    },
+    "Ireland": {
+      "name": "Irlande"
+    },
+    "Kyushu": {
+      "name": "Kyūshū"
+    },
+    "North Island": {
+      "name": "Île du Nord"
+    },
+    "Hokkaido": {
+      "name": "Hokkaidō"
+    },
+    "Hainan": {
+      "name": "Hainan"
+    },
+    "South Island": {
+      "name": "Île du Sud"
+    },
+    "Sicily": {
+      "name": "Sicile"
+    },
+    "Greenland": {
+      "name": "Groenland"
+    },
+    "Great Barrier Reef": {
+      "name": "Grande Barrière de corail"
+    },
+    "Mesoamerican Reef": {
+      "name": "Récif mésoaméricain"
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "Barrière de corail de Nouvelle-Calédonie"
+    },
+    "Red Sea reefs": {
+      "name": "Récifs de la mer Rouge"
+    },
+    "Maldives": {
+      "name": "Maldives"
+    },
+    "Coral Triangle": {
+      "name": "Triangle de corail"
+    },
+    "Arabian Peninsula": {
+      "name": "Péninsule Arabique"
+    },
+    "Indian Peninsula": {
+      "name": "Péninsule indienne"
+    },
+    "Indochina Peninsula": {
+      "name": "Péninsule indochinoise"
+    },
+    "Scandinavian Peninsula": {
+      "name": "Péninsule scandinave"
+    },
+    "Iberian Peninsula": {
+      "name": "Péninsule Ibérique"
+    },
+    "Labrador Peninsula": {
+      "name": "Péninsule du Labrador"
+    },
+    "Kamchatka Peninsula": {
+      "name": "Péninsule du Kamtchatka"
+    },
+    "Antarctic Peninsula": {
+      "name": "Péninsule Antarctique"
+    },
+    "Cape Horn": {
+      "name": "Cap Horn"
+    },
+    "Cape of Good Hope": {
+      "name": "Cap de Bonne-Espérance"
+    },
+    "Cape Agulhas": {
+      "name": "Cap des Aiguilles"
+    },
+    "North Cape": {
+      "name": "Cap Nord"
+    },
+    "Cape York": {
+      "name": "Cap York"
     }
   },
   "models": {
@@ -195,6 +354,26 @@
       "a": "Les cinq océans et les 20 grandes mers ensemble.",
       "b": "Chaque mer est une partie de son océan : ici, l'océan est la haute mer autour de ses mers.",
       "c": "Tous les océans."
+    },
+    "straits": {
+      "title": "Détroits et canaux",
+      "short": "détroits et canaux",
+      "add": "Détroits et canaux"
+    },
+    "islands": {
+      "title": "Îles et récifs",
+      "short": "îles et récifs",
+      "add": "Îles et récifs coralliens"
+    },
+    "peninsulas": {
+      "title": "Péninsules et caps",
+      "short": "péninsules et caps",
+      "add": "Péninsules et caps"
+    },
+    "coasts_all": {
+      "title": "Toutes les mers et côtes",
+      "short": "toutes les mers et côtes",
+      "add": "Les mers et les côtes"
     }
   }
 }

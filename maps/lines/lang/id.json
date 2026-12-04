@@ -1,0 +1,48 @@
+{
+  "_draft": true,
+  "name": "Garis-garis bumi",
+  "blurb": "Khatulistiwa, garis balik, lingkar kutub, meridian utama, garis tanggal, dan kutub.",
+  "learn": {
+    "heading": "Garis-garis bumi",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya"
+    }
+  },
+  "regions": {
+    "Equator": {
+      "name": "Khatulistiwa"
+    },
+    "Tropic of Cancer": {
+      "name": "Garis Balik Utara"
+    },
+    "Tropic of Capricorn": {
+      "name": "Garis Balik Selatan"
+    },
+    "Arctic Circle": {
+      "name": "Lingkar Arktik"
+    },
+    "Antarctic Circle": {
+      "name": "Lingkar Antarktika"
+    },
+    "Prime Meridian": {
+      "name": "Meridian Utama"
+    },
+    "International Date Line": {
+      "name": "Garis Tanggal Internasional"
+    },
+    "North Pole": {
+      "name": "Kutub Utara"
+    },
+    "South Pole": {
+      "name": "Kutub Selatan"
+    }
+  },
+  "models": {
+    "lines": {
+      "title": "Garis dan kutub",
+      "short": "garis dan kutub",
+      "add": "Garis dan kutub"
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "_draft": true,
+  "name": "Milima na maumbo ya ardhi",
+  "blurb": "Safu kubwa za milima, vilele na volkano, miinuko, tambarare na mabonde, na mabonde ya ufa, mitaro na matuta ambapo mabamba hukutana.",
+  "learn": {
+    "heading": "Chagua milima na maumbo ya ardhi",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu"
+    }
+  },
+  "regions": {
+    "Himalayas": {
+      "name": "Himalaya"
+    },
+    "Andes": {
+      "name": "Andes"
+    },
+    "Rocky Mountains": {
+      "name": "Milima ya Rocky"
+    },
+    "Alps": {
+      "name": "Milima ya Alps"
+    },
+    "Ural Mountains": {
+      "name": "Milima ya Ural"
+    },
+    "Atlas Mountains": {
+      "name": "Milima ya Atlas"
+    },
+    "Appalachian Mountains": {
+      "name": "Milima ya Appalachia"
+    },
+    "Great Dividing Range": {
+      "name": "Safu Kuu ya Mgawanyiko"
+    },
+    "Ethiopian Highlands": {
+      "name": "Nyanda za juu za Ethiopia"
+    },
+    "Transantarctic Mountains": {
+      "name": "Milima ya Kuvuka Antaktika"
+    },
+    "Karakoram": {
+      "name": "Karakoram"
+    },
+    "Hindu Kush": {
+      "name": "Hindu Kush"
+    },
+    "Tian Shan": {
+      "name": "Tian Shan"
+    },
+    "Caucasus Mountains": {
+      "name": "Milima ya Kaukasi"
+    },
+    "Zagros Mountains": {
+      "name": "Milima ya Zagros"
+    },
+    "Pamirs": {
+      "name": "Pamir"
+    },
+    "Kunlun Mountains": {
+      "name": "Milima ya Kunlun"
+    },
+    "Scandinavian Mountains": {
+      "name": "Milima ya Skandinavia"
+    },
+    "Carpathian Mountains": {
+      "name": "Milima ya Karpati"
+    },
+    "Pyrenees": {
+      "name": "Milima ya Pirenei"
+    },
+    "Drakensberg": {
+      "name": "Drakensberg"
+    },
+    "Sierra Madre Occidental": {
+      "name": "Sierra Madre Occidental"
+    },
+    "Sierra Madre Oriental": {
+      "name": "Sierra Madre Oriental"
+    },
+    "Southern Alps": {
+      "name": "Milima ya Alps ya Kusini"
+    },
+    "Alaska Range": {
+      "name": "Safu ya Alaska"
+    },
+    "Mount Everest": {
+      "name": "Mlima Everest"
+    },
+    "K2": {
+      "name": "K2"
+    },
+    "Aconcagua": {
+      "name": "Aconcagua"
+    },
+    "Denali": {
+      "name": "Denali"
+    },
+    "Kilimanjaro": {
+      "name": "Kilimanjaro"
+    },
+    "Elbrus": {
+      "name": "Elbrus"
+    },
+    "Vinson Massif": {
+      "name": "Mlima Vinson"
+    },
+    "Puncak Jaya": {
+      "name": "Puncak Jaya"
+    },
+    "Mount Kosciuszko": {
+      "name": "Mlima Kosciuszko"
+    },
+    "Mont Blanc": {
+      "name": "Mont Blanc"
+    },
+    "Matterhorn": {
+      "name": "Matterhorn"
+    },
+    "Mount Fuji": {
+      "name": "Mlima Fuji"
+    },
+    "Vesuvius": {
+      "name": "Vesuvius"
+    },
+    "Etna": {
+      "name": "Etna"
+    },
+    "Krakatoa": {
+      "name": "Krakatoa"
+    },
+    "Mount St. Helens": {
+      "name": "Mlima St. Helens"
+    },
+    "Mauna Loa": {
+      "name": "Mauna Loa"
+    },
+    "Pinatubo": {
+      "name": "Pinatubo"
+    },
+    "Popocatépetl": {
+      "name": "Popocatépetl"
+    },
+    "Cotopaxi": {
+      "name": "Cotopaxi"
+    },
+    "Tambora": {
+      "name": "Tambora"
+    },
+    "Eyjafjallajökull": {
+      "name": "Eyjafjallajökull"
+    },
+    "Mount Erebus": {
+      "name": "Mlima Erebus"
+    },
+    "Tibetan Plateau": {
+      "name": "Uwanda wa juu wa Tibet"
+    },
+    "Deccan Plateau": {
+      "name": "Uwanda wa juu wa Deccan"
+    },
+    "Brazilian Highlands": {
+      "name": "Nyanda za juu za Brazil"
+    },
+    "Mongolian Plateau": {
+      "name": "Uwanda wa juu wa Mongolia"
+    },
+    "Altiplano": {
+      "name": "Altiplano"
+    },
+    "Colorado Plateau": {
+      "name": "Uwanda wa juu wa Colorado"
+    },
+    "Central Siberian Plateau": {
+      "name": "Uwanda wa juu wa Siberia ya Kati"
+    },
+    "Great Plains": {
+      "name": "Tambarare Kuu"
+    },
+    "North European Plain": {
+      "name": "Tambarare ya Ulaya Kaskazini"
+    },
+    "West Siberian Plain": {
+      "name": "Tambarare ya Siberia Magharibi"
+    },
+    "Pampas": {
+      "name": "Pampas"
+    },
+    "Llanos": {
+      "name": "Llanos"
+    },
+    "Indo-Gangetic Plain": {
+      "name": "Tambarare ya Indus na Ganges"
+    },
+    "North China Plain": {
+      "name": "Tambarare ya Kaskazini mwa China"
+    },
+    "Kazakh Steppe": {
+      "name": "Nyika za Kazakhstan"
+    },
+    "Amazon Basin": {
+      "name": "Bonde la Amazon"
+    },
+    "Congo Basin": {
+      "name": "Bonde la Kongo"
+    },
+    "Great Basin": {
+      "name": "Bonde Kuu"
+    },
+    "Tarim Basin": {
+      "name": "Bonde la Tarim"
+    },
+    "Great Artesian Basin": {
+      "name": "Bonde Kuu la Maji ya Chini"
+    },
+    "Ring of Fire": {
+      "name": "Mkanda wa Moto"
+    },
+    "Mariana Trench": {
+      "name": "Mtaro wa Mariana"
+    },
+    "Tonga Trench": {
+      "name": "Mtaro wa Tonga"
+    },
+    "Kuril–Kamchatka Trench": {
+      "name": "Mtaro wa Kuril–Kamchatka"
+    },
+    "Philippine Trench": {
+      "name": "Mtaro wa Ufilipino"
+    },
+    "Peru–Chile Trench": {
+      "name": "Mtaro wa Peru–Chile"
+    },
+    "Java Trench": {
+      "name": "Mtaro wa Java"
+    },
+    "Aleutian Trench": {
+      "name": "Mtaro wa Aleutian"
+    },
+    "Puerto Rico Trench": {
+      "name": "Mtaro wa Puerto Rico"
+    },
+    "Great Rift Valley": {
+      "name": "Bonde la Ufa"
+    },
+    "Baikal Rift": {
+      "name": "Ufa wa Baikal"
+    },
+    "Red Sea Rift": {
+      "name": "Ufa wa Bahari ya Shamu"
+    },
+    "Jordan Rift Valley": {
+      "name": "Bonde la Ufa la Yordani"
+    },
+    "Mid-Atlantic Ridge": {
+      "name": "Tuta la Kati ya Atlantiki"
+    },
+    "East Pacific Rise": {
+      "name": "Tuta la Pasifiki Mashariki"
+    }
+  },
+  "models": {
+    "ranges": {
+      "title": "Safu za milima",
+      "short": "safu za milima",
+      "add": "Safu kubwa za milima"
+    },
+    "peaks": {
+      "title": "Vilele na volkano",
+      "short": "vilele na volkano",
+      "add": "Vilele na volkano"
+    },
+    "landforms": {
+      "title": "Miinuko, tambarare na mabonde",
+      "short": "miinuko, tambarare na mabonde",
+      "add": "Miinuko, tambarare na mabonde"
+    },
+    "rifts": {
+      "title": "Mabonde ya ufa, mitaro na matuta",
+      "short": "mabonde ya ufa, mitaro na matuta",
+      "add": "Mabonde ya ufa, mitaro na matuta"
+    },
+    "all": {
+      "title": "Milima na maumbo yote",
+      "short": "milima na maumbo yote",
+      "add": "Yote"
+    }
+  }
+}

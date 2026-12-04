@@ -1,0 +1,222 @@
+{
+  "_draft": true,
+  "name": "Sungai dan danau",
+  "blurb": "Sungai, danau, dan waduk besar dunia, serta air terjun, delta, dan lahan basahnya yang terkenal.",
+  "learn": {
+    "heading": "Pilih sungai dan danau",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya"
+    }
+  },
+  "regions": {
+    "Amazon": {
+      "name": "Amazon"
+    },
+    "Yangtze": {
+      "name": "Yangtze"
+    },
+    "Congo": {
+      "name": "Kongo"
+    },
+    "Ganges–Brahmaputra": {
+      "name": "Gangga–Brahmaputra"
+    },
+    "Mississippi–Missouri": {
+      "name": "Mississippi–Missouri"
+    },
+    "Paraná": {
+      "name": "Paraná"
+    },
+    "Yenisei": {
+      "name": "Yenisei"
+    },
+    "Orinoco": {
+      "name": "Orinoco"
+    },
+    "Ob–Irtysh": {
+      "name": "Ob–Irtysh"
+    },
+    "Mekong": {
+      "name": "Mekong"
+    },
+    "Mackenzie": {
+      "name": "Mackenzie"
+    },
+    "St. Lawrence": {
+      "name": "Saint Lawrence"
+    },
+    "Niger": {
+      "name": "Niger"
+    },
+    "Volga": {
+      "name": "Volga"
+    },
+    "Pearl": {
+      "name": "Sungai Mutiara"
+    },
+    "Danube": {
+      "name": "Donau"
+    },
+    "Indus": {
+      "name": "Indus"
+    },
+    "Nile": {
+      "name": "Nil"
+    },
+    "Yellow River": {
+      "name": "Sungai Kuning"
+    },
+    "Zambezi": {
+      "name": "Zambezi"
+    },
+    "Tigris–Euphrates": {
+      "name": "Tigris–Efrat"
+    },
+    "Rhine": {
+      "name": "Rhein"
+    },
+    "Colorado": {
+      "name": "Colorado"
+    },
+    "Murray–Darling": {
+      "name": "Murray–Darling"
+    },
+    "Okavango": {
+      "name": "Okavango"
+    },
+    "Paraguay": {
+      "name": "Paraguay"
+    },
+    "Volta": {
+      "name": "Volta"
+    },
+    "Caspian Sea": {
+      "name": "Laut Kaspia"
+    },
+    "Great Lakes": {
+      "name": "Danau-Danau Besar"
+    },
+    "Baikal": {
+      "name": "Baikal"
+    },
+    "Tanganyika": {
+      "name": "Tanganyika"
+    },
+    "Malawi": {
+      "name": "Malawi"
+    },
+    "Victoria": {
+      "name": "Victoria"
+    },
+    "Great Bear": {
+      "name": "Danau Beruang Besar"
+    },
+    "Ladoga": {
+      "name": "Ladoga"
+    },
+    "Issyk-Kul": {
+      "name": "Issyk-Kul"
+    },
+    "Titicaca": {
+      "name": "Titicaca"
+    },
+    "Chad": {
+      "name": "Chad"
+    },
+    "Aral Sea": {
+      "name": "Laut Aral"
+    },
+    "Dead Sea": {
+      "name": "Laut Mati"
+    },
+    "Kati Thanda–Lake Eyre": {
+      "name": "Kati Thanda–Danau Eyre"
+    },
+    "Vostok": {
+      "name": "Vostok"
+    },
+    "Lake Volta": {
+      "name": "Danau Volta"
+    },
+    "Lake Kariba": {
+      "name": "Danau Kariba"
+    },
+    "Lake Nasser": {
+      "name": "Danau Nasser"
+    },
+    "Kuybyshev Reservoir": {
+      "name": "Waduk Kuybyshev"
+    },
+    "Iguazú Falls": {
+      "name": "Air Terjun Iguazú"
+    },
+    "Niagara Falls": {
+      "name": "Air Terjun Niagara"
+    },
+    "Angel Falls": {
+      "name": "Air Terjun Angel"
+    },
+    "Victoria Falls": {
+      "name": "Air Terjun Victoria"
+    },
+    "Ganges–Brahmaputra Delta": {
+      "name": "Delta Gangga–Brahmaputra"
+    },
+    "Nile Delta": {
+      "name": "Delta Nil"
+    },
+    "Mekong Delta": {
+      "name": "Delta Mekong"
+    },
+    "Mississippi Delta": {
+      "name": "Delta Mississippi"
+    },
+    "Niger Delta": {
+      "name": "Delta Niger"
+    },
+    "Amazon Delta": {
+      "name": "Delta Amazon"
+    },
+    "Okavango Delta": {
+      "name": "Delta Okavango"
+    },
+    "Pantanal": {
+      "name": "Pantanal"
+    },
+    "Sundarbans": {
+      "name": "Sundarbans"
+    },
+    "Sudd": {
+      "name": "Sudd"
+    },
+    "Everglades": {
+      "name": "Everglades"
+    },
+    "Mesopotamian Marshes": {
+      "name": "Rawa Mesopotamia"
+    }
+  },
+  "models": {
+    "rivers": {
+      "title": "Sungai",
+      "short": "sungai",
+      "add": "Sungai-sungai besar"
+    },
+    "lakes": {
+      "title": "Danau dan waduk",
+      "short": "danau dan waduk",
+      "add": "Danau dan waduk besar"
+    },
+    "wet": {
+      "title": "Air terjun, delta, dan lahan basah",
+      "short": "air terjun, delta, dan lahan basah",
+      "add": "Air terjun, delta, dan lahan basah"
+    },
+    "all": {
+      "title": "Semua sungai dan danau",
+      "short": "semua sungai dan danau",
+      "add": "Semuanya"
+    }
+  }
+}

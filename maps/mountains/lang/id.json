@@ -1,0 +1,290 @@
+{
+  "_draft": true,
+  "name": "Pegunungan dan bentang alam",
+  "blurb": "Rangkaian pegunungan, puncak, dan gunung api besar, dataran tinggi, dataran, dan cekungan, serta celah, palung, dan punggung tempat lempeng bertemu.",
+  "learn": {
+    "heading": "Pilih pegunungan dan bentang alam",
+    "headings": {
+      "a": "Letaknya",
+      "b": "Tentangnya"
+    }
+  },
+  "regions": {
+    "Himalayas": {
+      "name": "Himalaya"
+    },
+    "Andes": {
+      "name": "Andes"
+    },
+    "Rocky Mountains": {
+      "name": "Pegunungan Rocky"
+    },
+    "Alps": {
+      "name": "Pegunungan Alpen"
+    },
+    "Ural Mountains": {
+      "name": "Pegunungan Ural"
+    },
+    "Atlas Mountains": {
+      "name": "Pegunungan Atlas"
+    },
+    "Appalachian Mountains": {
+      "name": "Pegunungan Appalachia"
+    },
+    "Great Dividing Range": {
+      "name": "Jajaran Pemisah Besar"
+    },
+    "Ethiopian Highlands": {
+      "name": "Dataran Tinggi Etiopia"
+    },
+    "Transantarctic Mountains": {
+      "name": "Pegunungan Transantarktika"
+    },
+    "Karakoram": {
+      "name": "Karakoram"
+    },
+    "Hindu Kush": {
+      "name": "Hindu Kush"
+    },
+    "Tian Shan": {
+      "name": "Tian Shan"
+    },
+    "Caucasus Mountains": {
+      "name": "Pegunungan Kaukasus"
+    },
+    "Zagros Mountains": {
+      "name": "Pegunungan Zagros"
+    },
+    "Pamirs": {
+      "name": "Pamir"
+    },
+    "Kunlun Mountains": {
+      "name": "Pegunungan Kunlun"
+    },
+    "Scandinavian Mountains": {
+      "name": "Pegunungan Skandinavia"
+    },
+    "Carpathian Mountains": {
+      "name": "Pegunungan Karpatia"
+    },
+    "Pyrenees": {
+      "name": "Pegunungan Pirenia"
+    },
+    "Drakensberg": {
+      "name": "Drakensberg"
+    },
+    "Sierra Madre Occidental": {
+      "name": "Sierra Madre Occidental"
+    },
+    "Sierra Madre Oriental": {
+      "name": "Sierra Madre Oriental"
+    },
+    "Southern Alps": {
+      "name": "Alpen Selatan"
+    },
+    "Alaska Range": {
+      "name": "Pegunungan Alaska"
+    },
+    "Mount Everest": {
+      "name": "Gunung Everest"
+    },
+    "K2": {
+      "name": "K2"
+    },
+    "Aconcagua": {
+      "name": "Aconcagua"
+    },
+    "Denali": {
+      "name": "Denali"
+    },
+    "Kilimanjaro": {
+      "name": "Kilimanjaro"
+    },
+    "Elbrus": {
+      "name": "Elbrus"
+    },
+    "Vinson Massif": {
+      "name": "Masif Vinson"
+    },
+    "Puncak Jaya": {
+      "name": "Puncak Jaya"
+    },
+    "Mount Kosciuszko": {
+      "name": "Gunung Kosciuszko"
+    },
+    "Mont Blanc": {
+      "name": "Mont Blanc"
+    },
+    "Matterhorn": {
+      "name": "Matterhorn"
+    },
+    "Mount Fuji": {
+      "name": "Gunung Fuji"
+    },
+    "Vesuvius": {
+      "name": "Vesuvius"
+    },
+    "Etna": {
+      "name": "Etna"
+    },
+    "Krakatoa": {
+      "name": "Krakatau"
+    },
+    "Mount St. Helens": {
+      "name": "Gunung St. Helens"
+    },
+    "Mauna Loa": {
+      "name": "Mauna Loa"
+    },
+    "Pinatubo": {
+      "name": "Pinatubo"
+    },
+    "Popocatépetl": {
+      "name": "Popocatépetl"
+    },
+    "Cotopaxi": {
+      "name": "Cotopaxi"
+    },
+    "Tambora": {
+      "name": "Tambora"
+    },
+    "Eyjafjallajökull": {
+      "name": "Eyjafjallajökull"
+    },
+    "Mount Erebus": {
+      "name": "Gunung Erebus"
+    },
+    "Tibetan Plateau": {
+      "name": "Dataran Tinggi Tibet"
+    },
+    "Deccan Plateau": {
+      "name": "Dataran Tinggi Dekkan"
+    },
+    "Brazilian Highlands": {
+      "name": "Dataran Tinggi Brasil"
+    },
+    "Mongolian Plateau": {
+      "name": "Dataran Tinggi Mongolia"
+    },
+    "Altiplano": {
+      "name": "Altiplano"
+    },
+    "Colorado Plateau": {
+      "name": "Dataran Tinggi Colorado"
+    },
+    "Central Siberian Plateau": {
+      "name": "Dataran Tinggi Siberia Tengah"
+    },
+    "Great Plains": {
+      "name": "Dataran Besar"
+    },
+    "North European Plain": {
+      "name": "Dataran Eropa Utara"
+    },
+    "West Siberian Plain": {
+      "name": "Dataran Siberia Barat"
+    },
+    "Pampas": {
+      "name": "Pampas"
+    },
+    "Llanos": {
+      "name": "Llanos"
+    },
+    "Indo-Gangetic Plain": {
+      "name": "Dataran Indo-Gangga"
+    },
+    "North China Plain": {
+      "name": "Dataran Tiongkok Utara"
+    },
+    "Kazakh Steppe": {
+      "name": "Stepa Kazakh"
+    },
+    "Amazon Basin": {
+      "name": "Lembah Amazon"
+    },
+    "Congo Basin": {
+      "name": "Lembah Kongo"
+    },
+    "Great Basin": {
+      "name": "Cekungan Besar"
+    },
+    "Tarim Basin": {
+      "name": "Cekungan Tarim"
+    },
+    "Great Artesian Basin": {
+      "name": "Cekungan Artesis Besar"
+    },
+    "Ring of Fire": {
+      "name": "Cincin Api"
+    },
+    "Mariana Trench": {
+      "name": "Palung Mariana"
+    },
+    "Tonga Trench": {
+      "name": "Palung Tonga"
+    },
+    "Kuril–Kamchatka Trench": {
+      "name": "Palung Kuril–Kamchatka"
+    },
+    "Philippine Trench": {
+      "name": "Palung Filipina"
+    },
+    "Peru–Chile Trench": {
+      "name": "Palung Peru–Chili"
+    },
+    "Java Trench": {
+      "name": "Palung Jawa"
+    },
+    "Aleutian Trench": {
+      "name": "Palung Aleut"
+    },
+    "Puerto Rico Trench": {
+      "name": "Palung Puerto Riko"
+    },
+    "Great Rift Valley": {
+      "name": "Lembah Celah Besar"
+    },
+    "Baikal Rift": {
+      "name": "Celah Baikal"
+    },
+    "Red Sea Rift": {
+      "name": "Celah Laut Merah"
+    },
+    "Jordan Rift Valley": {
+      "name": "Lembah Celah Yordan"
+    },
+    "Mid-Atlantic Ridge": {
+      "name": "Punggung Tengah Atlantik"
+    },
+    "East Pacific Rise": {
+      "name": "Punggung Pasifik Timur"
+    }
+  },
+  "models": {
+    "ranges": {
+      "title": "Rangkaian pegunungan",
+      "short": "rangkaian pegunungan",
+      "add": "Rangkaian pegunungan besar"
+    },
+    "peaks": {
+      "title": "Puncak dan gunung api",
+      "short": "puncak dan gunung api",
+      "add": "Puncak dan gunung api"
+    },
+    "landforms": {
+      "title": "Dataran tinggi, dataran, dan cekungan",
+      "short": "dataran tinggi, dataran, dan cekungan",
+      "add": "Dataran tinggi, dataran, dan cekungan"
+    },
+    "rifts": {
+      "title": "Celah, palung, dan punggung",
+      "short": "celah, palung, dan punggung",
+      "add": "Celah, palung, dan punggung"
+    },
+    "all": {
+      "title": "Semua pegunungan dan bentang alam",
+      "short": "semua pegunungan dan bentang alam",
+      "add": "Semuanya"
+    }
+  }
+}

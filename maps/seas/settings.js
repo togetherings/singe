@@ -1,5 +1,6 @@
 /* ==========================================================================
-   MAP SETTINGS: Seas   (hand-edited; it draws the Oceans map's shapes: maps/oceans/shapes.js)
+   MAP SETTINGS: Seas and coasts   (hand-edited; its shapes, maps/seas/shapes.js, are made by tools/physical.py: the
+   Oceans map's water and land, and the straits, canals, islands, reefs, peninsulas, and capes)
    --------------------------------------------------------------------------
    A GLOBE MAP shown on the menu as BOXES (menu_style: 'boxes'): one box per model, each with its own board and goal,
    and a small Learn button at its bottom (maps/continents/settings.js explains the other settings). The 20 major seas
@@ -11,6 +12,12 @@
      Indian     Red Sea, Persian Gulf/Arabian Gulf, Arabian Sea, Bay of Bengal (goal 100%: with four places, one
                 mistake is 75%)
      All        the five oceans and the 20 seas (goal 80%)
+   and the coasts (2026-12-04; docs/PHYSICAL_WORLD.md says how each list was chosen):
+     Straits and canals      10 straits and 2 canals: the water, and a circle (a place too narrow to tap otherwise)
+     Islands and reefs       22 islands (ranked by area and people together) and 6 coral reefs
+     Peninsulas and capes    8 peninsulas and 5 capes
+     All seas and coasts     the 20 seas and everything above (the oceans are plain water)
+   A piece set to false in a model isn't drawn in it at all (the islands in the seas' boxes).
    A model's "goal" is its own pass mark, its "centre" ([lon, lat]) where the globe starts. Places not in a model are
    drawn as plain water. The limits are the IHO's (1953); some seas include the smaller seas next to them
    (tools/globe.py, MAJOR_SEAS). OTH_PAC and OTH_IND: the minor seas closed off from the ocean (the Yellow Sea, the Bohai
@@ -25,11 +32,36 @@
               PHI: 'Philippine Sea', BER: 'Bering Sea', OKH: 'Sea of Okhotsk', COR: 'Coral Sea', TAS: 'Tasman Sea' };
   var OCEAN = { ATL: 'Atlantic Ocean', PAC: 'Pacific Ocean', IND: 'Indian Ocean', ARC: 'Arctic Ocean',
                 SOU_A: 'Southern Ocean', SOU_I: 'Southern Ocean', SOU_P: 'Southern Ocean' }, OTHER = ['OTH_PAC', 'OTH_IND'];
-  function model(seas, oceans) {
+  // The coasts (tools/physical.py): a place's pieces (a strait's water and its circle, "_C").
+  var STRAIT = { ST_BOS: 'Bosporus and Dardanelles', ST_DAN: 'Danish Straits', ST_GIB: 'Strait of Gibraltar',
+                 ST_HOR: 'Strait of Hormuz', ST_BAB: 'Bab-el-Mandeb', ST_MAL: 'Strait of Malacca', ST_DOV: 'Strait of Dover',
+                 ST_BER: 'Bering Strait', ST_DRA: 'Drake Passage', ST_MAG: 'Strait of Magellan',
+                 CA_SUE: 'Suez Canal', CA_PAN: 'Panama Canal' };
+  var ISLAND = { IS_SUM: 'Sumatra', IS_HON: 'Honshu', IS_JAV: 'Java', IS_MAD: 'Madagascar', IS_BOR: 'Borneo',
+                 IS_GBR: 'Great Britain', IS_NGU: 'New Guinea', IS_LUZ: 'Luzon', IS_SUL: 'Sulawesi', IS_MIN: 'Mindanao',
+                 IS_HIS: 'Hispaniola', IS_SRI: 'Sri Lanka', IS_CUB: 'Cuba', IS_TWN: 'Taiwan', IS_IRL: 'Ireland',
+                 IS_KYU: 'Kyushu', IS_NZN: 'North Island', IS_HOK: 'Hokkaido', IS_HAI: 'Hainan', IS_NZS: 'South Island',
+                 IS_SIC: 'Sicily', IS_GRL: 'Greenland' };
+  var REEF = { RF_GBR: 'Great Barrier Reef', RF_MES: 'Mesoamerican Reef', RF_NCL: 'New Caledonia Barrier Reef',
+               RF_RED: 'Red Sea reefs', RF_MDV: 'Maldives', RF_CTR: 'Coral Triangle' };
+  var PENINSULA = { PE_ARA: 'Arabian Peninsula', PE_IND: 'Indian Peninsula', PE_ICH: 'Indochina Peninsula',
+                    PE_SCA: 'Scandinavian Peninsula', PE_IBE: 'Iberian Peninsula', PE_LAB: 'Labrador Peninsula',
+                    PE_KAM: 'Kamchatka Peninsula', PE_ANT: 'Antarctic Peninsula' };
+  var CAPE = { CP_HOR: 'Cape Horn', CP_GHO: 'Cape of Good Hope', CP_AGU: 'Cape Agulhas', CP_NOR: 'North Cape', CP_YOR: 'Cape York' };
+  // seas: the seas asked about; oceans: the oceans too; coasts: the lists of coast places asked about (the others
+  // aren't drawn)
+  function model(seas, oceans, coasts) {
     var m = {}, k;
     for (k in OCEAN) m[k] = oceans ? OCEAN[k] : '';
     for (k in SEA) m[k] = seas.indexOf(k) >= 0 ? SEA[k] : '';
     OTHER.forEach(function (o) { m[o] = ''; });
+    [STRAIT, ISLAND, REEF, PENINSULA, CAPE].forEach(function (list) {
+      var on = (coasts || []).indexOf(list) >= 0;
+      for (k in list) {
+        m[k] = on ? list[k] : false;
+        if (list === STRAIT) m[k + '_C'] = on ? list[k] : false;
+      }
+    });
     return m;
   }
   var ATL = ['MED', 'BLK', 'BAL', 'NTH', 'CAR', 'GOM', 'HUD', 'GUI'], IND = ['RED', 'PER', 'ARB', 'BEN'],
@@ -38,17 +70,17 @@
 
   (window.GeoMapSettings = window.GeoMapSettings || []).push({
     id: 'seas',
-    name: 'Seas',
-    blurb: 'The 20 major seas of the world, ocean by ocean, on the globe.',
-    credit: 'Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land: Natural Earth (public domain). Drawn on a globe with d3-geo. Some seas include the smaller seas next to them: each sea\'s "Its ocean" says which.',
+    name: 'Seas and coasts',
+    blurb: 'The 20 major seas ocean by ocean, the straits and canals that join them, and the great islands, reefs, peninsulas, and capes.',
+    credit: 'Limits of the seas and oceans: International Hydrographic Organization, Limits of Oceans and Seas (1953), digitized by Rainer Sieger, PANGAEA (CC BY 3.0). Land, straits, canals, reefs, islands, peninsulas, and capes: Natural Earth (public domain). Drawn on a globe with d3-geo. Some seas include the smaller seas next to them: each sea\'s "Its ocean" says which.',
     menu_style: 'boxes',
     learn_first: true,
     default_model: 'atlantic',
     rotate: [20, -30],
     skip: true,
     learn: {
-      heading: 'Choose the seas',
-      intro: 'A sea is a part of an ocean, often partly closed in by land. Learn the major seas of one ocean at a time, or all of them with the oceans. Other seas closed off from the ocean, like the Yellow Sea, are shaded in another blue: they are not in the games.',
+      heading: 'Choose the seas and coasts',
+      intro: 'A sea is a part of an ocean, often partly closed in by land. Learn the major seas of one ocean at a time, the narrow straits and canals that join seas, the great islands and coral reefs, or the peninsulas and capes. Other seas closed off from the ocean, like the Yellow Sea, are shaded in another blue: they are not in the games.',
       headings: { a: 'Where it is', b: 'About it', c: 'Its ocean' }
     },
     groups: {
@@ -112,7 +144,167 @@
         'Home of the Great Barrier Reef, the largest system of coral reefs in the world.', 'The Pacific.'),
       'Tasman Sea': sea('#d14f4f', [160, -38], 'Between Australia and New Zealand.',
         'Australians and New Zealanders call it "the ditch". It lies over part of Zealandia, the sunken continent.',
-        'The Pacific. Bass Strait, between Australia and Tasmania, is drawn with it.')
+        'The Pacific. Bass Strait, between Australia and Tasmania, is drawn with it.'),
+      // The coasts (docs/PHYSICAL_WORLD.md)
+      "Bosporus and Dardanelles": sea("#e07a5f", [28.5, 40.6],
+        "Two narrow straits in Türkiye, with the small Sea of Marmara between them. The Bosporus runs through Istanbul.",
+        "They join the Black Sea to the Mediterranean, and divide Europe from Asia. Every ship between the Black Sea and the rest of the world passes through them."),
+      "Danish Straits": sea("#3f7fd0", [11.0, 55.7],
+        "Between Denmark and Sweden: the Øresund and the Great and Little Belts.",
+        "They join the Baltic Sea to the North Sea, and so to the Atlantic. A bridge and tunnel now cross the Øresund between Copenhagen and Malmö."),
+      "Strait of Gibraltar": sea("#d9a23c", [-5.6, 35.95],
+        "Between Spain in Europe and Morocco in Africa, about 14 km wide at its narrowest.",
+        "It joins the Mediterranean Sea to the Atlantic Ocean. The ancient Greeks called its two rocks the Pillars of Hercules."),
+      "Strait of Hormuz": sea("#8c6bb1", [56.45, 26.5],
+        "Between Iran and the tip of Oman's Musandam Peninsula.",
+        "It joins the Persian Gulf to the Gulf of Oman and the Arabian Sea. About a fifth of the world's oil is shipped through it."),
+      "Bab-el-Mandeb": sea("#2a9d8f", [43.35, 12.6],
+        "Between Yemen in Asia and Djibouti and Eritrea in Africa.",
+        "It joins the Red Sea to the Gulf of Aden and the Indian Ocean. Its name means \"gate of grief\" in Arabic, for its dangers to sailors."),
+      "Strait of Malacca": sea("#c0477a", [100.0, 3.5],
+        "Between the Malay Peninsula and the island of Sumatra; the Singapore Strait at its southern end is drawn with it.",
+        "It joins the Indian Ocean to the South China Sea and the Pacific. It is one of the busiest shipping routes in the world."),
+      "Strait of Dover": sea("#7fb069", [1.45, 51.0],
+        "Between England and France, about 33 km wide.",
+        "It joins the English Channel to the North Sea. The Channel Tunnel runs under it, and on a clear day you can see France from the white cliffs of Dover."),
+      "Bering Strait": sea("#e9c46a", [-168.9, 65.9],
+        "Between Russia's Chukotka in Asia and Alaska in North America, about 82 km wide.",
+        "It joins the Pacific to the Arctic Ocean. In the last ice age it was dry land, and the first people to reach the Americas probably crossed it."),
+      "Drake Passage": sea("#5b5f73", [-63.0, -58.5],
+        "Between Cape Horn at the tip of South America and the Antarctic Peninsula.",
+        "It joins the Atlantic to the Pacific through the Southern Ocean, and is known for some of the roughest seas in the world."),
+      "Strait of Magellan": sea("#4fb8d6", [-71.0, -53.3],
+        "Through the far south of Chile, between the mainland and Tierra del Fuego.",
+        "It joins the Atlantic to the Pacific. Ferdinand Magellan sailed through it in 1520, on the first voyage around the world."),
+      "Suez Canal": sea("#d14f4f", [32.35, 30.5],
+        "In Egypt, across the narrow land between Africa and Asia.",
+        "Opened in 1869, it joins the Mediterranean to the Red Sea, so ships between Europe and Asia no longer have to sail around Africa."),
+      "Panama Canal": sea("#9b7bd4", [-79.7, 9.1],
+        "Across Panama, the narrowest part of the Americas.",
+        "Opened in 1914, it joins the Atlantic (the Caribbean Sea) to the Pacific. Locks lift ships up to a lake in the middle and down again."),
+      "Sumatra": sea("#e07a5f", [101.5, 0],
+        "In Indonesia, west of Java and Borneo, across the Equator.",
+        "The sixth largest island in the world, and the fifth most populous. Its rainforests are home to orangutans, tigers, and elephants."),
+      "Honshu": sea("#3f7fd0", [138, 37],
+        "The main island of Japan.",
+        "The seventh largest island in the world, and the second most populous. Tokyo, Osaka, and Mount Fuji are on it."),
+      "Java": sea("#d9a23c", [110, -7.3],
+        "In Indonesia, south of Borneo.",
+        "The most populous island in the world: more than half of all Indonesians live on it, as does Jakarta, the capital."),
+      "Madagascar": sea("#8c6bb1", [46.9, -19],
+        "In the Indian Ocean, off the south-east coast of Africa.",
+        "The fourth largest island in the world. It split from Africa and India long ago, so most of its plants and animals, like lemurs, live nowhere else."),
+      "Borneo": sea("#2a9d8f", [114, 1],
+        "In Southeast Asia, shared by Indonesia, Malaysia, and Brunei.",
+        "The third largest island in the world, and the only one divided among three countries. Its rainforests are some of the oldest on Earth."),
+      "Great Britain": sea("#c0477a", [-2, 54],
+        "Off the north-west coast of Europe: England, Scotland, and Wales.",
+        "The largest island in Europe, and the ninth largest in the world."),
+      "New Guinea": sea("#7fb069", [143, -5.5],
+        "North of Australia, shared by Indonesia and Papua New Guinea.",
+        "The second largest island in the world. Hundreds of languages are spoken on it, more than anywhere else of its size."),
+      "Luzon": sea("#e9c46a", [121, 16],
+        "The main island of the Philippines, in its north.",
+        "Manila, the capital, is on it. It is one of the most populous islands in the world."),
+      "Sulawesi": sea("#5b5f73", [121, -2],
+        "In Indonesia, between Borneo and New Guinea.",
+        "Its odd shape, with four long arms, comes from pieces of land pushed together by moving plates."),
+      "Mindanao": sea("#4fb8d6", [125, 7.5],
+        "The large island in the south of the Philippines.",
+        "The second largest and second most populous island of the Philippines."),
+      "Hispaniola": sea("#d14f4f", [-71, 19],
+        "In the Caribbean, shared by Haiti and the Dominican Republic.",
+        "Christopher Columbus landed on it in 1492, and the first Spanish town in the Americas was built there."),
+      "Sri Lanka": sea("#9b7bd4", [80.7, 7.8],
+        "In the Indian Ocean, south of India.",
+        "The whole country of Sri Lanka. It is famous for its tea, and Adam's Bridge, a chain of shallows, almost joins it to India."),
+      "Cuba": sea("#e07a5f", [-79, 21.7],
+        "The largest island of the Caribbean, south of Florida.",
+        "The whole country of Cuba, apart from its small islands. Havana is its capital."),
+      "Taiwan": sea("#3f7fd0", [121, 23.7],
+        "Off the south-east coast of China, between the East and South China Seas.",
+        "A crowded, mountainous island: most of its people live on its western plains."),
+      "Ireland": sea("#d9a23c", [-8, 53.3],
+        "West of Great Britain, in the Atlantic.",
+        "Shared by the Republic of Ireland and Northern Ireland (part of the United Kingdom). Its mild, rainy weather keeps it green."),
+      "Kyushu": sea("#8c6bb1", [131, 32.7],
+        "The southernmost of Japan's four main islands.",
+        "It has many active volcanoes, such as Sakurajima."),
+      "North Island": sea("#2a9d8f", [175.5, -38.5],
+        "The northern of New Zealand's two main islands.",
+        "Most New Zealanders live on it, in Auckland and Wellington, the capital. Its middle is full of volcanoes and hot springs."),
+      "Hokkaido": sea("#c0477a", [143, 43.5],
+        "The northernmost of Japan's four main islands.",
+        "Cold and snowy in winter. It is home to the Ainu, Japan's Indigenous people."),
+      "Hainan": sea("#7fb069", [109.8, 19.2],
+        "In the south of China, in the South China Sea.",
+        "China's largest island in the tropics, known for its beaches."),
+      "South Island": sea("#e9c46a", [170.5, -43.8],
+        "The southern of New Zealand's two main islands.",
+        "The Southern Alps run along it, with glaciers and fjords. It is larger than the North Island, but far fewer people live on it."),
+      "Sicily": sea("#5b5f73", [14.1, 37.5],
+        "At the toe of Italy, in the middle of the Mediterranean.",
+        "The largest island in the Mediterranean. Mount Etna, one of the most active volcanoes in the world, is on it."),
+      "Greenland": sea("#4fb8d6", [-41, 72],
+        "In the far north of the Atlantic, between the Arctic Ocean and Canada.",
+        "The largest island in the world, mostly covered by an ice sheet. It is part of the Kingdom of Denmark, and very few people live there."),
+      "Great Barrier Reef": sea("#d14f4f", [148.5, -17.5],
+        "Along the north-east coast of Australia, in the Coral Sea.",
+        "The largest coral reef system in the world: about 2,300 km long, made of thousands of reefs. It can be seen from space."),
+      "Mesoamerican Reef": sea("#9b7bd4", [-87.6, 18],
+        "Along the Caribbean coasts of Mexico, Belize, Guatemala, and Honduras.",
+        "The largest reef system in the Western Hemisphere, home to sea turtles, manatees, and whale sharks."),
+      "New Caledonia Barrier Reef": sea("#e07a5f", [165.5, -21.3],
+        "Around New Caledonia, in the south-west Pacific.",
+        "One of the longest barrier reefs in the world, around one of the largest lagoons."),
+      "Red Sea reefs": sea("#3f7fd0", [38, 20],
+        "Along the coasts of the Red Sea.",
+        "The corals of the Red Sea stand heat better than most, so scientists study them to learn how reefs may survive warmer oceans."),
+      "Maldives": sea("#d9a23c", [73.4, 3.5],
+        "In the Indian Ocean, south-west of India and Sri Lanka.",
+        "A country of about 1,200 coral islands in 26 atolls: rings of reef around lagoons. It is the lowest country in the world, so rising seas threaten it."),
+      "Coral Triangle": sea("#8c6bb1", [128, -3],
+        "The seas between the Philippines, Indonesia, Malaysia, Timor-Leste, Papua New Guinea, and the Solomon Islands.",
+        "It has more kinds of coral and reef fish than anywhere else on Earth. Here it is the water inside it that isn't one of the major seas."),
+      "Arabian Peninsula": sea("#2a9d8f", [47, 23],
+        "In West Asia, between the Red Sea, the Arabian Sea, and the Persian Gulf.",
+        "The largest peninsula in the world. It sits on its own plate, which is slowly moving away from Africa."),
+      "Indian Peninsula": sea("#c0477a", [78, 17],
+        "In South Asia, between the Arabian Sea and the Bay of Bengal.",
+        "Its southern half, from the Deccan Plateau down to Kanyakumari, juts far into the Indian Ocean."),
+      "Indochina Peninsula": sea("#7fb069", [103, 15],
+        "In Southeast Asia, between India and China: Myanmar, Thailand, Laos, Cambodia, Vietnam, and part of Malaysia.",
+        "Its name comes from the two great cultures next to it, India and China."),
+      "Scandinavian Peninsula": sea("#e9c46a", [15, 64],
+        "In northern Europe: Norway, Sweden, and part of Finland.",
+        "The largest peninsula in Europe. Its west coast is cut by long fjords dug by ice-age glaciers."),
+      "Iberian Peninsula": sea("#5b5f73", [-4, 40],
+        "In south-west Europe: Spain, Portugal, Andorra, and Gibraltar.",
+        "Only the Pyrenees mountains join it to the rest of Europe, and Africa is just 14 km away across the Strait of Gibraltar."),
+      "Labrador Peninsula": sea("#4fb8d6", [-68, 54],
+        "In eastern Canada, between Hudson Bay and the Atlantic.",
+        "A huge, thinly peopled land of forest, lakes, and tundra. (Natural Earth only marks its coast, so its outline here is drawn by hand.)"),
+      "Kamchatka Peninsula": sea("#d14f4f", [159, 56],
+        "In the far east of Russia, between the Sea of Okhotsk and the Pacific.",
+        "It has more than 150 volcanoes, about 30 of them active."),
+      "Antarctic Peninsula": sea("#9b7bd4", [-63, -68],
+        "The long arm of Antarctica that reaches north towards South America.",
+        "The warmest part of Antarctica, and the place most research stations and visitors go."),
+      "Cape Horn": sea("#e07a5f", [-67.27, -55.98],
+        "On a small island at the southern tip of South America, in Chile.",
+        "Where the Atlantic and Pacific meet. Before the Panama Canal, sailing ships had to round it through some of the worst storms at sea."),
+      "Cape of Good Hope": sea("#3f7fd0", [18.47, -34.36],
+        "Near the southern tip of Africa, south of Cape Town.",
+        "The Portuguese sailor Bartolomeu Dias rounded it in 1488, opening the sea route from Europe to India."),
+      "Cape Agulhas": sea("#d9a23c", [20.0, -34.83],
+        "The southernmost point of Africa, in South Africa.",
+        "The usual line between the Atlantic and Indian Oceans."),
+      "North Cape": sea("#8c6bb1", [25.78, 71.17],
+        "On an island in the far north of Norway.",
+        "Often called the northernmost point of Europe. In summer the sun never sets there."),
+      "Cape York": sea("#2a9d8f", [142.5, -10.7],
+        "The northernmost point of mainland Australia.",
+        "Across the Torres Strait from New Guinea, at the end of the long Cape York Peninsula.")
     },
     models: [
       { id: 'atlantic', board: 'seas_atlantic', goal: 80, centre: [-25, 35], title: 'Atlantic seas', short: 'Atlantic seas',
@@ -134,7 +326,23 @@
         add: 'The oceans and the major seas', m: model(ATL.concat(IND, PAC), true),
         a: 'The five oceans and the 20 major seas together.',
         b: 'Each sea is a part of its ocean: here the ocean is the open water around its seas.',
-        c: 'Every ocean.' }
+        c: 'Every ocean.' },
+      { id: 'straits', board: 'seas_straits', goal: 80, centre: [30, 30], title: 'Straits and canals', short: 'straits and canals',
+        add: 'Straits and canals', m: model([], false, [STRAIT]),
+        a: 'Ten straits and two canals: the narrow waters that join seas and oceans.',
+        b: 'Most of the world\'s trade by sea passes through a few of them, called chokepoints. Each one has a circle, since most are too narrow to tap on a globe.' },
+      { id: 'islands', board: 'seas_islands', goal: 80, centre: [110, 10], title: 'Islands and reefs', short: 'islands and reefs',
+        add: 'Islands and coral reefs', m: model([], false, [ISLAND, REEF]),
+        a: 'The 22 greatest islands, ranked by their size and their people together, and six famous coral reefs.',
+        b: 'An island is land with water all around it; a coral reef is built in shallow, warm sea by tiny animals, corals.' },
+      { id: 'peninsulas', board: 'seas_peninsulas', goal: 80, centre: [40, 30], title: 'Peninsulas and capes', short: 'peninsulas and capes',
+        add: 'Peninsulas and capes', m: model([], false, [PENINSULA, CAPE]),
+        a: 'Eight great peninsulas and five capes.',
+        b: 'A peninsula is land with water on three sides; a cape is a point of land that sticks out into the sea.' },
+      { id: 'coasts_all', board: 'seas_coasts_all', goal: 80, centre: [40, 20], title: 'All seas and coasts', short: 'all seas and coasts',
+        add: 'The seas and the coasts', m: model(ATL.concat(IND, PAC), false, [STRAIT, ISLAND, REEF, PENINSULA, CAPE]),
+        a: 'The 20 major seas, the straits and canals, the islands and reefs, and the peninsulas and capes together.',
+        b: 'The oceans are plain water here: they have their own map.' }
     ]
   });
 })();

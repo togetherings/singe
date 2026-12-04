@@ -1,7 +1,7 @@
 {
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
-  "name": "Bahari",
-  "blurb": "Bahari 20 kubwa za dunia, bahari kuu moja baada ya nyingine, kwenye tufe.",
+  "name": "Bahari na pwani",
+  "blurb": "Bahari kubwa 20 kwa kila bahari kuu, milango bahari na mifereji inayoziunganisha, na visiwa, miamba, rasi na ncha kubwa.",
   "regions": {
     "Atlantic Ocean": {
       "name": "Bahari ya Atlantiki"
@@ -77,10 +77,169 @@
     },
     "Tasman Sea": {
       "name": "Bahari ya Tasman"
+    },
+    "Bosporus and Dardanelles": {
+      "name": "Bosporasi na Dardaneli"
+    },
+    "Danish Straits": {
+      "name": "Milango bahari ya Denmark"
+    },
+    "Strait of Gibraltar": {
+      "name": "Mlango bahari wa Gibraltar"
+    },
+    "Strait of Hormuz": {
+      "name": "Mlango bahari wa Hormuz"
+    },
+    "Bab-el-Mandeb": {
+      "name": "Bab-el-Mandeb"
+    },
+    "Strait of Malacca": {
+      "name": "Mlango bahari wa Malaka"
+    },
+    "Strait of Dover": {
+      "name": "Mlango bahari wa Dover"
+    },
+    "Bering Strait": {
+      "name": "Mlango bahari wa Bering"
+    },
+    "Drake Passage": {
+      "name": "Njia ya Drake"
+    },
+    "Strait of Magellan": {
+      "name": "Mlango bahari wa Magellan"
+    },
+    "Suez Canal": {
+      "name": "Mfereji wa Suez"
+    },
+    "Panama Canal": {
+      "name": "Mfereji wa Panama"
+    },
+    "Sumatra": {
+      "name": "Sumatra"
+    },
+    "Honshu": {
+      "name": "Honshu"
+    },
+    "Java": {
+      "name": "Java"
+    },
+    "Madagascar": {
+      "name": "Madagaska"
+    },
+    "Borneo": {
+      "name": "Borneo"
+    },
+    "Great Britain": {
+      "name": "Britania Kuu"
+    },
+    "New Guinea": {
+      "name": "Guinea Mpya"
+    },
+    "Luzon": {
+      "name": "Luzon"
+    },
+    "Sulawesi": {
+      "name": "Sulawesi"
+    },
+    "Mindanao": {
+      "name": "Mindanao"
+    },
+    "Hispaniola": {
+      "name": "Hispaniola"
+    },
+    "Sri Lanka": {
+      "name": "Sri Lanka"
+    },
+    "Cuba": {
+      "name": "Kuba"
+    },
+    "Taiwan": {
+      "name": "Taiwan"
+    },
+    "Ireland": {
+      "name": "Ayalandi"
+    },
+    "Kyushu": {
+      "name": "Kyushu"
+    },
+    "North Island": {
+      "name": "Kisiwa cha Kaskazini"
+    },
+    "Hokkaido": {
+      "name": "Hokkaido"
+    },
+    "Hainan": {
+      "name": "Hainan"
+    },
+    "South Island": {
+      "name": "Kisiwa cha Kusini"
+    },
+    "Sicily": {
+      "name": "Sisilia"
+    },
+    "Greenland": {
+      "name": "Greenland"
+    },
+    "Great Barrier Reef": {
+      "name": "Mwamba Mkuu wa Matumbawe"
+    },
+    "Mesoamerican Reef": {
+      "name": "Mwamba wa Mesoamerika"
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "Mwamba wa Kaledonia Mpya"
+    },
+    "Red Sea reefs": {
+      "name": "Miamba ya Bahari ya Shamu"
+    },
+    "Maldives": {
+      "name": "Maldivi"
+    },
+    "Coral Triangle": {
+      "name": "Pembetatu ya Matumbawe"
+    },
+    "Arabian Peninsula": {
+      "name": "Rasi ya Uarabuni"
+    },
+    "Indian Peninsula": {
+      "name": "Rasi ya India"
+    },
+    "Indochina Peninsula": {
+      "name": "Rasi ya Indochina"
+    },
+    "Scandinavian Peninsula": {
+      "name": "Rasi ya Skandinavia"
+    },
+    "Iberian Peninsula": {
+      "name": "Rasi ya Iberia"
+    },
+    "Labrador Peninsula": {
+      "name": "Rasi ya Labrador"
+    },
+    "Kamchatka Peninsula": {
+      "name": "Rasi ya Kamchatka"
+    },
+    "Antarctic Peninsula": {
+      "name": "Rasi ya Antaktika"
+    },
+    "Cape Horn": {
+      "name": "Rasi Horn"
+    },
+    "Cape of Good Hope": {
+      "name": "Rasi ya Tumaini Jema"
+    },
+    "Cape Agulhas": {
+      "name": "Rasi Agulhas"
+    },
+    "North Cape": {
+      "name": "Rasi ya Kaskazini"
+    },
+    "Cape York": {
+      "name": "Rasi York"
     }
   },
   "learn": {
-    "heading": "Chagua bahari",
+    "heading": "Chagua bahari na pwani",
     "headings": {
       "a": "Ilipo",
       "b": "Kuhusu bahari hii",
@@ -107,6 +266,26 @@
       "title": "Bahari kuu zote na bahari kubwa",
       "short": "bahari kuu zote na bahari kubwa",
       "add": "Bahari kuu na bahari kubwa"
+    },
+    "straits": {
+      "title": "Milango bahari na mifereji",
+      "short": "milango bahari na mifereji",
+      "add": "Milango bahari na mifereji"
+    },
+    "islands": {
+      "title": "Visiwa na miamba",
+      "short": "visiwa na miamba",
+      "add": "Visiwa na miamba ya matumbawe"
+    },
+    "peninsulas": {
+      "title": "Rasi na ncha",
+      "short": "rasi na ncha",
+      "add": "Rasi na ncha"
+    },
+    "coasts_all": {
+      "title": "Bahari na pwani zote",
+      "short": "bahari na pwani zote",
+      "add": "Bahari na pwani"
     }
   }
 }
