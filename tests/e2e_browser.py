@@ -41,9 +41,9 @@ PACKAGES = {
                       ["Amérique du Nord", "Amérique centrale"]),
     "south-america": (["Coastal Caribbean", "Amazonia", "Southern Cone", "South America: UN countries",
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
-    "world": (["Continents", "Tectonic plates", "Oceans", "Seas", "World: UN countries", "World: all countries, territories, and islands",
-               "World: territories and other places"],
-              ["Continents", "Plaques tectoniques"]),
+    "world": (["World: UN countries", "World: all countries, territories, and islands", "World: territories and other places"],
+              ["Monde : pays de l'ONU", "Monde : tous les pays, territoires et îles"]),
+    "physical-world": (["Continents", "Tectonic plates", "Oceans", "Seas"], ["Continents", "Plaques tectoniques"]),
     "sierra-leone": (["Sierra Leone: districts", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
                      ["Sierra Leone : districts", "Sierra Leone : côte, rivières et lacs"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
@@ -53,7 +53,7 @@ PACKAGES = {
 # The title of each package's map menu (its short name), in English and French.
 TITLES = {"europe": ("Europe", "Europe"), "asia": ("Asia", "Asie"), "africa": ("Africa", "Afrique"), "oceania": ("Oceania", "Océanie"),
           "north-america": ("North America", "Amérique du Nord"), "south-america": ("South America", "Amérique du Sud"),
-          "world": ("World", "Monde"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
+          "world": ("World", "Monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
           "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France")}
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
@@ -96,7 +96,7 @@ def check(browser, package, shots):
         game.locator(".mapCard").first.wait_for()
         assert [t.strip() for t in game.locator(".mapCard h3").all_inner_texts()] == english
         assert game.locator("#menu h2").inner_text() == TITLES[package][0]
-        if package == "world":
+        if package == "physical-world":
             check_globe(game, page, shots)
         # The kit's Options panel: French, then the map names follow.
         game.locator(".eg-options-button").click()
@@ -104,16 +104,17 @@ def check(browser, package, shots):
         game.locator(".eg-card .eg-primary").click()
         game.locator("#menu h2:has-text('%s')" % TITLES[package][1]).wait_for()
         game.locator(".mapCard h3", has_text=french[1]).first.wait_for()
-        if package == "world":
+        if package in ("world", "physical-world"):
             assert game.locator(".langNote").count() == 0               # the World maps are translated now (the place catalogue)
         if shots:
             page.screenshot(path=os.path.join(shots, package + "-menu.png"))
-        game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
-        game.locator("#prompt:not(:empty)").wait_for()
-        game.locator("#backBtn:has-text('Retour')").wait_for()            # in French
-        if shots:
-            page.screenshot(path=os.path.join(shots, package + "-game.png"))
-        game.locator("#backBtn").click()
+        if package != "physical-world":                                 # (its globe maps are played in check_globe)
+            game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()    # Regions (of the first map with mode buttons)
+            game.locator("#prompt:not(:empty)").wait_for()
+            game.locator("#backBtn:has-text('Retour')").wait_for()            # in French
+            if shots:
+                page.screenshot(path=os.path.join(shots, package + "-game.png"))
+            game.locator("#backBtn").click()
         if package == "africa":
             check_africa(game)
         if package == "asia":
@@ -139,7 +140,7 @@ def check(browser, package, shots):
 def check_world_other(game, page, shots):
     """World: territories and other places: the UN countries are grey; the territories, the parts shown on their own
     (Kashmir, Alaska), and the disputed places (Taiwan) are the game."""
-    card = game.locator(".mapCard").nth(6)
+    card = game.locator(".mapCard").nth(2)
     card.locator(".modeBtn").nth(1).click()                                                  # Regions
     game.locator("#prompt:not(:empty)").wait_for()
     for name in ("France", "India", "Palestine"):
@@ -361,7 +362,7 @@ def check_globe(game, page, shots):
     assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
     assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
     assert "Played 1 time" in cont.locator(".gStatus").inner_text()
-    assert game.locator("#menuDone").inner_text() == "1 of 11 done"                          # 100%: the Continents goal
+    assert game.locator("#menuDone").inner_text() == "1 of 8 done"                          # 100%: the Continents goal
     if shots:
         page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
     cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
@@ -431,7 +432,7 @@ def check_oceans_seas(game, page, shots):
     box = seas.locator(".gBox").nth(2)
     assert box.locator(".gBoxLearn").count() == 1 and "met" in box.locator(".modeBtn").get_attribute("class")
     assert seas.locator(".gBoxLearn").count() == 1                                           # only the box that was played
-    assert game.locator("#menuDone").inner_text() == "3 of 11 done"
+    assert game.locator("#menuDone").inner_text() == "3 of 8 done"
     if shots:
         page.screenshot(path=os.path.join(shots, "world-seas-menu.png"))
     box.locator(".gBoxLearn").click()                                                        # its Learn button
@@ -679,11 +680,14 @@ def check_site(browser, shots):
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
         assert names[0].startswith("Europe") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
         assert names[1:] == ["Asia", "Africa", "Oceania", "North America", "South America", "World",
-                             "Sierra Leone", "United States", "British Isles", "France"], names
+                             "Physical world", "Sierra Leone", "United States", "British Isles", "France"], names
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Sets of maps"
         assert page.locator("#egMenuCountries h2").inner_text() == "Countries"
+        assert page.locator("#egMenuPhysical h2").inner_text() == "Physical geography"
         assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
+        assert page.locator("#egMenuDonePhysical").inner_text() == "0 of 1 done"
         assert page.locator("#egMenuDoneCountries").inner_text() == "0 of 4 done"
+        assert [t.strip() for t in page.locator("#egMenuListPhysical .eg-menu-name").all_inner_texts()] == ["Physical world"]
         world = page.locator("#egMenuList li.wide")                       # the World takes both columns
         assert world.count() == 1 and "World" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
@@ -718,6 +722,7 @@ def check_site(browser, shots):
         page.locator("#egMenuDoneCountries:has-text('1 sur 4 terminées')").wait_for()
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Séries de cartes"
         assert page.locator("#egMenuCountries h2").inner_text() == "Pays"
+        assert page.locator("#egMenuPhysical h2").inner_text() == "Géographie physique"
         page.close()
     finally:
         server.shutdown()

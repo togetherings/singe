@@ -2,6 +2,11 @@
 
 SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v001 to v024) are treated as 0.1.0.
 
+## 0.7.0
+### Physical geography in its own set of maps
+- **Physical world:** a new set of maps (package `physical-world`) with the globe maps that were in the World set: Continents, Tectonic plates, Oceans, and Seas. The World set keeps the countries' maps. The physical maps of the continents will join this part of the menu later; a single country's set keeps all its maps, physical ones too (Sierra Leone).
+- **The site's menu** has three cards: the continents' and the World's countries, Physical geography (new: `"menu": {"group": "physical"}`), and Countries.
+
 ## 0.6.0
 ### Continents, tectonic plates, oceans, and seas on a globe; Sierra Leone's coast, rivers, lakes, land, and mountains; more places on the All maps; one place catalogue and published geodata; four draft languages; Learn; every round counts as played
 - **One place catalogue:** every place of the World and continent maps is written once, in `maps/places/places.js` (with `maps/places/lang/` for its translations): its capital, note, flag, and claims. The maps' own settings only change a place for that map (a note about how the map shows it, a capital's circle moved on it), so the World map now has the notes and capitals the continent maps had and it didn't (the Canary Islands, Madeira, Réunion, Mayotte, Saint Helena, and Tristan da Cunha have capitals; 32 places have notes). The World maps are in French too now. `docs/GUIDE.md` ("The place catalogue") explains it.

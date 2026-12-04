@@ -8,8 +8,10 @@
     wide   take a whole row (like a review after the lessons it covers)
     count  false: not counted in "3 of 8 done"
     mark   what shows in its circle instead of its place in the list
-    group  "countries": listed in the second card, "Countries", with its own "x of y done" (the maps of single
-           countries); the others are in the first card (the continents and the World)
+    group  "physical": listed in the second card, "Physical geography", with its own "x of y done" (the globe maps of
+           the land and the water: continents, plates, oceans, seas, rivers, mountains ...);
+           "countries": in the third card, "Countries" (the maps of single countries, each with all its maps, physical
+           ones too); the others are in the first card (the continents' and the World's countries)
 
   SOON: sets of maps still to come, shown greyed (not buttons) after the package named in "after", like
   { after: "africa", title: "menu.soon_oceania", about: "menu.soon" } (words in lang/). Empty now.
@@ -28,11 +30,11 @@
 
   function render() {
     site = EduGame.site();                     // again, now the save is read: each package's "done"
-    var lists = { main: el("egMenuList"), countries: el("egMenuListCountries") };
-    var counts = { main: [0, 0], countries: [0, 0] }, n = 0, nextShown = false;   // [done, counted] of each card
-    clear(lists.main); clear(lists.countries);
+    var lists = { main: el("egMenuList"), physical: el("egMenuListPhysical"), countries: el("egMenuListCountries") };
+    var counts = { main: [0, 0], physical: [0, 0], countries: [0, 0] }, n = 0, nextShown = false;   // [done, counted] of each card
+    clear(lists.main); clear(lists.physical); clear(lists.countries);
     site.packages.forEach(function (pkg) {
-      var opts = (pkg.config && pkg.config.menu) || {}, group = opts.group === "countries" ? "countries" : "main";
+      var opts = (pkg.config && pkg.config.menu) || {}, group = lists.hasOwnProperty(opts.group) ? opts.group : "main";
       if (!opts.mark) { n++; }
       if (opts.count !== false) { counts[group][1]++; if (pkg.done) { counts[group][0]++; } }
       var b = make("button", "eg-menu-item" + (pkg.done ? " done" : "") + (opts.wide ? " wide" : ""));
@@ -71,6 +73,8 @@
       });
     });
     el("egMenuDone").textContent = t("kit.menu_done", { n: counts.main[0], total: counts.main[1] });
+    el("egMenuDonePhysical").textContent = t("kit.menu_done", { n: counts.physical[0], total: counts.physical[1] });
+    el("egMenuPhysical").hidden = !lists.physical.firstChild;
     el("egMenuDoneCountries").textContent = t("kit.menu_done", { n: counts.countries[0], total: counts.countries[1] });
     el("egMenuCountries").hidden = !lists.countries.firstChild;
     var more = site.languages.filter(function (l) { return l.packages > site.packages.length; });

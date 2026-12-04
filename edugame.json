@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.singe",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "languages": [
     "en",
     "fr",
@@ -834,10 +834,6 @@
       "title": "package.world",
       "description": "package.world_about",
       "files": [
-        "maps/continents/*",
-        "maps/plates/*",
-        "maps/oceans/*",
-        "maps/seas/*",
         "maps/places/*",
         "maps/world/*",
         "maps/us/flags/alaska.svg",
@@ -846,13 +842,6 @@
       "config": {
         "name": "package.world_name",
         "maps": [
-          "continents",
-          "plates",
-          "oceans",
-          {
-            "id": "seas",
-            "shapes": "oceans"
-          },
           {
             "id": "world",
             "file": "world",
@@ -870,6 +859,33 @@
           }
         ],
         "menu": {
+          "wide": true
+        }
+      }
+    },
+    {
+      "id": "physical-world",
+      "title": "package.physical_world",
+      "description": "package.physical_world_about",
+      "files": [
+        "maps/continents/*",
+        "maps/plates/*",
+        "maps/oceans/*",
+        "maps/seas/*"
+      ],
+      "config": {
+        "name": "package.physical_world_name",
+        "maps": [
+          "continents",
+          "plates",
+          "oceans",
+          {
+            "id": "seas",
+            "shapes": "oceans"
+          }
+        ],
+        "menu": {
+          "group": "physical",
           "wide": true
         }
       }
