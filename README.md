@@ -63,6 +63,7 @@ To play the packages in Kolibri on your own computer: `pip install kolibri playw
 - [data/sierra_leone/](data/sierra_leone/README.md): an **unofficial** updated set of Sierra Leone boundary GeoJSON files (new districts, district capitals), free to reuse with attribution.
 - [docs/GUIDE.md](docs/GUIDE.md): folder layout, settings, languages, adding maps, world-map notes, and rebuild commands.
 - [docs/PLACES.md](docs/PLACES.md): which places are on the UN and All maps, and the rules behind each choice.
+- [docs/PHYSICAL_WORLD.md](docs/PHYSICAL_WORLD.md): which seas, straits, islands, rivers, lakes, mountains, deserts, and forests are on the physical World maps, with the rankings and rules behind each choice.
 - [docs/SIERRA_LEONE_PHYSICAL.md](docs/SIERRA_LEONE_PHYSICAL.md): how Sierra Leone's land, mountains, coast, rivers, and lakes are drawn, and where their names come from.
 - [data/geodata/](data/geodata/README.md): the places of the World maps as data for other programs (CC0).
 - [docs/LANGUAGES.md](docs/LANGUAGES.md): the languages SINGE has, the drafts waiting for review, and the ones planned.
