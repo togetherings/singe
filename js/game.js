@@ -254,9 +254,11 @@
   function globeMapOf(entry, s, shape) {
     var known = {};
     Object.keys(s.groups || {}).forEach(function (n) { known[n] = true; });
+    var ids = {};
+    [shape.pieces, shape.linepieces || {}, shape.points || {}].forEach(function (o) { Object.keys(o).forEach(function (p) { ids[p] = true; }); });
     (s.models || []).forEach(function (m) {
-      Object.keys(m.m).forEach(function (p) { if (!shape.pieces[p]) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' has a piece "' + p + '" that the shapes file does not.'); });
-      Object.keys(shape.pieces).forEach(function (p) { if (m.m[p] === undefined) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' leaves out the piece "' + p + '".'); });
+      Object.keys(m.m).forEach(function (p) { if (!ids[p]) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' has a piece "' + p + '" that the shapes file does not.'); });
+      Object.keys(ids).forEach(function (p) { if (m.m[p] === undefined) console.warn('SINGE: model ' + m.id + ' of ' + entry.id + ' leaves out the piece "' + p + '".'); });
     });
     return { id: entry.id, file: entry.file, name: s.name || entry.id, blurb: s.blurb || '', credit: s.credit || '', globe: true,
              shapes: shape, models: s.models || [], groups: s.groups || {}, learn: s.learn || {}, rotate: s.rotate,
@@ -757,6 +759,7 @@
     if (model.goal !== undefined) d.pass_accuracy = { regions: model.goal };   // (a model with its own goal: the Indian seas' 100%)
     Object.keys(model.m).forEach(function (piece) {
       var name = model.m[piece], key = '#' + name;
+      if (name === false) return;                        // (a piece this model doesn't draw at all: a layer of another box)
       if (at[key] === undefined) {
         at[key] = d.regions.length;
         d.regions.push({ name: name, pieces: [], inactive: !name, off: !name, info: name && map.groups[name] ? 1 : 0 });
@@ -770,25 +773,42 @@
   // of the plates.
   function drawGlobeModel(map, model, v, colour) {
     var geo = SingeGlobe.geo(map.shapes), pm = playMap(map, model), water = map.water;
+    // The physical maps (tools/physical.py): the land first, under everything ("base"), and lines that are never
+    // clicked (country borders, the plates' edges) over it.
+    if (geo.base === 'land' && geo.land) v.add(geo.land, 'gbase', v.layer('gbasel'));
+    if (geo.background.length) {
+      var bg = v.layer('gbg');
+      geo.background.forEach(function (b) { v.add(b.geometry, 'gbgline ' + b.cls, bg); });
+    }
     // The coasts: every piece's outline, under the pieces. Each piece's own edge (in its colour) covers the outline
     // where two pieces meet, so only the coast shows. (Not for the plates, which cover the whole globe, nor for the
-    // water of the Oceans and Seas maps, whose land is drawn over it.)
-    if (!geo.lines && !water) {
+    // water of the Oceans and Seas maps, whose land is drawn over it, nor for maps drawn over their land.)
+    if (!geo.lines && !water && !geo.base) {
       var coast = v.layer('gcoasts');
       Object.keys(geo.pieces).forEach(function (p) { v.add(geo.pieces[p], 'gcoast', coast); });
     }
-    var layer = v.layer('gpieces');
-    pm.regions.forEach(function (r, i) {
+    var regionOf = {};
+    pm.regions.forEach(function (r, i) { r.pieces.forEach(function (p) { regionOf[p] = i; }); });
+    var layer = v.layer('gpieces'), overLayer = null;
+    function piece(p) {
+      var i = regionOf[p], r = pm.regions[i];
+      if (i === undefined || !geo.pieces[p]) return;
+      var kind = geo.kind[p], cls = geo.cls[p] || '', over = geo.over[p];
       var c = colour && r.name && map.groups[r.name] && map.groups[r.name].colour;
-      r.pieces.forEach(function (p) {
-        if (!geo.pieces[p]) return;
-        var e = v.add(geo.pieces[p], 'region gp' + (water ? ' water' : '') + (geo.other[p] ? ' other' : '') +
-                      (r.off ? ' off inactive' : ''), layer);
-        e.setAttribute('data-i', i);
-        if (c) { e.style.fill = c; e.style.stroke = c; }
-      });
-    });
-    if (geo.land && !water) v.add(geo.land, 'gland', v.layer('glandl'));
+      var wet = (water && !over) || / water\b|^water\b/.test(' ' + cls);
+      var e = v.add(geo.pieces[p], 'region gp' + (wet ? ' water' : '') + (geo.other[p] ? ' other' : '') +
+                    (kind === 'line' ? ' gline' : kind === 'point' ? ' gpoint' : '') + (cls ? ' ' + cls : '') +
+                    (r.off ? ' off inactive' : ''), over ? overLayer : layer);
+      e.setAttribute('data-i', i);
+      if (c) {
+        if (kind === 'line') e.style.stroke = c; else { e.style.fill = c; e.style.stroke = c; }
+      }
+      // A line is thin: a wide, unseen copy over it takes the clicks (and the keyboard's and hover's classes, like
+      // the line itself).
+      if (kind === 'line' && !r.off) v.add(geo.pieces[p], 'region gp ghit', over ? overLayer : layer).setAttribute('data-i', i);
+    }
+    geo.order.forEach(function (p) { if (!geo.over[p]) piece(p); });
+    if (geo.land && !water && !geo.base) v.add(geo.land, 'gland', v.layer('glandl'));
     var lines = v.layer('glines');
     geo.borders.forEach(function (b) { if (model.m[b.a] !== model.m[b.b]) v.add(b.geometry, 'gborder', lines); });
     if (geo.lines) v.add(geo.lines, 'gedge', lines);
@@ -797,6 +817,8 @@
       v.add(geo.land, 'gcover', cover);
       if (geo.lakes) v.add(geo.lakes, 'gcover glake', cover);
     }
+    overLayer = v.layer('gover');                // (the places over the land of a water map: islands, peninsulas, capes)
+    geo.order.forEach(function (p) { if (geo.over[p]) piece(p); });
     return pm;
   }
   // How a globe starts turned: towards a model's "centre" ([lon, lat]: the Atlantic seas face the Atlantic), else the map's.
