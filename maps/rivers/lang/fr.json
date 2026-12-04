@@ -1,0 +1,222 @@
+{
+  "_draft": true,
+  "name": "Fleuves et lacs",
+  "blurb": "Les grands fleuves, lacs et réservoirs du monde, et ses chutes, deltas et zones humides célèbres.",
+  "learn": {
+    "heading": "Choisissez les fleuves et les lacs",
+    "headings": {
+      "a": "Où il se trouve",
+      "b": "À savoir"
+    }
+  },
+  "regions": {
+    "Amazon": {
+      "name": "Amazone"
+    },
+    "Yangtze": {
+      "name": "Yangtsé"
+    },
+    "Congo": {
+      "name": "Congo"
+    },
+    "Ganges–Brahmaputra": {
+      "name": "Gange–Brahmapoutre"
+    },
+    "Mississippi–Missouri": {
+      "name": "Mississippi–Missouri"
+    },
+    "Paraná": {
+      "name": "Paraná"
+    },
+    "Yenisei": {
+      "name": "Ienisseï"
+    },
+    "Orinoco": {
+      "name": "Orénoque"
+    },
+    "Ob–Irtysh": {
+      "name": "Ob–Irtych"
+    },
+    "Mekong": {
+      "name": "Mékong"
+    },
+    "Mackenzie": {
+      "name": "Mackenzie"
+    },
+    "St. Lawrence": {
+      "name": "Saint-Laurent"
+    },
+    "Niger": {
+      "name": "Niger"
+    },
+    "Volga": {
+      "name": "Volga"
+    },
+    "Pearl": {
+      "name": "Rivière des Perles"
+    },
+    "Danube": {
+      "name": "Danube"
+    },
+    "Indus": {
+      "name": "Indus"
+    },
+    "Nile": {
+      "name": "Nil"
+    },
+    "Yellow River": {
+      "name": "Fleuve Jaune"
+    },
+    "Zambezi": {
+      "name": "Zambèze"
+    },
+    "Tigris–Euphrates": {
+      "name": "Tigre–Euphrate"
+    },
+    "Rhine": {
+      "name": "Rhin"
+    },
+    "Colorado": {
+      "name": "Colorado"
+    },
+    "Murray–Darling": {
+      "name": "Murray–Darling"
+    },
+    "Okavango": {
+      "name": "Okavango"
+    },
+    "Paraguay": {
+      "name": "Paraguay"
+    },
+    "Volta": {
+      "name": "Volta"
+    },
+    "Caspian Sea": {
+      "name": "Mer Caspienne"
+    },
+    "Great Lakes": {
+      "name": "Grands Lacs"
+    },
+    "Baikal": {
+      "name": "Baïkal"
+    },
+    "Tanganyika": {
+      "name": "Tanganyika"
+    },
+    "Malawi": {
+      "name": "Malawi"
+    },
+    "Victoria": {
+      "name": "Victoria"
+    },
+    "Great Bear": {
+      "name": "Grand lac de l'Ours"
+    },
+    "Ladoga": {
+      "name": "Ladoga"
+    },
+    "Issyk-Kul": {
+      "name": "Issyk-Koul"
+    },
+    "Titicaca": {
+      "name": "Titicaca"
+    },
+    "Chad": {
+      "name": "Tchad"
+    },
+    "Aral Sea": {
+      "name": "Mer d'Aral"
+    },
+    "Dead Sea": {
+      "name": "Mer Morte"
+    },
+    "Kati Thanda–Lake Eyre": {
+      "name": "Kati Thanda–lac Eyre"
+    },
+    "Vostok": {
+      "name": "Vostok"
+    },
+    "Lake Volta": {
+      "name": "Lac Volta"
+    },
+    "Lake Kariba": {
+      "name": "Lac Kariba"
+    },
+    "Lake Nasser": {
+      "name": "Lac Nasser"
+    },
+    "Kuybyshev Reservoir": {
+      "name": "Réservoir de Kouïbychev"
+    },
+    "Iguazú Falls": {
+      "name": "Chutes d'Iguaçu"
+    },
+    "Niagara Falls": {
+      "name": "Chutes du Niagara"
+    },
+    "Angel Falls": {
+      "name": "Salto Ángel"
+    },
+    "Victoria Falls": {
+      "name": "Chutes Victoria"
+    },
+    "Ganges–Brahmaputra Delta": {
+      "name": "Delta du Gange et du Brahmapoutre"
+    },
+    "Nile Delta": {
+      "name": "Delta du Nil"
+    },
+    "Mekong Delta": {
+      "name": "Delta du Mékong"
+    },
+    "Mississippi Delta": {
+      "name": "Delta du Mississippi"
+    },
+    "Niger Delta": {
+      "name": "Delta du Niger"
+    },
+    "Amazon Delta": {
+      "name": "Delta de l'Amazone"
+    },
+    "Okavango Delta": {
+      "name": "Delta de l'Okavango"
+    },
+    "Pantanal": {
+      "name": "Pantanal"
+    },
+    "Sundarbans": {
+      "name": "Sundarbans"
+    },
+    "Sudd": {
+      "name": "Sudd"
+    },
+    "Everglades": {
+      "name": "Everglades"
+    },
+    "Mesopotamian Marshes": {
+      "name": "Marais de Mésopotamie"
+    }
+  },
+  "models": {
+    "rivers": {
+      "title": "Fleuves",
+      "short": "fleuves",
+      "add": "Les grands fleuves"
+    },
+    "lakes": {
+      "title": "Lacs et réservoirs",
+      "short": "lacs et réservoirs",
+      "add": "Les grands lacs et réservoirs"
+    },
+    "wet": {
+      "title": "Chutes, deltas et zones humides",
+      "short": "chutes, deltas et zones humides",
+      "add": "Chutes, deltas et zones humides"
+    },
+    "all": {
+      "title": "Tous les fleuves et lacs",
+      "short": "tous les fleuves et lacs",
+      "add": "Tout"
+    }
+  }
+}

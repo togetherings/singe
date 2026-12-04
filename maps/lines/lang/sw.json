@@ -1,0 +1,48 @@
+{
+  "_draft": true,
+  "name": "Mistari ya dunia",
+  "blurb": "Ikweta, tropiki, duara za ncha, meridiani kuu, mstari wa tarehe na ncha za dunia.",
+  "learn": {
+    "heading": "Mistari ya dunia",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu"
+    }
+  },
+  "regions": {
+    "Equator": {
+      "name": "Ikweta"
+    },
+    "Tropic of Cancer": {
+      "name": "Tropiki ya Kansa"
+    },
+    "Tropic of Capricorn": {
+      "name": "Tropiki ya Kaprikoni"
+    },
+    "Arctic Circle": {
+      "name": "Duara la Aktiki"
+    },
+    "Antarctic Circle": {
+      "name": "Duara la Antaktika"
+    },
+    "Prime Meridian": {
+      "name": "Meridiani Kuu"
+    },
+    "International Date Line": {
+      "name": "Mstari wa Tarehe wa Kimataifa"
+    },
+    "North Pole": {
+      "name": "Ncha ya Kaskazini"
+    },
+    "South Pole": {
+      "name": "Ncha ya Kusini"
+    }
+  },
+  "models": {
+    "lines": {
+      "title": "Mistari na ncha",
+      "short": "mistari na ncha",
+      "add": "Mistari na ncha"
+    }
+  }
+}

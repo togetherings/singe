@@ -1,0 +1,48 @@
+{
+  "_draft": true,
+  "name": "Lignes du globe",
+  "blurb": "L'équateur, les tropiques, les cercles polaires, le méridien de Greenwich, la ligne de changement de date et les pôles.",
+  "learn": {
+    "heading": "Lignes du globe",
+    "headings": {
+      "a": "Où elle se trouve",
+      "b": "À savoir"
+    }
+  },
+  "regions": {
+    "Equator": {
+      "name": "Équateur"
+    },
+    "Tropic of Cancer": {
+      "name": "Tropique du Cancer"
+    },
+    "Tropic of Capricorn": {
+      "name": "Tropique du Capricorne"
+    },
+    "Arctic Circle": {
+      "name": "Cercle arctique"
+    },
+    "Antarctic Circle": {
+      "name": "Cercle antarctique"
+    },
+    "Prime Meridian": {
+      "name": "Méridien de Greenwich"
+    },
+    "International Date Line": {
+      "name": "Ligne de changement de date"
+    },
+    "North Pole": {
+      "name": "Pôle Nord"
+    },
+    "South Pole": {
+      "name": "Pôle Sud"
+    }
+  },
+  "models": {
+    "lines": {
+      "title": "Lignes et pôles",
+      "short": "lignes et pôles",
+      "add": "Lignes et pôles"
+    }
+  }
+}

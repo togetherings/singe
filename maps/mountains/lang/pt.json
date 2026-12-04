@@ -1,0 +1,290 @@
+{
+  "_draft": true,
+  "name": "Montanhas e relevo",
+  "blurb": "As grandes cordilheiras, picos e vulcões, os planaltos, planícies e bacias, e os rifts, fossas e dorsais onde as placas se encontram.",
+  "learn": {
+    "heading": "Escolha as montanhas e o relevo",
+    "headings": {
+      "a": "Onde fica",
+      "b": "Sobre ele"
+    }
+  },
+  "regions": {
+    "Himalayas": {
+      "name": "Himalaias"
+    },
+    "Andes": {
+      "name": "Andes"
+    },
+    "Rocky Mountains": {
+      "name": "Montanhas Rochosas"
+    },
+    "Alps": {
+      "name": "Alpes"
+    },
+    "Ural Mountains": {
+      "name": "Montes Urais"
+    },
+    "Atlas Mountains": {
+      "name": "Montes Atlas"
+    },
+    "Appalachian Mountains": {
+      "name": "Montes Apalaches"
+    },
+    "Great Dividing Range": {
+      "name": "Grande Cordilheira Divisória"
+    },
+    "Ethiopian Highlands": {
+      "name": "Planalto Etíope"
+    },
+    "Transantarctic Mountains": {
+      "name": "Montes Transantárticos"
+    },
+    "Karakoram": {
+      "name": "Caracórum"
+    },
+    "Hindu Kush": {
+      "name": "Hindu Kush"
+    },
+    "Tian Shan": {
+      "name": "Tian Shan"
+    },
+    "Caucasus Mountains": {
+      "name": "Cáucaso"
+    },
+    "Zagros Mountains": {
+      "name": "Montes Zagros"
+    },
+    "Pamirs": {
+      "name": "Pamir"
+    },
+    "Kunlun Mountains": {
+      "name": "Montes Kunlun"
+    },
+    "Scandinavian Mountains": {
+      "name": "Alpes Escandinavos"
+    },
+    "Carpathian Mountains": {
+      "name": "Cárpatos"
+    },
+    "Pyrenees": {
+      "name": "Pirenéus"
+    },
+    "Drakensberg": {
+      "name": "Drakensberg"
+    },
+    "Sierra Madre Occidental": {
+      "name": "Serra Madre Ocidental"
+    },
+    "Sierra Madre Oriental": {
+      "name": "Serra Madre Oriental"
+    },
+    "Southern Alps": {
+      "name": "Alpes do Sul"
+    },
+    "Alaska Range": {
+      "name": "Cordilheira do Alasca"
+    },
+    "Mount Everest": {
+      "name": "Evereste"
+    },
+    "K2": {
+      "name": "K2"
+    },
+    "Aconcagua": {
+      "name": "Aconcágua"
+    },
+    "Denali": {
+      "name": "Denali"
+    },
+    "Kilimanjaro": {
+      "name": "Quilimanjaro"
+    },
+    "Elbrus": {
+      "name": "Elbrus"
+    },
+    "Vinson Massif": {
+      "name": "Maciço Vinson"
+    },
+    "Puncak Jaya": {
+      "name": "Puncak Jaya"
+    },
+    "Mount Kosciuszko": {
+      "name": "Monte Kosciuszko"
+    },
+    "Mont Blanc": {
+      "name": "Monte Branco"
+    },
+    "Matterhorn": {
+      "name": "Matterhorn"
+    },
+    "Mount Fuji": {
+      "name": "Monte Fuji"
+    },
+    "Vesuvius": {
+      "name": "Vesúvio"
+    },
+    "Etna": {
+      "name": "Etna"
+    },
+    "Krakatoa": {
+      "name": "Cracatoa"
+    },
+    "Mount St. Helens": {
+      "name": "Monte Santa Helena"
+    },
+    "Mauna Loa": {
+      "name": "Mauna Loa"
+    },
+    "Pinatubo": {
+      "name": "Pinatubo"
+    },
+    "Popocatépetl": {
+      "name": "Popocatépetl"
+    },
+    "Cotopaxi": {
+      "name": "Cotopaxi"
+    },
+    "Tambora": {
+      "name": "Tambora"
+    },
+    "Eyjafjallajökull": {
+      "name": "Eyjafjallajökull"
+    },
+    "Mount Erebus": {
+      "name": "Monte Érebo"
+    },
+    "Tibetan Plateau": {
+      "name": "Planalto Tibetano"
+    },
+    "Deccan Plateau": {
+      "name": "Planalto do Decão"
+    },
+    "Brazilian Highlands": {
+      "name": "Planalto Brasileiro"
+    },
+    "Mongolian Plateau": {
+      "name": "Planalto Mongol"
+    },
+    "Altiplano": {
+      "name": "Altiplano"
+    },
+    "Colorado Plateau": {
+      "name": "Planalto do Colorado"
+    },
+    "Central Siberian Plateau": {
+      "name": "Planalto da Sibéria Central"
+    },
+    "Great Plains": {
+      "name": "Grandes Planícies"
+    },
+    "North European Plain": {
+      "name": "Planície Europeia do Norte"
+    },
+    "West Siberian Plain": {
+      "name": "Planície da Sibéria Ocidental"
+    },
+    "Pampas": {
+      "name": "Pampas"
+    },
+    "Llanos": {
+      "name": "Llanos"
+    },
+    "Indo-Gangetic Plain": {
+      "name": "Planície Indo-Gangética"
+    },
+    "North China Plain": {
+      "name": "Planície do Norte da China"
+    },
+    "Kazakh Steppe": {
+      "name": "Estepe Cazaque"
+    },
+    "Amazon Basin": {
+      "name": "Bacia Amazónica"
+    },
+    "Congo Basin": {
+      "name": "Bacia do Congo"
+    },
+    "Great Basin": {
+      "name": "Grande Bacia"
+    },
+    "Tarim Basin": {
+      "name": "Bacia do Tarim"
+    },
+    "Great Artesian Basin": {
+      "name": "Grande Bacia Artesiana"
+    },
+    "Ring of Fire": {
+      "name": "Círculo de Fogo"
+    },
+    "Mariana Trench": {
+      "name": "Fossa das Marianas"
+    },
+    "Tonga Trench": {
+      "name": "Fossa de Tonga"
+    },
+    "Kuril–Kamchatka Trench": {
+      "name": "Fossa das Curilas"
+    },
+    "Philippine Trench": {
+      "name": "Fossa das Filipinas"
+    },
+    "Peru–Chile Trench": {
+      "name": "Fossa Peru-Chile"
+    },
+    "Java Trench": {
+      "name": "Fossa de Java"
+    },
+    "Aleutian Trench": {
+      "name": "Fossa das Aleutas"
+    },
+    "Puerto Rico Trench": {
+      "name": "Fossa de Porto Rico"
+    },
+    "Great Rift Valley": {
+      "name": "Grande Vale do Rift"
+    },
+    "Baikal Rift": {
+      "name": "Rift do Baikal"
+    },
+    "Red Sea Rift": {
+      "name": "Rift do mar Vermelho"
+    },
+    "Jordan Rift Valley": {
+      "name": "Vale do Rift do Jordão"
+    },
+    "Mid-Atlantic Ridge": {
+      "name": "Dorsal Mesoatlântica"
+    },
+    "East Pacific Rise": {
+      "name": "Dorsal do Pacífico Oriental"
+    }
+  },
+  "models": {
+    "ranges": {
+      "title": "Cordilheiras",
+      "short": "cordilheiras",
+      "add": "As grandes cordilheiras"
+    },
+    "peaks": {
+      "title": "Picos e vulcões",
+      "short": "picos e vulcões",
+      "add": "Picos e vulcões"
+    },
+    "landforms": {
+      "title": "Planaltos, planícies e bacias",
+      "short": "planaltos, planícies e bacias",
+      "add": "Planaltos, planícies e bacias"
+    },
+    "rifts": {
+      "title": "Rifts, fossas e dorsais",
+      "short": "rifts, fossas e dorsais",
+      "add": "Rifts, fossas e dorsais"
+    },
+    "all": {
+      "title": "Todas as montanhas e relevo",
+      "short": "todas as montanhas e relevo",
+      "add": "Tudo"
+    }
+  }
+}

@@ -85,6 +85,24 @@
         "seas_pacific": "board.seas_pacific",
         "seas_indian": "board.seas_indian",
         "seas_all": "board.seas_all",
+        "seas_straits": "board.seas_straits",
+        "seas_islands": "board.seas_islands",
+        "seas_peninsulas": "board.seas_peninsulas",
+        "seas_coasts_all": "board.seas_coasts_all",
+        "rivers_rivers": "board.rivers_rivers",
+        "rivers_lakes": "board.rivers_lakes",
+        "rivers_wet": "board.rivers_wet",
+        "rivers_all": "board.rivers_all",
+        "mountains_ranges": "board.mountains_ranges",
+        "mountains_peaks": "board.mountains_peaks",
+        "mountains_landforms": "board.mountains_landforms",
+        "mountains_rifts": "board.mountains_rifts",
+        "mountains_all": "board.mountains_all",
+        "biomes_biomes": "board.biomes_biomes",
+        "biomes_deserts": "board.biomes_deserts",
+        "biomes_forests": "board.biomes_forests",
+        "biomes_all": "board.biomes_all",
+        "lines": "board.lines",
         "africa_north": "board.africa_north",
         "africa_north_capitals": "board.africa_north_capitals",
         "africa_north_flags": "board.africa_north_flags",
@@ -871,7 +889,11 @@
         "maps/continents/*",
         "maps/plates/*",
         "maps/oceans/*",
-        "maps/seas/*"
+        "maps/seas/*",
+        "maps/rivers/*",
+        "maps/mountains/*",
+        "maps/biomes/*",
+        "maps/lines/*"
       ],
       "config": {
         "name": "package.physical_world_name",
@@ -879,10 +901,11 @@
           "continents",
           "plates",
           "oceans",
-          {
-            "id": "seas",
-            "shapes": "oceans"
-          }
+          "seas",
+          "rivers",
+          "mountains",
+          "biomes",
+          "lines"
         ],
         "menu": {
           "group": "physical",

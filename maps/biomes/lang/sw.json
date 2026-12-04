@@ -1,0 +1,180 @@
+{
+  "_draft": true,
+  "name": "Majangwa, misitu na biomu",
+  "blurb": "Biomu 14 za nchi kavu, majangwa makubwa, misitu ya mvua na misitu ya kaskazini, na barafu.",
+  "learn": {
+    "heading": "Chagua biomu, majangwa, misitu na barafu",
+    "headings": {
+      "a": "Ilipo",
+      "b": "Kuhusu"
+    }
+  },
+  "regions": {
+    "Tropical rainforest": {
+      "name": "Msitu wa mvua wa kitropiki"
+    },
+    "Tropical dry forest": {
+      "name": "Msitu mkavu wa kitropiki"
+    },
+    "Tropical conifer forest": {
+      "name": "Msitu wa misonobari wa kitropiki"
+    },
+    "Temperate broadleaf and mixed forest": {
+      "name": "Msitu wa wastani wa majani mapana"
+    },
+    "Temperate conifer forest": {
+      "name": "Msitu wa wastani wa misonobari"
+    },
+    "Boreal forest (taiga)": {
+      "name": "Msitu wa kaskazini (taiga)"
+    },
+    "Tropical grassland and savanna": {
+      "name": "Nyika na savana za kitropiki"
+    },
+    "Temperate grassland (steppe and prairie)": {
+      "name": "Nyika za wastani (stepi na prairie)"
+    },
+    "Flooded grassland": {
+      "name": "Nyika zinazofurika"
+    },
+    "Mountain grassland": {
+      "name": "Nyika za milimani"
+    },
+    "Tundra": {
+      "name": "Tundra"
+    },
+    "Mediterranean woodland and scrub": {
+      "name": "Misitu na vichaka vya Mediterania"
+    },
+    "Desert and dry shrubland": {
+      "name": "Jangwa na vichaka vikavu"
+    },
+    "Mangroves": {
+      "name": "Mikoko"
+    },
+    "Sahara": {
+      "name": "Sahara"
+    },
+    "Arabian Desert": {
+      "name": "Jangwa la Uarabuni"
+    },
+    "Gobi": {
+      "name": "Gobi"
+    },
+    "Kalahari": {
+      "name": "Kalahari"
+    },
+    "Namib": {
+      "name": "Namib"
+    },
+    "Atacama": {
+      "name": "Atacama"
+    },
+    "Patagonian Desert": {
+      "name": "Jangwa la Patagonia"
+    },
+    "Great Victoria Desert": {
+      "name": "Jangwa Kuu la Victoria"
+    },
+    "Great Sandy Desert": {
+      "name": "Jangwa Kuu la Mchanga"
+    },
+    "Thar Desert": {
+      "name": "Jangwa la Thar"
+    },
+    "Taklamakan": {
+      "name": "Taklamakan"
+    },
+    "Syrian Desert": {
+      "name": "Jangwa la Shamu"
+    },
+    "Karakum": {
+      "name": "Karakum"
+    },
+    "Mojave Desert": {
+      "name": "Jangwa la Mojave"
+    },
+    "Sonoran Desert": {
+      "name": "Jangwa la Sonora"
+    },
+    "Chihuahuan Desert": {
+      "name": "Jangwa la Chihuahua"
+    },
+    "Arctic polar desert": {
+      "name": "Jangwa la ncha ya Aktiki"
+    },
+    "Antarctic polar desert": {
+      "name": "Jangwa la ncha ya Antaktika"
+    },
+    "Amazon rainforest": {
+      "name": "Msitu wa mvua wa Amazon"
+    },
+    "Congo rainforest": {
+      "name": "Msitu wa mvua wa Kongo"
+    },
+    "Borneo rainforest": {
+      "name": "Msitu wa mvua wa Borneo"
+    },
+    "New Guinea rainforest": {
+      "name": "Msitu wa mvua wa Guinea Mpya"
+    },
+    "Atlantic Forest": {
+      "name": "Msitu wa Atlantiki"
+    },
+    "Madagascar rainforest": {
+      "name": "Msitu wa mvua wa Madagaska"
+    },
+    "Valdivian rainforest": {
+      "name": "Msitu wa mvua wa Valdivia"
+    },
+    "Pacific temperate rainforest": {
+      "name": "Msitu wa mvua wa wastani wa Pasifiki"
+    },
+    "Siberian taiga": {
+      "name": "Taiga ya Siberia"
+    },
+    "Canadian boreal forest": {
+      "name": "Msitu wa kaskazini wa Kanada"
+    },
+    "Antarctic Ice Sheet": {
+      "name": "Tabaka la barafu la Antaktika"
+    },
+    "Greenland Ice Sheet": {
+      "name": "Tabaka la barafu la Greenland"
+    },
+    "Southern Patagonian Ice Field": {
+      "name": "Uwanja wa barafu wa Patagonia Kusini"
+    },
+    "Vatnajökull": {
+      "name": "Vatnajökull"
+    },
+    "Arctic sea ice": {
+      "name": "Barafu ya bahari ya Aktiki"
+    },
+    "Antarctic Ice Sheet and polar desert": {
+      "name": "Tabaka la barafu na jangwa la ncha ya Antaktika"
+    }
+  },
+  "models": {
+    "biomes": {
+      "title": "Biomu",
+      "short": "biomu",
+      "add": "Biomu 14"
+    },
+    "deserts": {
+      "title": "Majangwa",
+      "short": "majangwa",
+      "add": "Majangwa makubwa"
+    },
+    "forests": {
+      "title": "Misitu na barafu",
+      "short": "misitu na barafu",
+      "add": "Misitu na barafu"
+    },
+    "all": {
+      "title": "Majangwa, misitu na barafu yote",
+      "short": "majangwa, misitu na barafu yote",
+      "add": "Yote"
+    }
+  }
+}

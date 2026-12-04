@@ -1,0 +1,180 @@
+{
+  "_draft": true,
+  "name": "Déserts, forêts et biomes",
+  "blurb": "Les 14 biomes des terres, les grands déserts, forêts tropicales et forêts du nord, et les glaces.",
+  "learn": {
+    "heading": "Choisissez les biomes, déserts, forêts et glaces",
+    "headings": {
+      "a": "Où il se trouve",
+      "b": "À savoir"
+    }
+  },
+  "regions": {
+    "Tropical rainforest": {
+      "name": "Forêt tropicale humide"
+    },
+    "Tropical dry forest": {
+      "name": "Forêt tropicale sèche"
+    },
+    "Tropical conifer forest": {
+      "name": "Forêt tropicale de conifères"
+    },
+    "Temperate broadleaf and mixed forest": {
+      "name": "Forêt tempérée de feuillus et mixte"
+    },
+    "Temperate conifer forest": {
+      "name": "Forêt tempérée de conifères"
+    },
+    "Boreal forest (taiga)": {
+      "name": "Forêt boréale (taïga)"
+    },
+    "Tropical grassland and savanna": {
+      "name": "Prairie tropicale et savane"
+    },
+    "Temperate grassland (steppe and prairie)": {
+      "name": "Prairie tempérée (steppe et prairie)"
+    },
+    "Flooded grassland": {
+      "name": "Prairie inondée"
+    },
+    "Mountain grassland": {
+      "name": "Prairie de montagne"
+    },
+    "Tundra": {
+      "name": "Toundra"
+    },
+    "Mediterranean woodland and scrub": {
+      "name": "Forêt et maquis méditerranéens"
+    },
+    "Desert and dry shrubland": {
+      "name": "Désert et brousse sèche"
+    },
+    "Mangroves": {
+      "name": "Mangroves"
+    },
+    "Sahara": {
+      "name": "Sahara"
+    },
+    "Arabian Desert": {
+      "name": "Désert d'Arabie"
+    },
+    "Gobi": {
+      "name": "Gobi"
+    },
+    "Kalahari": {
+      "name": "Kalahari"
+    },
+    "Namib": {
+      "name": "Namib"
+    },
+    "Atacama": {
+      "name": "Atacama"
+    },
+    "Patagonian Desert": {
+      "name": "Désert de Patagonie"
+    },
+    "Great Victoria Desert": {
+      "name": "Grand désert de Victoria"
+    },
+    "Great Sandy Desert": {
+      "name": "Grand désert de sable"
+    },
+    "Thar Desert": {
+      "name": "Désert du Thar"
+    },
+    "Taklamakan": {
+      "name": "Taklamakan"
+    },
+    "Syrian Desert": {
+      "name": "Désert de Syrie"
+    },
+    "Karakum": {
+      "name": "Karakoum"
+    },
+    "Mojave Desert": {
+      "name": "Désert des Mojaves"
+    },
+    "Sonoran Desert": {
+      "name": "Désert de Sonora"
+    },
+    "Chihuahuan Desert": {
+      "name": "Désert de Chihuahua"
+    },
+    "Arctic polar desert": {
+      "name": "Désert polaire arctique"
+    },
+    "Antarctic polar desert": {
+      "name": "Désert polaire antarctique"
+    },
+    "Amazon rainforest": {
+      "name": "Forêt amazonienne"
+    },
+    "Congo rainforest": {
+      "name": "Forêt du bassin du Congo"
+    },
+    "Borneo rainforest": {
+      "name": "Forêt de Bornéo"
+    },
+    "New Guinea rainforest": {
+      "name": "Forêt de Nouvelle-Guinée"
+    },
+    "Atlantic Forest": {
+      "name": "Forêt atlantique"
+    },
+    "Madagascar rainforest": {
+      "name": "Forêt humide de Madagascar"
+    },
+    "Valdivian rainforest": {
+      "name": "Forêt valdivienne"
+    },
+    "Pacific temperate rainforest": {
+      "name": "Forêt pluviale tempérée du Pacifique"
+    },
+    "Siberian taiga": {
+      "name": "Taïga sibérienne"
+    },
+    "Canadian boreal forest": {
+      "name": "Forêt boréale canadienne"
+    },
+    "Antarctic Ice Sheet": {
+      "name": "Inlandsis de l'Antarctique"
+    },
+    "Greenland Ice Sheet": {
+      "name": "Inlandsis du Groenland"
+    },
+    "Southern Patagonian Ice Field": {
+      "name": "Champ de glace Sud de Patagonie"
+    },
+    "Vatnajökull": {
+      "name": "Vatnajökull"
+    },
+    "Arctic sea ice": {
+      "name": "Banquise arctique"
+    },
+    "Antarctic Ice Sheet and polar desert": {
+      "name": "Inlandsis et désert polaire de l'Antarctique"
+    }
+  },
+  "models": {
+    "biomes": {
+      "title": "Biomes",
+      "short": "biomes",
+      "add": "Les 14 biomes"
+    },
+    "deserts": {
+      "title": "Déserts",
+      "short": "déserts",
+      "add": "Les grands déserts"
+    },
+    "forests": {
+      "title": "Forêts et glaces",
+      "short": "forêts et glaces",
+      "add": "Forêts et glaces"
+    },
+    "all": {
+      "title": "Tous les déserts, forêts et glaces",
+      "short": "tous les déserts, forêts et glaces",
+      "add": "Tout"
+    }
+  }
+}

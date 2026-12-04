@@ -1,0 +1,48 @@
+{
+  "_draft": true,
+  "name": "Linhas do globo",
+  "blurb": "O equador, os trópicos, os círculos polares, o meridiano de Greenwich, a linha de data e os polos.",
+  "learn": {
+    "heading": "Linhas do globo",
+    "headings": {
+      "a": "Onde fica",
+      "b": "Sobre ela"
+    }
+  },
+  "regions": {
+    "Equator": {
+      "name": "Equador"
+    },
+    "Tropic of Cancer": {
+      "name": "Trópico de Câncer"
+    },
+    "Tropic of Capricorn": {
+      "name": "Trópico de Capricórnio"
+    },
+    "Arctic Circle": {
+      "name": "Círculo Polar Ártico"
+    },
+    "Antarctic Circle": {
+      "name": "Círculo Polar Antártico"
+    },
+    "Prime Meridian": {
+      "name": "Meridiano de Greenwich"
+    },
+    "International Date Line": {
+      "name": "Linha Internacional de Data"
+    },
+    "North Pole": {
+      "name": "Polo Norte"
+    },
+    "South Pole": {
+      "name": "Polo Sul"
+    }
+  },
+  "models": {
+    "lines": {
+      "title": "Linhas e polos",
+      "short": "linhas e polos",
+      "add": "Linhas e polos"
+    }
+  }
+}
