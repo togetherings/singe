@@ -43,7 +43,8 @@ PACKAGES = {
                        "South America: all countries and territories"], ["Côte caraïbe", "Amazonie"]),
     "world": (["World: UN countries", "World: all countries, territories, and islands", "World: territories and other places"],
               ["Monde : pays de l'ONU", "Monde : tous les pays, territoires et îles"]),
-    "physical-world": (["Continents", "Tectonic plates", "Oceans", "Seas"], ["Continents", "Plaques tectoniques"]),
+    "physical-world": (["Continents", "Tectonic plates", "Oceans", "Seas and coasts", "Rivers and lakes", "Mountains and landforms",
+                        "Deserts, forests, and biomes", "Lines on the globe"], ["Continents", "Plaques tectoniques"]),
     "sierra-leone": (["Sierra Leone: districts", "Sierra Leone: coast, rivers, and lakes", "Sierra Leone: land and mountains"],
                      ["Sierra Leone : districts", "Sierra Leone : côte, rivières et lacs"]),
     "us": (["United States"], ["États-Unis", "États-Unis"]),
@@ -310,7 +311,7 @@ def check_africa(game):
 PLAY_GLOBE = """async ([mapId, modelId]) => {
   const s = window.GeoMapSettings.find(x => x.id === mapId), m = s.models.find(x => x.id === modelId).m;
   const order = [];
-  Object.keys(m).forEach(p => { if (order.indexOf(m[p]) < 0) order.push(m[p]); });
+  Object.keys(m).forEach(p => { if (m[p] !== false && order.indexOf(m[p]) < 0) order.push(m[p]); });   // (false: not drawn)
   const game = document.getElementById('game');
   for (let n = 0; n < 60 && !game.classList.contains('hidden'); n++) {
     const want = document.getElementById('prompt').textContent, i = order.indexOf(want);
@@ -362,7 +363,7 @@ def check_globe(game, page, shots):
     assert cont.locator(".gnode").count() == 14 and cont.locator(".gnode.cur").get_attribute("data-model") == "7"
     assert cont.locator(".gnode.ok").count() == 1 and cont.locator(".gnode.ok.cur").count() == 1   # its goal reached (ticked)
     assert "Played 1 time" in cont.locator(".gStatus").inner_text()
-    assert game.locator("#menuDone").inner_text() == "1 of 8 done"                          # 100%: the Continents goal
+    assert game.locator("#menuDone").inner_text() == "1 of 26 done"                          # 100%: the Continents goal
     if shots:
         page.screenshot(path=os.path.join(shots, "world-menu-played.png"))
     cont.locator(".gnode[data-model='5o']").click()                                          # a circle plays that model
@@ -408,11 +409,11 @@ def check_oceans_seas(game, page, shots):
     assert game.locator("#resAcc").inner_text() == "100%"
     game.locator("#menuBtn").click()
     seas = game.locator(".mapCard").nth(3)
-    assert seas.locator(".gBox").count() == 4 and seas.locator(".gBoxLearn").count() == 0    # not played: no Learn buttons
+    assert seas.locator(".gBox").count() == 8 and seas.locator(".gBoxLearn").count() == 0    # not played: no Learn buttons
     assert "Goal: 100%" in seas.locator(".gBox").nth(2).inner_text()                         # the Indian seas: 4 places
     seas.locator(".gBox").nth(2).locator(".modeBtn").click()                                 # not played: opens Learn
     game.locator("#learnTitle:has-text('Choose the seas')").wait_for()
-    assert game.locator("#learnSliderBox .gChoice").count() == 4
+    assert game.locator("#learnSliderBox .gChoice").count() == 8
     assert game.locator("#learnSliderBox .gChoice.cur").get_attribute("data-model") == "indian"
     assert game.locator("#learnKey .keyItem").count() == 4
     game.locator("#learnKey .keyItem", has_text="Red Sea").click()
@@ -432,13 +433,53 @@ def check_oceans_seas(game, page, shots):
     box = seas.locator(".gBox").nth(2)
     assert box.locator(".gBoxLearn").count() == 1 and "met" in box.locator(".modeBtn").get_attribute("class")
     assert seas.locator(".gBoxLearn").count() == 1                                           # only the box that was played
-    assert game.locator("#menuDone").inner_text() == "3 of 8 done"
+    assert game.locator("#menuDone").inner_text() == "3 of 26 done"
     if shots:
         page.screenshot(path=os.path.join(shots, "world-seas-menu.png"))
     box.locator(".gBoxLearn").click()                                                        # its Learn button
     game.locator("#learnTitle:has-text('Choose the seas')").wait_for()
     game.locator("#learnBack").click()
     game.locator("#menu .mapCard").first.wait_for()
+    check_physical(game, page, shots)
+
+
+# The physical maps (tools/physical.py): map card, box, the places it asks about, and what it draws.
+PHYSICAL = [(3, 4, "seas", "straits", 12), (3, 5, "seas", "islands", 28), (3, 6, "seas", "peninsulas", 13),
+            (4, 0, "rivers", "rivers", 27), (4, 3, "rivers", "all", 62), (5, 0, "mountains", "ranges", 25),
+            (5, 3, "mountains", "rifts", 15), (6, 0, "biomes", "biomes", 14), (6, 3, "biomes", "all", 32), (7, 0, "lines", "lines", 9)]
+
+
+def check_physical(game, page, shots):
+    """The physical maps: each box asks about the right number of places; places that are lines (rivers, trenches, the
+    Equator) and points (capes, peaks, the poles) are drawn and can be clicked; the Lines on the globe map is played to
+    the end."""
+    frame = page.frames[1]
+    for card, box, map_id, model, total in PHYSICAL:
+        b = game.locator(".mapCard").nth(card).locator(".gBox").nth(box)
+        b.locator(".modeBtn").click()                                                        # not played: opens Learn
+        game.locator("#learnPlay").click()
+        game.locator("#prompt:not(:empty)").wait_for()
+        assert game.locator("#total").inner_text() == str(total), (map_id, model, game.locator("#total").inner_text())
+        if map_id in ("rivers", "lines") or model == "rifts":
+            assert game.locator("#mapBox .region.gline").count() > 0 and game.locator("#mapBox .region.ghit").count() > 0
+        if model in ("straits", "peninsulas") or map_id == "lines":
+            assert game.locator("#mapBox .region.gpoint").count() > 0
+        if model == "biomes":
+            assert game.locator("#mapBox .region.biome.bio-1").count() == 1                 # striped until found
+            assert game.locator("#mapBox .region.desert").count() == 0                     # (another box's layer: not drawn)
+        if model == "rivers":
+            assert game.locator("#mapBox .region.lakeplace.off").count() > 0               # the lakes: drawn, not asked about
+        if shots:
+            page.screenshot(path=os.path.join(shots, "physical-%s-%s.png" % (map_id, model)))
+        if map_id == "lines":
+            assert frame.evaluate(PLAY_GLOBE, [map_id, model]) == total
+            game.locator("#results:not(.hidden)").wait_for()
+            assert game.locator("#resAcc").inner_text() == "100%"
+            game.locator("#menuBtn").click()
+        else:
+            game.locator("#backBtn").click()
+        game.locator("#menu .mapCard").first.wait_for()
+    assert game.locator("#menuDone").inner_text() == "4 of 26 done"
 
 
 def check_coast(game, page, shots):

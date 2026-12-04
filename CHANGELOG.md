@@ -5,6 +5,16 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 ## 0.7.0
 ### Physical geography in its own set of maps
 - **Physical world:** a new set of maps (package `physical-world`) with the globe maps that were in the World set: Continents, Tectonic plates, Oceans, and Seas. The World set keeps the countries' maps. The physical maps of the continents will join this part of the menu later; a single country's set keeps all its maps, physical ones too (Sierra Leone).
+- **Five new physical maps** on the globe, chosen by the rules in `docs/PHYSICAL_WORLD.md` (rankings by size and people, length and water, area and volume, with the data behind them):
+  - **Seas and coasts** (was Seas): its four seas boxes as before, and new boxes: Straits and canals (10 straits and the Suez and Panama Canals, each with a click circle), Islands and reefs (22 islands, 6 coral reefs), Peninsulas and capes (8 and 5), and All seas and coasts.
+  - **Rivers and lakes:** 27 river systems, 15 lakes (the shrinking ones at today's size, with notes on how they shrank), 4 reservoirs, and 4 waterfalls, 7 deltas, and 5 wetlands.
+  - **Mountains and landforms:** 25 ranges, 11 peaks and 12 volcanoes (Kilimanjaro is both), 7 plateaus, 8 plains, and 5 basins, and 4 rifts, 8 ocean trenches, 2 ridges, and the Ring of Fire, with the plates' edges drawn faintly by type.
+  - **Deserts, forests, and biomes:** the 14 RESOLVE biomes (striped in colour-blind-safe colours until found), 16 deserts and the two polar deserts, 10 forests, and the ice sheets, ice fields, and Arctic sea ice.
+  - **Lines on the globe:** the Equator, the tropics, the polar circles, the Prime Meridian, the International Date Line, and the poles.
+  Every place has notes (in English; the other languages have the names), and the names follow one rule: the most common English name, a second name only where it's disputed, local names in the notes.
+- **The globe** can now draw places that are lines (rivers, trenches; a wide unseen line takes the clicks), points (peaks, capes), and patterns, with lines under the places that are never clicked (borders, the plates' edges).
+- **Fixed:** turning the globe all the way to a pole (the Seas map, at Antarctica) turned it all light brown: d3-geo took Antarctica's outline for its outside. The globe now stops just short of each pole.
+- `tools/physical.py` makes the new maps' shapes from Natural Earth, RESOLVE Ecoregions 2017 (CC BY 4.0, a small extract in `data/resolve/`, made by `tools/resolve_extract.py`), NSIDC's Sea Ice Index (`data/nsidc/`), and PB2002's boundary steps (`data/pb2002/`); 18 new scoreboards.
 - **The site's menu** has three cards: Countries of the world (the continents' and the World's sets), Physical geography (new: `"menu": {"group": "physical"}`), and Country maps (was "Countries").
 - **The country sets' short names** say what they hold: European countries, Asian countries, African countries, Oceanian countries, North American countries, South American countries, and World countries (on the website's menu and at the top of each set's map menu).
 

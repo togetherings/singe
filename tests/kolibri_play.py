@@ -33,13 +33,53 @@ PLAY_ROUND = """async () => {
   return -1;
 }"""
 
-# The first map with mode buttons (the World package starts with the globe maps, which have none).
+# The first map with mode buttons (a package of globe maps has none: see globe_only).
 CARD = "document.querySelector('#menu .mapCard .modes')"
 FIRST = "#menu .mapCard:has(.modes)"
 
 
+# A package of globe maps only (Physical world): its last map's first box (Lines on the globe: nine places), played
+# with the answers from its settings, so the round reaches its goal and counts.
+PLAY_GLOBE = """async () => {
+  const s = window.GeoMapSettings.find(x => x.id === 'lines'), m = s.models[0].m, order = [];
+  Object.keys(m).forEach(p => { if (m[p] !== false && order.indexOf(m[p]) < 0) order.push(m[p]); });
+  const game = document.getElementById('game');
+  let n = 0;
+  for (; n < 60 && !game.classList.contains('hidden'); n++) {
+    const el = document.querySelector('#mapBox .region[data-i="' + order.indexOf(document.getElementById('prompt').textContent) + '"]');
+    if (!el) return -1;
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return n;
+}"""
+
+
+def last_boxes(game):
+    return game.frame.locator("#menu .mapCard").last.locator(".gBox")
+
+
+def globe_only(game):
+    return not game.frame.locator(FIRST).count() and last_boxes(game).count() > 0
+
+
 def first_visit(game):
-    game.check(game.wait_for("!!%s" % CARD, timeout=60), "the menu lists the maps")
+    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .gBox')", timeout=60),
+               "the menu lists the maps")
+    if globe_only(game):
+        game.data["map"] = game.frame.locator("#menu .mapCard").last.locator("h3").inner_text()
+        last_boxes(game).first.locator(".modeBtn").click()      # not played yet: opens Learn
+        game.frame.locator("#learnPlay").click()
+        game.check(game.wait_for("!document.getElementById('game').classList.contains('hidden')"),
+                   "a round of %s started" % game.data["map"])
+        clicks = game.js(PLAY_GLOBE)
+        game.check(clicks > 0 and game.wait_for("!document.getElementById('results').classList.contains('hidden')"),
+                   "played the round to the end (%s clicks)" % clicks)
+        game.data["result"] = game.text("#resMap")
+        game.shot("results")
+        game.expect_complete = True
+        game.page.wait_for_timeout(1000)
+        return
     game.data["map"] = game.frame.locator(FIRST).first.locator("h3").inner_text()
     game.frame.locator(FIRST).first.locator(".modeBtn").nth(2).click()      # Learn, Regions, Capitals
     game.check(game.wait_for("!document.getElementById('game').classList.contains('hidden') && "
@@ -56,7 +96,12 @@ def first_visit(game):
 
 
 def came_back(game):
-    game.check(game.wait_for("!!%s" % CARD, timeout=60), "the menu came back")
+    game.check(game.wait_for("!!document.querySelector('#menu .mapCard .modes, #menu .mapCard .gBox')", timeout=60),
+               "the menu came back")
+    if globe_only(game):
+        btn = last_boxes(game).first.locator(".modeBtn")
+        game.check("met" in (btn.get_attribute("class") or ""), "the menu shows the round's goal reached")
+        return
     capitals = game.frame.locator(FIRST).first.locator(".modeBtn").nth(2)
     text = capitals.inner_text()
     game.check(any(ch.isdigit() for ch in text) and "%" in text,

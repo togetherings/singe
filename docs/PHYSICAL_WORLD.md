@@ -40,12 +40,19 @@ own.
   - Make sure every continent has at least one place, where it has one at all.
 - **Where nothing can be measured** (straits, capes, peaks, volcanoes), use the best-known ones, or another
   body's list.
-- **Names:** a second name only where the name is disputed (Persian Gulf/Arabian Gulf, Sea of Japan/East Sea).
-  No "Gulf of America" or "Lake America" as second names.
+- **Names:** a place's name is its most common name in English. A second name only where the name is disputed
+  (Persian Gulf/Arabian Gulf, Sea of Japan/East Sea); no "Gulf of America" or "Lake America" as second names. Local
+  and older names go in the notes (Everest: Sagarmatha, Chomolungma; Angel Falls: Kerepakupai Merú). Denali is Denali,
+  and its note says that it used to be called Mount McKinley (its official name in the United States from 1917 to
+  2015, brought back by the United States government in 2025). Kati Thanda–Lake Eyre is Australia's official dual
+  name, so it is one name. The Indian Peninsula is called that on this map (the "Indian subcontinent" is all of South
+  Asia).
 
 ## Seas and coasts
 
-Four boxes plus All: **Seas**, **Straits and canals**, **Islands and reefs**, **Peninsulas and capes**.
+Boxes: the three **seas** boxes (Atlantic, Pacific, Indian) and **All oceans and major seas**, as the Seas map had
+them (so their scores stay), then **Straits and canals**, **Islands and reefs**, **Peninsulas and capes**, and **All
+seas and coasts** (the seas and every coast place; the oceans are plain water, since they have their own map).
 
 ### Seas
 
@@ -120,7 +127,7 @@ the Red Sea's reefs, the Maldives, and the Coral Triangle (a region, drawn as it
 Boxes: **Rivers**, **Lakes and reservoirs**, **Waterfalls, deltas, and wetlands**, plus All. On the globe, river *systems* (Mississippi–Missouri,
 Ob–Irtysh); on the continents, single rivers.
 
-### Rivers (25)
+### Rivers (27)
 
 Ranked by √(length × average flow). After the Amazon the scores fall smoothly; the first clear break is after
 the Nelson (31st, then a drop of 1.33). From those 31:
@@ -135,17 +142,19 @@ the Nelson (31st, then a drop of 1.33). From those 31:
   - Rhine: a Roman frontier, and Europe's busiest river (33rd)
   - Colorado: the Grand Canyon (36th)
   - Murray–Darling: Oceania's only big river (37th)
-- **Added for its delta (1):** the Okavango, since its delta is on the map (every delta's river is).
+- **Added for a delta or a wetland (3):** the Okavango (its delta), the Paraguay (the Pantanal), and the Volta (Lake
+  Volta), so each delta, wetland, and reservoir has its river on the map. Natural Earth draws the Paraguay and the lower
+  Paraná as one line; it is cut where they meet, at about 27.3° S.
 - **The first civilizations' rivers** (Nile 25th, Tigris–Euphrates 28th, Indus 23rd, Yellow River 26th) are
   all inside the cut. The Nile ranks low because it carries little water for its length.
 
 | Continent | Rivers |
 |---|---|
-| Africa (5) | Nile, Congo, Niger, Zambezi, Okavango |
+| Africa (6) | Nile, Congo, Niger, Zambezi, Okavango, Volta |
 | Asia (9) | Yangtze, Yellow River, Ganges–Brahmaputra, Indus, Tigris–Euphrates, Mekong, Pearl, Ob–Irtysh, Yenisei |
 | Europe (3) | Volga, Danube, Rhine |
 | North America (4) | Mississippi–Missouri, St. Lawrence, Mackenzie, Colorado |
-| South America (3) | Amazon, Paraná, Orinoco |
+| South America (4) | Amazon, Paraná, Orinoco, Paraguay |
 | Oceania (1) | Murray–Darling |
 | Antarctica | none (its longest river, the Onyx, is about 32 km and flows only in summer: a note) |
 
@@ -216,7 +225,8 @@ From those:
 | Antarctica (1) | Vostok |
 
 **Shrinking lakes** (Chad, the Aral Sea, Kati Thanda–Lake Eyre) are drawn at today's size, so learners see what
-they look like now. Each one's note gives its earlier size and why it shrank.
+they look like now. Each one's note gives its earlier size and why it shrank. Small lakes and the reservoirs also have a
+ring, part of the same place, so they can be found and clicked.
 
 The ranking (area in km², volume in km³; from Wikipedia's lists of lakes by area and by volume):
 
@@ -304,6 +314,8 @@ A map of its own: the Equator, the Tropics of Cancer and Capricorn, the Arctic a
 Meridian, the International Date Line (Natural Earth's, which bends around island countries), and the North and
 South Poles.
 
-## Still to decide
+## Notes
 
-- Arctic sea ice: the outline (NSIDC's Sea Ice Index median September extent) and its licence
+Every place has two short notes, "Where it is" and "About it", in English (the other languages have the names; their
+notes fall back to English until translated). This file's lists and the maps' settings files
+(`maps/seas/`, `maps/rivers/`, `maps/mountains/`, `maps/biomes/`, `maps/lines/`) say the same: change both.
