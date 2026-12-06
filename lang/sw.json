@@ -343,7 +343,7 @@
   "kit.get_kolibri": "**Kolibri**: ipakie kwenye chaneli katika Kolibri Studio",
   "kit.get_scorm": "**Moodle** na mifumo mingine ya kujifunzia: iongeze kama kifurushi cha SCORM",
   "kit.get_rachel": "**RACHEL**: ifungue ndani ya folda ya moduli",
-  "kit.get_offline": "Ili kuitumia kwenye kompyuta isiyo na intaneti, pakua {file}, ifungue na ufungue index.html.",
+  "kit.get_standalone": "Ili kuitumia kwenye kompyuta isiyo na intaneti, pakua {file}, ifungue na ufungue index.html.",
   "kit.get_code": "{link} iko kwenye GitHub.",
   "kit.get_code_link": "Msimbo wa {game}",
   "kit.menu_done": "{n} kati ya {total} yamekamilika",
