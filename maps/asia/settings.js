@@ -125,7 +125,7 @@
         'Egypt', 'Georgia', 'Golan Heights', 'Hainan', 'Hong Kong', 'India', 'Indonesia', 'Iran', 'Iraq', 'Israel',
         'Japan', 'Jeju', 'Jordan', 'Karakalpakstan', 'Kashmir', 'Kazakhstan', 'Kurdistan Region', 'Kuwait',
         'Kyrgyzstan', 'Lakshadweep', 'Laos', 'Lebanon', 'Macau', 'Malaysia', 'Maldives', 'Mongolia', 'Myanmar',
-        'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Ogasawara/Bonin Islands', 'Okinawa Islands', 'Oman',
+        'Nakhchivan', 'Nepal', 'North Korea', 'Northern Cyprus', 'Ogasawara/Bonin Islands', 'Ryukyu Islands', 'Oman',
         'Pakistan', 'Palestine', 'Philippines', 'Qatar', 'Russia', 'Sakhalin and the Kuril Islands', 'Saudi Arabia',
         'Singapore', 'Socotra Archipelago', 'South Korea', 'South Ossetia', 'Sri Lanka', 'Syria', 'Taiwan',
         'Tajikistan', 'Thailand', 'Timor-Leste', 'Türkiye', 'Turkmenistan', 'United Arab Emirates', 'Uzbekistan',

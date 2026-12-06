@@ -416,7 +416,7 @@
     },
     "Japan": {
       "name": "Japon",
-      "info": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
+      "info": "Les îles Ryūkyū forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
     },
     "Kyrgyzstan": {
       "name": "Kirghizistan",
@@ -874,8 +874,9 @@
       "name": "Terre-Neuve",
       "info": "Le drapeau est celui de la province de Terre-Neuve-et-Labrador, qui comprend aussi le Labrador sur le continent. Terre-Neuve était un dominion à part entière, comme le Canada, jusqu'à ce qu'elle rejoigne le Canada en 1949."
     },
-    "Okinawa Islands": {
-      "name": "Îles d'Okinawa"
+    "Ryukyu Islands": {
+      "name": "Îles Ryūkyū",
+      "info": "Une chaîne d'îles japonaises de Kyushu presque jusqu'à Taïwan : les îles Amami (de la préfecture de Kagoshima), les îles d'Okinawa, et les îles Miyako et Yaeyama. Elles formaient le royaume de Ryūkyū jusqu'à son annexion par le Japon en 1879. Le drapeau est celui de la préfecture d'Okinawa, qui ne comprend pas les îles Amami."
     },
     "Easter Island/Rapa Nui": {
       "name": "Île de Pâques/Rapa Nui",

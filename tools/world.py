@@ -242,7 +242,7 @@ SPLITS = [
     ('CAN', 'Arctic Archipelago',      lambda lon, lat: -125 <= lon <= -60 and (lat >= 67.5 or (lat >= 62.5 and lon >= -82)),
                                                                         'North America', 'Northern America'),   # (every island north of the mainland, Baffin Island too)
     ('CAN', 'Prince Edward Island',    box(-64.5, -61.9, 45.9, 47.1),  'North America', 'Northern America'),
-    ('JPN', 'Okinawa Islands',         box(122.8, 131.6, 24, 27.9),    'Asia', 'Eastern Asia'),
+    ('JPN', 'Ryukyu Islands',          box(122.8, 131.6, 24, 28.6),    'Asia', 'Eastern Asia'),
     ('GBR', 'Orkney Islands',          box(-3.5, -2.2, 58.7, 59.5),    'Europe', 'Northern Europe'),
     ('GBR', 'Shetland Islands',        box(-2.1, -0.6, 59.8, 61.0),    'Europe', 'Northern Europe'),
     ('GBR', 'Outer Hebrides',          lambda lon, lat: point_in_ring(lon, lat, OUTER_HEBRIDES), 'Europe', 'Northern Europe'),
