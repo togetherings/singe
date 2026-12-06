@@ -16,6 +16,8 @@ game's zips (`data/*` is in `exclude` in edugame.json). Unzip them before use.
 | `ne_10m_admin_0_map_units_british_isles.geojson.zip` | `tools/british_isles.py`: Natural Earth's *Admin 0 – Map Units* (the UK as England, Scotland, Wales, and N. Ireland), only the 17 units that reach the British Isles map's area |
 | `ne_10m_admin_1_cornwall.geojson.zip` | `tools/british_isles.py`: Cornwall alone, from *Admin 1 – States, Provinces* |
 | `ne_10m_admin_1_france_area.geojson.zip` | `tools/france.py`: *Admin 1 – States, Provinces* for France (all 101 departments, overseas included) and its neighbours' provinces near the map (and Suriname's and Brazil's near French Guiana) |
+| `ne_10m_admin_1_east_asia_area.geojson.zip` | `tools/east_asia.py`: *Admin 1 – States, Provinces* for every province of Japan, both Koreas, and Taiwan, and the parts of China, Russia, and Mongolia near the map (names, codes, and shapes only) |
+| `ne_10m_admin_1_guianas_area.geojson.zip` | `tools/guianas.py`: *Admin 1 – States, Provinces* for every province that reaches the Guianas map's area |
 | `ne_10m_geography_regions_polys.geojson.zip`, `ne_10m_geography_regions_points.geojson.zip`, `ne_10m_geography_regions_elevation_points.geojson.zip` | `tools/physical.py`: the islands' outlines (to pick their land), peninsulas, mountain ranges, plateaus, plains, basins, deltas, the Pantanal, the Sundarbans, the Sudd, deserts; capes and waterfalls; peaks and volcanoes |
 | `ne_10m_rivers_lake_centerlines.geojson.zip` | `tools/physical.py`: the rivers and the Suez and Panama Canals |
 | `ne_10m_geography_marine_polys.geojson.zip` | `tools/physical.py`: the Bosporus, the Dardanelles, the Øresund, Bab-el-Mandeb, and the Strait of Magellan |
@@ -40,6 +42,12 @@ Rebuild the British Isles map's shapes (needs `pip install shapely`):
 
     python3 tools/british_isles.py /tmp/ne/ne_10m_admin_0_map_units_british_isles.geojson /tmp/ne/ne_10m_admin_1_cornwall.geojson \
         --lakes /tmp/ne/ne_10m_lakes.geojson --out maps/british_isles/shapes.js
+
+Rebuild the Japan, Korea, and Taiwan map's shapes and the Guianas map's (need `pip install shapely`; they read the
+zips as they are, and `data/geoboundaries/`):
+
+    python3 tools/east_asia.py
+    python3 tools/guianas.py
 
 Rebuild the France map's shapes (needs `pip install shapely`; from `tools/`):
 

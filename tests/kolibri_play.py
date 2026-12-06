@@ -81,7 +81,7 @@ def first_visit(game):
         game.page.wait_for_timeout(1000)
         return
     game.data["map"] = game.frame.locator(FIRST).first.locator("h3").inner_text()
-    game.frame.locator(FIRST).first.locator(".modeBtn").nth(2).click()      # Learn, Regions, Capitals
+    game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="capitals"]').first.click()   # (Major cities on a joined card)
     game.check(game.wait_for("!document.getElementById('game').classList.contains('hidden') && "
                              "document.querySelectorAll('#game [data-c]').length > 0"),
                "a Capitals round of %s started" % game.data["map"])
@@ -102,7 +102,7 @@ def came_back(game):
         btn = last_boxes(game).first.locator(".modeBtn")
         game.check("met" in (btn.get_attribute("class") or ""), "the menu shows the round's goal reached")
         return
-    capitals = game.frame.locator(FIRST).first.locator(".modeBtn").nth(2)
+    capitals = game.frame.locator(FIRST).first.locator('.modeBtn[data-mode="capitals"]').first
     text = capitals.inner_text()
     game.check(any(ch.isdigit() for ch in text) and "%" in text,
                "the menu shows the Capitals round's best result: %s" % " / ".join(text.split("\n")))

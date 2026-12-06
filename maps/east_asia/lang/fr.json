@@ -1,0 +1,55 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Japon, Corée et Taïwan",
+  "blurb": "Trouvez les pays du Japon, de la péninsule coréenne et de Taïwan et leurs voisins, puis leurs régions et leurs plus grandes villes",
+  "variants": {
+    "east_asia": {
+      "name": "Japon, Corée et Taïwan"
+    },
+    "east_asia_regions": {
+      "name": "Japon, Corée et Taïwan : régions"
+    }
+  },
+  "regions": {
+    "Japan": {
+      "name": "Japon"
+    },
+    "South Korea": {
+      "name": "Corée du Sud"
+    },
+    "North Korea": {
+      "name": "Corée du Nord"
+    },
+    "Taiwan": {
+      "name": "Taïwan",
+      "capital": "Taipei"
+    },
+    "China": {
+      "name": "Chine"
+    },
+    "Russia": {
+      "name": "Russie"
+    },
+    "Okinawa Island": {
+      "name": "Île d'Okinawa"
+    },
+    "Ryukyu Islands": {
+      "name": "Îles Ryūkyū"
+    },
+    "Ogasawara Islands": {
+      "name": "Îles Ogasawara"
+    },
+    "Northern Territories/South Kurils": {
+      "name": "Territoires du Nord/Kouriles du Sud"
+    },
+    "Kantō": {
+      "capital": "Tokyo"
+    },
+    "Gyeonggi": {
+      "capital": "Séoul"
+    },
+    "Jeju": {
+      "capital": "Jeju"
+    }
+  }
+}

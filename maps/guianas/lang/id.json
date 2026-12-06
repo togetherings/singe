@@ -1,0 +1,26 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Guyana-Guyana",
+  "blurb": "Temukan lima Guyana, di antara Orinoco dan Amazon, ibu kota, bendera, dan bahasanya",
+  "regions": {
+    "Suriname": {
+      "name": "Suriname",
+      "language": "Belanda"
+    },
+    "French Guiana": {
+      "name": "Guyana Prancis",
+      "language": "Prancis"
+    },
+    "Guyana": {
+      "language": "Inggris"
+    },
+    "Guayana (Venezuela)": {
+      "name": "Guayana (Venezuela)",
+      "language": "Spanyol"
+    },
+    "Amapá (Brazil)": {
+      "name": "Amapá (Brasil)",
+      "language": "Portugis"
+    }
+  }
+}

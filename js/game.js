@@ -46,9 +46,9 @@
   function loadConfig() {
     var c = {
       max_tries: 3,
-      mode_order: ['practice', 'regions', 'capitals', 'flags'],
-      default_modes: { practice: true, regions: true, capitals: true, flags: false },
-      scored_modes: ['regions', 'capitals', 'flags'],
+      mode_order: ['practice', 'regions', 'capitals', 'flags', 'languages'],
+      default_modes: { practice: true, regions: true, capitals: true, flags: false, languages: false },
+      scored_modes: ['regions', 'capitals', 'flags', 'languages'],
       pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
       skip_enabled: null,
       zoom_step: 1.5,
@@ -85,7 +85,12 @@
   var PLACETEXT = {};                  // language -> the place catalogue's text (maps/places/lang/<code>.json), or null
 
   function tr(key, params) { return EG.t(key, params); }
-  function modeLabel(mode) { return tr('mode.' + mode); }
+  // A mode's name on its button, results page and totals. A map can name its modes its own way ("mode_labels": the
+  // Japan, Korea, and Taiwan maps' Regions game is "Countries" on one and their Capitals game "Major cities").
+  function modeLabel(mode, map) {
+    var own = map && map.mode_labels && map.mode_labels[mode];
+    return tr(own || 'mode.' + mode);
+  }
   function languageName(code) {
     var l = EG.languages().filter(function (x) { return x.code === code; })[0];
     return l ? l.name : code;
@@ -133,7 +138,7 @@
     if (x && x[field]) return x[field];
     if (y && y[field] && !(r.own && r.own[field])) return y[field];   // (not when the map has its own text: its English is different)
     return field === 'name' ? r.name : field === 'capital' ? (r.capital && r.capital.name) :
-           field === 'info' ? r.info : (r.capital && r.capital.info);
+           field === 'info' ? r.info : field === 'language' ? r.language : (r.capital && r.capital.info);
   }
   // The name of a place by its English name (in the map's language), whether or not it is in the game.
   function placeName(map, name) {
@@ -342,6 +347,7 @@
         if (c && c.name) {
           if (typeof c.lat === 'number' && typeof c.lon === 'number') {
             capital = { name: c.name, lonlat: [c.lon, c.lat], info: c.info, hideInPractice: c.hide_in_practice, withRegion: c.with,
+                      national: !!c.national, native: c.native,   // national: a country's capital (a star in Learn and once found)
                       nudge: c.nudge,         // nudge: [lat, lon] where the circle sits while the map is zoomed out (see nudge_zoom_levels)
                       twin: c.twin };         // twin: the region whose capital circle this capital shares in Capitals mode (Vatican City: Italy)
           } else {
@@ -351,7 +357,8 @@
         regions.push({ name: r.name, d: r.d, small: r.small, inset: r.inset, kind: r.kind, inactive: inactive,
                        off: r.off, mk: r.mk, sz: r.sz, ins: r.ins, cont: r.cont, sub: r.sub, s: r.s, part_of: r.part_of, mkn: r.mkn, ch: r.ch, tone: r.tone,
                        standIn: r.standIn, province: rs.province, info: rs.info, flag: r.standIn ? '' : rs.flag, capital: capital,
-                       claimedBy: rs.claimed_by, own: shape.wrap && own ? ownText(own) : null });
+                       claimedBy: rs.claimed_by, own: shape.wrap && own ? ownText(own) : null,
+                       within: rs.within, language: rs.language, native: rs.native });
       });
       // CUT-OUT BOXES ("cutouts", windows only): a place shown in a box moved over the sea (Svalbard, the Azores) has its
       // circle (marker) moved into the box too, and is that much bigger or smaller there.
@@ -401,7 +408,8 @@
                   insets: insets, scope: scope, max_map_height: s.max_map_height,
                   infinite_scroll: s.infinite_scroll, page_width: s.page_width, fit_all_min_height: s.fit_all_min_height,
                   circle_ratio: s.circle_ratio, marker_px: s.marker_px, nudge_zoom_levels: s.nudge_zoom_levels, known: known,
-                  markers: !shape.wrap && regions.some(function (r) { return r.mk; }), learn_first: !!s.learn_first });
+                  markers: !shape.wrap && regions.some(function (r) { return r.mk; }), learn_first: !!s.learn_first,
+                  card: s.card, mode_labels: s.mode_labels });
     });
     Object.keys(settings).forEach(function (id) {
       if (!ENTRIES.some(function (e) { return e.file === id; })) console.warn('SINGE: settings for "' + id + '" have no matching map shapes file.');
@@ -569,11 +577,12 @@
       var wanted = set ? !!map.modes[mode] : !!CONFIG.default_modes[mode];
       if (!wanted) return;
       var hasData = mode === 'capitals' ? map.regions.some(function (r) { return r.capital; }) :
-                    mode === 'flags'    ? map.regions.some(function (r) { return r.flag; }) : true;
+                    mode === 'flags'    ? map.regions.some(function (r) { return r.flag; }) :
+                    mode === 'languages' ? map.regions.some(function (r) { return r.language; }) : true;
       if (!hasData) {
         if (set && !warnedModes[map.id + mode]) {
           warnedModes[map.id + mode] = true;
-          console.warn('SINGE: map "' + map.id + '" turns on mode "' + mode + '" but has no ' + (mode === 'capitals' ? 'capitals' : 'flags') + '.');
+          console.warn('SINGE: map "' + map.id + '" turns on mode "' + mode + '" but has no ' + (mode === 'capitals' ? 'capitals' : mode) + '.');
         }
         return;
       }
@@ -613,6 +622,7 @@
     // like most maps' Capitals and Flags, are not counted.)
     var count = { done: 0, total: 0 };
     MAPS.forEach(function (map) {
+      if (map.card && MAPS.some(function (m) { return m.id === map.card; })) return;   // (its buttons are on that map's card)
       var card = el('div', 'mapCard');
       if (map.image) {                                // optional picture, floated right (see .mapImg in index.html)
         var pic = el('img', 'mapImg');
@@ -637,20 +647,30 @@
         p.onclick = function () { startGame(map, 'practice'); };
         row.appendChild(p);
         modesFor(map).forEach(function (mode) { var goal = goalFor(map, mode); if (mode !== 'practice' && goal) count.total++; });
-      } else modesFor(map).forEach(function (mode) {
-        var b = el('button', 'modeBtn');
-        b.setAttribute('data-map', map.id); b.setAttribute('data-mode', mode);
-        b.appendChild(el('b', '', modeLabel(mode)));
-        if (mode === 'practice') {
-          b.appendChild(el('small', '', tr('menu.practice_hint')));
-        } else {
-          var id = saveId(map, mode), goal = goalFor(map, mode);
-          if (goal) b.appendChild(el('small', 'goal', tr('menu.goal', { pct: goal })));
-          statusLines(b, id, goal, count);
-        }
-        b.onclick = function () { startGame(map, mode); };
-        row.appendChild(b);
-      });
+      } else {
+        // ONE CARD, TWO MAPS: a map listed with "card": this map's id (the regions of the Japan, Korea, and Taiwan map,
+        // drawn from the same shapes as its countries) has its buttons on this card, after this map's own; Learn first.
+        var btns = [];
+        [map].concat(MAPS.filter(function (m) { return m.card === map.id; })).forEach(function (m) {
+          modesFor(m).forEach(function (mode) { btns.push({ map: m, mode: mode }); });
+        });
+        btns.sort(function (a, b) { return (a.mode === 'practice' ? 0 : 1) - (b.mode === 'practice' ? 0 : 1); });
+        btns.forEach(function (x) {
+          var m = x.map, mode = x.mode;
+          var b = el('button', 'modeBtn');
+          b.setAttribute('data-map', m.id); b.setAttribute('data-mode', mode);
+          b.appendChild(el('b', '', modeLabel(mode, m)));
+          if (mode === 'practice') {
+            b.appendChild(el('small', '', tr('menu.practice_hint')));
+          } else {
+            var id = saveId(m, mode), goal = goalFor(m, mode);
+            if (goal) b.appendChild(el('small', 'goal', tr('menu.goal', { pct: goal })));
+            statusLines(b, id, goal, count);
+          }
+          b.onclick = function () { startGame(m, mode); };
+          row.appendChild(b);
+        });
+      }
       card.appendChild(row);
       list.appendChild(card);
     });
@@ -1173,11 +1193,12 @@
         lln[0] += n[0] / caps.length; lln[1] += n[1] / caps.length;
       });
       var w = g.mode === 'practice' && r.capital ? byName[r.capital.withRegion] : undefined;   // Practice: also stands for this region
-      if (!ins && caps.length === 1 && caps[0].cut) { out.push({ i: i, xy: caps[0].cut, xy0: caps[0].cut, w: w }); return; }   // (in a cut-out box)
-      if (!ins) { out.push({ i: i, xy: toXY(map, r, lln[0], lln[1]), xy0: toXY(map, r, ll[0], ll[1]), w: w }); return; }
+      var nat = caps.length === 1 && caps[0].national;
+      if (!ins && caps.length === 1 && caps[0].cut) { out.push({ i: i, xy: caps[0].cut, xy0: caps[0].cut, w: w, national: nat }); return; }   // (in a cut-out box)
+      if (!ins) { out.push({ i: i, xy: toXY(map, r, lln[0], lln[1]), xy0: toXY(map, r, ll[0], ll[1]), w: w, national: nat }); return; }
       if (r.ins && r.ins[ins.id] && inInset(ins, ll[0], ll[1])) {              // (the boxes never zoom: always the moved place)
         var q = insetXY(ins, lln[0], lln[1]);
-        out.push({ i: i, xy: q, xy0: q, w: w });
+        out.push({ i: i, xy: q, xy0: q, w: w, national: nat });
       }
     });
     return out;
@@ -1246,6 +1267,10 @@
       grp.appendChild(circle('hit', c.i, 'data-c', c.xy[0], c.xy[1]));    // invisible, bigger: easy to tap
       grp.appendChild(circle('ring', c.i, 'data-c', c.xy[0], c.xy[1]));
       grp.appendChild(circle('dot', c.i, null, c.xy[0], c.xy[1]));
+      if (c.national) {                                 // a country's capital: a star in place of the dot (Learn, and once found)
+        grp.classList.add('national');
+        grp.appendChild(svgEl('path', { 'class': 'star' }));
+      }
       if (g.mode === 'practice') {
         (mks || []).forEach(function (m) {
           if (m.i === c.i && Math.hypot(m.x - c.xy[0], m.y - c.xy[1]) < 2.5 * g.capR) grp.setAttribute('data-co', c.i);
@@ -1335,6 +1360,15 @@
       grp.querySelector('.hit').setAttribute('r', hit);
       grp.querySelector('.ring').setAttribute('r', ring);
       grp.querySelector('.dot').setAttribute('r', ring * 0.4);
+      var star = grp.querySelector('.star');
+      if (star) {
+        var c0 = grp.querySelector('.ring'), cx = +c0.getAttribute('cx'), cy = +c0.getAttribute('cy'), pts = [];
+        for (var q = 0; q < 10; q++) {                 // a five-pointed star a little bigger than the dot
+          var a = Math.PI / 2 + q * Math.PI / 5, rr = (q % 2 ? 0.36 : 0.85) * ring;
+          pts.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy - rr * Math.sin(a)).toFixed(2));
+        }
+        star.setAttribute('d', 'M' + pts.join('L') + 'z');
+      }
       var co = grp.getAttribute('data-co');
       grp.style.display = (co !== null && shown[co]) ? 'none' : '';
     }
@@ -1421,7 +1455,7 @@
   // same outline, filled invisibly, under the islands), so Kiribati can be found anywhere from Tarawa to Kiritimati.
   function chainEls(parent, r, i, d) {
     if (!r.inactive) parent.appendChild(svgEl('path', { d: d, 'class': 'chainhit', 'data-i': i, 'data-name': r.name }));
-    parent.appendChild(svgEl('path', { d: d, 'class': 'chain' + (r.off ? ' off' : '') }));
+    parent.appendChild(svgEl('path', { d: d, 'class': 'chain' + (r.off ? ' off' : ''), 'data-i': i }));
   }
   function addChains(parent, map) {
     map.regions.forEach(function (r, i) { if (r.ch) chainEls(parent, r, i, r.ch); });
@@ -1552,7 +1586,7 @@
     var indices = map.regions.map(function (_, i) { return i; }).filter(function (i) {
       var r = map.regions[i];
       if (r.inactive) return false;                      // e.g. Washington D.C. when territories are switched off
-      return mode === 'capitals' ? !!r.capital : mode === 'flags' ? !!r.flag : true;
+      return mode === 'capitals' ? !!r.capital : mode === 'flags' ? !!r.flag : mode === 'languages' ? !!r.language : true;
     });
     var wrap = !!map.wrap && !globe;
     g = { map: map, mode: mode, order: shuffle(indices), pos: 0, wrong: 0, tries: 0,
@@ -1643,9 +1677,9 @@
     $('total').textContent = g.order.length;
     // Practice: how many regions and capitals the map has (shown where Time / Found are in the other modes)
     var capCount = map.regions.filter(function (r) { return !r.inactive && r.capital; }).length;
-    $('totRegLabel').textContent = modeLabel('regions');
+    $('totRegLabel').textContent = modeLabel('regions', map);
     $('totReg').textContent = g.order.length;
-    $('totCapLabel').textContent = modeLabel('capitals');
+    $('totCapLabel').textContent = modeLabel('capitals', map);
     $('totCap').textContent = capCount;
     $('totals').classList.toggle('noCaps', !capCount);
     $('skipBtns').classList.toggle('hidden', practice || !skipEnabled(map, mode));
@@ -1678,7 +1712,7 @@
   function shapeEls(i) {
     var h = hostOf(i);
     return g.root.querySelectorAll(g.mode === 'capitals' ? '.cap[data-c="' + h + '"]'
-                                                          : '.region[data-i="' + h + '"], .mk[data-i="' + h + '"]');
+                                                          : '.region[data-i="' + h + '"], .mk[data-i="' + h + '"], .chain[data-i="' + h + '"]');
   }
   function addCls(list, names) { for (var k = 0; k < list.length; k++) list[k].classList.add.apply(list[k].classList, names.split(' ')); }
   function remCls(list, names) { for (var k = 0; k < list.length; k++) list[k].classList.remove.apply(list[k].classList, names.split(' ')); }
@@ -1731,9 +1765,39 @@
     if (g.mode === 'practice') $('prompt').textContent = tr('prompt.practice');
     else if (g.mode === 'flags') $('prompt').textContent = tr('prompt.flag');
     else if (g.target !== undefined) {
-      $('prompt').textContent = tr('prompt.find', { name: regionStr(g.map, g.map.regions[g.target], g.mode === 'capitals' ? 'capital' : 'name') });
+      var tr0 = g.map.regions[g.target], isCap = g.mode === 'capitals';
+      if (g.mode === 'languages') $('prompt').textContent = tr('prompt.language', { language: regionStr(g.map, tr0, 'language') });
+      else withNative($('prompt'), 'prompt.find', 'name', regionStr(g.map, tr0, isCap ? 'capital' : 'name'), isCap ? tr0.capital.native : tr0.native);
     }
     EduGame.say($('prompt').textContent);               // (in Flags mode the question is only for screen readers)
+  }
+
+  // A place's name in its own script, after the English (or translated) one: "Kantō (関東)", "Yanbian (延边 / 연변)".
+  // "native" (a region's or a capital's setting) is { language code: text }: each is a span with its language, so the
+  // browser picks the right font (and the game's own small fonts: index.html, fonts/).
+  function nativeText(native) {
+    return native ? ' (' + Object.keys(native).map(function (l) { return native[l]; }).join(' / ') + ')' : '';
+  }
+  function appendNative(node, native) {
+    if (!native) return;
+    node.appendChild(document.createTextNode(' ('));
+    Object.keys(native).forEach(function (l, k) {
+      if (k) node.appendChild(document.createTextNode(' / '));
+      var sp = document.createElement('span');
+      sp.lang = l; sp.className = 'native'; sp.textContent = native[l];
+      node.appendChild(sp);
+    });
+    node.appendChild(document.createTextNode(')'));
+  }
+  // A sentence with a name in it ("Find Kantō"), the name followed by its own script.
+  function withNative(node, key, param, name, native) {
+    var MARK = '\u0001', p = {};
+    p[param] = name + MARK;
+    var text = tr(key, p), i = text.indexOf(MARK);
+    node.textContent = i < 0 ? text : text.slice(0, i);
+    if (i < 0) return;
+    appendNative(node, native);
+    node.appendChild(document.createTextNode(text.slice(i + 1)));
   }
 
   // Text for the hover label of an element, or null if it has none right now. A circle shared by twin capitals
@@ -1743,8 +1807,8 @@
     var i = t.getAttribute('data-i'), c = t.getAttribute('data-c'), practice = g.mode === 'practice', parts = [];
     if (i !== null) {
       membersOf(+i).forEach(function (j) {
-        if (!(practice || ((g.mode === 'regions' || g.mode === 'flags') && g.done[j]))) return;
-        var r = g.map.regions[j], nm = regionStr(g.map, r, 'name');
+        if (!(practice || ((g.mode === 'regions' || g.mode === 'flags' || g.mode === 'languages') && g.done[j]))) return;
+        var r = g.map.regions[j], nm = regionStr(g.map, r, 'name') + nativeText(r.native);
         // a marker works for both the country and its capital
         if (practice && t.classList.contains('mk') && r.capital) nm += ' \u2013 ' + tr('label.capital', { name: regionStr(g.map, r, 'capital') });
         parts.push(nm);
@@ -1756,7 +1820,7 @@
       var w = t.parentNode.getAttribute('data-w');            // a circle shared by a capital and a region
       mem.forEach(function (j) {
         var r = g.map.regions[j];
-        if (r.capital && (practice || g.done[j])) parts.push(regionStr(g.map, r, 'capital'));
+        if (r.capital && (practice || g.done[j])) parts.push(regionStr(g.map, r, 'capital') + nativeText(r.capital.native));
       });
       if (!parts.length) return null;
       if (w !== null && mem.length === 1) return tr('label.shared', { capital: parts[0], region: regionStr(g.map, g.map.regions[+w], 'name') });
@@ -1776,6 +1840,7 @@
       mem = membersOf(+c).map(function (j) { return g.map.regions[j]; }).filter(function (r) { return r.capital && regionStr(g.map, r, 'capital_info'); });
       if (mem.length) {
         return { title: uniq(mem.map(function (r) { return regionStr(g.map, r, 'capital'); })).join(' / '),
+                 native: mem.length === 1 ? mem[0].capital.native : null,
                  sub: tr('info.capital_of', { region: uniq(mem.map(function (r) { return regionStr(g.map, r, 'name'); })).join(' / ') }),
                  text: uniq(mem.map(function (r) { return regionStr(g.map, r, 'capital_info'); })).join('\n\n') };
       }
@@ -1784,7 +1849,8 @@
       var any = mem.some(function (r) { return r.info || r.flag || regionStr(g.map, r, 'info'); });
       if (any) {
         mem.forEach(function (r) { names.push(regionStr(g.map, r, 'name')); texts.push(regionStr(g.map, r, 'info')); });
-        return { title: names.join(' / '), flag: mem.length === 1 ? mem[0].flag : '', text: uniq(texts).join('\n\n') };
+        return { title: names.join(' / '), native: mem.length === 1 ? mem[0].native : null,
+                 flag: mem.length === 1 ? mem[0].flag : '', text: uniq(texts).join('\n\n') };
       }
     }
     return null;
@@ -1803,6 +1869,7 @@
   function openInfo(item) {
     hideTip();
     $('infoTitle').textContent = item.title;
+    appendNative($('infoTitle'), item.native);
     $('infoSub').textContent = item.sub || '';
     var img = $('infoFlag');
     img.classList.toggle('hidden', !item.flag);
@@ -1845,6 +1912,13 @@
     }
     if (g.mode !== 'capitals' && [].concat(pickedR.part_of || []).indexOf(askedR.name) >= 0) {
       notWrong(tr('feedback.not_main', { name: regionStr(g.map, askedR, 'name') }));
+      return;
+    }
+    // A place INSIDE the one asked for (a region of Honshu when Honshu is asked: "within" in the settings) is not a
+    // mistake either: the player is told to click the whole outline. Not the other way round: clicking Honshu's outline
+    // when one of its regions is asked is wrong, like a country when only its part is asked.
+    if (g.mode !== 'capitals' && pickedR.within && pickedR.within === askedR.name) {
+      notWrong(tr('feedback.within', { place: regionStr(g.map, pickedR, 'name'), group: regionStr(g.map, askedR, 'name') }));
       return;
     }
     if (g.mode !== 'capitals' && picked !== g.target && (pickedR.claimedBy || []).indexOf(askedR.name) >= 0) {
@@ -1921,7 +1995,7 @@
     var acc = x.acc, secs = x.secs, goal = x.goal, r = x.r, best = r.kept;
     {
       $('resMap').textContent = tr('results.map', { map: mapStr(g.map, 'name'),
-        mode: g.map.model ? globeStr(g.map.base, 'models', g.map.model.id, 'title') : modeLabel(g.mode) });
+        mode: g.map.model ? globeStr(g.map.base, 'models', g.map.model.id, 'title') : modeLabel(g.mode, g.map) });
       $('resAcc').textContent = tr('results.pct', { pct: acc });
       $('resTime').textContent = fmtTime(secs);
       var n = playsOf(saveId(g.map, g.mode));
@@ -2489,8 +2563,8 @@
       if (!$('game').classList.contains('hidden')) {
         showPrompt();
         $('gameCredit').textContent = mapStr(g.map, 'credit') || '';
-        $('totRegLabel').textContent = modeLabel('regions');
-        $('totCapLabel').textContent = modeLabel('capitals');
+        $('totRegLabel').textContent = modeLabel('regions', g.map);
+        $('totCapLabel').textContent = modeLabel('capitals', g.map);
       }
       if (!$('results').classList.contains('hidden')) showResult();
       if (learn.map && !$('learn').classList.contains('hidden')) drawLearn();
