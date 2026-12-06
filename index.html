@@ -10,6 +10,18 @@
 <script src="edugame-config.js"></script>
 <script src="edugame.js"></script>
 <style>
+  /* Names in their own script ("Kantō (関東)": a "native" setting, js/game.js appendNative). Devices with these scripts
+     use their own fonts; others use the game's small fonts, which hold only the characters the maps need
+     (tools/cjk_fonts.py; Noto Sans CJK, SIL Open Font License: fonts/OFL.txt). One per language: the same character
+     is drawn differently in Japan, Korea, Taiwan, and China. */
+  @font-face { font-family: "SINGE ja"; src: url(fonts/singe-ja.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "SINGE ko"; src: url(fonts/singe-ko.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "SINGE zh-Hant"; src: url(fonts/singe-zh-hant.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "SINGE zh-Hans"; src: url(fonts/singe-zh-hans.woff2) format("woff2"); font-display: swap; }
+  .native:lang(ja) { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "SINGE ja", sans-serif; }
+  .native:lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "SINGE ko", sans-serif; }
+  .native:lang(zh-Hant) { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "SINGE zh-Hant", sans-serif; }
+  .native:lang(zh-Hans) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "SINGE zh-Hans", sans-serif; }
   /* ---------- Colours (change here to re-theme the whole game) ----------
      Light is the default. The dark theme (further down) overrides the same names. */
   /* Contrast where it matters (text 4.5:1 or more; borders, answers against unanswered land, the pointer outline 3:1
@@ -141,7 +153,7 @@
   .mapCard h3 { margin: 0; font-size: 1.3rem; }
   .mapCard .blurb { opacity: .75; margin-bottom: 10px; }
   .modes { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .modeBtn { text-align: start; padding: 10px 12px; }
+  .modeBtn { text-align: start; padding: 10px 12px; display: flex; flex-direction: column; justify-content: flex-start; }   /* (the words at the top, not in the middle) */
   .modeBtn b { display: block; }
   .modeBtn small { display: block; opacity: .8; }
   .modeBtn.goal { font-weight: bold; opacity: 1; }
@@ -423,6 +435,9 @@
   @keyframes pulseRed { to { fill: var(--bad); } }
   .cap.found .ring { cursor: default; }
   .cap.found .dot { display: block; }              /* black dot once correctly picked */
+  .cap .star { fill: var(--dot); display: none; pointer-events: none; }
+  .cap.national.found .dot { display: none; }      /* a country's capital: a star, not a dot (Learn, and once found) */
+  .cap.national.found .star { display: block; }
   .cap.first .ring { fill: var(--good); }
   .cap.retry .ring { fill: var(--retry); }
   .cap.hinted .ring { fill: var(--bad); }
@@ -445,6 +460,11 @@
   .chain { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 3; opacity: .7; stroke-linejoin: round;
            vector-effect: non-scaling-stroke; pointer-events: none; }
   .chain.off { opacity: .35; }
+  /* a place with no shape of its own, only its dashed outline (Honshu, the Ryukyu Islands): the outline shows its state */
+  .chain.done { stroke: var(--good); stroke-width: 3; opacity: 1; stroke-dasharray: none; }
+  .chain.done.retry { stroke: var(--retry); }
+  .chain.done.hinted, .chain.wrong, .chain.hint { stroke: var(--bad); stroke-width: 3; opacity: 1; }
+  .chain.notmain { stroke: var(--retry); stroke-width: 3; opacity: 1; }
   .chainhit { fill: transparent; stroke: none; pointer-events: fill; }      /* a click inside a group's outline is the group's */
   #stripBox .chainhit { pointer-events: fill; }
   .lake { fill: var(--water); stroke: var(--line); stroke-width: 1; stroke-linejoin: round; pointer-events: none;

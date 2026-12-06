@@ -2,6 +2,15 @@
 
 SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v001 to v024) are treated as 0.1.0.
 
+## 0.7.1
+### Japan, Korea, and Taiwan; the Guianas; the Country maps by continent
+- **Japan, Korea, and Taiwan** (package `east-asia`, under Asia): one card with Learn, Countries, Flags, Regions, and Major cities. Countries: Japan, South Korea, North Korea, Taiwan, China, and Russia (the South Kurils with Russia), with their flags. Regions: Japan's and Korea's traditional regions, Taiwan, Tsushima, Okinawa Island, the Ryukyu Islands, the Ogasawara Islands, the Northern Territories/South Kurils, and China's Korean areas, Yanbian and Changbai (26). Honshu is a dashed outline round the island: a region of Honshu clicked for Honshu is not a mistake (the game says to click the outline), but the outline clicked for one of its regions is. Major cities: each region's biggest city, with a star on Tokyo, Seoul, Pyongyang, and Taipei. Names are shown in their own scripts too, in brackets, with small fonts made for them. `docs/COUNTRY_MAPS.md` explains the choices.
+- **The Guianas** (package `guianas`, under South America): Guayana (Venezuela), Guyana, Suriname, French Guiana, and Amapá (Brazil), with their capitals, flags (the regional flags for the three that are not countries), and a new **Languages** mode (each place's main official language).
+- **New settings for any map:** `card` (one map's buttons on another's menu card), `mode_labels`, `within`, `native`, `capital.national` (a star), clickable dashed outlines (`chains`), and the `languages` mode (`docs/GUIDE.md`).
+- **The site's Country maps card:** grouped by continent, each with a heading; each map shows its flag in place of a number; no "x of y done"; a continent with one map has it across both columns.
+- **Menu buttons:** their text is at the top of the box, not in the middle (the game's map cards and the site's menu).
+- **World and Asia maps:** the Okinawa Islands are now the Ryukyu Islands, with the Amami Islands (which were part of Japan). The flag is still Okinawa Prefecture's, and the note says it does not cover the Amami Islands.
+
 ## 0.7.0
 ### Physical geography in its own set of maps
 - **Physical world:** a new set of maps (package `physical-world`) with the globe maps that were in the World set: Continents, Tectonic plates, Oceans, and Seas. The World set keeps the countries' maps. The physical maps of the continents will join this part of the menu later; a single country's set keeps all its maps, physical ones too (Sierra Leone).

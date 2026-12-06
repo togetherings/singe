@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.singe",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "languages": [
     "en",
     "fr",
@@ -221,7 +221,15 @@
         "oceania_flags": "board.oceania_flags",
         "oceania_all": "board.oceania_all",
         "oceania_all_capitals": "board.oceania_all_capitals",
-        "oceania_all_flags": "board.oceania_all_flags"
+        "oceania_all_flags": "board.oceania_all_flags",
+        "east_asia": "board.east_asia",
+        "east_asia_flags": "board.east_asia_flags",
+        "east_asia_regions": "board.east_asia_regions",
+        "east_asia_regions_capitals": "board.east_asia_regions_capitals",
+        "guianas": "board.guianas",
+        "guianas_capitals": "board.guianas_capitals",
+        "guianas_flags": "board.guianas_flags",
+        "guianas_languages": "board.guianas_languages"
       },
       "total": {
         "label": "all_maps",
@@ -930,7 +938,9 @@
           "sierra_leone_land"
         ],
         "menu": {
-          "group": "countries"
+          "group": "countries",
+          "continent": "africa",
+          "flag": "maps/sierra_leone/flag.svg"
         }
       }
     },
@@ -952,7 +962,9 @@
           "us"
         ],
         "menu": {
-          "group": "countries"
+          "group": "countries",
+          "continent": "north_america",
+          "flag": "maps/us/flag.svg"
         }
       }
     },
@@ -983,7 +995,9 @@
           "british_isles"
         ],
         "menu": {
-          "group": "countries"
+          "group": "countries",
+          "continent": "europe",
+          "flag": "maps/british_isles/flag.svg"
         }
       }
     },
@@ -1000,7 +1014,69 @@
           "france"
         ],
         "menu": {
-          "group": "countries"
+          "group": "countries",
+          "continent": "europe",
+          "flag": "maps/france/flag.svg"
+        }
+      }
+    },
+    {
+      "id": "east-asia",
+      "title": "package.east_asia",
+      "description": "package.east_asia_about",
+      "files": [
+        "maps/east_asia/*",
+        "fonts/*",
+        "maps/world/flags/jp.svg",
+        "maps/world/flags/kr.svg",
+        "maps/world/flags/kp.svg",
+        "maps/world/flags/tw.svg",
+        "maps/world/flags/cn.svg",
+        "maps/world/flags/ru.svg",
+        "maps/world/flags/jp-47.svg",
+        "maps/world/flags/jp-13-ogasawara.svg"
+      ],
+      "config": {
+        "name": "package.east_asia_name",
+        "maps": [
+          {
+            "id": "east_asia",
+            "file": "east_asia",
+            "scope": "un"
+          },
+          {
+            "id": "east_asia_regions",
+            "file": "east_asia",
+            "scope": "all",
+            "card": "east_asia"
+          }
+        ],
+        "menu": {
+          "group": "countries",
+          "continent": "asia",
+          "flag": "maps/east_asia/flag.svg"
+        }
+      }
+    },
+    {
+      "id": "guianas",
+      "title": "package.guianas",
+      "description": "package.guianas_about",
+      "files": [
+        "maps/guianas/*",
+        "maps/world/flags/gy.svg",
+        "maps/world/flags/sr.svg",
+        "maps/world/flags/gf.svg"
+      ],
+      "config": {
+        "name": "package.guianas_name",
+        "maps": [
+          "guianas"
+        ],
+        "menu": {
+          "group": "countries",
+          "continent": "south_america",
+          "flag": "maps/guianas/flag.svg"
         }
       }
     }

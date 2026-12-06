@@ -16,19 +16,19 @@ window.SINGE_CONFIG = {
   max_tries: 3,
 
   // Order of the mode buttons on each map's menu card.
-  mode_order: ['practice', 'regions', 'capitals', 'flags'],
+  mode_order: ['practice', 'regions', 'capitals', 'flags', 'languages'],
 
   // Which modes are on when a map's settings don't say. A map turns a mode on or off
-  // with its own "modes" setting. (Capitals and Flags also need capital / flag data.)
-  default_modes: { practice: true, regions: true, capitals: true, flags: false },
+  // with its own "modes" setting. (Capitals, Flags, and Languages also need capital / flag / language data.)
+  default_modes: { practice: true, regions: true, capitals: true, flags: false, languages: false },
 
   // Modes that have a saved score (Learn, "practice", has none).
-  scored_modes: ['regions', 'capitals', 'flags'],
+  scored_modes: ['regions', 'capitals', 'flags', 'languages'],
 
   // Accuracy goal (%) for each scored mode. A map can set its own in maps/<map>/settings.js.
   // 0 = no goal: the mode is not required for SCORM "passed" and no goal is shown on the menu.
   // SCORM becomes "passed" when every goal that is above 0 has been reached.
-  pass_accuracy: { regions: 80, capitals: 0, flags: 0 },
+  pass_accuracy: { regions: 80, capitals: 0, flags: 0, languages: 0 },
 
   // Skip buttons (right arrow skips the current prompt; left arrow returns to the last skipped one).
   // null: each map decides in its own settings file (the default, on when a map doesn't say).

@@ -1,0 +1,55 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Japón, Corea y Taiwán",
+  "blurb": "Encuentra los países de Japón, la península de Corea y Taiwán y sus vecinos, y luego sus regiones y ciudades más grandes",
+  "variants": {
+    "east_asia": {
+      "name": "Japón, Corea y Taiwán"
+    },
+    "east_asia_regions": {
+      "name": "Japón, Corea y Taiwán: regiones"
+    }
+  },
+  "regions": {
+    "Japan": {
+      "name": "Japón"
+    },
+    "South Korea": {
+      "name": "Corea del Sur"
+    },
+    "North Korea": {
+      "name": "Corea del Norte"
+    },
+    "Taiwan": {
+      "name": "Taiwán",
+      "capital": "Taipéi"
+    },
+    "China": {
+      "name": "China"
+    },
+    "Russia": {
+      "name": "Rusia"
+    },
+    "Okinawa Island": {
+      "name": "Isla de Okinawa"
+    },
+    "Ryukyu Islands": {
+      "name": "Islas Ryūkyū"
+    },
+    "Ogasawara Islands": {
+      "name": "Islas Ogasawara"
+    },
+    "Northern Territories/South Kurils": {
+      "name": "Territorios del Norte/Kuriles del Sur"
+    },
+    "Kantō": {
+      "capital": "Tokio"
+    },
+    "Gyeonggi": {
+      "capital": "Seúl"
+    },
+    "Jeju": {
+      "capital": "Ciudad de Jeju"
+    }
+  }
+}

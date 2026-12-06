@@ -1,0 +1,55 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Jepang, Korea, dan Taiwan",
+  "blurb": "Temukan negara Jepang, Semenanjung Korea, dan Taiwan beserta tetangganya, lalu wilayah dan kota terbesarnya",
+  "variants": {
+    "east_asia": {
+      "name": "Jepang, Korea, dan Taiwan"
+    },
+    "east_asia_regions": {
+      "name": "Jepang, Korea, dan Taiwan: wilayah"
+    }
+  },
+  "regions": {
+    "Japan": {
+      "name": "Jepang"
+    },
+    "South Korea": {
+      "name": "Korea Selatan"
+    },
+    "North Korea": {
+      "name": "Korea Utara"
+    },
+    "Taiwan": {
+      "name": "Taiwan",
+      "capital": "Taipei"
+    },
+    "China": {
+      "name": "Tiongkok"
+    },
+    "Russia": {
+      "name": "Rusia"
+    },
+    "Okinawa Island": {
+      "name": "Pulau Okinawa"
+    },
+    "Ryukyu Islands": {
+      "name": "Kepulauan Ryukyu"
+    },
+    "Ogasawara Islands": {
+      "name": "Kepulauan Ogasawara"
+    },
+    "Northern Territories/South Kurils": {
+      "name": "Wilayah Utara/Kuril Selatan"
+    },
+    "Kantō": {
+      "capital": "Tokyo"
+    },
+    "Gyeonggi": {
+      "capital": "Seoul"
+    },
+    "Jeju": {
+      "capital": "Kota Jeju"
+    }
+  }
+}

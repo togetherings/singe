@@ -50,12 +50,15 @@ PACKAGES = {
     "us": (["United States"], ["États-Unis", "États-Unis"]),
     "british-isles": (["British Isles"], ["Îles Britanniques", "Îles Britanniques"]),
     "france": (["France"], ["France", "France"]),
+    "east-asia": (["Japan, Korea, and Taiwan"], ["Japon, Corée et Taïwan", "Japon, Corée et Taïwan"]),
+    "guianas": (["The Guianas"], ["Les Guyanes", "Les Guyanes"]),
 }
 # The title of each package's map menu (its short name), in English and French.
 TITLES = {"europe": ("European countries", "Pays d'Europe"), "asia": ("Asian countries", "Pays d'Asie"), "africa": ("African countries", "Pays d'Afrique"), "oceania": ("Oceanian countries", "Pays d'Océanie"),
           "north-america": ("North American countries", "Pays d'Amérique du Nord"), "south-america": ("South American countries", "Pays d'Amérique du Sud"),
           "world": ("World countries", "Pays du monde"), "physical-world": ("Physical world", "Monde physique"), "sierra-leone": ("Sierra Leone", "Sierra Leone"), "us": ("United States", "États-Unis"),
-          "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France")}
+          "british-isles": ("British Isles", "Îles Britanniques"), "france": ("France", "France"),
+          "east-asia": ("Japan, Korea, and Taiwan", "Japon, Corée et Taïwan"), "guianas": ("The Guianas", "Les Guyanes")}
 # The Europe maps: how many places each asks about, the box set by hand (if any), and the cut-out boxes it has.
 EUROPE_MAPS = [(8, [-25, 53.5, 32.5, 71.5], ["svalbard"]), (6, [-11, 41.2, 10, 61], []), (8, None, []),
                (11, [-20.5, 34, 45, 47.5], ["azores"]), (8, None, []), (9, [19, 38, 59, 70.5], []),
@@ -133,6 +136,10 @@ def check(browser, package, shots):
             check_coast(game, page, shots)
         if package == "world":
             check_world_other(game, page, shots)
+        if package == "east-asia":
+            check_east_asia(game)
+        if package == "guianas":
+            check_guianas(game)
         page.close()
     finally:
         server.shutdown()
@@ -249,12 +256,70 @@ def check_oceania(game):
 
 
 def skip_to(game, name, tries=80):
-    """Skip prompts until the one asking for name comes up."""
+    """Skip prompts until the one asking for name comes up (a name in its own script after it, in brackets, is left out)."""
     for _ in range(tries):
-        if game.locator("#prompt").inner_text().strip() == name:
+        text = game.locator("#prompt").inner_text().strip()
+        if text == name or text.startswith(name + " ("):
             return
         game.locator("#skipNext").click()
     raise AssertionError("%s was never asked for" % name)
+
+
+def check_east_asia(game):
+    """Japan, Korea, and Taiwan: one card holds both maps' buttons. Countries: six, the South Kurils part of Russia.
+    Regions: a region of Honshu clicked for Honshu is not a mistake, but Honshu's outline clicked for one of its
+    regions is. Major cities: the four national capitals have a star."""
+    card = game.locator("#menu .mapCard")
+    assert card.count() == 1
+    labels = [t.strip() for t in card.locator(".modeBtn b").all_inner_texts()]
+    assert labels == ["Apprendre", "Pays", "Drapeaux", "Régions", "Grandes villes"], labels     # (in French by now)
+    card.locator(".modeBtn").nth(1).click()                                           # Countries
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "6"
+    assert game.locator('#mapBox .region[data-name="Northern Territories/South Kurils"]').count() == 0   # merged into Russia
+    assert game.locator("#prompt .native").count() == 1                               # every country has its own name too
+    game.locator("#backBtn").click()
+    card.first.wait_for()
+
+    card.locator(".modeBtn").nth(3).click()                                           # Regions
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "26"
+    assert game.locator('#mapBox .chainhit[data-name="Honshu"]').count() >= 1
+    skip_to(game, "Honshu")
+    game.locator('#mapBox .region[data-name="Kantō"]').first.dispatch_event("click")
+    text = game.locator("#feedback").inner_text()
+    assert "Kantō" in text and "Honshu" in text, text
+    assert game.locator("#found").inner_text() == "0"
+    game.locator('#mapBox .chainhit[data-name="Honshu"]').first.dispatch_event("click")
+    game.locator("#found:has-text('1')").wait_for()
+    skip_to(game, "Kansai")
+    game.locator('#mapBox .chainhit[data-name="Ryukyu Islands"]').first.dispatch_event("click")    # wrong
+    assert game.locator("#found").inner_text() == "1"
+    assert game.locator('#mapBox .region.wrong, #mapBox .chain.wrong').count() >= 1
+    game.locator("#backBtn").click()
+    card.first.wait_for()
+
+    card.locator(".modeBtn").nth(4).click()                                           # Major cities
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "25"
+    assert game.locator("#mapBox .cap.national").count() == 4
+    assert game.locator("#mapBox .cap.national .star").count() == 4
+    game.locator("#backBtn").click()
+    card.first.wait_for()
+
+
+def check_guianas(game):
+    """The Guianas: five places, and a Languages mode that asks for a language."""
+    card = game.locator("#menu .mapCard")
+    labels = [t.strip() for t in card.locator(".modeBtn b").all_inner_texts()]
+    assert labels == ["Apprendre", "Régions", "Capitales", "Drapeaux", "Langues"], labels
+    card.locator(".modeBtn").nth(4).click()                                           # Languages
+    game.locator("#prompt:not(:empty)").wait_for()
+    assert game.locator("#total").inner_text() == "5"
+    text = game.locator("#prompt").inner_text()
+    assert any(lang in text for lang in ("espagnol", "anglais", "néerlandais", "français", "portugais")), text
+    game.locator("#backBtn").click()
+    card.first.wait_for()
 
 
 def check_claimed(game):
@@ -722,13 +787,21 @@ def check_site(browser, shots):
         assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
         assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
                              "South American countries", "World countries",
-                             "Physical world", "Sierra Leone", "United States", "British Isles", "France"], names
+                             "Physical world", "British Isles", "France", "Japan, Korea, and Taiwan", "Sierra Leone",
+                             "United States", "The Guianas"], names                    # (the country maps by continent)
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Countries of the world"
         assert page.locator("#egMenuCountries h2").inner_text() == "Country maps"
         assert page.locator("#egMenuPhysical h2").inner_text() == "Physical geography"
         assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
         assert page.locator("#egMenuDonePhysical").inner_text() == "0 of 1 done"
-        assert page.locator("#egMenuDoneCountries").inner_text() == "0 of 4 done"
+        assert page.locator("#egMenuDoneCountries").count() == 0                # (no count of the country maps)
+        assert [t.strip() for t in page.locator("#egMenuCountries .eg-menu-cont").all_inner_texts()] == [
+            "Europe", "Asia", "Africa", "North America", "South America"]
+        assert page.locator("#egMenuListCountries .eg-menu-flag img").count() == 6     # a flag, not a number
+        assert page.locator("#egMenuListCountries .eg-menu-mark").count() == 0
+        wide = [t.split("\n")[0].strip() for t in page.locator("#egMenuListCountries li.wide .eg-menu-name").all_inner_texts()]
+        assert wide == ["Japan, Korea, and Taiwan", "Sierra Leone", "United States", "The Guianas"], wide   # alone on its continent
+        page.wait_for_function("[...document.querySelectorAll('#egMenuListCountries .eg-menu-flag img')].every(i => i.naturalWidth > 0)")
         assert [t.strip() for t in page.locator("#egMenuListPhysical .eg-menu-name").all_inner_texts()] == ["Physical world"]
         world = page.locator("#egMenuList li.wide")                       # the World takes both columns
         assert world.count() == 1 and "World countries" in world.inner_text()
@@ -743,7 +816,8 @@ def check_site(browser, shots):
         assert ("1–9", "Open the set of maps with that number") in rows, rows
         assert "next" in page.evaluate("document.activeElement.className")   # the keyboard went back
 
-        page.locator("#egMenuListCountries .eg-menu-item").first.click()  # Sierra Leone: SINGE's own map menu
+        sierra_leone = page.locator("#egMenuListCountries .eg-menu-item", has_text="Sierra Leone")
+        sierra_leone.click()                                              # Sierra Leone: SINGE's own map menu
         page.locator("#menu .mapCard").first.wait_for()
         assert page.locator(".eg-menu-link").inner_text().endswith("Sets of maps")
         page.locator("#menu .mapCard").first.locator(".modeBtn").nth(2).click()   # Capitals: every round counts
@@ -753,15 +827,16 @@ def check_site(browser, shots):
         page.wait_for_timeout(500)                                        # the save is written
 
         page.locator(".eg-menu-link").click()                             # back to the sets of maps
-        page.locator("#egMenuDoneCountries:has-text('1 of 4 done')").wait_for()
+        page.locator("#egMenuListCountries .eg-menu-item.done").wait_for()
         assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
-        assert "done" in page.locator("#egMenuListCountries .eg-menu-item").first.get_attribute("class")
+        assert "done" in sierra_leone.get_attribute("class")
         assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu-done.png"), full_page=True)
 
         page.goto(base + "fr/")                                           # the same save, in French
-        page.locator("#egMenuDoneCountries:has-text('1 sur 4 terminées')").wait_for()
+        page.locator("#egMenuListCountries .eg-menu-item.done").wait_for()
+        assert page.locator("#egMenuCountries .eg-menu-cont").first.inner_text() == "Europe"
         assert page.locator(".eg-menu-top h2").first.inner_text() == "Pays du monde"
         assert page.locator("#egMenuCountries h2").inner_text() == "Cartes de pays"
         assert page.locator("#egMenuPhysical h2").inner_text() == "Géographie physique"

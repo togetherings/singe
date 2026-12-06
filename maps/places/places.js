@@ -581,7 +581,7 @@ window.GeoPlaces = {
   },
   'Japan': {
     capital: { name: 'Tokyo', lat: 35.687, lon: 139.7495, info: '' },
-    info: 'The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.',
+    info: 'The Ryukyu Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.',
     flag: 'maps/world/flags/jp.svg'
   },
   'Kazakhstan': {
@@ -1311,8 +1311,8 @@ window.GeoPlaces = {
     info: 'The flag is the flag of the province of Newfoundland and Labrador, which also includes Labrador on the mainland. Newfoundland was a dominion of its own, like Canada, until it joined Canada in 1949.',
     flag: 'maps/world/flags/ca-nl.svg'
   },
-  'Okinawa Islands': {
-    info: '',
+  'Ryukyu Islands': {
+    info: 'A chain of Japanese islands from Kyushu almost to Taiwan: the Amami Islands (part of Kagoshima Prefecture), the Okinawa Islands, and the Miyako and Yaeyama Islands. They were the Ryukyu Kingdom until Japan took it over in 1879. The flag is Okinawa Prefecture\'s, which does not cover the Amami Islands.',
     flag: 'maps/world/flags/jp-47.svg'
   },
   'Easter Island/Rapa Nui': {

@@ -4259,8 +4259,8 @@
     "lon": 139.7495
    },
    "note": {
-    "en": "The Okinawa Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.",
-    "fr": "Les îles d'Okinawa forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
+    "en": "The Ryukyu Islands are a separate place on the maps of all countries and territories. The Ogasawara (Bonin) Islands are a separate place on the maps of all countries and territories, and on the Oceania maps. Japan claims the four southern Kuril Islands (its Northern Territories), which Russia holds.",
+    "fr": "Les îles Ryūkyū forment un lieu à part sur les cartes de tous les pays et territoires. Les îles Ogasawara (Bonin) sont un lieu à part sur les cartes de tous les pays et territoires, et sur les cartes de l'Océanie. Le Japon revendique les quatre îles Kouriles du sud (ses « Territoires du Nord »), que tient la Russie."
    },
    "flag": "maps/world/flags/jp.svg",
    "continent_ne": "Asia",
@@ -4311,15 +4311,19 @@
    ]
   },
   {
-   "id": "JPN-okinawa-islands",
+   "id": "JPN-ryukyu-islands",
    "name": {
-    "en": "Okinawa Islands",
-    "fr": "Îles d'Okinawa"
+    "en": "Ryukyu Islands",
+    "fr": "Îles Ryūkyū"
    },
    "other_names": {},
    "kind": "part",
    "un_member": false,
    "part_of": "JPN",
+   "note": {
+    "en": "A chain of Japanese islands from Kyushu almost to Taiwan: the Amami Islands (part of Kagoshima Prefecture), the Okinawa Islands, and the Miyako and Yaeyama Islands. They were the Ryukyu Kingdom until Japan took it over in 1879. The flag is Okinawa Prefecture's, which does not cover the Amami Islands.",
+    "fr": "Une chaîne d'îles japonaises de Kyushu presque jusqu'à Taïwan : les îles Amami (de la préfecture de Kagoshima), les îles d'Okinawa, et les îles Miyako et Yaeyama. Elles formaient le royaume de Ryūkyū jusqu'à son annexion par le Japon en 1879. Le drapeau est celui de la préfecture d'Okinawa, qui ne comprend pas les îles Amami."
+   },
    "flag": "maps/world/flags/jp-47.svg",
    "continent_ne": "Asia",
    "subregion_ne": "Eastern Asia",

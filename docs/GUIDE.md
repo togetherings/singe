@@ -35,7 +35,7 @@ The appearance is kept on the device. The language is kept in the learner's save
 
 **Pointing** (hover and keyboard): an unanswered place turns `--land-hover` (white in light, grey in dark), an answered one gets `--shade` (15%) lighter, and it gets an outline drawn above everything (`drawPointers` in `js/game.js`: copies of the shape's outline at the end of its group; a ring 5 pixels round a circle), a band of `--point` edged with `--line`. The hint and the wrong-part flash get a thick dashed outline.
 ## The site's menu
-`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled and changed): the first page of the website and of the all-maps offline copy. It has three cards, each with its own "x of y done": Countries of the world (`menu.world_heading`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns: `"menu": {"wide": true}`), Physical geography (the packages with `"menu": {"group": "physical"}`: Physical world, with the globe maps), and Country maps (`"menu": {"group": "countries"}`: one package per country, with all its maps, its physical ones too). A set still to come can be shown greyed, "Coming soon" (`SOON` in `menu/menu.js`; Oceania was, before it had maps). The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame, and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
+`menu.html` with `menu/menu.css` and `menu/menu.js` (made by `edugame menu`, then restyled and changed): the first page of the website and of the all-maps offline copy. It has three cards, each with its own "x of y done": Countries of the world (`menu.world_heading`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns: `"menu": {"wide": true}`), Physical geography (the packages with `"menu": {"group": "physical"}`: Physical world, with the globe maps), and Country maps (`"menu": {"group": "countries"}`: one package per country, with all its maps, its physical ones too). The Country maps card has no "x of y done" and no numbers: its packages are grouped under a heading for each continent (`"continent"`: `europe`, `asia`, `africa`, `north_america`, `south_america`, `oceania`; `menu.continent_*` in `lang/`), each with its flag in place of the number (`"flag"`, a path inside the package, such as `maps/france/flag.svg`). A continent with one package has it across both columns. A set still to come can be shown greyed, "Coming soon" (`SOON` in `menu/menu.js`; Oceania was, before it had maps). The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame, and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
 
 ## The game bar and zoom buttons
 Line 1: Back (left; the ⌨ button for the list of keys is the kit's, beside Options in the header), Skip back / Skip (middle), Time and Found, or Learn's totals (right). Line 2: what to find, alone in the middle (just the name, no "Find:"; the flag in Flags mode, whose question is only for screen readers). Line 3: the feedback. The zoom buttons are a stack, ⌂ (the whole map) over + over −, at the top right of the map.
@@ -206,6 +206,27 @@ in france.py). Natural Earth's departments are merged into the 18 regions by the
 countries are grey (`off` in the shapes file): they are drawn first, so the boxes cover them, and the map's own edges
 cut them. `BOX_NEIGHBOURS` draws countries inside a box (Suriname and Brazil beside French Guiana), cut to the box.
 
+## Japan, Korea, and Taiwan map
+`maps/east_asia/shapes.js` is made by `tools/east_asia.py` (its header explains every place; `docs/COUNTRY_MAPS.md`
+says which places and why). A window map like the British Isles, at 100 units per degree. One shapes file, two maps
+in `edugame.json`: `east_asia` (scope `un`: the six countries) and `east_asia_regions` (scope `all`: the 26 regions).
+It brought these settings, which any map can use (`maps/east_asia/settings.js` explains each):
+- `card`: the id of another map whose menu card this map's buttons join (Learn first, then the host's, then this
+  map's), so two maps from one shapes file show as one card. Each keeps its own boards.
+- `mode_labels`: another name for a mode's button and results, such as `{regions: 'mode.countries'}`.
+- `chains`: dashed outlines from the shapes file's `ch`, clickable inside (a place with no shape of its own, such as
+  Honshu, is only its outline).
+- `within` on a region: the place it is inside of; clicking it when that place is asked for is not a mistake.
+- `native` on a region or capital: `{language code: name}`, shown in brackets after the English name. Japanese,
+  Korean, and Chinese use the small fonts in `fonts/` (`tools/cjk_fonts.py` makes them from every map's settings: run
+  it again after changing a `native`).
+- `capital.national`: a star on a country's capital.
+
+## The Guianas map
+`maps/guianas/shapes.js` is made by `tools/guianas.py` (`docs/COUNTRY_MAPS.md` says which places and why). It brought
+the **Languages** mode (`modes.languages`): each region's `language` is asked for ("Main official language: Dutch") and
+the player clicks the place.
+
 ## Africa maps: windows on the World map
 The seven Africa maps (`maps/africa/settings.js`, and `maps/africa/lang/fr.json` for French) have no shapes of their own:
 their entries in edugame.json say `"shapes": "world"`, so they draw `maps/world/shapes.js`, and the Africa package lists
@@ -259,7 +280,7 @@ The regions: North and Central Asia (ESCAP's: Russia, Georgia, Armenia, Azerbaij
 countries), East Asia (M49's Eastern Asia), Southeast Asia (ASEAN, 11 with Timor-Leste), South Asia (SAARC: with
 Afghanistan, without Iran) and West Asia (M49's Western Asia without the Caucasus, plus Iran and Egypt). The regional
 maps have UN countries only (and Palestine); "Asia: all" adds Taiwan, Hong Kong, Macau, Northern Cyprus, Abkhazia,
-South Ossetia, Sakhalin, the Okinawa Islands, the Ogasawara/Bonin Islands (also on the Oceania maps), the Golan Heights,
+South Ossetia, Sakhalin, the Ryukyu Islands (with the Amami Islands), the Ogasawara/Bonin Islands (also on the Oceania maps), the Golan Heights,
 the Andaman and Nicobar Islands, Christmas Island, and the Cocos (Keeling) Islands (Australian, but on the
 Asian side of the Wallace Line).
 - **`view`** (`[west, south, east, north]` in degrees) sets a window's box by hand instead of fitting it to the places
@@ -365,7 +386,7 @@ Data licence: Natural Earth is in the public domain; borders are its de facto li
 
 ## World map notes (v024 changes)
 - **Boxes**: the Pacific box sits under South Africa and western Australia (`PACIFIC_RIGHT_LON`), the Caribbean box on the same line over the south-east Pacific (`CARIBBEAN_RIGHT_LON`); a few small islands off Chile/Argentina may be under it.
-- **More parts split off** (All mode only; in UN mode they stay in their country, like Alaska): Easter Island, Galapagos, Tasmania, Newfoundland, Baffin Island, Okinawa Islands, Nakhchivan (Azerbaijan's exclave), Orkney, Shetland, Hebrides, Corsica, Crete, Sardinia, Sicily, Canary Islands, Balearic Islands, Azores, Madeira, Sakhalin (`SPLITS` in `tools/world.py`; add a line to split off another).
+- **More parts split off** (All mode only; in UN mode they stay in their country, like Alaska): Easter Island, Galapagos, Tasmania, Newfoundland, Baffin Island, Ryukyu Islands, Nakhchivan (Azerbaijan's exclave), Orkney, Shetland, Hebrides, Corsica, Crete, Sardinia, Sicily, Canary Islands, Balearic Islands, Azores, Madeira, Sakhalin (`SPLITS` in `tools/world.py`; add a line to split off another).
 - **Clicking a part for its country** (Regions and Flags games, All mode): when the country is asked for and a far-away part of it is clicked, the part flashes yellow, is not counted, and a message says to click the main area (`feedback.not_main` in lang/*.json).
 - **Crimea** is a region of its own (`BREAKAWAY`, its outline from Natural Earth's *Admin 0 – Disputed Areas*, `--disputed`): grey in UN mode. **Transnistria**, **Abkhazia**, and **South Ossetia** are too (`BREAKAWAY_CUT`: cut out of Moldova and Georgia along the lines in the disputed-areas file), with capitals (Tiraspol, Sukhumi, Tskhinvali) and flags; grey in UN mode. Nagorno-Karabakh (now held by Azerbaijan) and Natural Earth's 2022 Donetsk and Luhansk lines are left out. **Western Sahara** is the whole territory (the part Morocco controls is cut off Morocco along 27 deg 40' N, the line in the disputed-areas file; grey in UN mode). **Bosnia and Herzegovina**'s east border was moved out over the gap Natural Earth leaves for Republika Srpska (`fill_bosnia`). **Turkey** is called Tuerkiye (Türkiye).
 - **Nudges** only apply on the most zoomed-out levels: `nudge_zoom_levels` (default 2) in the map settings. Zoomed in further, circles are back at their real places (capitals: `nudge: [lat, lon]` next to the real `lat`/`lon`; region circles: `mkn` in the shapes file). The boxes never zoom, so their circles stay moved.

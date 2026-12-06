@@ -1,0 +1,26 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "As Guianas",
+  "blurb": "Encontre as cinco Guianas, entre o Orinoco e o Amazonas, suas capitais, bandeiras e línguas",
+  "regions": {
+    "Suriname": {
+      "name": "Suriname",
+      "language": "neerlandês"
+    },
+    "French Guiana": {
+      "name": "Guiana Francesa",
+      "language": "francês"
+    },
+    "Guyana": {
+      "language": "inglês"
+    },
+    "Guayana (Venezuela)": {
+      "name": "Guayana (Venezuela)",
+      "language": "espanhol"
+    },
+    "Amapá (Brazil)": {
+      "name": "Amapá (Brasil)",
+      "language": "português"
+    }
+  }
+}

@@ -30,13 +30,13 @@
     </div>
     <ul id="egMenuListPhysical" class="eg-menu-list"></ul>
   </section>
-  <!-- The maps of single countries: their own heading and count (menu/menu.js: a package's "menu": { "group": "countries" }) -->
+  <!-- The maps of single countries, by continent, each with its flag (menu/menu.js: a package's "menu": { "group": "countries" }) -->
   <section class="eg-menu-card" id="egMenuCountries" hidden>
     <div class="eg-menu-top">
       <h2 data-t="menu.countries_heading"></h2>
-      <span id="egMenuDoneCountries" class="eg-menu-done"></span>
     </div>
-    <ul id="egMenuListCountries" class="eg-menu-list"></ul>
+    <!-- a heading for each continent, each with its own list (menu/menu.js) -->
+    <div id="egMenuListCountries" class="eg-menu-conts"></div>
   </section>
   <!-- "Use it in your school": the kit fills this in (with the links from "edugame pages --repo") -->
   <section class="eg-menu-card eg-menu-get" data-eg="get"></section>
