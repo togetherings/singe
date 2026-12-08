@@ -11,6 +11,20 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **Menu buttons:** their text is at the top of the box, not in the middle (the game's map cards and the site's menu).
 - **World and Asia maps:** the Okinawa Islands are now the Ryukyu Islands, with the Amami Islands (which were part of Japan). The flag is still Okinawa Prefecture's, and the note says it does not cover the Amami Islands.
 - **Checks on EduGame Kit 0.4.0:** they run once per pull request (not twice), a newer push stops the older run, the 14 sets of maps are played in Kolibri in four jobs at once, a pull request that changes only some sets' maps plays only those, one that changes only documents skips the slow checks (Geodata too), and the first set is also played on the Kolibri Games games page. The browser test waits for the kit's test page to settle and fails on console warnings as well as errors. `lang/en.json` lists the names that keep their capitals (`_names`) and the writing style (`_style`); the README starts with links to play and download SINGE; `CLAUDE.md` has the rules for working on it.
+- **EduGame Kit 0.5.1:** the header's buttons are symbols (⌨ keys, ⓘ About, ⚙ Options), with a new **About** panel (what SINGE is, and where its maps, flags, and fonts come from, in English and French; the drafts show it in English for now) and a **text size** choice in Options. The README says "Download SINGE".
+- **Draft languages** are no longer marked where players choose a language ("Español", not "Español (borrador)"): their files still say they're drafts, for the people working on SINGE.
+- **Names that keep one form in each language** (`_names`, `docs/PLACES.md`): the British Isles, the United States, Sierra Leone, and the oceans, in French, Spanish, and Portuguese. The Spanish and Portuguese drafts write the game's name in sentence case, as French does ("Estudios de geografía"), and Spanish writes "islas Británicas". Keyboard keys are EduGame Kit's now.
+- **Spanish is Latin American** (as in EduGame Kit): Enter and Shift as Latin American keyboards print them.
+- **Portuguese for Portugal and Africa, and for Brazil:** `pt` stays as Portugal and the African countries write it
+  (the 1990 spelling agreement, "tu"), and a new draft, **Português (Brasil)** (`pt-BR`), has only what Brazil writes
+  differently: "você" forms, words like tela and arquivo, and about 70 place names (Quênia, Polônia, Irã, Moscou,
+  Caribe, Oceania ...). Devices set to Angolan or Mozambican Portuguese get `pt`; Brazilian ones get `pt-BR`. EduGame Kit's own words
+  (the header and its panels) follow the same split. The
+  Portuguese "Oceania" on the menu is "Oceânia" now, like the maps, and one hint used "você" where `pt` uses "tu".
+- **The save problem messages** no longer tell players to ask their teacher, in any language: Portuguese uses EduGame
+  Kit's own words now, and Spanish, Swahili, and Indonesian say "whoever looks after this device". The download
+  section is "Unduh SINGE" and "Pakua SINGE" in Indonesian and Swahili, not "use it in your school".
+- **The site's menu:** each map's circle or flag sits in the middle of its button (the text stays at the top), and a finished map's tick is on a darker green, easier to read.
 
 ## 0.7.0
 ### Physical geography in its own set of maps

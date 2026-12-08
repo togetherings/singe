@@ -3,6 +3,7 @@
     "name": "Français",
     "dir": "ltr"
   },
+  "_names": {"British Isles": "îles Britanniques", "United States": "États-Unis", "Atlantic": "Atlantique", "Pacific": "Pacifique", "Indian": "océan Indien"},
   "title": "SINGE : Études de géographie",
   "description": "Trouvez des régions, des capitales et des drapeaux sur des cartes.",
   "accuracy": "Précision",
@@ -346,5 +347,15 @@
   "menu.continent_africa": "Afrique",
   "menu.continent_oceania": "Océanie",
   "menu.continent_north_america": "Amérique du Nord",
-  "menu.continent_south_america": "Amérique du Sud"
+  "menu.continent_south_america": "Amérique du Sud",
+  "about": [
+    "SINGE apprend la géographie avec des cartes : trouve des pays, des régions, des capitales et des drapeaux, et les mers, les fleuves, les montagnes et d'autres éléments du monde.",
+    "Choisis une carte, puis un jeu. Apprendre montre chaque nom et chaque information, sans score ; les autres jeux te demandent de trouver des lieux et gardent ton meilleur résultat. Atteins l'objectif d'une carte pour la terminer."
+  ],
+  "credits": [
+    "Cartes : Natural Earth (domaine public), geoBoundaries, OCHA et le gouvernement de la Sierra Leone, les limites de l'Organisation hydrographique internationale (numérisées par Rainer Sieger), HydroSHEDS, Copernicus, RESOLVE Ecoregions, le National Snow and Ice Data Center et le modèle de plaques de Peter Bird.",
+    "Drapeaux : Flagpedia et Wikimedia Commons.",
+    "Polices pour le japonais, le coréen et le chinois : Noto Sans CJK. Le globe : d3-geo.",
+    "Chaque source, avec sa licence, est dans CREDITS.md, dans le code de SINGE."
+  ]
 }

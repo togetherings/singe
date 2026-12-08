@@ -12,24 +12,33 @@ text" and "Map text").
 | French | `fr` | Done | Everything |
 | Spanish | `es` | **Draft**, needs a review | The interface, the maps' names and descriptions, every place's name, and the capitals' names |
 | Portuguese | `pt` | **Draft**, needs a review | The same |
+| Portuguese (Brazil) | `pt-BR` | **Draft**, needs a review | Only what Brazil writes differently from `pt`: place names, a few words, and "você" for "tu" |
 | Swahili | `sw` | **Draft**, needs a review | The same |
 | Indonesian | `id` | **Draft**, needs a review | The same |
 
 **Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
-spoken across many countries, and so they could be tested before the notes are settled). Each says so where players
-choose a language ("Español (borrador)", "Kiswahili (rasimu)"...), and its files have `"_draft"` at the top.
+spoken across many countries, and so they could be tested before the notes are settled). Their files have `"_draft"` at the top,
+which marks them for the people working on SINGE (`edugame check` lists them); players see each language by its own
+name, with no mark (the owner's choice, 2026-12-07, with EduGame Kit 0.5.0).
 
-**Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, and the Learn pages'
-longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
+**Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, the About panel
+(`about` and `credits`), and the Learn pages' longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
 are added, so they will be translated once they are settled.
 
 **Questions for reviewers:**
 
-- **Spanish:** the draft aims at a neutral Spanish for Latin America and Spain. The keyboard words follow Spanish
-  keyboards (Mayús, Re Pág, Av Pág, Inicio, Fin); Latin American keyboards often print the English names.
-- **Portuguese:** the draft follows European Portuguese, as used in Angola, Mozambique, Guinea-Bissau, Cabo Verde,
-  and São Tomé and Príncipe ("ecrã", "ficheiro", "Moscovo"). A Brazilian Portuguese file (`pt-BR`) would only need
-  the words that differ.
+- **Spanish:** Latin American Spanish, as in EduGame Kit and the other games (the owner's choice, 2026-12-07); it's
+  understood in Spain and Equatorial Guinea too. The keys are named as Latin American keyboards print them (Shift,
+  Enter, Bloq Mayús, Re Pág, Av Pág, Inicio, Fin).
+- **Portuguese:** `pt` is Portuguese as Portugal and the African countries write it (Angola, Mozambique,
+  Guinea-Bissau, Cabo Verde, and São Tomé and Príncipe), following the 1990 spelling agreement, and addresses the
+  player as "tu". `pt-BR` has only what Brazil writes differently: "você" forms ("Encontre", "Clique"), words like
+  tela, arquivo, and rodada, and place names (Quênia, Polônia, Irã, Moscou, Caribe, Oceania). Everything else comes
+  from `pt`. More countries follow Portugal's spelling, and their devices (`pt-AO`, `pt-MZ` ...) get `pt` on their
+  own; Brazilian devices get `pt-BR` (the owner's choice, 2026-12-07, as in EduGame Kit). The 1990 agreement made the
+  spelling rules the same, but it keeps both forms where the countries say a word differently (Quénia and Quênia),
+  and it doesn't cover different words (Moscovo and Moscou). Angola and Mozambique haven't ratified it, so learners
+  there may know the older spelling. Check each place name against what schools teach.
 - **Swahili:** many place names follow common East African use (Marekani, Ufaransa, Uingereza). Check which names
   learners know, and the words for map features (hori for an estuary, rasi for a peninsula or cape).
 - **Indonesian:** names follow common Indonesian use (Amerika Serikat, Prancis, Tiongkok). "Wilayah" is used for the
@@ -43,6 +52,7 @@ You don't need to know how the game is built. Everything to review is in one spr
 |---|---|
 | Spanish | [docs/translations/es.csv](translations/es.csv) |
 | Portuguese | [docs/translations/pt.csv](translations/pt.csv) |
+| Portuguese (Brazil) | [docs/translations/pt-BR.csv](translations/pt-BR.csv) |
 | Swahili | [docs/translations/sw.csv](translations/sw.csv) |
 | Indonesian | [docs/translations/id.csv](translations/id.csv) |
 

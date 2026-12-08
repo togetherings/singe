@@ -1,0 +1,12 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "blurb": "Encontre os 50 estados, D.C. e 5 territórios",
+  "regions": {
+    "Mississippi": {
+      "name": "Mississippi"
+    },
+    "Hawaii": {
+      "name": "Havaí"
+    }
+  }
+}

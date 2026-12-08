@@ -1,0 +1,13 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "name": "Placas tectônicas",
+  "blurb": "Aprenda as placas em que se divide a camada externa da Terra e depois encontre-as no globo.",
+  "regions": {
+    "Caribbean Plate": {
+      "name": "Placa do Caribe"
+    }
+  },
+  "learn": {
+    "heading": "Escolha as placas"
+  }
+}

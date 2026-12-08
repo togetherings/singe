@@ -1,0 +1,26 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "regions": {
+    "Himalayas": {
+      "name": "Himalaia"
+    },
+    "Pyrenees": {
+      "name": "Pireneus"
+    },
+    "Mount Everest": {
+      "name": "Everest"
+    },
+    "Kilimanjaro": {
+      "name": "Kilimanjaro"
+    },
+    "Krakatoa": {
+      "name": "Krakatoa"
+    },
+    "Deccan Plateau": {
+      "name": "Planalto do Decã"
+    },
+    "Amazon Basin": {
+      "name": "Bacia Amazônica"
+    }
+  }
+}

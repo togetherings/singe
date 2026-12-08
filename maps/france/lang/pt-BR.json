@@ -1,0 +1,9 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "blurb": "Encontre as 18 regiões da França, incluindo as ultramarinas",
+  "regions": {
+    "Mayotte": {
+      "name": "Mayotte"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "blurb": "Sete continentes, ou seis, ou oito? Aprenda as formas de os contar e depois encontre-os no globo.",
+  "regions": {
+    "Oceania": {
+      "name": "Oceania"
+    },
+    "Caribbean": {
+      "name": "Caribe"
+    },
+    "Greenland": {
+      "name": "Groenlândia"
+    }
+  },
+  "learn": {
+    "heading": "Escolha os continentes",
+    "headings": {
+      "a": "A terra",
+      "b": "As pessoas",
+      "c": "Porque uns o contam e outros não"
+    },
+    "others_title": "Outras ideias de continentes, e porque não estão aqui",
+    "lane_names": [
+      "Eurásia",
+      "Europa e Ásia",
+      "Subcontinentes"
+    ]
+  },
+  "models": {
+    "13": {
+      "add": "Novo: Caribe"
+    },
+    "14": {
+      "add": "Novo: Groenlândia"
+    },
+    "15": {
+      "add": "Novo: Madagascar"
+    }
+  }
+}

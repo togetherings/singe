@@ -114,6 +114,24 @@ There is no single size rule for islands. Each one is chosen case by case, with 
   note mentions Greenland.
 - **Notes start with former names** (Burma, Ivory Coast), then other or planned capitals.
 
+## Names that keep one form in each language
+
+Some names appear in SINGE's own words (menu cards, scoreboards, package titles), not only on the maps. They're
+listed in `_names` in `lang/en.json` (groups: Game, Places, Oceans), with each language's form in its own
+`lang/<code>.json` (EduGame Kit's agreed names). `edugame check` then notes a translation that uses another form, and
+leaves their capitals alone. A name at the start of a label takes a capital there ("Îles Britanniques : régions").
+
+| English | French | Spanish | Portuguese | Why |
+|---|---|---|---|---|
+| Studies In Geography | (Études de géographie) | (Estudios de geografía) | (Estudos de geografia) | The game's name keeps its capitals in English, where they spell SINGE. Translated, it's a description in sentence case, as French already had it; the Spanish and Portuguese drafts had "Geografía", "Geografia", changed to match. |
+| British Isles | îles Britanniques | islas Británicas | Ilhas Britânicas | French and Spanish write the kind of place (îles, islas) with a small letter and the name with a capital, as their spelling rules do for islands, seas, and mountains. Portuguese usually capitalises both. |
+| United States | États-Unis | Estados Unidos | Estados Unidos | Each language's usual name. |
+| Sierra Leone | Sierra Leone | Sierra Leona | Serra Leoa | Each language's usual name (the same as SINGE's place names). |
+| Atlantic, Pacific, Indian | Atlantique, Pacifique, océan Indien | Atlántico, Pacífico, Índico | Atlântico, Pacífico, Índico | The oceans, in the Seas and coasts scoreboards ("Atlantic seas"). French names the Indian Ocean in full ("l'océan Indien"), as French usually does. |
+
+Portuguese is `pt`, as Portugal and the African countries write it; Brazilian Portuguese (`pt-BR`) writes these
+the same. Swahili and Indonesian aren't listed yet: their drafts use each language's usual names, and a reviewer can add them.
+
 ## Flags and capitals
 
 - **Flags are never drawn.** They are public-domain SVG files from Wikipedia (Wikimedia Commons), listed in

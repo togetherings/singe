@@ -1,6 +1,6 @@
 {
   "_language": {
-    "name": "Kiswahili (rasimu)",
+    "name": "Kiswahili",
     "dir": "ltr"
   },
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
@@ -338,7 +338,7 @@
   "kit.language": "Lugha",
   "kit.apply": "Tumia",
   "kit.back": "Rudi",
-  "kit.get_title": "Itumie shuleni kwako",
+  "kit.get_title": "Pakua {game}",
   "kit.get_download_link": "toleo jipya zaidi",
   "kit.get_kolibri": "**Kolibri**: ipakie kwenye chaneli katika Kolibri Studio",
   "kit.get_scorm": "**Moodle** na mifumo mingine ya kujifunzia: iongeze kama kifurushi cha SCORM",
@@ -351,7 +351,7 @@
   "kit.menu_more": "Zaidi zipo katika: {names}. Chagua lugha katika Chaguo.",
   "kit.save_problem_title": "Maendeleo yako hayakuweza kupakiwa",
   "kit.save_unreadable": "Maendeleo yako yaliyohifadhiwa yameharibika, kwa hiyo mchezo huu hauwezi kuyasoma. Yanahifadhiwa kama yalivyo hadi utakapochagua kuanza upya.",
-  "kit.save_newer": "Maendeleo yako yalihifadhiwa na toleo jipya zaidi la mchezo huu. Cheza kwenye kifaa chenye toleo jipya, au mwombe mwalimu wako auboreshe.",
+  "kit.save_newer": "Maendeleo yako yalihifadhiwa na toleo jipya zaidi la mchezo huu. Cheza kwenye kifaa chenye toleo jipya, au mwombe anayetunza kifaa hiki akisasishe.",
   "kit.save_play_without": "Cheza bila kuhifadhi",
   "kit.save_start_over": "Anza upya",
   "mode.countries": "Nchi",

@@ -1,6 +1,6 @@
 {
   "_language": {
-    "name": "Bahasa Indonesia (draf)",
+    "name": "Bahasa Indonesia",
     "dir": "ltr"
   },
   "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
@@ -335,7 +335,7 @@
   "kit.language": "Bahasa",
   "kit.apply": "Terapkan",
   "kit.back": "Kembali",
-  "kit.get_title": "Gunakan di sekolahmu",
+  "kit.get_title": "Unduh {game}",
   "kit.get_download_link": "rilis terbaru",
   "kit.get_kolibri": "**Kolibri**: unggah ke saluran di Kolibri Studio",
   "kit.get_scorm": "**Moodle** dan sistem belajar lain: tambahkan sebagai paket SCORM",
@@ -348,7 +348,7 @@
   "kit.menu_more": "Lainnya tersedia dalam: {names}. Pilih bahasa di Opsi.",
   "kit.save_problem_title": "Kemajuanmu tidak dapat dimuat",
   "kit.save_unreadable": "Kemajuan yang tersimpan rusak, jadi permainan ini tidak bisa membacanya. Datanya disimpan apa adanya sampai kamu memilih mulai dari awal.",
-  "kit.save_newer": "Kemajuanmu disimpan oleh versi permainan yang lebih baru. Mainkan di perangkat yang punya versi baru, atau minta gurumu untuk memperbaruinya.",
+  "kit.save_newer": "Kemajuanmu disimpan oleh versi permainan yang lebih baru. Mainkan di perangkat yang punya versi baru, atau minta orang yang mengurus perangkat ini untuk memperbaruinya.",
   "kit.save_play_without": "Main tanpa menyimpan",
   "kit.save_start_over": "Mulai dari awal",
   "mode.countries": "Negara",

@@ -4,6 +4,8 @@
     "dir": "ltr"
   },
   "_notes": {
+    "about": "The About panel (ⓘ in the header): what SINGE is, in a few short paragraphs.",
+    "credits": "The About panel: where the maps, flags, and fonts come from. Keep the names of sources as they are.",
     "title": "The game's name, in the header and on every platform.",
     "fullscreen.enter": "Header button",
     "menu.practice_hint": "Under the Learn button (Learn: the map with every name and fact, no score)",
@@ -30,7 +32,7 @@
     "package.europe": "The names of the zips of maps, shown in Kolibri.",
     "kit.menu": "On the website only: the link at the start of the header back to the page listing the sets of maps (the kit's word, \"Menu\" by default). Not the game's own map menu.",
     "kit.menu_heading": "On the website only: the heading of that page.",
-    "kit.get_download": "On the website only, under \"Use it in your school\". {link} is the words \"latest release\" (the kit's), linked.",
+    "kit.get_download": "On the website only, under \"Download SINGE\". {link} is the words \"latest release\" (the kit's), linked.",
     "keys.map": "Read by screen readers when the map has the keyboard.",
     "keys.hint": "Shown for a few seconds at the bottom of the screen the first time a key is used in a game.",
     "keys.unknown": "Read by screen readers for a highlighted place the learner hasn't found (its name would give the answer away).",
@@ -59,8 +61,8 @@
     "feedback.within": "A region inside a bigger place (Kantō, in Honshu) was clicked when the bigger place was asked for: not a mistake.",
     "menu.continent_europe": "On the website only: the headings of the continents in the card of country maps (also continent_asia, _africa, _oceania, _north_america, _south_america)."
   },
-  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals: list them in _names, and edugame check won't mention them.",
-  "_names": ["Studies In Geography", "Sierra Leone", "British Isles", "United States", "Page Up", "Page Down", "Space", "Home", "End", "Tab", "Shift", "Arrows"],
+  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals and have one agreed name in each language: list them in _names, in groups (EduGame Kit's docs/LANGUAGES.md, \"Names\"). Keyboard keys are the kit's.",
+  "_names": {"Game": ["Studies In Geography"], "Places": ["Sierra Leone", "British Isles", "United States"], "Oceans": ["Atlantic", "Pacific", "Indian"]},
   "title": "SINGE: Studies In Geography",
   "description": "Find regions, capitals, and flags on maps.",
   "accuracy": "Accuracy",
@@ -404,5 +406,15 @@
   "menu.continent_africa": "Africa",
   "menu.continent_oceania": "Oceania",
   "menu.continent_north_america": "North America",
-  "menu.continent_south_america": "South America"
+  "menu.continent_south_america": "South America",
+  "about": [
+    "SINGE teaches geography with maps: find countries, regions, capitals, and flags, and the seas, rivers, mountains, and other features of the world.",
+    "Choose a map, then a game. Learn shows every name and fact with no score; the other games ask you to find places, and keep your best result. Reach the goal on a map to mark it done."
+  ],
+  "credits": [
+    "Maps: Natural Earth (public domain), geoBoundaries, OCHA and the Government of Sierra Leone, the International Hydrographic Organization's limits (digitized by Rainer Sieger), HydroSHEDS, Copernicus, RESOLVE Ecoregions, the National Snow and Ice Data Center, and Peter Bird's plate model.",
+    "Flags: Flagpedia and Wikimedia Commons.",
+    "Fonts for Japanese, Korean, and Chinese: Noto Sans CJK. The globe: d3-geo.",
+    "Every source, with its licence, is in CREDITS.md in SINGE's code."
+  ]
 }
