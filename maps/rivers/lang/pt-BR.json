@@ -1,0 +1,22 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "blurb": "Os grandes rios, lagos e represas do mundo, e as suas famosas cataratas, deltas e zonas úmidas.",
+  "regions": {
+    "Mississippi–Missouri": {
+      "name": "Mississippi–Missouri"
+    },
+    "Kuybyshev Reservoir": {
+      "name": "Reservatório de Kuibyshev"
+    },
+    "Mississippi Delta": {
+      "name": "Delta do Mississippi"
+    }
+  },
+  "models": {
+    "wet": {
+      "title": "Cataratas, deltas e zonas úmidas",
+      "short": "cataratas, deltas e zonas úmidas",
+      "add": "Cataratas, deltas e zonas úmidas"
+    }
+  }
+}

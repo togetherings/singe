@@ -614,6 +614,7 @@ def check_drafts(context):
     base = "http://127.0.0.1:%d/" % server.server_address[1]
     try:
         for code, first, back in [("es", "Sierra Leona: distritos", "Volver"), ("pt", "Serra Leoa: distritos", "Voltar"),
+                                  ("pt-BR", "Serra Leoa: distritos", "Voltar"),
                                   ("sw", "Sierra Leone: wilaya", "Rudi"), ("id", "Sierra Leone: distrik", "Kembali")]:
             page = context.new_page()
             game = open_local(page, base)
@@ -622,6 +623,9 @@ def check_drafts(context):
             game.locator(".eg-card label[lang=%s]" % code).click()
             game.locator(".eg-card .eg-primary").click()
             game.locator(".mapCard h3", has_text=first).wait_for()
+            if code.startswith("pt"):       # pt-BR: only what Brazil writes differently ("Encontre"), the rest from pt
+                card = game.locator(".mapCard").first.inner_text()
+                assert ("Encontre os 18" in card) == (code == "pt-BR") and "18 distritos" in card, (code, card)
             game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()
             game.locator("#backBtn:has-text('%s')" % back).wait_for()
             page.close()

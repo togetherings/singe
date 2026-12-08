@@ -1,0 +1,145 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "regions": {
+    "Armenia": {
+      "name": "Armênia",
+      "capital": "Erevan"
+    },
+    "Benin": {
+      "name": "Benin"
+    },
+    "Bangladesh": {
+      "name": "Bangladesh"
+    },
+    "Bahrain": {
+      "name": "Bahrein"
+    },
+    "Belarus": {
+      "capital": "Minsk"
+    },
+    "Bhutan": {
+      "capital": "Thimphu"
+    },
+    "Cayman Islands": {
+      "name": "Ilhas Cayman"
+    },
+    "Denmark": {
+      "capital": "Copenhague"
+    },
+    "Estonia": {
+      "name": "Estônia",
+      "capital": "Tallinn"
+    },
+    "Finland": {
+      "capital": "Helsinque"
+    },
+    "Faroe Islands": {
+      "name": "Ilhas Feroe"
+    },
+    "Greenland": {
+      "name": "Groenlândia"
+    },
+    "Croatia": {
+      "capital": "Zagreb"
+    },
+    "Iran": {
+      "name": "Irã",
+      "capital": "Teerã"
+    },
+    "Iraq": {
+      "capital": "Bagdá"
+    },
+    "Iceland": {
+      "capital": "Reykjavík"
+    },
+    "Kenya": {
+      "name": "Quênia"
+    },
+    "Kyrgyzstan": {
+      "capital": "Bishkek"
+    },
+    "Kiribati": {
+      "name": "Kiribati"
+    },
+    "Kuwait": {
+      "name": "Kuwait"
+    },
+    "Latvia": {
+      "name": "Letônia"
+    },
+    "Monaco": {
+      "name": "Mônaco",
+      "capital": "Mônaco"
+    },
+    "North Macedonia": {
+      "name": "Macedônia do Norte"
+    },
+    "Malta": {
+      "capital": "Valletta"
+    },
+    "Mongolia": {
+      "capital": "Ulan Bator"
+    },
+    "Mauritius": {
+      "name": "Maurício"
+    },
+    "Malawi": {
+      "name": "Malawi"
+    },
+    "New Caledonia": {
+      "name": "Nova Caledônia"
+    },
+    "Pakistan": {
+      "capital": "Islamabad"
+    },
+    "Poland": {
+      "name": "Polônia"
+    },
+    "Romania": {
+      "name": "Romênia"
+    },
+    "Russia": {
+      "capital": "Moscou"
+    },
+    "Western Sahara": {
+      "name": "Saara Ocidental"
+    },
+    "Slovenia": {
+      "name": "Eslovênia"
+    },
+    "Seychelles": {
+      "name": "Seychelles"
+    },
+    "Tajikistan": {
+      "name": "Tadjiquistão"
+    },
+    "Turkmenistan": {
+      "name": "Turcomenistão"
+    },
+    "Uzbekistan": {
+      "name": "Uzbequistão",
+      "capital": "Tashkent"
+    },
+    "Vietnam": {
+      "name": "Vietnã"
+    },
+    "Yemen": {
+      "name": "Iêmen"
+    },
+    "Zimbabwe": {
+      "name": "Zimbábue"
+    },
+    "Mayotte": {
+      "name": "Mayotte"
+    },
+    "Tokelau": {
+      "name": "Tokelau"
+    },
+    "Melilla": {
+      "name": "Melilla"
+    },
+    "Hawaii": {
+      "name": "Havaí"
+    }
+  }
+}

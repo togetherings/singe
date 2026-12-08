@@ -1,0 +1,23 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "regions": {
+    "Caribbean Sea": {
+      "name": "Mar do Caribe"
+    },
+    "Sumatra": {
+      "name": "Sumatra"
+    },
+    "Madagascar": {
+      "name": "Madagascar"
+    },
+    "Mindanao": {
+      "name": "Mindanao"
+    },
+    "Greenland": {
+      "name": "Groenlândia"
+    },
+    "New Caledonia Barrier Reef": {
+      "name": "Barreira de coral da Nova Caledônia"
+    }
+  }
+}

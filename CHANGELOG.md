@@ -14,6 +14,15 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **EduGame Kit 0.5.0:** the header's buttons are symbols (⌨ keys, ⓘ About, ⚙ Options), with a new **About** panel (what SINGE is, and where its maps, flags, and fonts come from, in English and French; the drafts show it in English for now) and a **text size** choice in Options. The README says "Download SINGE".
 - **Draft languages** are no longer marked where players choose a language ("Español", not "Español (borrador)"): their files still say they're drafts, for the people working on SINGE.
 - **Names that keep one form in each language** (`_names`, `docs/PLACES.md`): the British Isles, the United States, Sierra Leone, and the oceans, in French, Spanish, and Portuguese. The Spanish and Portuguese drafts write the game's name in sentence case, as French does ("Estudios de geografía"), and Spanish writes "islas Británicas". Keyboard keys are EduGame Kit's now.
+- **Spanish is Latin American** (as in EduGame Kit): Enter and Shift as Latin American keyboards print them.
+- **Portuguese for Portugal and Africa, and for Brazil:** `pt` stays as Portugal and the African countries write it
+  (the 1990 spelling agreement, "tu"), and a new draft, **Português (Brasil)** (`pt-BR`), has only what Brazil writes
+  differently: "você" forms, words like tela and arquivo, and about 70 place names (Quênia, Polônia, Irã, Moscou,
+  Caribe, Oceania ...). Devices set to Angolan or Mozambican Portuguese get `pt`; Brazilian ones get `pt-BR`. The
+  Portuguese "Oceania" on the menu is "Oceânia" now, like the maps, and one hint used "você" where `pt` uses "tu".
+- **The save problem messages** no longer tell players to ask their teacher, in any language: Portuguese uses EduGame
+  Kit's own words now, and Spanish, Swahili, and Indonesian say "whoever looks after this device". The download
+  section is "Unduh SINGE" and "Pakua SINGE" in Indonesian and Swahili, not "use it in your school".
 - **The site's menu:** each map's circle or flag sits in the middle of its button (the text stays at the top), and a finished map's tick is on a darker green, easier to read.
 
 ## 0.7.0

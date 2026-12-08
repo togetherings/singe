@@ -1,0 +1,44 @@
+{
+  "_draft": "A draft, made without a native speaker: it needs a review before it is used with learners. docs/LANGUAGES.md says how to review it.",
+  "regions": {
+    "Tropical rainforest": {
+      "name": "Floresta tropical úmida"
+    },
+    "Mediterranean woodland and scrub": {
+      "name": "Floresta e matagal mediterrâneos"
+    },
+    "Mangroves": {
+      "name": "Manguezais"
+    },
+    "Kalahari": {
+      "name": "Kalahari"
+    },
+    "Namib": {
+      "name": "Namib"
+    },
+    "Patagonian Desert": {
+      "name": "Deserto da Patagônia"
+    },
+    "Karakum": {
+      "name": "Karakum"
+    },
+    "Amazon rainforest": {
+      "name": "Floresta Amazônica"
+    },
+    "Madagascar rainforest": {
+      "name": "Floresta úmida de Madagascar"
+    },
+    "Pacific temperate rainforest": {
+      "name": "Floresta temperada úmida do Pacífico"
+    },
+    "Canadian boreal forest": {
+      "name": "Floresta boreal canadense"
+    },
+    "Greenland Ice Sheet": {
+      "name": "Manto de gelo da Groenlândia"
+    },
+    "Southern Patagonian Ice Field": {
+      "name": "Campo de Gelo Patagônico Sul"
+    }
+  }
+}

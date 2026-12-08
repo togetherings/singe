@@ -129,7 +129,8 @@ leaves their capitals alone. A name at the start of a label takes a capital ther
 | Sierra Leone | Sierra Leone | Sierra Leona | Serra Leoa | Each language's usual name (the same as SINGE's place names). |
 | Atlantic, Pacific, Indian | Atlantique, Pacifique, océan Indien | Atlántico, Pacífico, Índico | Atlântico, Pacífico, Índico | The oceans, in the Seas and coasts scoreboards ("Atlantic seas"). French names the Indian Ocean in full ("l'océan Indien"), as French usually does. |
 
-Swahili and Indonesian aren't listed yet: their drafts use each language's usual names, and a reviewer can add them.
+Portuguese is `pt`, as Portugal and the African countries write it; Brazilian Portuguese (`pt-BR`) writes these
+the same. Swahili and Indonesian aren't listed yet: their drafts use each language's usual names, and a reviewer can add them.
 
 ## Flags and capitals
 
