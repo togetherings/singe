@@ -26,7 +26,8 @@
     "tests/*",
     "build/*",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "CLAUDE.md"
   ],
   "scoring": {
     "fields": [
@@ -1086,8 +1087,7 @@
       "page": "menu.html",
       "files": [
         "menu/*"
-      ],
-      "offline": "all-maps"
+      ]
     }
   }
 }

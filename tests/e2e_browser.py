@@ -87,6 +87,15 @@ ASIA_MAPS = [(9, [26, 30, 92, 62]), (5, None), (11, None), (8, None), (17, None)
              (72, [26, -13.5, 150, 62])]
 
 
+def open_local(page, base):
+    """The test page with the game as a website (RACHEL, Kiwix: saves in the browser), once the test page has
+    settled: each of its controls reopens the game, so a click straight after could land in a page on its way out."""
+    page.goto(base)
+    page.select_option("#mode", "local")
+    page.locator("body[data-game=open]").wait_for(state="attached")
+    return page.frame_locator("#game")
+
+
 def check(browser, package, shots):
     server = cli.make_preview_server(ROOT, 0, package=package)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -94,9 +103,7 @@ def check(browser, package, shots):
     english, french = PACKAGES[package]
     try:
         page = browser.new_page()
-        page.goto(base)
-        page.select_option("#mode", "local")
-        game = page.frame_locator("#game")
+        game = open_local(page, base)
         game.locator(".mapCard").first.wait_for()
         assert [t.strip() for t in game.locator(".mapCard h3").all_inner_texts()] == english
         assert game.locator("#menu h2").inner_text() == TITLES[package][0]
@@ -609,9 +616,7 @@ def check_drafts(context):
         for code, first, back in [("es", "Sierra Leona: distritos", "Volver"), ("pt", "Serra Leoa: distritos", "Voltar"),
                                   ("sw", "Sierra Leone: wilaya", "Rudi"), ("id", "Sierra Leone: distrik", "Kembali")]:
             page = context.new_page()
-            page.goto(base)
-            page.select_option("#mode", "local")
-            game = page.frame_locator("#game")
+            game = open_local(page, base)
             game.locator(".mapCard").first.wait_for()
             game.locator(".eg-options-button").click()
             game.locator(".eg-card label[lang=%s]" % code).click()
@@ -633,11 +638,8 @@ def check_tries_and_label(browser, errors):
     try:
         phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         page = phone.new_page()
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.on("console", lambda m: m.type == "error" and errors.append(m.text))
-        page.goto(base)
-        page.select_option("#mode", "local")
-        game = page.frame_locator("#game")
+        testing.watch(page, errors)
+        game = open_local(page, base)
         game.locator(".mapCard").first.locator(".modeBtn").nth(1).evaluate("b => b.click()")   # Sierra Leone, Regions
         game.locator("#prompt:not(:empty)").wait_for()
         frame = page.frames[1]
@@ -685,11 +687,8 @@ def check_keyboard(browser, errors, shots):
     try:
         context = browser.new_context(viewport={"width": 1200, "height": 900})
         page = context.new_page()
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.on("console", lambda m: m.type == "error" and errors.append(m.text))
-        page.goto(base)
-        page.select_option("#mode", "local")
-        game = page.frame_locator("#game")
+        testing.watch(page, errors)
+        game = open_local(page, base)
         game.locator(".mapCard").first.locator(".modeBtn").nth(1).click()          # Sierra Leone, Regions
         game.locator("#prompt:not(:empty)").wait_for()
         frame = page.frames[1]
@@ -806,7 +805,7 @@ def check_site(browser, shots):
         world = page.locator("#egMenuList li.wide")                       # the World takes both columns
         assert world.count() == 1 and "World countries" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
-        assert "singe-all-maps-" in page.locator(".eg-menu-get").inner_text()
+        assert "singe-standalone-" in page.locator(".eg-menu-get").inner_text()
         assert page.locator(".eg-menu-link").count() == 0                # no link to the menu on the menu
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu.png"), full_page=True)
@@ -856,8 +855,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         context = browser.new_context(viewport={"width": 1200, "height": 900})
-        context.on("page", lambda pg: (pg.on("pageerror", lambda e: errors.append(str(e))),
-                                       pg.on("console", lambda m: m.type == "error" and errors.append(m.text))))
+        testing.watch(context, errors)      # page errors, console errors and warnings (not the test page's sandbox one)
         for package in PACKAGES:
             check(context, package, args.screenshots)
         check_drafts(context)

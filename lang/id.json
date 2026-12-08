@@ -340,7 +340,7 @@
   "kit.get_kolibri": "**Kolibri**: unggah ke saluran di Kolibri Studio",
   "kit.get_scorm": "**Moodle** dan sistem belajar lain: tambahkan sebagai paket SCORM",
   "kit.get_rachel": "**RACHEL**: ekstrak ke folder modul",
-  "kit.get_offline": "Untuk memakainya di komputer tanpa internet, unduh {file}, ekstrak, lalu buka index.html.",
+  "kit.get_standalone": "Untuk memakainya di komputer tanpa internet, unduh {file}, ekstrak, lalu buka index.html.",
   "kit.get_code": "{link} ada di GitHub.",
   "kit.get_code_link": "Kode {game}",
   "kit.menu_done": "{n} dari {total} selesai",

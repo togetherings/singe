@@ -10,6 +10,7 @@ SINGE uses `major.minor.patch` version numbers. Builds made before versioning (v
 - **The site's Country maps card:** grouped by continent, each with a heading; each map shows its flag in place of a number; no "x of y done"; a continent with one map has it across both columns.
 - **Menu buttons:** their text is at the top of the box, not in the middle (the game's map cards and the site's menu).
 - **World and Asia maps:** the Okinawa Islands are now the Ryukyu Islands, with the Amami Islands (which were part of Japan). The flag is still Okinawa Prefecture's, and the note says it does not cover the Amami Islands.
+- **Checks on EduGame Kit 0.4.0:** they run once per pull request (not twice), a newer push stops the older run, the 14 sets of maps are played in Kolibri in four jobs at once, a pull request that changes only some sets' maps plays only those, one that changes only documents skips the slow checks (Geodata too), and the first set is also played on the Kolibri Games games page. The browser test waits for the kit's test page to settle and fails on console warnings as well as errors. `lang/en.json` lists the names that keep their capitals (`_names`) and the writing style (`_style`); the README starts with links to play and download SINGE; `CLAUDE.md` has the rules for working on it.
 
 ## 0.7.0
 ### Physical geography in its own set of maps

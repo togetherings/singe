@@ -2,9 +2,14 @@
 __pycache__/
 *.pyc
 
-# Release builds
+# Release builds, the site, and test screenshots
 *.zip
 dist/
+bundles/
+_site/
+screenshots/
+kolibri-screenshots/
+games-page-screenshots/
 # ...but keep the published data packages
 !data/**/*.zip
 
