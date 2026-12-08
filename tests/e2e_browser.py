@@ -743,7 +743,7 @@ def check_keyboard(browser, errors, shots):
             frame.evaluate("EduGame.openKeys()")
             page.screenshot(path=os.path.join(shots, "keyboard-keys.png"))
             frame.evaluate("EduGame.closeKeys()")
-        assert frame.locator(".eg-header .eg-keys-button + .eg-options-button").count() == 1   # ⌨ beside Options
+        assert frame.locator(".eg-header .eg-keys-button + .eg-about-button + .eg-options-button").count() == 1   # ⌨ ⓘ ⚙
         assert not frame.locator("#game").get_attribute("class")
         page.keyboard.press("Escape")                                               # ...then back to the menu
         frame.locator("#menu:not(.hidden)").wait_for()
