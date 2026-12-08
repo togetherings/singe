@@ -16,17 +16,19 @@ text" and "Map text").
 | Indonesian | `id` | **Draft**, needs a review | The same |
 
 **Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
-spoken across many countries, and so they could be tested before the notes are settled). Each says so where players
-choose a language ("Español (borrador)", "Kiswahili (rasimu)"...), and its files have `"_draft"` at the top.
+spoken across many countries, and so they could be tested before the notes are settled). Their files have `"_draft"` at the top,
+which marks them for the people working on SINGE (`edugame check` lists them); players see each language by its own
+name, with no mark (the owner's choice, 2026-12-07, with EduGame Kit 0.5.0).
 
-**Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, and the Learn pages'
-longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
+**Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, the About panel
+(`about` and `credits`), and the Learn pages' longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
 are added, so they will be translated once they are settled.
 
 **Questions for reviewers:**
 
 - **Spanish:** the draft aims at a neutral Spanish for Latin America and Spain. The keyboard words follow Spanish
-  keyboards (Mayús, Re Pág, Av Pág, Inicio, Fin); Latin American keyboards often print the English names.
+  keyboards (Mayús, Re Pág, Av Pág, Inicio, Fin); Latin American keyboards often print the English names (Shift,
+  Enter), which EduGame Kit uses for Spanish.
 - **Portuguese:** the draft follows European Portuguese, as used in Angola, Mozambique, Guinea-Bissau, Cabo Verde,
   and São Tomé and Príncipe ("ecrã", "ficheiro", "Moscovo"). A Brazilian Portuguese file (`pt-BR`) would only need
   the words that differ.

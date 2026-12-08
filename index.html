@@ -99,7 +99,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--sea); color: var(--text);
-         font: 16px/1.5 Georgia, "Times New Roman", serif; }
+         font: 1rem/1.5 Georgia, "Times New Roman", serif; }
   body.wide { --pageW: 1200px; }
   .hidden { display: none; }
   /* text is hidden for a moment while the language files load, so it never flashes in the wrong language */
@@ -111,16 +111,16 @@
 
   /* ---------- The kit's header (Options; on the website, the link to the sets of maps) and Options panel ----------
      The same buttons as the rest of the game: an outline in the border colour, teal on hover. */
-  .eg-header .eg-options-button, .eg-header .eg-keys-button, .eg-header .eg-menu-link, .eg-card .eg-actions button, .eg-keys .eg-keys-close {
+  .eg-header .eg-options-button, .eg-header .eg-keys-button, .eg-header .eg-about-button, .eg-header .eg-menu-link, .eg-card .eg-actions button, .eg-keys .eg-keys-close {
     font: inherit; border: 2px solid var(--line); background: var(--card); color: var(--text); border-radius: 6px; }
   .eg-header .eg-options-button:hover, .eg-header .eg-options-button:focus-visible,
-  .eg-header .eg-keys-button:hover, .eg-header .eg-keys-button:focus-visible, .eg-keys .eg-keys-close:hover, .eg-keys .eg-keys-close:focus-visible,
+  .eg-header .eg-keys-button:hover, .eg-header .eg-keys-button:focus-visible, .eg-header .eg-about-button:hover, .eg-header .eg-about-button:focus-visible, .eg-keys .eg-keys-close:hover, .eg-keys .eg-keys-close:focus-visible,
   .eg-header .eg-menu-link:hover, .eg-header .eg-menu-link:focus-visible,
   .eg-card .eg-actions button:hover, .eg-card .eg-actions button:focus-visible { background: var(--accent); color: #fff; outline: none; }
   .eg-card .eg-actions .eg-primary { background: var(--accent); color: #fff; }
   .eg-card .eg-actions .eg-primary:hover, .eg-card .eg-actions .eg-primary:focus-visible { background: var(--accent-strong); }
   html .eg-overlay .eg-card, html[data-theme=dark] .eg-overlay .eg-card { background: var(--card); color: var(--text); border: 2px solid var(--line); border-radius: 8px;
-           font: 16px/1.45 Georgia, "Times New Roman", serif; }
+           font: 1rem/1.45 Georgia, "Times New Roman", serif; }
   .eg-overlay .eg-card fieldset { border-color: var(--line); }
   .eg-overlay .eg-card label { border-radius: 6px; padding-left: 6px; padding-right: 6px; }
   .eg-card label:hover, .eg-card label:focus-within { background: var(--accent-tint); }

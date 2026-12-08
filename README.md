@@ -1,6 +1,6 @@
 # SINGE – Studies In Geography
 
-**[Play it](https://togetherings.github.io/singe/)** · [Download it for your school](https://github.com/togetherings/singe/releases/latest)
+**[Play it](https://togetherings.github.io/singe/)** · [Download SINGE](https://github.com/togetherings/singe/releases/latest)
 
 A map game where you click the correct location of countries, capitals, and flags. It is plain HTML, CSS, and JavaScript (the globe maps use two small parts of D3, in `js/vendor/`), works offline, and is built to run inside the [Kolibri](https://learningequality.org/kolibri/) Offline Learning Platform as an HTML5 app. It is a *Scored Game* made with [EduGame Kit](https://github.com/togetherings/edugame-kit), so it works with the [Kolibri Games](https://github.com/togetherings/kolibri-games) plugin's scoreboards. Scores are saved through SCORM 1.2 in Kolibri (and in the browser when played elsewhere).
 
