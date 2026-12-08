@@ -624,8 +624,8 @@ def check_drafts(context):
             game.locator(".eg-card .eg-primary").click()
             game.locator(".mapCard h3", has_text=first).wait_for()
             if code.startswith("pt"):       # pt-BR: only what Brazil writes differently ("Encontre"), the rest from pt
-                card = game.locator(".mapCard").first.inner_text()
-                assert ("Encontre os 18" in card) == (code == "pt-BR") and "18 distritos" in card, (code, card)
+                # (the same map name in both: wait for the words that differ, as the page before was in pt)
+                game.locator(".mapCard", has_text="Encontre os 18" if code == "pt-BR" else "Encontra os 18").first.wait_for()
             game.locator(".mapCard:has(.modes) .modeBtn").nth(1).click()
             game.locator("#backBtn:has-text('%s')" % back).wait_for()
             page.close()
