@@ -1,5 +1,5 @@
 """
-Play steps for EduGame Kit's real-Kolibri test (the "Real Kolibri" job in
+Play steps for Edugame Kit's real-Kolibri test (the "Real Kolibri" job in
 .github/workflows/build.yml; on your own computer: edugame kolibri-test .).
 
 The kit sets up a throwaway Kolibri, adds each package's zip (every package in edugame.json) to a channel of

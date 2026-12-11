@@ -118,7 +118,7 @@ There is no single size rule for islands. Each one is chosen case by case, with 
 
 Some names appear in SINGE's own words (menu cards, scoreboards, package titles), not only on the maps. They're
 listed in `_names` in `lang/en.json` (groups: Game, Places, Oceans), with each language's form in its own
-`lang/<code>.json` (EduGame Kit's agreed names). `edugame check` then notes a translation that uses another form, and
+`lang/<code>.json` (Edugame Kit's agreed names). `edugame check` then notes a translation that uses another form, and
 leaves their capitals alone. A name at the start of a label takes a capital there ("Îles Britanniques : régions").
 
 | English | French | Spanish | Portuguese | Why |

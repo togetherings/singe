@@ -1,5 +1,5 @@
 """
-Plays SINGE in Chromium on the EduGame Kit's test page, for each package:
+Plays SINGE in Chromium on Edugame Kit's test page, for each package:
 the menu lists the package's maps, Options switches to French (map names too),
 and a game starts. Then the website (edugame pages): the kit's menu lists the
 sets of maps, a counted round ticks its set, and the menu is in French too.
@@ -7,7 +7,7 @@ Fails on any error in the browser's console.
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
 """
 import argparse
 import functools

@@ -61,7 +61,7 @@
     "feedback.within": "A region inside a bigger place (Kantō, in Honshu) was clicked when the bigger place was asked for: not a mistake.",
     "menu.continent_europe": "On the website only: the headings of the continents in the card of country maps (also continent_asia, _africa, _oceania, _north_america, _south_america)."
   },
-  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals and have one agreed name in each language: list them in _names, in groups (EduGame Kit's docs/LANGUAGES.md, \"Names\"). Keyboard keys are the kit's.",
+  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals and have one agreed name in each language: list them in _names, in groups (Edugame Kit's docs/LANGUAGES.md, \"Names\"). Keyboard keys are the kit's.",
   "_names": {"Game": ["Studies In Geography"], "Places": ["Sierra Leone", "British Isles", "United States"], "Oceans": ["Atlantic", "Pacific", "Indian"]},
   "title": "SINGE: Studies In Geography",
   "description": "Find regions, capitals, and flags on maps.",

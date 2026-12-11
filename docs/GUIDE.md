@@ -2,7 +2,7 @@
 
 Version 0.4.0 (see ../CHANGELOG.md). Older notes below that say v023 or v024 refer to builds made before version numbers (now 0.1.0).
 
-SINGE is a Scored Game made with [EduGame Kit](https://github.com/togetherings/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
+SINGE is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
 
 ## Folder layout
 Three kinds of material, each in its own place: words in `lang/`, content (the maps) in `maps/`, and settings in `config.js` and `edugame.json`.
@@ -27,9 +27,9 @@ Three kinds of material, each in its own place: words in `lang/`, content (the m
 The kit builds `edugame.js`, `kolibri-game.json` and the rest into each zip, so don't add those here. `tools/`, `docs/`, `data/`, `tests/`, and the notes are left out of the zips (`exclude` in `edugame.json`).
 
 ## Options
-The kit puts a header at the top of the page: the game's title (the package's, like "Studies In Geography: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Kolibri Games games page, which shows the title already, the header has only the button.
+The kit puts a header at the top of the page: the game's title (the package's, like "Studies In Geography: France"), and an **Options** button. Its panel has Appearance (Light, Dark, or Auto: follows the device) and Language (each language written in itself). The appearance shows straight away; the language changes on Apply. On the Edugame Hub games page, which shows the title already, the header has only the button.
 
-The appearance is kept on the device. The language is kept in the learner's save, so it follows them in Kolibri. A learner who hasn't chosen gets Kolibri's language (on the Kolibri Games games page), then the browser's, then English. `"options": {"theme": "light"}` in `edugame.json` sets the appearance a new user starts with.
+The appearance is kept on the device. The language is kept in the learner's save, so it follows them in Kolibri. A learner who hasn't chosen gets Kolibri's language (on the Edugame Hub games page), then the browser's, then English. `"options": {"theme": "light"}` in `edugame.json` sets the appearance a new user starts with.
 
 **Colours** (`index.html`, top): contrast only where it matters. Text is 4.5:1 or more on its background; borders (black in light, white in dark), answered places against unanswered land, and the pointer outline are 3:1 or more; the page and sea, places not in the game, lakes, and boxes are calm and don't need contrast. Answers: first try green, a later try yellow, needed the hint vermillion (Okabe-Ito and Paul Tol colour-blind-safe palettes), which differ in lightness too, so they stay apart with colour blindness (checked with simulations). The light theme's yellow is under 3:1 on white land: a real yellow can't be darker. Capitals mode shows countries in the plain land colour.
 
@@ -91,7 +91,7 @@ that have a goal. The helper adds a round below the goal to "times played" once 
 played before that are kept in SINGE's own save (`EduGame.save`: `{"p": {board: rounds}, "m": {...}}`, js/game.js
 section 1), so nothing is lost.
 
-Saved per board in SCORM `suspend_data` by EduGame Kit's helper: `{"_v":1,"sierra_leone":[best accuracy, best time (s), times played]}`. Board ids are the map id (Regions), `<id>_capitals`, and `<id>_flags`; never change a map's id once people have played it.
+Saved per board in SCORM `suspend_data` by Edugame Kit's helper: `{"_v":1,"sierra_leone":[best accuracy, best time (s), times played]}`. Board ids are the map id (Regions), `<id>_capitals`, and `<id>_flags`; never change a map's id once people have played it.
 
 **0.3.0 change.** A round now counts (is kept, and sets SCORM "passed") when its accuracy reaches that mode's goal; a goal of 0 means every round counts. Before 0.3.0, "passed" needed every goal in every map to be met. A round below the goal still adds to "times played" but does not replace the best result.
 
