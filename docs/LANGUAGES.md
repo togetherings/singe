@@ -1,6 +1,6 @@
 # Languages
 
-SINGE is written in English, and every map is in French too. This page lists the other languages: the drafts
+Singe Maps is written in English, and every map is in French too. This page lists the other languages: the drafts
 waiting for a review, and the ones planned. How the language files work is in [GUIDE.md](GUIDE.md) ("Interface
 text" and "Map text").
 
@@ -18,7 +18,7 @@ text" and "Map text").
 
 **Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
 spoken across many countries, and so they could be tested before the notes are settled). Their files have `"_draft"` at the top,
-which marks them for the people working on SINGE (`edugame check` lists them); players see each language by its own
+which marks them for the people working on Singe Maps (`edugame check` lists them); players see each language by its own
 name, with no mark (the owner's choice, 2026-12-07, with Edugame Kit 0.5.0).
 
 **Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, the About panel

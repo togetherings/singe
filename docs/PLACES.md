@@ -1,6 +1,6 @@
 # Which places are on the maps, and why
 
-This page explains the rules SINGE uses to choose the places on its maps, and why we chose them. If you want to
+This page explains the rules Singe Maps uses to choose the places on its maps, and why we chose them. If you want to
 add or remove a place, check it against these rules first, and add any new rule here. The owner made these choices
 while the maps were being built (2026-11 to 2026-12).
 
@@ -51,7 +51,7 @@ mentioned in a note on their country instead.
 - **Kashmir** is one place on the All maps, named "Kashmir". It is made from all the disputed parts in Natural
   Earth's disputed areas file, together about 222,955 km²: Jammu and Kashmir, Azad Kashmir, Gilgit-Baltistan,
   Aksai Chin, the Shaksgam Valley, Siachen, and Demchok. It has no flag and no capital. Arunachal Pradesh, which
-  China also claims, stays with India. Natural Earth draws the Siachen Glacier as a place of its own; SINGE puts it
+  China also claims, stays with India. Natural Earth draws the Siachen Glacier as a place of its own; Singe Maps puts it
   with India, which holds it (it was left out of the maps before, a hole in Kashmir).
 
 ### Exclaves
@@ -116,17 +116,17 @@ There is no single size rule for islands. Each one is chosen case by case, with 
 
 ## Names that keep one form in each language
 
-Some names appear in SINGE's own words (menu cards, scoreboards, package titles), not only on the maps. They're
+Some names appear in Singe Maps' own words (menu cards, scoreboards, package titles), not only on the maps. They're
 listed in `_names` in `lang/en.json` (groups: Game, Places, Oceans), with each language's form in its own
 `lang/<code>.json` (Edugame Kit's agreed names). `edugame check` then notes a translation that uses another form, and
 leaves their capitals alone. A name at the start of a label takes a capital there ("Îles Britanniques : régions").
 
 | English | French | Spanish | Portuguese | Why |
 |---|---|---|---|---|
-| Studies In Geography | (Études de géographie) | (Estudios de geografía) | (Estudos de geografia) | The game's name keeps its capitals in English, where they spell SINGE. Translated, it's a description in sentence case, as French already had it; the Spanish and Portuguese drafts had "Geografía", "Geografia", changed to match. |
+| Studies In Geography | (Études de géographie) | (Estudios de geografía) | (Estudos de geografia) | The game's name keeps its capitals in English, where they spell Singe Maps. Translated, it's a description in sentence case, as French already had it; the Spanish and Portuguese drafts had "Geografía", "Geografia", changed to match. |
 | British Isles | îles Britanniques | islas Británicas | Ilhas Britânicas | French and Spanish write the kind of place (îles, islas) with a small letter and the name with a capital, as their spelling rules do for islands, seas, and mountains. Portuguese usually capitalises both. |
 | United States | États-Unis | Estados Unidos | Estados Unidos | Each language's usual name. |
-| Sierra Leone | Sierra Leone | Sierra Leona | Serra Leoa | Each language's usual name (the same as SINGE's place names). |
+| Sierra Leone | Sierra Leone | Sierra Leona | Serra Leoa | Each language's usual name (the same as Singe Maps' place names). |
 | Atlantic, Pacific, Indian | Atlantique, Pacifique, océan Indien | Atlántico, Pacífico, Índico | Atlântico, Pacífico, Índico | The oceans, in the Seas and coasts scoreboards ("Atlantic seas"). French names the Indian Ocean in full ("l'océan Indien"), as French usually does. |
 
 Portuguese is `pt`, as Portugal and the African countries write it; Brazilian Portuguese (`pt-BR`) writes these

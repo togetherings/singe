@@ -790,7 +790,7 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
+        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Singe Maps:")
         assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
                              "South American countries", "World countries",
                              "Physical world", "British Isles", "France", "Japan, Korea, and Taiwan", "Sierra Leone",
@@ -878,7 +878,7 @@ def main():
     if errors:
         print("\n".join(errors))
         sys.exit("Browser errors (see above).")
-    print("SINGE browser test passed.")
+    print("Singe Maps browser test passed.")
 
 
 if __name__ == "__main__":

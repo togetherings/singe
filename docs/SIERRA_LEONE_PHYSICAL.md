@@ -19,9 +19,9 @@ in `data/sierra_leone/README.md`.
 |---|---|---|
 | Copernicus GLO-90 elevation model (14 tiles, about 90 m) | land regions, ranges, peaks, Lake Sonfon, the Bumbuna reservoir | Copernicus licence (its credit line is in CREDITS.md) |
 | GMBA Mountain Inventory v2 | checking and naming the ranges | CC BY 4.0 |
-| HydroRIVERS v1.0 | the rivers | HydroSHEDS licence agreement: free for non-commercial and commercial use, with credit; SINGE shares only its own simplified lines, not the data |
+| HydroRIVERS v1.0 | the rivers | HydroSHEDS licence agreement: free for non-commercial and commercial use, with credit; Singe Maps shares only its own simplified lines, not the data |
 | HydroLAKES v1.0 | Lake Mape and Lake Mabesi | CC BY 4.0 |
-| SINGE's Sierra Leone boundaries (`data/sierra_leone/`) | the country, the coast, the Western Area | CC BY-IGO |
+| Singe Maps' Sierra Leone boundaries (`data/sierra_leone/`) | the country, the coast, the Western Area | CC BY-IGO |
 | World Database on Protected Areas (WDPA) | **checking only**: the names and positions of forest reserves, national parks, and marine protected areas | not shared: its licence doesn't allow sharing the data, so none of it is in this repository or in the game |
 
 ## Land and mountains

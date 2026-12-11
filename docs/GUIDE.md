@@ -1,8 +1,8 @@
-# SINGE - Studies In Geography
+# Singe Maps - Studies In Geography
 
 Version 0.4.0 (see ../CHANGELOG.md). Older notes below that say v023 or v024 refer to builds made before version numbers (now 0.1.0).
 
-SINGE is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
+Singe Maps is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit). To play it from this folder, run `edugame preview .` (add `--package world` for the World maps, `--lang fr` for French only); the kit makes the files the page needs (`edugame.js`, `edugame-config.js`). Each map can offer four game modes: Learn, Regions, Capitals, and Flags (turned on or off per map).
 
 ## Folder layout
 Three kinds of material, each in its own place: words in `lang/`, content (the maps) in `maps/`, and settings in `config.js` and `edugame.json`.
@@ -35,7 +35,7 @@ The appearance is kept on the device. The language is kept in the learner's save
 
 **Pointing** (hover and keyboard): an unanswered place turns `--land-hover` (white in light, grey in dark), an answered one gets `--shade` (15%) lighter, and it gets an outline drawn above everything (`drawPointers` in `js/game.js`: copies of the shape's outline at the end of its group; a ring 5 pixels round a circle), a band of `--point` edged with `--line`. The hint and the wrong-part flash get a thick dashed outline.
 ## The site's menu
-`menu.html` and `menu/menu.js` are Edugame Kit's menu (from `edugame menu`, kit 0.6.1), and `menu/menu.css` gives it SINGE's look: the first page of the website and of its standalone copy (`singe-standalone-<version>.zip`). Its cards and headings are settings in `edugame.json`, not code. `pages.menu.groups` lists the three cards: Countries of the world (`world`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns, `"wide": true`), Physical geography (`physical`: Physical world, with the globe maps), and Country maps (`countries`, with `"count": false`: one package per country, with all its maps, its physical ones too). Each card's heading is `menu.<id>_heading` in `lang/`, and each package names its card with `"menu": {"group": ...}`. A country package has a `"heading"`, its continent (`menu.continent_europe` ...), and a `"picture"`, its flag (a path inside the package, such as `maps/france/flag.svg`), in place of the number; keep the packages of one continent together in `packages`, in the order the continents are listed (Europe, Asia, Africa, Oceania, North America, South America). A continent with one package has it across both columns. The numbers run on from one card to the next (Physical world is 8), and the number keys open them. A set still to come can be shown greyed (`"soon"` in `pages.menu`; Oceania was, before it had maps). The one change in `menu/menu.js` from the kit's: each set shows its short name (`config.name`). Copy a newer kit's `menu/menu.js` and `menu.html` again with that one change. The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame, and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
+`menu.html` and `menu/menu.js` are Edugame Kit's menu (from `edugame menu`, kit 0.6.2), unchanged, and `menu/menu.css` gives it Singe Maps' look: the first page of the website and of its standalone copy (`singe-standalone-<version>.zip`). Its cards, headings, flags, and names are settings in `edugame.json`, not code (the kit's docs/platforms/GITHUB_PAGES.md, "Cards, headings, pictures and "Coming soon""). `pages.menu.groups` lists the three cards: Countries of the world (`world`: Europe, Asia, Africa, Oceania, North America, South America, then the World across both columns, `"wide": true`), Physical geography (`physical`: Physical world, with the globe maps), and Country maps (`countries`, with `"count": false`: one package per country, with all its maps, its physical ones too). Each card's heading is `menu.<id>_heading` in `lang/`, and each package names its card with `"menu": {"group": ...}`. Each package's `"name"` is its short name on the menu (`package.france_name`: "France", where Kolibri shows "Singe Maps: France"). A country package has a `"heading"`, its continent (`menu.continent_europe` ...), and a `"picture"`, its flag (a path inside the package, such as `maps/france/flag.svg`), in place of the number. `pages.menu.headings` lists the continents in the order they show (Europe, Asia, Africa, Oceania, North America, South America), so a new country package can go anywhere in `packages`. A continent with one package has it across both columns. The numbers run on from one card to the next (Physical world is 8), and the number keys open them. A set still to come can be shown greyed (`"soon"` in `pages.menu`; Oceania was, before it had maps). To update the menu, copy a newer kit's `menu/menu.js` and `menu.html` again. The lists are in two columns, one on phones narrower than 420 px. Its colours, font, frame, and cards match the game's own map menu, in light and dark; keep `menu/menu.css`'s colours in step with `index.html`'s.
 
 ## The game bar and zoom buttons
 Line 1: Back (left; the ⌨ button for the list of keys is the kit's, beside Options in the header), Skip back / Skip (middle), Time and Found, or Learn's totals (right). Line 2: what to find, alone in the middle (just the name, no "Find:"; the flag in Flags mode, whose question is only for screen readers). Line 3: the feedback. The zoom buttons are a stack, ⌂ (the whole map) over + over −, at the top right of the map.
@@ -57,7 +57,7 @@ On the map menu: Tab or the arrow keys move between the mode buttons (an arrow g
 The highlight is the pointing outline (see Colours above), plus a ring at least 26 pixels across around a small place. It never says the name of a place the learner hasn't found (screen readers hear "a place you haven't found yet"), except in Learn. The map scrolls to keep it in view. The first key in a game shows a line of help at the bottom for a few seconds (the kit's hint), and screen readers hear the prompt, the right and wrong messages, and the highlighted place (`EduGame.say`). `js/game.js`, section 5d.
 
 ## Languages
-**Interface text.** Every piece of text the game shows is in `lang/<code>.json`, one entry per text. To add a language, run `edugame translate . sw` (this copies the English text into `lang/sw.json` and adds `sw` to `languages` in `edugame.json`), put the language's own name in `_language`, and translate. Keep the `{words in braces}`: the game fills them in. Entries with `one` / `other` give separate wording for singular and plural (languages with more forms can add `few`, `many`...). Anything missing falls back to English; `edugame check .` lists what's missing. See the kit's docs/LANGUAGES.md, and SINGE's [LANGUAGES.md](LANGUAGES.md) for the languages SINGE has, the drafts, and how they are reviewed.
+**Interface text.** Every piece of text the game shows is in `lang/<code>.json`, one entry per text. To add a language, run `edugame translate . sw` (this copies the English text into `lang/sw.json` and adds `sw` to `languages` in `edugame.json`), put the language's own name in `_language`, and translate. Keep the `{words in braces}`: the game fills them in. Entries with `one` / `other` give separate wording for singular and plural (languages with more forms can add `few`, `many`...). Anything missing falls back to English; `edugame check .` lists what's missing. See the kit's docs/LANGUAGES.md, and Singe Maps' [LANGUAGES.md](LANGUAGES.md) for the languages Singe Maps has, the drafts, and how they are reviewed.
 
 **Map text.** The settings files (`maps/<map>/settings.js`) are written in the default language. A translation of one map is a small file, `maps/<map>/lang/<code>.json`, holding only text: `name`, `blurb`, `credit`, `variants` (the name and blurb of each way a map is listed, like `world` and `world_all`), and per region (keyed by the region's default-language name) `name`, `capital`, `info`, `capital_info`. Coordinates, flags, and goals are never duplicated. Anything left out shows the settings file's text. See `maps/us/lang/fr.json` (a partial translation). When a player chooses a language other than the default and a map has no file for it, that map's card shows "English only" (the default language's name). Saved scores do not depend on language.
 
@@ -88,7 +88,7 @@ changes colour once the goal is met, along with the best accuracy, best time, an
 "Played 3 times", and before any round reaches the goal "Goal not reached yet" (not "Not played yet"). A game is
 **completed** (green, and counted in "x of y done") only once a round reaches its goal. "x of y done" counts only games
 that have a goal. The helper adds a round below the goal to "times played" once the board has a result; the rounds
-played before that are kept in SINGE's own save (`EduGame.save`: `{"p": {board: rounds}, "m": {...}}`, js/game.js
+played before that are kept in Singe Maps' own save (`EduGame.save`: `{"p": {board: rounds}, "m": {...}}`, js/game.js
 section 1), so nothing is lost.
 
 Saved per board in SCORM `suspend_data` by Edugame Kit's helper: `{"_v":1,"sierra_leone":[best accuracy, best time (s), times played]}`. Board ids are the map id (Regions), `<id>_capitals`, and `<id>_flags`; never change a map's id once people have played it.
@@ -111,7 +111,7 @@ version 1: plain ES5). Their shapes are made by `tools/globe.py` (`data/pb2002/R
   between pieces of different places; the coast is every piece's outline, under the pieces.
 - **The slider:** the models are circles joined by lines (`lane`, `col`, `from`), on the map's menu card (once it has
   been played) and on its Learn page. On the card, a circle plays that model, Play the one played last. Ticks show the
-  models whose goal was reached (SINGE's own save, `m`).
+  models whose goal was reached (Singe Maps' own save, `m`).
 - **The Learn page** (`#learn`, js/game.js section 3c) has the globe on the left (under it on a phone or a narrow page),
   the map's `learn.heading` and `intro` with the slider and Play at the top, the model's places as a key, and a box
   with the text of the step (`add`, then `a`, `b`, `c` under `learn.headings`), or of a place clicked in the key or on
@@ -169,7 +169,7 @@ circle. Flat maps get circles when any of their places has `mk`.
 ## Packages and the kit
 `packages` in `edugame.json` lists the zips: each has an `id` (lower-case letters, digits, and -: `north-america`), a `title` and `description` (words in `lang/`, like `package.north_america`; Kolibri shows these), a short name `config.name` (`package.north_america_name`: "North America", the title of the map menu and the name on the site's menu), its `files` (its map folders), and `config.maps`, the maps on its menu. A map is its folder's name, or `{"id": ..., "file": ..., "scope": ...}` to list one map more than once: the World map is listed three times, for UN countries (`world`), for everything (`world_all`), and for only the places that aren't UN countries (`world_other`: its variant has `not_un: true`, which greys the UN countries). `package_files: ["maps/*"]` keeps each map only in the packages that list it.
 
-On the website, the kit's menu page (`menu.html`, with `menu/menu.js` and `menu/menu.css`; `pages.menu` in `edugame.json`) lists the packages as sets of maps, in `packages`' order, with their short name and `description`. A package can change how it shows there with `config.menu` (`group`, `heading`, `picture`, `wide`, `count`, `mark`: the kit's docs/platforms/GITHUB_PAGES.md, "A site with a menu", and "The site's menu" above). Its words are the kit's, with SINGE's own `kit.menu`, `kit.get_download` and `kit.keys_menu_*` in `lang/`. The menu page is never in a zip.
+On the website, the kit's menu page (`menu.html`, with `menu/menu.js` and `menu/menu.css`; `pages.menu` in `edugame.json`) lists the packages as sets of maps, in `packages`' order, with their short name and `description`. A package can change how it shows there with `config.menu` (`group`, `heading`, `picture`, `wide`, `count`, `mark`: the kit's docs/platforms/GITHUB_PAGES.md, "A site with a menu", and "The site's menu" above). Its words are the kit's, with Singe Maps' own `kit.menu`, `kit.get_download` and `kit.keys_menu_*` in `lang/`. The menu page is never in a zip.
 
 ```bash
 edugame build . -o dist                  # dist/singe-europe-<version>.zip ... dist/singe-france-<version>.zip
@@ -254,7 +254,7 @@ the shapes in each release). After changing the catalogue, a continent map's pla
 `python3 tools/geodata.py`; the Build workflow checks it was run.
 
 ## Europe maps
-Eight more windows on the World map (`maps/europe/settings.js`, `maps/europe/lang/fr.json`). The regions are SINGE's
+Eight more windows on the World map (`maps/europe/settings.js`, `maps/europe/lang/fr.json`). The regions are Singe Maps'
 own (the owner's choice): Northern Europe (the five Nordic and three Baltic countries), Western Europe (the UK, Ireland,
 Belgium, the Netherlands, Luxembourg, France), Central Europe (Germany, Switzerland, Liechtenstein, Austria, Hungary,
 Czechia, Slovakia, Poland), Southern Europe (Portugal, Spain, Andorra, Monaco, Italy, San Marino, Vatican City, Malta,
@@ -294,7 +294,7 @@ Asian side of the Wallace Line).
 
 ## North America and South America maps
 Eleven more windows on the World map (`maps/north_america/`, `maps/south_america/`, each with `lang/fr.json`). The
-regions are SINGE's own (the owner's choice): North America (Canada, the United States, Mexico), Central America (the
+regions are Singe Maps' own (the owner's choice): North America (Canada, the United States, Mexico), Central America (the
 seven countries), Caribbean: Greater Antilles and Lucayan Archipelago (Cuba, Jamaica, Haiti, the Dominican Republic, the
 Bahamas) and Caribbean: Lesser Antilles (eight countries); Coastal Caribbean (Colombia, Venezuela, Guyana, Suriname,
 Trinidad and Tobago), Amazonia (Peru, Ecuador, Brazil, Bolivia) and Southern Cone (Paraguay, Uruguay, Argentina, Chile).
@@ -316,7 +316,7 @@ Hawaii and Easter Island are left out (they are in Oceania).
   with `join`): `worldScope` puts their shapes together, keeping the border, and its `part_of` is both countries.
 
 ## Oceania maps
-Five more windows on the World map (`maps/oceania/settings.js`, `maps/oceania/lang/fr.json`). The regions are SINGE's own
+Five more windows on the World map (`maps/oceania/settings.js`, `maps/oceania/lang/fr.json`). The regions are Singe Maps' own
 (the owner's choice): Australia and Melanesia (Australia, Papua New Guinea, the Solomon Islands, Vanuatu, Fiji, with
 Indonesia and Timor-Leste, which are in Asia too), Micronesia (Palau, Micronesia, the Marshall Islands, Nauru, Kiribati)
 and Polynesia (New Zealand, Samoa, Tonga, Tuvalu: the Polynesian Triangle). Hawaii, Easter Island/Rapa Nui, and the

@@ -44,13 +44,13 @@ lang/pt-BR.json,board.oceania_all_capitals,Oceania: all countries and territorie
 lang/pt-BR.json,board.oceania_all_flags,Oceania: all countries and territories: flags,Oceania: todos os países e territórios: bandeiras,,
 lang/pt-BR.json,package.africa_name,African countries,Países da África,,
 lang/pt-BR.json,package.africa_about,"Africa's countries by region (the African Union's), the whole continent, and every country and territory.","Os países da África por região (as da União Africana), todo o continente e cada país e território.",,
-lang/pt-BR.json,package.oceania,Studies In Geography: Oceania,Estudos de geografia: Oceania,,
+lang/pt-BR.json,package.oceania,Singe Maps: Oceania,Mapas Singe: Oceania,,
 lang/pt-BR.json,package.oceania_name,Oceanian countries,Países da Oceania,,
 lang/pt-BR.json,package.oceania_about,"Oceania's countries by region (Australia and Melanesia, Micronesia, and Polynesia), the whole continent, and every country and territory.","Os países da Oceania por região (Austrália e Melanésia, Micronésia e Polinésia), todo o continente e cada país e território.",,
 lang/pt-BR.json,package.physical_world_about,"The continents, the tectonic plates, the oceans, the seas and coasts, the rivers and lakes, the mountains and landforms, the deserts, forests, and biomes, and the lines on the globe, on a globe that turns.","Os continentes, as placas tectônicas, os oceanos, os mares e as costas, os rios e os lagos, as montanhas e o relevo, os desertos, florestas e biomas, e as linhas do globo, em um globo que gira.",,
 lang/pt-BR.json,package.south_america_about,"South America's countries by region (the Caribbean coast, Amazonia, and the Southern Cone), the whole continent, and every country and territory.","Os países da América do Sul por região (a costa do Caribe, a Amazônia e o Cone Sul), todo o continente e cada país e território.",,
 lang/pt-BR.json,package.france_about,"The 18 regions of France, overseas regions included.","As 18 regiões da França, incluindo as ultramarinas.",,
-lang/pt-BR.json,kit.get_download,"Download the sets of maps from the {link}. Each set is its own zip, and the same zip works in:","Baixe as coleções de mapas da {link}. Cada coleção é um zip próprio, e o mesmo zip funciona em:",,"On the website only, under ""Download SINGE"". {link} is the words ""latest release"" (the kit's), linked."
+lang/pt-BR.json,kit.get_download,"Download the sets of maps from the {link}. Each set is its own zip, and the same zip works in:","Baixe as coleções de mapas da {link}. Cada coleção é um zip próprio, e o mesmo zip funciona em:",,"On the website only, under ""Download Singe Maps"". {link} is the words ""latest release"" (the kit's), linked."
 lang/pt-BR.json,keys.unknown,A place you haven't found yet,Um lugar que você ainda não encontrou,,Read by screen readers for a highlighted place the learner hasn't found (its name would give the answer away).
 lang/pt-BR.json,keys.t_skip,Skip this one,Pular este,,
 lang/pt-BR.json,keys.t_back,Back to the one you skipped,Voltar ao que você pulou,,
