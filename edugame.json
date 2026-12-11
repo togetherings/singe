@@ -378,7 +378,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -496,7 +499,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -617,7 +623,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -693,7 +702,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -789,7 +801,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -854,7 +869,10 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world"
+        }
       }
     },
     {
@@ -887,6 +905,7 @@
           }
         ],
         "menu": {
+          "group": "world",
           "wide": true
         }
       }
@@ -924,53 +943,6 @@
       }
     },
     {
-      "id": "sierra-leone",
-      "title": "package.sierra_leone",
-      "description": "package.sierra_leone_about",
-      "files": [
-        "maps/sierra_leone/*",
-        "maps/sierra_leone_coast/*",
-        "maps/sierra_leone_land/*"
-      ],
-      "config": {
-        "name": "package.sierra_leone_name",
-        "maps": [
-          "sierra_leone",
-          "sierra_leone_coast",
-          "sierra_leone_land"
-        ],
-        "menu": {
-          "group": "countries",
-          "continent": "africa",
-          "flag": "maps/sierra_leone/flag.svg"
-        }
-      }
-    },
-    {
-      "id": "us",
-      "title": "package.us",
-      "description": "package.us_about",
-      "files": [
-        "maps/us/*",
-        "maps/world/flags/as.svg",
-        "maps/world/flags/gu.svg",
-        "maps/world/flags/mp.svg",
-        "maps/world/flags/pr.svg",
-        "maps/world/flags/vi.svg"
-      ],
-      "config": {
-        "name": "package.us_name",
-        "maps": [
-          "us"
-        ],
-        "menu": {
-          "group": "countries",
-          "continent": "north_america",
-          "flag": "maps/us/flag.svg"
-        }
-      }
-    },
-    {
       "id": "british-isles",
       "title": "package.british_isles",
       "description": "package.british_isles_about",
@@ -998,8 +970,8 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "europe",
-          "flag": "maps/british_isles/flag.svg"
+          "heading": "menu.continent_europe",
+          "picture": "maps/british_isles/flag.svg"
         }
       }
     },
@@ -1017,8 +989,8 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "europe",
-          "flag": "maps/france/flag.svg"
+          "heading": "menu.continent_europe",
+          "picture": "maps/france/flag.svg"
         }
       }
     },
@@ -1055,8 +1027,55 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "asia",
-          "flag": "maps/east_asia/flag.svg"
+          "heading": "menu.continent_asia",
+          "picture": "maps/east_asia/flag.svg"
+        }
+      }
+    },
+    {
+      "id": "sierra-leone",
+      "title": "package.sierra_leone",
+      "description": "package.sierra_leone_about",
+      "files": [
+        "maps/sierra_leone/*",
+        "maps/sierra_leone_coast/*",
+        "maps/sierra_leone_land/*"
+      ],
+      "config": {
+        "name": "package.sierra_leone_name",
+        "maps": [
+          "sierra_leone",
+          "sierra_leone_coast",
+          "sierra_leone_land"
+        ],
+        "menu": {
+          "group": "countries",
+          "heading": "menu.continent_africa",
+          "picture": "maps/sierra_leone/flag.svg"
+        }
+      }
+    },
+    {
+      "id": "us",
+      "title": "package.us",
+      "description": "package.us_about",
+      "files": [
+        "maps/us/*",
+        "maps/world/flags/as.svg",
+        "maps/world/flags/gu.svg",
+        "maps/world/flags/mp.svg",
+        "maps/world/flags/pr.svg",
+        "maps/world/flags/vi.svg"
+      ],
+      "config": {
+        "name": "package.us_name",
+        "maps": [
+          "us"
+        ],
+        "menu": {
+          "group": "countries",
+          "heading": "menu.continent_north_america",
+          "picture": "maps/us/flag.svg"
         }
       }
     },
@@ -1077,8 +1096,8 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "south_america",
-          "flag": "maps/guianas/flag.svg"
+          "heading": "menu.continent_south_america",
+          "picture": "maps/guianas/flag.svg"
         }
       }
     }
@@ -1088,6 +1107,18 @@
       "page": "menu.html",
       "files": [
         "menu/*"
+      ],
+      "groups": [
+        {
+          "id": "world"
+        },
+        {
+          "id": "physical"
+        },
+        {
+          "id": "countries",
+          "count": false
+        }
       ]
     }
   }

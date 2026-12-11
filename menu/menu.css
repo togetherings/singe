@@ -10,7 +10,8 @@ body { margin: 0; background: var(--sea); color: var(--text); font: 1rem/1.5 Geo
 .eg-menu { max-width: 760px; margin: 16px auto; padding: 16px; border: 2px solid var(--line); border-radius: 8px;
            background: var(--frame-bg); }
 .eg-menu-card { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 12px 16px 16px; margin-bottom: 14px; }
-.eg-menu-card:last-child { margin-bottom: 0; }
+.eg-menu > .eg-menu-card:last-child { margin-bottom: 0; }
+#egMenuCards:empty { display: none; }
 .eg-menu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; }
 .eg-menu-top h2 { flex: 1; }
 .eg-menu-top h2, .eg-menu-get h2 { margin: 0; font-size: 1.6rem; }
@@ -27,25 +28,29 @@ body { margin: 0; background: var(--sea); color: var(--text); font: 1rem/1.5 Geo
 .eg-menu-item:hover .eg-menu-about, .eg-menu-item:focus-visible .eg-menu-about { color: #fff; }
 .eg-menu-item.next { background: var(--next-bg); }
 .eg-menu-item.next:hover, .eg-menu-item.next:focus-visible { background: var(--accent); }
-.eg-menu-mark, .eg-menu-flag { align-self: center; }
+.eg-menu-mark, .eg-menu-picture { align-self: center; }
 .eg-menu-mark { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: flex; align-items: center;
-                justify-content: center; font-weight: bold; font-size: 1.1rem; border: 2px solid currentColor; }
-/* a set of maps still to come (Oceania): not a button, and greyed */
+                justify-content: center; font-weight: bold; font-size: 1.1rem; border: 2px solid currentColor;
+                font-family: "EduGame Symbols", Georgia, "Times New Roman", serif; }   /* (the kit's ✓) */
+/* a set of maps still to come ("soon" in pages.menu; Oceania was): not a button, and greyed */
 .eg-menu-soon { display: flex; align-items: flex-start; gap: 12px; height: 100%; min-height: 4rem; padding: 10px 12px;
                 border: 2px dashed var(--line); border-radius: 6px; opacity: .6; }
 .eg-menu-item.done .eg-menu-mark { background: var(--good); border-color: var(--line); color: #fff; }
-/* the country maps: a heading for each continent, and the map's flag in place of the circle */
-.eg-menu-cont { margin: 14px 0 6px; font-size: 1.15rem; }
-.eg-menu-conts .eg-menu-cont:first-child { margin-top: 0; }
-.eg-menu-flag { flex: none; width: 3.6rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; }
-.eg-menu-flag img { max-width: 100%; max-height: 100%; border: 1px solid var(--line); }
+/* the country maps: a heading for each continent (a package's "heading"), and the map's flag in place of the circle
+   (its "picture") */
+.eg-menu-heading { margin: 14px 0 6px; font-size: 1.15rem; }
+.eg-menu-top + .eg-menu-heading { margin-top: 0; }
+.eg-menu-list + .eg-menu-heading { margin-top: 14px; }
+.eg-menu-list + .eg-menu-list { margin-top: 10px; }
+.eg-menu-picture { flex: none; width: 3.6rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; }
+.eg-menu-picture img { max-width: 100%; max-height: 100%; border: 1px solid var(--line); }
 .eg-menu-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 .eg-menu-name { font-weight: bold; font-size: 1.15rem; }
 .eg-menu-about { font-size: .9rem; color: var(--muted); }
 .eg-menu-tag { display: inline-block; padding: 0 .5rem; border-radius: 4px; font-size: .75rem; font-weight: normal;
                background: var(--accent); color: #fff; vertical-align: middle; }
 .eg-menu-item:hover .eg-menu-tag, .eg-menu-item:focus-visible .eg-menu-tag { background: #fff; color: var(--accent); }
-#egMenuMore { margin: 10px 0 0; opacity: .8; }
+#egMenuMore { margin: 0 0 14px; opacity: .8; }
 .eg-menu-get p, .eg-menu-get li { margin: .3rem 0; }
 .eg-menu-get a { color: var(--text); font-weight: bold; text-decoration-thickness: 2px; }
 
