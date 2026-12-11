@@ -1,7 +1,7 @@
 {
   "name": "Sierra Leone : districts",
   "blurb": "Trouvez les 18 districts",
-  "credit": "Limites : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). Licence : CC BY-IGO. NON OFFICIEL, modifié par SINGE à partir des meilleures données publiques disponibles : les districts de Karene, Bombali, Falaba et Koinadugu ont été redessinés pour refléter la division des chefferies de Gbanti Kamaranka et de Nieni ; les nouveaux districts de Bandajuma et de Kpanguima (avec la nouvelle chefferie de Jahn) ont été ajoutés.",
+  "credit": "Limites : Sierra Leone - Subnational Administrative Boundaries (COD-AB), Gouvernement de la Sierra Leone / OCHA / ITOS, via la Humanitarian Data Exchange (data.humdata.org/dataset/cod-ab-sle). Licence : CC BY-IGO. NON OFFICIEL, modifié par Cartes Singe à partir des meilleures données publiques disponibles : les districts de Karene, Bombali, Falaba et Koinadugu ont été redessinés pour refléter la division des chefferies de Gbanti Kamaranka et de Nieni ; les nouveaux districts de Bandajuma et de Kpanguima (avec la nouvelle chefferie de Jahn) ont été ajoutés.",
   "regions": {
     "Kpanguima": {
       "info": "Nouveau district, créé en 2026, aussi orthographié Kpanguma ou Panguma. Il est formé des chefferies de Lower Bambara, Malegohun (Kenema), Yawei, Penguia, Kpeje West, Kpeje Bongre (Kailahun) et de la nouvelle chefferie de Jahn, détachée de la chefferie de Njaluahun. Kpeje Bongre forme désormais deux chefferies (Kpeje et Bongre), montrées ici comme une seule. Ses limites ici sont non officielles et tirées des meilleures données publiques disponibles."

@@ -2,7 +2,7 @@
 """Make the review files of SINGE's draft languages: docs/translations/<code>.csv, one per language.
 
     python3 tools/review_files.py           writes them
-    python3 tools/review_files.py --check   exits with an error if they are out of date (needs EduGame Kit installed)
+    python3 tools/review_files.py --check   exits with an error if they are out of date (needs Edugame Kit installed)
 
 Each file has one row per piece of text, with the English beside the draft, so a reviewer needs nothing else: open
 it in a spreadsheet (LibreOffice, Excel, Google Sheets), read each row, and write a better wording in "Suggestion"

@@ -1,5 +1,5 @@
 ﻿File,Key,English,Draft,Suggestion,Note for translators
-lang/id.json,title,SINGE: Studies In Geography,SINGE: Studi Geografi,,"The game's name, in the header and on every platform."
+lang/id.json,title,Singe Maps,Peta Singe,,"The game's name, in the header and on every platform."
 lang/id.json,description,"Find regions, capitals, and flags on maps.","Temukan wilayah, ibu kota, dan bendera di peta.",,
 lang/id.json,accuracy,Accuracy,Ketepatan,,
 lang/id.json,time,Time,Waktu,,
@@ -231,48 +231,47 @@ lang/id.json,board.oceania_flags,Oceania: UN countries: flags,Oseania: negara-ne
 lang/id.json,board.oceania_all,Oceania: all countries and territories: regions,Oseania: semua negara dan wilayah: wilayah,,
 lang/id.json,board.oceania_all_capitals,Oceania: all countries and territories: capitals,Oseania: semua negara dan wilayah: ibu kota,,
 lang/id.json,board.oceania_all_flags,Oceania: all countries and territories: flags,Oseania: semua negara dan wilayah: bendera,,
-lang/id.json,package.africa,Studies In Geography: Africa,Studi Geografi: Afrika,,
+lang/id.json,package.africa,Singe Maps: Africa,Peta Singe: Afrika,,
 lang/id.json,package.africa_name,African countries,Negara-negara Afrika,,
 lang/id.json,package.africa_about,"Africa's countries by region (the African Union's), the whole continent, and every country and territory.","Negara-negara Afrika per kawasan (versi Uni Afrika), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.oceania,Studies In Geography: Oceania,Studi Geografi: Oseania,,
+lang/id.json,package.oceania,Singe Maps: Oceania,Peta Singe: Oseania,,
 lang/id.json,package.oceania_name,Oceanian countries,Negara-negara Oseania,,
 lang/id.json,package.oceania_about,"Oceania's countries by region (Australia and Melanesia, Micronesia, and Polynesia), the whole continent, and every country and territory.","Negara-negara Oseania per kawasan (Australia dan Melanesia, Mikronesia, dan Polinesia), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.asia,Studies In Geography: Asia,Studi Geografi: Asia,,
+lang/id.json,package.asia,Singe Maps: Asia,Peta Singe: Asia,,
 lang/id.json,package.asia_name,Asian countries,Negara-negara Asia,,
 lang/id.json,package.asia_about,"Asia's countries by region (ESCAP's North and Central Asia, East Asia, ASEAN, SAARC, and West Asia), the whole continent, and every country and territory.","Negara-negara Asia per kawasan (Asia Utara dan Tengah versi ESCAP, Asia Timur, ASEAN, SAARC, dan Asia Barat), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.europe,Studies In Geography: Europe,Studi Geografi: Eropa,,"The names of the zips of maps, shown in Kolibri."
+lang/id.json,package.europe,Singe Maps: Europe,Peta Singe: Eropa,,"The names of the zips of maps, shown in Kolibri."
 lang/id.json,package.europe_name,European countries,Negara-negara Eropa,,The short names of the sets of maps: on the website's menu and at the top of each set's map menu.
 lang/id.json,package.europe_about,"Europe's countries by region (Northern, Western, Central, Southern, Southeast, and Eastern Europe), the whole continent, and every country and territory.","Negara-negara Eropa per kawasan (Eropa Utara, Barat, Tengah, Selatan, Tenggara, dan Timur), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.world,Studies In Geography: World,Studi Geografi: Dunia,,
+lang/id.json,package.world,Singe Maps: World,Peta Singe: Dunia,,
 lang/id.json,package.world_name,World countries,Negara-negara dunia,,
 lang/id.json,package.world_about,"The countries of the world, every territory and island, and the places that aren't UN countries.","Negara-negara di dunia, setiap wilayah dan pulau, dan tempat yang bukan negara PBB.",,
-lang/id.json,package.physical_world,Studies In Geography: Physical world,Studi Geografi: Dunia fisik,,
+lang/id.json,package.physical_world,Singe Maps: Physical world,Peta Singe: Dunia fisik,,
 lang/id.json,package.physical_world_name,Physical world,Dunia fisik,,
 lang/id.json,package.physical_world_about,"The continents, the tectonic plates, the oceans, the seas and coasts, the rivers and lakes, the mountains and landforms, the deserts, forests, and biomes, and the lines on the globe, on a globe that turns.","Benua, lempeng tektonik, samudra, laut dan pantai, sungai dan danau, pegunungan dan bentang alam, gurun, hutan, dan bioma, serta garis-garis bumi, di bola dunia yang berputar.",,
-lang/id.json,package.north_america,Studies In Geography: North America,Studi Geografi: Amerika Utara,,
+lang/id.json,package.north_america,Singe Maps: North America,Peta Singe: Amerika Utara,,
 lang/id.json,package.north_america_name,North American countries,Negara-negara Amerika Utara,,
 lang/id.json,package.north_america_about,"North America's countries by region (North America, Central America, the Greater Antilles and the Lucayan Archipelago, and the Lesser Antilles), the whole continent, and every country and territory.","Negara-negara Amerika Utara per kawasan (Amerika Utara, Amerika Tengah, Antillen Besar dan Kepulauan Lucaya, dan Antillen Kecil), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.south_america,Studies In Geography: South America,Studi Geografi: Amerika Selatan,,
+lang/id.json,package.south_america,Singe Maps: South America,Peta Singe: Amerika Selatan,,
 lang/id.json,package.south_america_name,South American countries,Negara-negara Amerika Selatan,,
 lang/id.json,package.south_america_about,"South America's countries by region (the Caribbean coast, Amazonia, and the Southern Cone), the whole continent, and every country and territory.","Negara-negara Amerika Selatan per kawasan (pantai Karibia, Amazonia, dan Kerucut Selatan), seluruh benua, dan setiap negara dan wilayah.",,
-lang/id.json,package.sierra_leone,Studies In Geography: Sierra Leone,Studi Geografi: Sierra Leone,,
+lang/id.json,package.sierra_leone,Singe Maps: Sierra Leone,Peta Singe: Sierra Leone,,
 lang/id.json,package.sierra_leone_name,Sierra Leone,Sierra Leone,,
 lang/id.json,package.sierra_leone_about,"Sierra Leone's 18 districts, its coast, rivers, and lakes, and its land and mountains.","18 distrik Sierra Leone, pantai, sungai, dan danaunya, serta daratan dan pegunungannya.",,
-lang/id.json,package.us,Studies In Geography: United States,Studi Geografi: Amerika Serikat,,
+lang/id.json,package.us,Singe Maps: United States,Peta Singe: Amerika Serikat,,
 lang/id.json,package.us_name,United States,Amerika Serikat,,
 lang/id.json,package.us_about,"The 50 states, D.C. and 5 territories.","50 negara bagian, D.C., dan 5 wilayah.",,
-lang/id.json,package.british_isles,Studies In Geography: British Isles,Studi Geografi: Kepulauan Britania,,
+lang/id.json,package.british_isles,Singe Maps: British Isles,Peta Singe: Kepulauan Britania,,
 lang/id.json,package.british_isles_name,British Isles,Kepulauan Britania,,
 lang/id.json,package.british_isles_about,"The nations, islands, and Crown Dependencies of Great Britain and Ireland.","Bangsa, pulau, dan Dependensi Mahkota di Britania Raya dan Irlandia.",,
-lang/id.json,package.france,Studies In Geography: France,Studi Geografi: Prancis,,
+lang/id.json,package.france,Singe Maps: France,Peta Singe: Prancis,,
 lang/id.json,package.france_name,France,Prancis,,
 lang/id.json,package.france_about,"The 18 regions of France, overseas regions included.","18 region Prancis, termasuk region seberang laut.",,
 lang/id.json,menu.world_heading,Countries of the world,Negara-negara dunia,,"On the website only: the heading of the first card of the menu, which lists the sets of the continents' and the World's countries."
 lang/id.json,menu.countries_heading,Country maps,Peta negara,,"On the website only: the heading of the third card of the menu, which lists the maps of single countries (each card has its own ""x of y done"")."
 lang/id.json,menu.physical_heading,Physical geography,Geografi fisik,,"On the website only: the heading of the second card of the menu, which lists the physical maps (the globe maps of the land and the water)."
 lang/id.json,kit.menu,Sets of maps,Kumpulan peta,,"On the website only: the link at the start of the header back to the page listing the sets of maps (the kit's word, ""Menu"" by default). Not the game's own map menu."
-lang/id.json,kit.menu_heading,Sets of maps,Kumpulan peta,,On the website only: the heading of that page.
-lang/id.json,kit.get_download,"Download the sets of maps from the {link}. Each set is its own zip, and the same zip works in:","Unduh kumpulan peta dari {link}. Setiap kumpulan adalah zip tersendiri, dan zip yang sama bisa dipakai di:",,"On the website only, under ""Download SINGE"". {link} is the words ""latest release"" (the kit's), linked."
+lang/id.json,kit.get_download,"Download the sets of maps from the {link}. Each set is its own zip, and the same zip works in:","Unduh kumpulan peta dari {link}. Setiap kumpulan adalah zip tersendiri, dan zip yang sama bisa dipakai di:",,"On the website only, under ""Download Singe Maps"". {link} is the words ""latest release"" (the kit's), linked."
 lang/id.json,keys.map,"The map. Tab or the arrow keys move between places, Enter chooses. Question mark: all the keys.","Peta. Tab atau tombol panah berpindah antar tempat, Enter memilih. Tanda tanya: semua tombol.",,Read by screen readers when the map has the keyboard.
 lang/id.json,keys.hint,Tab or Arrows: Move   ·   Enter: Choose   ·   ?: List of keys,Tab atau panah: pindah   ·   Enter: pilih   ·   ?: daftar tombol,,Shown for a few seconds at the bottom of the screen the first time a key is used in a game.
 lang/id.json,keys.unknown,A place you haven't found yet,Tempat yang belum kamu temukan,,Read by screen readers for a highlighted place the learner hasn't found (its name would give the answer away).
@@ -307,8 +306,9 @@ lang/id.json,keys.k_ends,"Home, End","Home, End",,
 lang/id.json,keys.t_ends,The first or last button,Tombol pertama atau terakhir,,
 lang/id.json,keys.k_flag,F,F,,"Flags mode: the key that shows the flag bigger. F and D both work in every language: show the one for the language's word (Flag, Drapeau)."
 lang/id.json,keys.t_flag,Show the flag bigger (F again or Escape: close it),Tampilkan bendera lebih besar (F lagi atau Esc: tutup),,
-lang/id.json,keys.k_number,1–9,1–9,,On the website's menu: the number keys open the set of maps with that number in its circle.
-lang/id.json,keys.t_number,Open the set of maps with that number,Buka kumpulan peta dengan nomor itu,,
+lang/id.json,kit.keys_menu_move,Go to the nearest set of maps that way,Pindah ke kumpulan peta terdekat ke arah itu,,"On the website's menu, in the list of keys: the arrow keys go to the nearest set of maps in that direction."
+lang/id.json,kit.keys_menu_ends,The first or last set of maps,Kumpulan peta pertama atau terakhir,,"On the website's menu, in the list of keys: Home and End go to the first or last set of maps."
+lang/id.json,kit.keys_menu_number,Open the set of maps with that number,Buka kumpulan peta dengan nomor itu,,On the website's menu: the number keys open the set of maps with that number in its circle.
 lang/id.json,kit.keys_button,Keyboard keys,Tombol keyboard,,
 lang/id.json,kit.keys_title,Keyboard,Keyboard,,
 lang/id.json,kit.keys_help,? /,? /,,
@@ -331,7 +331,7 @@ lang/id.json,kit.get_scorm,**Moodle** and other learning systems: add it as a SC
 lang/id.json,kit.get_rachel,**RACHEL**: unzip it into the modules folder,**RACHEL**: ekstrak ke folder modul,,
 lang/id.json,kit.get_standalone,"To use it without Kolibri or the internet, download {file}, unzip it and open index.html.","Untuk memakainya di komputer tanpa internet, unduh {file}, ekstrak, lalu buka index.html.",,
 lang/id.json,kit.get_code,{link} is on GitHub.,{link} ada di GitHub.,,
-lang/id.json,kit.get_code_link,{game}'s code,Kode {game},,
+lang/id.json,kit.get_code_link,Singe Maps' code,Kode {game},,
 lang/id.json,kit.menu_done,{n} of {total} done,{n} dari {total} selesai,,
 lang/id.json,kit.menu_next,Next,Berikutnya,,
 lang/id.json,kit.menu_more,More are ready in: {names}. Choose a language in Options.,Lainnya tersedia dalam: {names}. Pilih bahasa di Opsi.,,
@@ -353,10 +353,10 @@ lang/id.json,board.guianas,The Guianas: regions,Guyana-Guyana: wilayah,,
 lang/id.json,board.guianas_capitals,The Guianas: capitals,Guyana-Guyana: ibu kota,,
 lang/id.json,board.guianas_flags,The Guianas: flags,Guyana-Guyana: bendera,,
 lang/id.json,board.guianas_languages,The Guianas: languages,Guyana-Guyana: bahasa,,
-lang/id.json,package.east_asia,"Studies In Geography: Japan, Korea, and Taiwan","Studi Geografi: Jepang, Korea, dan Taiwan",,
+lang/id.json,package.east_asia,"Singe Maps: Japan, Korea, and Taiwan","Peta Singe: Jepang, Korea, dan Taiwan",,
 lang/id.json,package.east_asia_name,"Japan, Korea, and Taiwan","Jepang, Korea, dan Taiwan",,
 lang/id.json,package.east_asia_about,"The countries of Japan, Korea, and Taiwan and their neighbours, and their regions and biggest cities.","Negara Jepang, Korea, dan Taiwan beserta tetangganya, juga wilayah dan kota terbesarnya.",,
-lang/id.json,package.guianas,Studies In Geography: The Guianas,Studi Geografi: Guyana-Guyana,,
+lang/id.json,package.guianas,Singe Maps: The Guianas,Peta Singe: Guyana-Guyana,,
 lang/id.json,package.guianas_name,The Guianas,Guyana-Guyana,,
 lang/id.json,package.guianas_about,"The five Guianas between the Orinoco and the Amazon, with their capitals, flags, and languages.","Lima Guyana di antara Orinoco dan Amazon, dengan ibu kota, bendera, dan bahasanya.",,
 lang/id.json,menu.continent_europe,Europe,Eropa,,"On the website only: the headings of the continents in the card of country maps (also continent_asia, _africa, _oceania, _north_america, _south_america)."

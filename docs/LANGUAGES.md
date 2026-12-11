@@ -1,6 +1,6 @@
 # Languages
 
-SINGE is written in English, and every map is in French too. This page lists the other languages: the drafts
+Singe Maps is written in English, and every map is in French too. This page lists the other languages: the drafts
 waiting for a review, and the ones planned. How the language files work is in [GUIDE.md](GUIDE.md) ("Interface
 text" and "Map text").
 
@@ -18,8 +18,8 @@ text" and "Map text").
 
 **Drafts** were made without a native speaker (the owner's choice, 2026-12-03: these four first, because each is
 spoken across many countries, and so they could be tested before the notes are settled). Their files have `"_draft"` at the top,
-which marks them for the people working on SINGE (`edugame check` lists them); players see each language by its own
-name, with no mark (the owner's choice, 2026-12-07, with EduGame Kit 0.5.0).
+which marks them for the people working on Singe Maps (`edugame check` lists them); players see each language by its own
+name, with no mark (the owner's choice, 2026-12-07, with Edugame Kit 0.5.0).
 
 **Not translated yet in the drafts:** the notes shown in Learn mode (`info`), the data credits, the About panel
 (`about` and `credits`), and the Learn pages' longer explanations on the globe maps. These show in English. The notes will change as the physical-feature maps
@@ -27,7 +27,7 @@ are added, so they will be translated once they are settled.
 
 **Questions for reviewers:**
 
-- **Spanish:** Latin American Spanish, as in EduGame Kit and the other games (the owner's choice, 2026-12-07); it's
+- **Spanish:** Latin American Spanish, as in Edugame Kit and the other games (the owner's choice, 2026-12-07); it's
   understood in Spain and Equatorial Guinea too. The keys are named as Latin American keyboards print them (Shift,
   Enter, Bloq Mayús, Re Pág, Av Pág, Inicio, Fin).
 - **Portuguese:** `pt` is Portuguese as Portugal and the African countries write it (Angola, Mozambique,
@@ -35,7 +35,7 @@ are added, so they will be translated once they are settled.
   player as "tu". `pt-BR` has only what Brazil writes differently: "você" forms ("Encontre", "Clique"), words like
   tela, arquivo, and rodada, and place names (Quênia, Polônia, Irã, Moscou, Caribe, Oceania). Everything else comes
   from `pt`. More countries follow Portugal's spelling, and their devices (`pt-AO`, `pt-MZ` ...) get `pt` on their
-  own; Brazilian devices get `pt-BR` (the owner's choice, 2026-12-07, as in EduGame Kit). The 1990 agreement made the
+  own; Brazilian devices get `pt-BR` (the owner's choice, 2026-12-07, as in Edugame Kit). The 1990 agreement made the
   spelling rules the same, but it keeps both forms where the countries say a word differently (Quénia and Quênia),
   and it doesn't cover different words (Moscovo and Moscou). Angola and Mozambique haven't ratified it, so learners
   there may know the older spelling. Check each place name against what schools teach.
@@ -69,14 +69,14 @@ The **Key** and **File** columns tell the developer where each text goes. After 
 the language files, and when a native speaker has checked a whole language, `"_draft"` and the word "draft" in its
 name are taken out.
 
-After changing a language file, make the review files again: `python3 tools/review_files.py` (with EduGame Kit
+After changing a language file, make the review files again: `python3 tools/review_files.py` (with Edugame Kit
 installed, so the kit's own words have their English too).
 
 ## Planned
 
 The next languages, once the notes are settled (the owner's list, 2026-12-03):
 
-- **The other UN languages:** Arabic, Chinese, and Russian. Arabic is written right to left; EduGame Kit already
+- **The other UN languages:** Arabic, Chinese, and Russian. Arabic is written right to left; Edugame Kit already
   turns the page round for it.
 - **Widely spoken in South Asia:** Hindi, Bangla (Bengali), and Urdu (right to left).
 - **Persian** (right to left).

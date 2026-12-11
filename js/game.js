@@ -13,7 +13,7 @@
    Game-wide settings are in config.js. Each map has a folder, maps/<map>/, with shapes.js, settings.js
    and lang/<code>.json (its translations). Which maps a zip has is set by its package in edugame.json.
    All text the player sees comes from lang/<code>.json (interface, read with EduGame.t) and the maps'
-   own files - see section 0a below. The EduGame Kit's helper (edugame.js) chooses the language, and
+   own files - see section 0a below. The Edugame Kit's helper (edugame.js) chooses the language, and
    draws the header with the Options button (appearance and language).
    ========================================================================== */
 (function () {
@@ -418,8 +418,8 @@
   }
 
   /* =====================================================================
-     1. SAVING AND SCORES: the EduGame Kit's save helper (edugame.js)
-        SINGE is a "Scored Game" made with the EduGame Kit (github.com/togetherings/edugame-kit). The helper
+     1. SAVING AND SCORES: Edugame Kit's save helper (edugame.js)
+        SINGE is a "Scored Game" made with Edugame Kit (github.com/togetherings/edugame-kit). The helper
         finds out where the game runs (Kolibri, Moodle and other SCORM systems, RACHEL, Kiwix, a web page...) and saves
         there. This file only does three things with it:
           EduGame.ready()    -> what was saved before (each board's best result)
@@ -428,7 +428,7 @@
         A "board" is one scored thing: a map in one mode. Its id is the map's id for the Regions game ("sierra_leone"),
         and "<map id>_capitals" / "<map id>_flags" for the other scored modes. Each board keeps the learner's BEST round:
         the highest accuracy, and for equal accuracy the shortest time (edugame.json: rank_by acc, then time).
-        The helper saves each board as [accuracy, seconds, times played] in SCORM suspend_data, and Kolibri Games
+        The helper saves each board as [accuracy, seconds, times played] in SCORM suspend_data, and Edugame Hub
         builds its scoreboards from it.
         A round that does not reach the mode's pass mark (see goalFor) is PLAYED but not kept as a result: the board
         is "completed" (its button goes green, it counts in "x of y done") only once a round reaches the goal.
@@ -2424,12 +2424,12 @@
     }
     if ($('game').classList.contains('hidden')) {    // the menu (its arrow keys: EduGame.arrowNav, below) or the results
       var mt = e.target;
-      if (!onMenu() || (mt && mt.closest && mt.closest('.eg-overlay')) || (mt && /^(INPUT|SELECT|TEXTAREA)$/.test(mt.tagName))) return;
+      if (!onMenu() || EduGame.panelOpen(e) || (mt && /^(INPUT|SELECT|TEXTAREA)$/.test(mt.tagName))) return;
       return;
     }
     var t = e.target, tag = t && t.tagName;
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-    if (t && t.closest && t.closest('.eg-overlay')) return;                  // the kit's Options panel
+    if (EduGame.panelOpen(e)) return;                                         // a kit panel (Options, About ...)
     var onButton = tag === 'BUTTON' || tag === 'A' || (t && t.getAttribute && t.getAttribute('role') === 'button');
     var k = e.key, done = true, step = zc ? zc.step : 1.5;
     if (k === 'Tab') kbStep(e.shiftKey ? -1 : 1);

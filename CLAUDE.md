@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- SINGE (Studies In Geography) is a **Scored Game** made with EduGame Kit (github.com/togetherings/edugame-kit):
+- Singe Maps (was SINGE; Singe stands for Studies in Geography) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit):
   plain HTML, CSS and JavaScript, at the top of the repository, built as one zip per **package** (a set of maps:
   `packages` in `edugame.json`). `docs/GUIDE.md` has the folder layout, the settings, and how to add a map.
 - **Which places are on a map, and what they're called, is decided by written rules:** document the criteria and
@@ -16,5 +16,5 @@
   `focus()` without a tap. Save as the learner plays.
 - Every update: bump `version` in `edugame.json` and add a CHANGELOG section (or add to the unreleased one), then
   run `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays each package in a real Kolibri and the
-  first on the Kolibri Games games page (`tests/kolibri_play.py`).
+  first on the Edugame Hub games page (`tests/kolibri_play.py`).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

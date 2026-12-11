@@ -378,7 +378,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.europe_name"
+        }
       }
     },
     {
@@ -496,7 +500,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.asia_name"
+        }
       }
     },
     {
@@ -617,7 +625,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.africa_name"
+        }
       }
     },
     {
@@ -693,7 +705,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.oceania_name"
+        }
       }
     },
     {
@@ -789,7 +805,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.north_america_name"
+        }
       }
     },
     {
@@ -854,7 +874,11 @@
             "shapes": "world",
             "scope": "all"
           }
-        ]
+        ],
+        "menu": {
+          "group": "world",
+          "name": "package.south_america_name"
+        }
       }
     },
     {
@@ -887,7 +911,9 @@
           }
         ],
         "menu": {
-          "wide": true
+          "group": "world",
+          "wide": true,
+          "name": "package.world_name"
         }
       }
     },
@@ -919,7 +945,8 @@
         ],
         "menu": {
           "group": "physical",
-          "wide": true
+          "wide": true,
+          "name": "package.physical_world_name"
         }
       }
     },
@@ -941,8 +968,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "africa",
-          "flag": "maps/sierra_leone/flag.svg"
+          "heading": "menu.continent_africa",
+          "picture": "maps/sierra_leone/flag.svg",
+          "name": "package.sierra_leone_name"
         }
       }
     },
@@ -965,8 +993,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "north_america",
-          "flag": "maps/us/flag.svg"
+          "heading": "menu.continent_north_america",
+          "picture": "maps/us/flag.svg",
+          "name": "package.us_name"
         }
       }
     },
@@ -998,8 +1027,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "europe",
-          "flag": "maps/british_isles/flag.svg"
+          "heading": "menu.continent_europe",
+          "picture": "maps/british_isles/flag.svg",
+          "name": "package.british_isles_name"
         }
       }
     },
@@ -1017,8 +1047,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "europe",
-          "flag": "maps/france/flag.svg"
+          "heading": "menu.continent_europe",
+          "picture": "maps/france/flag.svg",
+          "name": "package.france_name"
         }
       }
     },
@@ -1055,8 +1086,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "asia",
-          "flag": "maps/east_asia/flag.svg"
+          "heading": "menu.continent_asia",
+          "picture": "maps/east_asia/flag.svg",
+          "name": "package.east_asia_name"
         }
       }
     },
@@ -1077,8 +1109,9 @@
         ],
         "menu": {
           "group": "countries",
-          "continent": "south_america",
-          "flag": "maps/guianas/flag.svg"
+          "heading": "menu.continent_south_america",
+          "picture": "maps/guianas/flag.svg",
+          "name": "package.guianas_name"
         }
       }
     }
@@ -1088,6 +1121,26 @@
       "page": "menu.html",
       "files": [
         "menu/*"
+      ],
+      "groups": [
+        {
+          "id": "world"
+        },
+        {
+          "id": "physical"
+        },
+        {
+          "id": "countries",
+          "count": false
+        }
+      ],
+      "headings": [
+        "menu.continent_europe",
+        "menu.continent_asia",
+        "menu.continent_africa",
+        "menu.continent_oceania",
+        "menu.continent_north_america",
+        "menu.continent_south_america"
       ]
     }
   }

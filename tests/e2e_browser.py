@@ -1,5 +1,5 @@
 """
-Plays SINGE in Chromium on the EduGame Kit's test page, for each package:
+Plays SINGE in Chromium on Edugame Kit's test page, for each package:
 the menu lists the package's maps, Options switches to French (map names too),
 and a game starts. Then the website (edugame pages): the kit's menu lists the
 sets of maps, a counted round ticks its set, and the menu is in French too.
@@ -7,7 +7,7 @@ Fails on any error in the browser's console.
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
 """
 import argparse
 import functools
@@ -769,6 +769,9 @@ def check_keyboard(browser, errors, shots):
         server.shutdown()
 
 
+# The site menu's cards (the kit's menu/menu.js makes them in #egMenuCards, in pages.menu.groups' order)
+MENU_WORLD, MENU_PHYSICAL, MENU_COUNTRIES = ("#egMenuCards > .eg-menu-card:nth-child(%d)" % n for n in (1, 2, 3))
+
 def check_site(browser, shots):
     """The website, as GitHub Pages gets it: the kit's menu page and a page for each set of maps."""
     out = tempfile.mkdtemp()
@@ -787,26 +790,30 @@ def check_site(browser, shots):
         page.goto(base + "en/")
         page.locator(".eg-menu-item").first.wait_for()
         names = [t.strip() for t in page.locator(".eg-menu-name").all_inner_texts()]
-        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Studies In Geography:")
+        assert names[0].startswith("European countries") and "Next" in names[0], names          # (the short names: no "Singe Maps:")
         assert names[1:] == ["Asian countries", "African countries", "Oceanian countries", "North American countries",
                              "South American countries", "World countries",
                              "Physical world", "British Isles", "France", "Japan, Korea, and Taiwan", "Sierra Leone",
                              "United States", "The Guianas"], names                    # (the country maps by continent)
-        assert page.locator(".eg-menu-top h2").first.inner_text() == "Countries of the world"
-        assert page.locator("#egMenuCountries h2").inner_text() == "Country maps"
-        assert page.locator("#egMenuPhysical h2").inner_text() == "Physical geography"
-        assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
-        assert page.locator("#egMenuDonePhysical").inner_text() == "0 of 1 done"
-        assert page.locator("#egMenuDoneCountries").count() == 0                # (no count of the country maps)
-        assert [t.strip() for t in page.locator("#egMenuCountries .eg-menu-cont").all_inner_texts()] == [
+        # The kit's menu (menu/menu.js): three cards, from pages.menu.groups in edugame.json
+        world_card, physical, countries = page.locator(MENU_WORLD), page.locator(MENU_PHYSICAL), page.locator(MENU_COUNTRIES)
+        assert page.locator("#egMenuCards > .eg-menu-card").count() == 3
+        assert world_card.locator("h2").inner_text() == "Countries of the world"
+        assert countries.locator("h2").inner_text() == "Country maps"
+        assert physical.locator("h2").inner_text() == "Physical geography"
+        assert world_card.locator(".eg-menu-done").inner_text() == "0 of 7 done"
+        assert physical.locator(".eg-menu-done").inner_text() == "0 of 1 done"
+        assert countries.locator(".eg-menu-done").count() == 0               # (no count of the country maps)
+        assert [t.strip() for t in countries.locator(".eg-menu-heading").all_inner_texts()] == [
             "Europe", "Asia", "Africa", "North America", "South America"]
-        assert page.locator("#egMenuListCountries .eg-menu-flag img").count() == 6     # a flag, not a number
-        assert page.locator("#egMenuListCountries .eg-menu-mark").count() == 0
-        wide = [t.split("\n")[0].strip() for t in page.locator("#egMenuListCountries li.wide .eg-menu-name").all_inner_texts()]
+        assert countries.locator(".eg-menu-picture img").count() == 6       # a flag, not a number
+        assert countries.locator(".eg-menu-mark").count() == 0
+        wide = [t.split("\n")[0].strip() for t in countries.locator("li.wide .eg-menu-name").all_inner_texts()]
         assert wide == ["Japan, Korea, and Taiwan", "Sierra Leone", "United States", "The Guianas"], wide   # alone on its continent
-        page.wait_for_function("[...document.querySelectorAll('#egMenuListCountries .eg-menu-flag img')].every(i => i.naturalWidth > 0)")
-        assert [t.strip() for t in page.locator("#egMenuListPhysical .eg-menu-name").all_inner_texts()] == ["Physical world"]
-        world = page.locator("#egMenuList li.wide")                       # the World takes both columns
+        page.wait_for_function("[...document.querySelectorAll('%s .eg-menu-picture img')].every(i => i.naturalWidth > 0)" % MENU_COUNTRIES)
+        assert [t.strip() for t in physical.locator(".eg-menu-name").all_inner_texts()] == ["Physical world"]
+        assert physical.locator(".eg-menu-mark").inner_text() == "8"        # numbers run on from the first card
+        world = world_card.locator("li.wide")                             # the World takes both columns
         assert world.count() == 1 and "World countries" in world.inner_text()
         assert page.locator(".eg-menu-get").is_visible()                 # "Use it in your school"
         assert "singe-standalone-" in page.locator(".eg-menu-get").inner_text()
@@ -816,10 +823,11 @@ def check_site(browser, shots):
         page.keyboard.press("ArrowDown")                                  # from nowhere: "Next"
         assert "next" in page.evaluate("document.activeElement.className")
         rows = testing.check_keys_list(page)                              # the kit's list of keys: ? and /
-        assert ("1–9", "Open the set of maps with that number") in rows, rows
+        assert ("1–8", "Open the set of maps with that number") in rows, rows
+        assert any(r[1] == "The first or last set of maps" for r in rows), rows      # SINGE's words for the kit's rows
         assert "next" in page.evaluate("document.activeElement.className")   # the keyboard went back
 
-        sierra_leone = page.locator("#egMenuListCountries .eg-menu-item", has_text="Sierra Leone")
+        sierra_leone = countries.locator(".eg-menu-item", has_text="Sierra Leone")
         sierra_leone.click()                                              # Sierra Leone: SINGE's own map menu
         page.locator("#menu .mapCard").first.wait_for()
         assert page.locator(".eg-menu-link").inner_text().endswith("Sets of maps")
@@ -830,19 +838,19 @@ def check_site(browser, shots):
         page.wait_for_timeout(500)                                        # the save is written
 
         page.locator(".eg-menu-link").click()                             # back to the sets of maps
-        page.locator("#egMenuListCountries .eg-menu-item.done").wait_for()
-        assert page.locator("#egMenuDone").inner_text() == "0 of 7 done"
+        countries.locator(".eg-menu-item.done").wait_for()
+        assert world_card.locator(".eg-menu-done").inner_text() == "0 of 7 done"
         assert "done" in sierra_leone.get_attribute("class")
         assert "next" in page.locator(".eg-menu-item").first.get_attribute("class")
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu-done.png"), full_page=True)
 
         page.goto(base + "fr/")                                           # the same save, in French
-        page.locator("#egMenuListCountries .eg-menu-item.done").wait_for()
-        assert page.locator("#egMenuCountries .eg-menu-cont").first.inner_text() == "Europe"
-        assert page.locator(".eg-menu-top h2").first.inner_text() == "Pays du monde"
-        assert page.locator("#egMenuCountries h2").inner_text() == "Cartes de pays"
-        assert page.locator("#egMenuPhysical h2").inner_text() == "Géographie physique"
+        countries.locator(".eg-menu-item.done").wait_for()
+        assert countries.locator(".eg-menu-heading").first.inner_text() == "Europe"
+        assert world_card.locator("h2").inner_text() == "Pays du monde"
+        assert countries.locator("h2").inner_text() == "Cartes de pays"
+        assert physical.locator("h2").inner_text() == "Géographie physique"
         page.close()
     finally:
         server.shutdown()
@@ -870,7 +878,7 @@ def main():
     if errors:
         print("\n".join(errors))
         sys.exit("Browser errors (see above).")
-    print("SINGE browser test passed.")
+    print("Singe Maps browser test passed.")
 
 
 if __name__ == "__main__":
